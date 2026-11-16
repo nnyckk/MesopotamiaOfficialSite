@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0B0B0B">
+  <link rel="manifest" href="manifest.webmanifest">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Mesopotamia">
+  <meta name="description" content="Mesopotamia – Descoperă toate produsele noastre: Kebab, Pizza, Salate, Cafea, Crepes și Limonada.">
+  <title>Meniu – Mesopotamia®</title>
+
+
+  <link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/regular/style.css">
+  <link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/bold/style.css">
+  <link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/fill/style.css">
+  <link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/duotone/style.css">
+  <link rel="stylesheet" href="css/layout.css?v=6">
+  <link rel="stylesheet" href="css/meniu.css?v=6">
+  <script>(function(){if(localStorage.getItem('theme')!=='dark')document.documentElement.dataset.theme='light';})()</script>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header class="header" id="header">
+    <div class="container">
+      <nav class="nav" aria-label="Navigatie principala">
+        <a href="index.html" class="nav__logo" aria-label="Mesopotamia – pagina principala">
+          <img src="icons/LogoMesopotamia_darkmode.svg" alt="Mesopotamia" class="nav__logo-img nav__logo--dark">
+          <img src="icons/LogoMesopotamia_lightmode.svg" alt="Mesopotamia" class="nav__logo-img nav__logo--light">
+        </a>
+        <ul class="nav__links" id="navLinks" role="list">
+          <li><a href="index.html"       class="nav__link">Acasă</a></li>
+          <li><a href="meniu.html"       class="nav__link nav__link--active">Meniu</a></li>
+          <li><a href="locatii.html" class="nav__link">Locații</a></li>
+          <li class="nav__item--desktop"><a href="cariera.html" class="nav__link">Carieră</a></li>
+          <li><a href="contact.html"     class="nav__link">Contact</a></li>
+          <li class="nav__actions-mobile">
+            <a href="meniu-en.html" class="nav__lang" aria-label="Switch to English">
+              <i class="ph-bold ph-globe" aria-hidden="true"></i>
+              <span>EN</span>
+            </a>
+          </li>
+
+        </ul>
+        <div class="nav__actions">
+          <a href="meniu-en.html" class="nav__lang" aria-label="Switch to English">
+            <i class="ph-bold ph-globe" aria-hidden="true"></i>
+            <span>EN</span>
+          </a>
+          <button class="nav__hamburger" id="navHamburger" aria-label="Deschide meniu" aria-expanded="false" aria-controls="navLinks">
+            <span aria-hidden="true"></span>
+            <span aria-hidden="true"></span>
+            <span aria-hidden="true"></span>
+          </button>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+
+  <!-- PAGE HERO -->
+  <section class="page-hero">
+    <div class="container">
+      <p class="page-hero__tagline">Tot ce iubești</p>
+      <h1 class="page-hero__title">Meniul Mesopotamia</h1>
+    </div>
+  </section>
+
+
+  <!-- MENIU WRAPPER -->
+  <div class="meniu-wrapper">
+
+  <!-- SIDEBAR -->
+  <div class="meniu-sidebar-track">
+  <aside class="meniu-sidebar" id="meniuSidebar">
+    <nav aria-label="Categorii meniu">
+
+      <a href="#noutati" class="sidebar-cat is-active" data-section="noutati">
+        <div class="sidebar-cat__icon-wrap">
+          <svg class="sidebar-cat__star" xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 256 256" aria-hidden="true"><path d="M234.29,114.85l-45,38.83L203,211.75a16.4,16.4,0,0,1-24.5,17.82L128,198.49,77.47,229.57A16.4,16.4,0,0,1,53,211.75l13.76-58.07-45-38.83A16.46,16.46,0,0,1,31.08,86l59-4.76,22.76-55.08a16.36,16.36,0,0,1,30.27,0l22.75,55.08,59,4.76a16.46,16.46,0,0,1,9.37,28.86Z"></path></svg>
+        </div>
+        <span class="sidebar-cat__name">Noutăți</span>
+      </a>
+
+      <a href="#kebab" class="sidebar-cat" data-section="kebab">
+        <div class="sidebar-cat__img-wrap">
+          <img src="images/sidebar/doner_sidebar.png" alt="" class="sidebar-cat__img sidebar-cat__img--contain" aria-hidden="true">
+        </div>
+        <span class="sidebar-cat__name">Kebab</span>
+      </a>
+
+      <a href="#pizza" class="sidebar-cat" data-section="pizza">
+        <div class="sidebar-cat__img-wrap">
+          <img src="images/sidebar/pizza_sidebar.png" alt="" class="sidebar-cat__img sidebar-cat__img--contain" aria-hidden="true">
+        </div>
+        <span class="sidebar-cat__name">Pizza</span>
+      </a>
+
+      <a href="#salate" class="sidebar-cat" data-section="salate">
+        <div class="sidebar-cat__img-wrap">
+          <img src="images/sidebar/salata_sidebar.png" alt="" class="sidebar-cat__img sidebar-cat__img--contain" aria-hidden="true">
+        </div>
+        <span class="sidebar-cat__name">Salate</span>
+      </a>
+
+      <a href="#cartofi-sosuri" class="sidebar-cat" data-section="cartofi-sosuri">
+        <div class="sidebar-cat__img-wrap">
+          <img src="images/sidebar/cartofi&sosuri_sidebar.png" alt="" class="sidebar-cat__img sidebar-cat__img--contain" aria-hidden="true">
+        </div>
+        <span class="sidebar-cat__name">Cartofi & Sosuri</span>
+      </a>
+
+      <a href="#crepes" class="sidebar-cat" data-section="crepes">
+        <div class="sidebar-cat__img-wrap">
+          <img src="images/sidebar/crepes_sidebar.png" alt="" class="sidebar-cat__img sidebar-cat__img--contain" aria-hidden="true">
+        </div>
+        <span class="sidebar-cat__name">Crepes</span>
+      </a>
+
+      <a href="#prajituri" class="sidebar-cat" data-section="prajituri">
+        <div class="sidebar-cat__img-wrap">
+          <img src="images/sidebar/prajitura_template.png" alt="" class="sidebar-cat__img sidebar-cat__img--contain" aria-hidden="true">
+        </div>
+        <span class="sidebar-cat__name">Prăjituri</span>
+      </a>
+
+      <a href="#cafea" class="sidebar-cat" data-section="cafea">
+        <div class="sidebar-cat__img-wrap">
+          <img src="images/sidebar/cafea_sidebar.png" alt="" class="sidebar-cat__img sidebar-cat__img--contain" aria-hidden="true">
+        </div>
+        <span class="sidebar-cat__name">Cafea</span>
+      </a>
+
+      <a href="#limonada" class="sidebar-cat" data-section="limonada">
+        <div class="sidebar-cat__img-wrap">
+          <img src="images/sidebar/fresh_sidebar.png" alt="" class="sidebar-cat__img sidebar-cat__img--contain" aria-hidden="true">
+        </div>
+        <span class="sidebar-cat__name">Limonadă & Fresh</span>
+      </a>
+
+      <a href="#inghetata" class="sidebar-cat" data-section="inghetata">
+        <div class="sidebar-cat__img-wrap">
+          <img src="images/sidebar/inghetata_sidebar.png" alt="" class="sidebar-cat__img sidebar-cat__img--contain" aria-hidden="true">
+        </div>
+        <span class="sidebar-cat__name">Înghețată</span>
+      </a>
+
+    </nav>
+  </aside>
+  </div><!-- /.meniu-sidebar-track -->
+
+  <!-- MENIU LAYOUT -->
+  <div class="meniu-layout">
+    <!-- CONTENT -->
+    <main class="meniu-content" id="meniuContent">
+    </main>
+  </div>
+
+  </div><!-- /.meniu-wrapper -->
+
+
+  <!-- FOOTER -->
+  <footer class="footer" aria-label="Footer">
+    <div class="container">
+
+      <div class="footer__body">
+
+        <div class="footer__brand">
+          <img src="icons/LogoMesopotamia_darkmode.svg" alt="Mesopotamia" class="footer__logo footer__logo--dark">
+          <img src="icons/LogoMesopotamia_lightmode.svg" alt="Mesopotamia" class="footer__logo footer__logo--light">
+        </div>
+
+        <nav class="footer__nav" aria-label="Link-uri footer">
+          <ul class="footer__list">
+            <li><a href="nutritional.html" class="footer__link">Valori nutriționale</a></li>
+            <li><a href="contact.html?form=sesizari" class="footer__link">Sugestii și reclamații</a></li>
+            <li><a href="privacy.html"     class="footer__link">Politica de confidențialitate</a></li>
+            <li><a href="cookies.html"     class="footer__link">Politica fișiere Cookies</a></li>
+            <li><a href="termeni.html"     class="footer__link">Termeni și condiții</a></li>
+            <li><a href="contact.html"     class="footer__link">Contact</a></li>
+          </ul>
+        </nav>
+
+        <div class="footer__social">
+          <p class="footer__social-title">Urmărește-ne</p>
+          <div class="footer__social-links">
+            <a href="#" class="footer__social-link" aria-label="Facebook"><svg class="footer__social-icon" xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 256 256"><path d="M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24Zm8,191.63V152h24a8,8,0,0,0,0-16H136V112a16,16,0,0,1,16-16h16a8,8,0,0,0,0-16H152a32,32,0,0,0-32,32v24H96a8,8,0,0,0,0,16h24v63.63a88,88,0,1,1,16,0Z"></path></svg></a>
+            <a href="#" class="footer__social-link" aria-label="Instagram"><svg class="footer__social-icon" xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 256 256"><path d="M128,80a48,48,0,1,0,48,48A48.05,48.05,0,0,0,128,80Zm0,80a32,32,0,1,1,32-32A32,32,0,0,1,128,160ZM176,24H80A56.06,56.06,0,0,0,24,80v96a56.06,56.06,0,0,0,56,56h96a56.06,56.06,0,0,0,56-56V80A56.06,56.06,0,0,0,176,24Zm40,152a40,40,0,0,1-40,40H80a40,40,0,0,1-40-40V80A40,40,0,0,1,80,40h96a40,40,0,0,1,40,40ZM192,76a12,12,0,1,1-12-12A12,12,0,0,1,192,76Z"></path></svg></a>
+            <a href="#" class="footer__social-link" aria-label="TikTok"><svg class="footer__social-icon" xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 256 256"><path d="M224,72a48.05,48.05,0,0,1-48-48,8,8,0,0,0-8-8H128a8,8,0,0,0-8,8V156a20,20,0,1,1-28.57-18.08A8,8,0,0,0,96,130.69V88a8,8,0,0,0-9.4-7.88C50.91,86.48,24,119.1,24,156a76,76,0,0,0,152,0V116.29A103.25,103.25,0,0,0,224,128a8,8,0,0,0,8-8V80A8,8,0,0,0,224,72Zm-8,39.64a87.19,87.19,0,0,1-43.33-16.15A8,8,0,0,0,160,102v54a60,60,0,0,1-120,0c0-25.9,16.64-49.13,40-57.6v27.67A36,36,0,1,0,136,156V32h24.5A64.14,64.14,0,0,0,216,87.5Z"></path></svg></a>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="footer__bottom">
+        <div class="footer__copy-wrap">
+          <p class="footer__copy">© 2026 Mesopotamia.ro – Toate drepturile rezervate.</p>
+          <p class="footer__company">SC SET-CORPORATION SRL J33/838/2011 RO 29084042</p>
+        </div>
+        <div class="footer__anpc">
+          <a href="https://anpc.ro/ce-este-sal/" target="_blank" rel="nofollow">
+            <img src="https://etamade-com.github.io/anpc-sal-sol-logo/anpc-sal.svg" alt="Solutionarea Alternativa a Litigiilor" class="footer__anpc-img">
+          </a>
+          <a href="https://ec.europa.eu/consumers/odr" target="_blank" rel="nofollow">
+            <img src="https://etamade-com.github.io/anpc-sal-sol-logo/anpc-sol.svg" alt="Solutionarea Online a Litigiilor" class="footer__anpc-img">
+          </a>
+        </div>
+
+      </div>
+
+    </div>
+  </footer>
+
+  <!-- PRODUCT MODAL -->
+  <div class="product-modal-overlay" id="productModal" aria-hidden="true">
+    <div class="product-modal" role="dialog" aria-modal="true" aria-labelledby="modalName">
+
+      <div class="product-modal__handle" aria-hidden="true"></div>
+
+      <button class="product-modal__close" id="modalClose" aria-label="Închide">
+        <i class="ph-bold ph-x" aria-hidden="true"></i>
+      </button>
+
+      <div class="product-modal__img-wrap">
+        <img src="" alt="" class="product-modal__img" id="modalImg">
+      </div>
+
+      <div class="product-modal__body">
+
+        <div class="product-modal__header">
+          <h2 class="product-modal__name" id="modalName"></h2>
+          <div class="product-modal__variants" id="modalVariants"></div>
+          <div class="product-modal__meta">
+            <span class="product-modal__weight" id="modalWeight"></span>
+            <span class="product-modal__price" id="modalPrice"></span>
+          </div>
+        </div>
+
+        <div class="product-modal__section" id="modalIngredientsSection">
+          <h3 class="product-modal__section-title">Ingrediente</h3>
+          <p class="product-modal__text" id="modalIngredients"></p>
+        </div>
+
+        <div class="product-modal__section" id="modalAllergensSection">
+          <h3 class="product-modal__section-title">Alergeni</h3>
+          <p class="product-modal__text product-modal__text--bold" id="modalAllergens"></p>
+        </div>
+
+        <div class="product-modal__section" id="modalNutritionalSection">
+          <h3 class="product-modal__section-title">
+            Valori nutriționale
+            <span class="product-modal__per">per 100 g / 100 ml</span>
+          </h3>
+          <table class="product-modal__table" aria-label="Valori nutriționale per 100g">
+            <tbody id="modalNutriBody"></tbody>
+          </table>
+        </div>
+
+        <a href="https://www.mesopotamia.ro/wp-content/uploads/2026/02/2026-mesopotamia-valorinutritionale.pdf"
+           target="_blank" rel="noopener"
+           class="product-modal__nutri-link">
+          <i class="ph-bold ph-file-text" aria-hidden="true"></i>
+          Informații nutriționale complete
+        </a>
+
+      </div>
+    </div>
+  </div>
+
+  <script src="js/main.js?v=6"></script>
+  <script src="js/meniu.js?v=6"></script>
+  <script src="js/products.js?v=6"></script>
+
+  <nav class="nav-bottom" id="navBottom" aria-label="Navigare principală">
+    <a href="index.html"      class="nav-bottom__item"><i class="ph-bold ph-house"></i><span>Acasă</span></a>
+    <a href="meniu.html"      class="nav-bottom__item"><i class="ph-bold ph-fork-knife"></i><span>Meniu</span></a>
+    <a href="locatii.html"class="nav-bottom__item"><i class="ph-bold ph-map-pin"></i><span>Locații</span></a>
+    <a href="contact.html"    class="nav-bottom__item"><i class="ph ph-envelope"></i><span>Contact</span></a>
+    <a href="more.html" class="nav-bottom__item"><i class="ph-bold ph-dots-three"></i><span>Mai mult</span></a>
+  </nav>
+
+</body>
+</html>

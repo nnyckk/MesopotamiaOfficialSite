@@ -1,0 +1,1241 @@
+/* Mesopotamia — index.html only */
+
+
+/* ---------- 1. HERO SLIDER ---------- */
+.hero {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1920 / 550;
+  overflow: hidden;
+  margin-top: var(--header-h);
+}
+
+.hero__slider {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+.hero__slide {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 0.7s ease;
+  pointer-events: none;
+}
+
+/* <picture> is inline by default and would not fill the slide */
+.hero__slide picture {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.hero__slide.is-active {
+  opacity: 1;
+  pointer-events: all;
+}
+
+.hero__slide-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+.hero__arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 10;
+  width: 56px;
+  height: 56px;
+  border-radius: var(--radius-full);
+  /* More transparent than the carousel arrows: they must not compete
+     with the hero artwork. */
+  background: rgba(255, 255, 255, 0.7);
+  border: none;
+  color: var(--brand-green-base);
+  font-size: 1.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+  cursor: pointer;
+  backdrop-filter: blur(4px);
+  box-shadow: 0 4px 14px rgba(2, 18, 10, 0.22);
+  transition: background var(--transition-fast),
+              color var(--transition-fast),
+              transform 0.35s cubic-bezier(0.34, 1.45, 0.5, 1);
+}
+
+@media (hover: hover) {
+  .hero__arrow:hover {
+    background: var(--brand-yellow);
+    color: var(--color-white);
+  }
+
+  .hero__arrow--prev:hover { transform: translateY(-50%) translateX(-3px) scale(1.08); }
+  .hero__arrow--next:hover { transform: translateY(-50%) translateX(3px)  scale(1.08); }
+}
+
+.hero__arrow:active {
+  background: var(--brand-yellow-dark);
+  color: var(--color-white);
+}
+
+.hero__arrow--prev:active { transform: translateY(-50%) translateX(-1px) scale(0.98); }
+.hero__arrow--next:active { transform: translateY(-50%) translateX(1px)  scale(0.98); }
+
+.hero__arrow--prev { left: 1.5rem; }
+.hero__arrow--next { right: 1.5rem; }
+
+@media (max-width: 768px) {
+  .hero {
+    height: auto;
+    /* 4:5 matches the mobile artwork (1080x1350) exactly */
+    aspect-ratio: 4 / 5;
+    margin-top: var(--header-h);
+  }
+
+  /* cover, not contain: the mobile image is already the right ratio, so it
+     fills the frame without cropping. `contain` was a workaround for the
+     1920x550 desktop crop and would now leave empty bands. */
+  .hero__slide-img {
+    object-fit: cover;
+    object-position: center;
+  }
+
+  .hero__arrow {
+    display: none;
+  }
+}
+
+
+/* ---------- 2. MENU / PRODUCTS ---------- */
+.menu {
+  padding-block: var(--space-4xl);
+  background-color: var(--color-bg);
+}
+
+.menu__header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  margin-bottom: var(--space-2xl);
+}
+
+.menu__title {
+  font-size: clamp(2.4rem, 5vw, 4.2rem);
+  line-height: 1.08;
+  color: var(--color-white);
+}
+
+/* Bento layout on 6 columns: 3+3 on top, 2+2+2 below */
+.cat-grid {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: var(--space-lg);
+  margin-bottom: var(--space-2xl);
+}
+
+.cat-card:nth-child(1),
+.cat-card:nth-child(2) {
+  grid-column: span 3;
+}
+
+.cat-card:nth-child(3),
+.cat-card:nth-child(4),
+.cat-card:nth-child(5) {
+  grid-column: span 2;
+  height: 340px;
+}
+
+.cat-card {
+  position: relative;
+  height: 460px;
+  background: var(--color-surface-2);
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--color-border);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  cursor: pointer;
+  /* --tx/--ty hold the pull toward the cursor, written by initTiltCards */
+  --tx: 0px;
+  --ty: 0px;
+  --sc: 1;
+  transform: translate3d(var(--tx), var(--ty), 0) scale(var(--sc));
+  transition: transform 0.45s cubic-bezier(0.22, 0.61, 0.36, 1),
+              box-shadow 0.35s ease,
+              border-color 0.3s ease;
+  will-change: transform;
+}
+
+@media (hover: hover) {
+  .cat-card:hover {
+    --sc: 1.022;
+    box-shadow: 0 14px 34px rgba(0, 0, 0, 0.3);
+  }
+
+  /* Near-instant while the mouse moves; on leave the longer transition
+     above takes over. */
+  .cat-card.is-tracking {
+    transition: transform 0.12s linear,
+                box-shadow 0.35s ease,
+                border-color 0.3s ease;
+  }
+}
+
+.cat-card--cta {
+  background:
+    radial-gradient(ellipse 85% 75% at 35% 30%,
+      var(--brand-red-bright) 0%,
+      var(--brand-red-mid) 45%,
+      transparent 80%),
+    linear-gradient(150deg,
+      var(--brand-red-deep) 0%,
+      var(--brand-red-edge) 100%);
+  border-color: transparent;
+}
+
+.cat-card--cta .cat-card__label {
+  height: 100%;
+  background: none;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+}
+
+/* Mascot rises from below the card, over the text, slightly tilted */
+.cat-card__mascot {
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  width: 72%;
+  max-width: 300px;
+  z-index: 3;
+  pointer-events: none;
+  transform-origin: center bottom;
+  /* parked out of sight below the card */
+  transform: translate(-50%, 100%) rotate(-5deg);
+  transition: transform 0.6s cubic-bezier(0.34, 1.4, 0.5, 1);
+}
+
+@media (hover: hover) {
+  .cat-card--cta:hover .cat-card__mascot {
+    transform: translate(-50%, 58%) rotate(2deg);
+  }
+}
+
+/* Touch has no hover, so the mascot would stay parked below the card.
+   Keep it permanently in the position hover gives it on desktop. */
+@media (hover: none) {
+  .cat-card--cta .cat-card__mascot {
+    transform: translate(-50%, 58%) rotate(2deg);
+  }
+
+  /* Title lifts and grows to clear the mascot, matching the desktop
+     hover. CTA card only. */
+  .cat-card--cta .cat-card__title {
+    transform: translateY(-26px) scale(1.25);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cat-card__mascot { transition: none; }
+}
+
+.cat-card__img-wrap {
+  position: absolute;
+  inset: 0;
+}
+
+.cat-card__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+
+.cat-card__label {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 42%;
+  justify-content: flex-end;
+  padding: var(--space-lg) var(--space-md);
+  /* concentrated at the bottom, under the text, not over the whole image */
+  background: linear-gradient(to top,
+    rgba(0,0,0,0.72) 0%,
+    rgba(0,0,0,0.4) 34%,
+    transparent 100%);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-sm);
+}
+
+.cat-card__title {
+  font-family: var(--font-body);
+  font-size: clamp(1.7rem, 3.2vw, 2.6rem);
+  font-weight: 800;
+  text-transform: uppercase;
+  color: var(--color-white);
+  text-shadow: 0 2px 8px rgba(0,0,0,0.5);
+  transform-origin: left bottom;
+  /* transition, not @keyframes, so the bounce is symmetric on the way out
+     too; the overshoot comes from the curve passing 1 before settling.
+     No clash with .reveal, which animates the parent .cat-card. */
+  transition: transform 0.5s cubic-bezier(0.34, 1.85, 0.5, 1);
+}
+
+@media (hover: hover) {
+  .cat-card:hover .cat-card__title {
+    transform: scale(1.25);
+  }
+}
+
+/* Must come AFTER .cat-card__title to override its transform-origin */
+.cat-card--cta .cat-card__title {
+  transform-origin: center;
+  line-height: 1.02;
+  position: relative;
+  z-index: 2;
+  /* small delay so the mascot leads and the text follows */
+  transition: transform 0.5s cubic-bezier(0.34, 1.85, 0.5, 1) 0.08s;
+}
+
+@media (hover: hover) {
+  .cat-card--cta:hover .cat-card__title {
+    transform: translateY(-26px) scale(1.2);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cat-card__title { transition: none; }
+}
+
+
+/* ---------- 2b. BETTER TOGETHER ---------- */
+.bt {
+  padding-block: var(--space-4xl);
+  background:
+    radial-gradient(ellipse 90% 80% at 50% 35%,
+      var(--brand-green-emerald) 0%,
+      var(--brand-green-mid) 45%,
+      transparent 80%),
+    linear-gradient(150deg,
+      var(--brand-green-base) 0%,
+      var(--brand-green-deep) 45%,
+      var(--brand-green-edge) 100%);
+}
+
+.bt__head {
+  max-width: 900px;
+  margin-inline: auto;
+  text-align: center;
+  margin-bottom: var(--space-3xl);
+}
+
+.bt__title {
+  font-family: var(--font-heading);
+  font-size: clamp(3rem, 7vw, 6rem);
+  line-height: 1;
+  color: var(--color-white);
+  margin-bottom: var(--space-lg);
+}
+
+.bt__title .hl {
+  color: var(--brand-yellow);
+}
+
+.bt__desc {
+  font-family: var(--font-body);
+  font-size: clamp(1.02rem, 1.35vw, 1.25rem);
+  font-weight: 500;
+  line-height: 1.7;
+  color: var(--color-white);
+  max-width: 62ch;
+  margin-inline: auto;
+}
+
+.bt-carousel {
+  position: relative;
+}
+
+/* The mask fades edge slides into the background. Vertical padding leaves
+   room for the active slide at scale(1.16) and its shadow, which
+   overflow: hidden would otherwise clip. */
+.bt-carousel__viewport {
+  overflow: hidden;
+  padding-block: 58px;
+  -webkit-mask-image: linear-gradient(to right,
+    transparent 0%, #000 18%, #000 82%, transparent 100%);
+          mask-image: linear-gradient(to right,
+    transparent 0%, #000 18%, #000 82%, transparent 100%);
+}
+
+.bt-carousel__track {
+  display: flex;
+  align-items: center;
+  gap: var(--space-lg);
+  /* initBtCarousel writes --shift to centre the active slide. The ease-out
+     curve lets repeated clicks interpolate from the current position, so
+     the motion stays continuous rather than stepping. */
+  /* translate3d, not translateX: forces GPU compositing without a permanent
+     will-change, which would keep a layer allocated even while idle. */
+  transform: translate3d(var(--shift, 0px), 0, 0);
+  transition: transform 0.5s cubic-bezier(0.25, 0.9, 0.3, 1);
+}
+
+.bt-slide {
+  flex: 0 0 auto;
+  width: clamp(180px, 20vw, 300px);
+  aspect-ratio: 4 / 5;
+  margin: 0;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  /* side slides are smaller and dimmed; clicking one centres it */
+  cursor: pointer;
+  transform: scale(0.88);
+  opacity: 0.82;
+  transition: transform 0.6s cubic-bezier(0.3, 0.8, 0.35, 1),
+              opacity 0.5s ease-out;
+}
+
+.bt-slide.is-active {
+  cursor: default;
+  transform: scale(1.16);
+  opacity: 1;
+  z-index: 2;
+  box-shadow: 0 10px 24px rgba(2, 18, 10, 0.35);
+}
+
+.bt-slide img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.bt-carousel__btn {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 56px;
+  height: 56px;
+  border: none;
+  border-radius: var(--radius-full);
+  background: var(--color-white);
+  color: var(--brand-green-base);
+  font-size: 1.5rem;
+  cursor: pointer;
+  box-shadow: 0 6px 18px rgba(2, 18, 10, 0.35);
+  transition: background var(--transition-fast),
+              color var(--transition-fast),
+              transform 0.35s cubic-bezier(0.34, 1.45, 0.5, 1);
+}
+
+.bt-carousel__btn--prev { left: 0; }
+.bt-carousel__btn--next { right: 0; }
+
+@media (hover: hover) {
+  .bt-carousel__btn:hover {
+    background: var(--brand-yellow);
+    color: var(--color-white);
+  }
+
+  .bt-carousel__btn--prev:hover { transform: translateY(-50%) translateX(-3px) scale(1.08); }
+  .bt-carousel__btn--next:hover { transform: translateY(-50%) translateX(3px)  scale(1.08); }
+}
+
+.bt-carousel__btn:active {
+  background: var(--brand-yellow-dark);
+  color: var(--color-white);
+}
+
+.bt-carousel__btn--prev:active { transform: translateY(-50%) translateX(-1px) scale(0.98); }
+.bt-carousel__btn--next:active { transform: translateY(-50%) translateX(1px)  scale(0.98); }
+
+@media (prefers-reduced-motion: reduce) {
+  .bt-carousel__track,
+  .bt-slide { transition: none; }
+}
+
+@media (max-width: 768px) {
+  /* top only: bottom keeps --space-4xl from the base rule */
+  .bt {
+    padding-top: var(--space-4xl);
+  }
+
+  /* small, because the viewport's own top padding adds to it */
+  .bt__head {
+    margin-bottom: var(--space-xs);
+  }
+
+  /* Tighter than the 58px on desktop since the slides are smaller, but not
+     below the active slide's shadow: box-shadow 0 10px 24px reaches ~34px
+     under it and overflow: hidden would clip it. */
+  .bt-carousel__viewport {
+    padding-block: 42px;
+  }
+
+  .bt-carousel__btn {
+    width: 44px;
+    height: 44px;
+    font-size: 1.2rem;
+  }
+
+  /* Arrows go away on touch, where swipe takes over (see initBtCarousel).
+     A narrowed desktop window keeps them. */
+  @media (hover: none) {
+    .bt-carousel__btn {
+      display: none;
+    }
+  }
+
+  .bt-slide {
+    width: clamp(150px, 46vw, 220px);
+  }
+}
+
+
+/* ---------- 3b. APP ----------
+   The only section on a light background, breaking up the green of
+   Better Together and the video behind Locations. */
+.app {
+  padding-block: var(--space-4xl);
+  background: #fdf8ec;
+  overflow: hidden;
+}
+
+.app__inner {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: var(--space-2xl);
+}
+
+/* Visual left, text right. Swapped in CSS rather than markup so the DOM
+   order stays sensible for screen readers. */
+.app__visual { order: 1; }
+.app__text   { order: 2; }
+
+.app__title {
+  /* Body font is wider than the heading font, so this runs smaller than
+     the other section titles. */
+  font-family: var(--font-body);
+  font-size: clamp(1.9rem, 3.2vw, 2.9rem);
+  font-weight: 800;
+  line-height: 1.15;
+  color: var(--brand-black);
+  margin-bottom: var(--space-lg);
+}
+
+.app__title .hl {
+  color: var(--color-cta);
+}
+
+.app__desc {
+  font-family: var(--font-body);
+  font-size: clamp(1rem, 1.25vw, 1.15rem);
+  font-weight: 500;
+  line-height: 1.45;
+  color: rgba(26, 23, 23, 0.7);
+  max-width: 58ch;
+  margin-bottom: var(--space-xl);
+}
+
+.app__stores {
+  margin-bottom: var(--space-2xl);
+}
+
+.app__stores-label {
+  display: block;
+  font-family: var(--font-body);
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: rgba(26, 23, 23, 0.55);
+  margin-bottom: var(--space-sm);
+}
+
+.app__stores-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-md);
+}
+
+/* Official store badges ship as images: background and text are baked in */
+.app__store {
+  display: inline-flex;
+  align-items: center;
+}
+
+.app__store.is-soon {
+  opacity: 0.55;
+  cursor: default;
+}
+
+.app__store-img {
+  height: 52px;
+  width: auto;
+  display: block;
+}
+
+/* Signup form is visual only — it does not submit anywhere yet */
+.app__signup {
+  padding-top: var(--space-lg);
+  border-top: 1px solid rgba(15, 68, 44, 0.15);
+}
+
+.app__signup-txt {
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--brand-green-base);
+  margin-bottom: var(--space-md);
+}
+
+.app__form {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  max-width: 480px;
+}
+
+.app__input {
+  flex: 1 1 auto;
+  min-width: 0;
+  padding: 0.95rem 1.2rem;
+  border: 2px solid rgba(15, 68, 44, 0.2);
+  border-radius: 12px;
+  background: var(--color-white);
+  color: var(--brand-green-night);
+  font-family: var(--font-body);
+  font-size: 0.98rem;
+  font-weight: 500;
+  transition: border-color var(--transition-fast),
+              box-shadow var(--transition-fast);
+}
+
+.app__input::placeholder {
+  color: rgba(26, 23, 23, 0.38);
+}
+
+.app__input:focus {
+  outline: none;
+  border-color: var(--color-cta);
+  box-shadow: 0 0 0 4px var(--color-cta-faint);
+}
+
+/* Colour and shape only; the motion comes from .btn-meso */
+.app__btn {
+  flex: 0 0 auto;
+  background: var(--color-cta);
+  border-color: var(--color-cta);
+  border-radius: 12px;
+  padding: 0.95rem 1.8rem;
+  font-size: 0.9rem;
+}
+
+@media (hover: hover) {
+  .app__btn:hover,
+  .app__btn:active,
+  .app__btn.is-pressed {
+    background: var(--color-cta-light);
+    border-color: var(--color-cta-light);
+    box-shadow: none;
+  }
+}
+
+@media (hover: hover) {
+  /* near-instant while the mouse moves */
+  .app__btn.is-tracking {
+    transition: transform 0.12s linear,
+                background var(--transition-fast),
+                border-color var(--transition-fast);
+  }
+}
+
+.app__visual {
+  min-width: 0;
+}
+
+/* Bare image, no card or clipping, so it keeps its real proportions.
+   Width is capped because this is an icon, not a screen mockup. */
+.app__img {
+  width: 100%;
+  max-width: 520px;
+  height: auto;
+  display: block;
+  /* The PNG carries a soft shadow over ~20% of its height plus some empty
+     space on top. Grid centres the box including that shadow, so the visible
+     icon sits higher than the text; half the shadow compensates.
+     This is also why `.reveal` lives on .app__visual, not here: revealIn
+     ends at translateY(0) and would wipe this offset. */
+  transform: translateY(6%);
+}
+
+@media (max-width: 900px) {
+  .app__inner {
+    grid-template-columns: 1fr;
+    gap: var(--space-2xl);
+  }
+
+  /* Text first, image after: overrides the desktop order, which on a single
+     column becomes vertical order and put the image on top. */
+  .app__visual {
+    order: 2;
+  }
+
+  .app__text {
+    order: 1;
+  }
+
+  .app__img {
+    max-width: 440px;
+  }
+}
+
+@media (max-width: 560px) {
+  .app__store-img { height: 42px; }
+
+  /* Stacked: on one row the email field was too narrow to read what you
+     typed. Full-width button also gives a comfortable tap target. */
+  .app__form {
+    flex-direction: column;
+    align-items: stretch;
+    gap: var(--space-md);
+    max-width: none;
+  }
+
+  .app__btn {
+    justify-content: center;
+  }
+}
+
+
+/* ---------- 4. LOCATIONS ---------- */
+.loc {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding-block: var(--space-4xl) 0;
+}
+
+/* Same treatment whether the background is a video or an image */
+.loc__bg {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  pointer-events: none;
+}
+
+/* Reduced motion: drop the video, keep a still poster */
+@media (prefers-reduced-motion: reduce) {
+  video.loc__bg {
+    display: none;
+  }
+
+  .loc {
+    background: var(--brand-green-base) url('../images/promo/locatii.jpg') center / cover no-repeat;
+  }
+}
+
+/* Plain dark wash for text legibility, no green tint */
+.loc::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: rgba(0, 0, 0, 0.45);
+}
+
+.loc__inner {
+  text-align: center;
+  padding-bottom: var(--space-3xl);
+}
+
+.loc__title {
+  font-family: var(--font-heading);
+  font-size: clamp(3.4rem, 8vw, 7rem);
+  line-height: 1.02;
+  color: var(--color-white);
+  margin-bottom: var(--space-md);
+}
+
+.loc__title .hl {
+  color: var(--brand-yellow);
+}
+
+/* Yellow, because .btn-meso's green would vanish against this section.
+   Colour and shape only; the motion comes from .btn-meso. */
+.loc__cta {
+  background: var(--brand-yellow);
+  border-color: var(--brand-yellow);
+  color: var(--brand-green-night);
+  font-size: 1rem;
+  padding: 1.05rem 2.6rem;
+  border-radius: 16px;
+}
+
+@media (hover: hover) {
+  .loc__cta:hover,
+  .loc__cta:active,
+  .loc__cta.is-pressed {
+    background: var(--brand-yellow-light);
+    border-color: var(--brand-yellow-light);
+    color: var(--brand-green-night);
+    box-shadow: none;
+  }
+}
+
+/* ---------- 5. TEAM ----------
+   Kraft rather than green: separates it from the app section's cream and
+   avoids a third green on the page. */
+.team {
+  /* min-height gives the top/bottom-anchored photos vertical room */
+  padding-block: var(--space-4xl);
+  min-height: 560px;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  /* Cream centre, kraft gathering toward the edges. Written as rgba rather
+     than tokens so it can start from transparent. */
+  background:
+    radial-gradient(ellipse 85% 90% at 50% 45%,
+      transparent 15%,
+      rgba(219, 167, 110, 0.10) 35%,
+      rgba(219, 167, 110, 0.28) 60%,
+      rgba(219, 167, 110, 0.55) 100%),
+    var(--color-bg);
+}
+
+.team__inner {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+/* Two photos per side, behind the text. They drift toward the cursor while
+   the mouse is over the button (initTeamFloats). The zone is wider than the
+   text column but inset from the screen edge. */
+.team__floats {
+  position: absolute;
+  inset-block: 0;
+  left: 50%;
+  translate: -50% 0;
+  width: min(calc(100% - 5rem), 1420px);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.team__float {
+  position: absolute;
+  width: 190px;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  border-radius: 14px;
+  box-shadow: 0 12px 28px rgba(26, 23, 23, 0.16);
+  /* --fx/--fy hold the pull toward the cursor, written by initTeamFloats */
+  --fx: 0px;
+  --fy: 0px;
+  transform: translate3d(var(--fx), var(--fy), 0);
+  transition: transform 0.7s cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+/* near-instant while the mouse is over the button */
+.team__float.is-tracking {
+  transition: transform 0.18s ease-out;
+}
+
+/* Animates `translate`, not `transform`: transform belongs to the cursor
+   tracking, and `forwards` would pin it so the photos stopped following. */
+.team__float.reveal.is-visible {
+  animation: revealFloat 0.6s ease forwards;
+}
+
+@keyframes revealFloat {
+  from {
+    opacity: 0;
+    translate: 0 28px;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+
+/* Offsets in px, not %: percentages resolved against the container height
+   (set by the text, so small) and the photos overlapped each other.
+   Anchored at top/bottom 0 so all four stay inside the content area. */
+.team__float--l1 {
+  left: 0;
+  top: 0;
+}
+
+.team__float--l2 {
+  left: 150px;   /* inset, so it only overlaps l1 by a corner */
+  bottom: 0;
+  width: 165px;
+}
+
+/* Right side mirrors the left */
+.team__float--r1 {
+  right: 0;
+  top: 0;
+  width: 179px;
+}
+
+.team__float--r2 {
+  right: 110px;
+  bottom: 0;
+  width: 175px;
+}
+
+/* Text and button sit above the photos */
+.team__title,
+.team__desc,
+.team__cta {
+  position: relative;
+  z-index: 1;
+}
+
+/* The px offsets above are calibrated for desktop; below 768px the photos
+   would cover the title. Absolute positioning is dropped entirely and two
+   of them flow in a row under the button. The other two are decorative
+   (aria-hidden), so they simply go. */
+@media (max-width: 768px) {
+  .team__floats {
+    position: static;
+    translate: none;
+    width: 100%;
+    max-width: 420px;
+    margin-inline: auto;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--space-md);
+    margin-top: var(--space-2xl);
+    /* They come first in the markup and .team__inner is a column, so
+       without this they would land above the title. */
+    order: 1;
+  }
+
+  /* All four show here, as a 2x2 gallery. The modifiers are listed too
+     because their desktop px widths are more specific than .team__float
+     and would otherwise break the equal columns. */
+  .team__float,
+  .team__float--l1,
+  .team__float--l2,
+  .team__float--r1,
+  .team__float--r2 {
+    /* undo the desktop anchoring */
+    position: static;
+    inset: auto;
+    width: 100%;
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+  }
+
+  .team {
+    min-height: 0;
+  }
+}
+
+
+/* Same scale as .loc__title — the large section headings */
+.team__title {
+  font-family: var(--font-heading);
+  font-size: clamp(3.4rem, 8vw, 7rem);
+  line-height: 1.02;
+  color: var(--brand-black);
+  margin-bottom: var(--space-lg);
+}
+
+.team__title .hl {
+  color: var(--brand-green);
+}
+
+.team__desc {
+  font-family: var(--font-body);
+  font-size: clamp(1rem, 1.25vw, 1.15rem);
+  font-weight: 500;
+  line-height: 1.5;
+  color: rgba(26, 23, 23, 0.75);
+  max-width: 56ch;
+  margin-bottom: var(--space-xl);
+}
+
+/* Verde plin pe kraft; urmareste mouse-ul ca restul CTA-urilor */
+/* Doar culoarea si forma — miscarea vine din .btn-meso */
+.team__cta {
+  background: var(--brand-green);
+  border-color: var(--brand-green);
+  color: var(--color-white);
+  border-radius: 16px;
+  padding: 1.05rem 2.6rem;
+  font-size: 1rem;
+}
+
+@media (hover: hover) {
+  .team__cta:hover,
+  .team__cta:active,
+  .team__cta.is-pressed {
+    background: var(--brand-green-light);
+    border-color: var(--brand-green-light);
+    color: var(--color-white);
+    box-shadow: none;
+  }
+}
+
+
+/* ================================================
+   6. CONTACT CTA — prelungire a footer-ului
+   Acelasi fundal ca .footer (--brand-green-night) si fara
+   bordura intre ele: separarea o face border-top-ul footer-ului.
+   ================================================ */
+.contact-cta {
+  background-color: var(--brand-green-night);
+  padding-block: var(--space-3xl) var(--space-2xl);
+}
+
+/* flex, not grid 1fr 1fr: equal columns pushed the title and button to
+   opposite edges. */
+.contact-cta__inner {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2xl);
+}
+
+.contact-cta__title {
+  font-family: var(--font-heading);
+  font-size: clamp(2.2rem, 4vw, 3.4rem);
+  line-height: 1.05;
+  color: var(--color-white);
+}
+
+.contact-cta__title .hl {
+  color: var(--brand-yellow);
+}
+
+.contact-cta__action {
+  flex-shrink: 0;
+}
+
+/* Yellow like .loc__cta; red would be lost on this dark green.
+   Colour and shape only; the motion comes from .btn-meso. */
+.contact-cta__btn {
+  background: var(--brand-yellow);
+  border-color: var(--brand-yellow);
+  color: var(--brand-green-night);
+  border-radius: 16px;
+  padding: 1.05rem 2.6rem;
+  font-size: 1rem;
+}
+
+@media (hover: hover) {
+  .contact-cta__btn:hover,
+  .contact-cta__btn:active,
+  .contact-cta__btn.is-pressed {
+    background: var(--brand-yellow-light);
+    border-color: var(--brand-yellow-light);
+    color: var(--brand-green-night);
+    box-shadow: none;
+  }
+}
+
+/* Button drops below the text: on one row the title crushed onto three
+   lines and the button took half the width. */
+@media (max-width: 768px) {
+  .contact-cta__inner {
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-lg);
+  }
+
+  .contact-cta__title {
+    text-align: center;
+  }
+}
+
+/* One mobile scale for all three large section buttons, so they stay
+   identical. At ~390px wide, 2.6rem of side padding filled the screen. */
+@media (max-width: 768px) {
+  .loc__cta,
+  .team__cta,
+  .contact-cta__btn {
+    padding: 0.9rem 2rem;
+    font-size: 0.9rem;
+  }
+}
+
+
+/* Marker-style yellow underline on the location count */
+.loc__mark {
+  font-weight: 800;
+  color: var(--color-white);
+  padding-bottom: 2px;
+  border-bottom: 4px solid var(--brand-yellow);
+}
+
+.loc__desc {
+  font-family: var(--font-body);
+  font-size: clamp(1rem, 1.3vw, 1.18rem);
+  font-weight: 500;
+  line-height: 1.65;
+  color: rgba(247, 243, 232, 0.88);
+  max-width: 46ch;
+  margin-inline: auto;
+  margin-bottom: var(--space-xl);
+}
+
+.loc__marquee {
+  overflow: hidden;
+  padding-block: var(--space-lg);
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  -webkit-mask-image: linear-gradient(to right,
+    transparent 0%, #000 8%, #000 92%, transparent 100%);
+          mask-image: linear-gradient(to right,
+    transparent 0%, #000 8%, #000 92%, transparent 100%);
+}
+
+.loc__track {
+  display: flex;
+  align-items: center;
+  gap: var(--space-lg);
+  width: max-content;
+  animation: loc-scroll 90s linear infinite;
+}
+
+.loc__city {
+  font-family: var(--font-heading);
+  font-size: clamp(1.6rem, 2.4vw, 2.4rem);
+  line-height: 1;
+  color: var(--color-white);
+  white-space: nowrap;
+}
+
+.loc__dot {
+  font-size: 1.1rem;
+  color: var(--brand-yellow);
+  flex-shrink: 0;
+}
+
+/* initLocMarquee duplicates the track, so -50% is exactly one loop */
+@keyframes loc-scroll {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .loc__track { animation: none; }
+}
+
+@media (max-width: 768px) {
+  .loc {
+    padding-top: var(--space-3xl);
+  }
+
+  .loc__inner {
+    padding-bottom: var(--space-2xl);
+  }
+
+  .loc__city {
+    font-size: 1.4rem;
+  }
+}
+
+
+/* ---------- RESPONSIVE ---------- */
+
+/* Tablet: bento becomes 2 columns, CTA spans the full row */
+@media (max-width: 900px) {
+  .cat-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .cat-card:nth-child(1),
+  .cat-card:nth-child(2),
+  .cat-card:nth-child(3),
+  .cat-card:nth-child(4) {
+    grid-column: span 1;
+  }
+
+  .cat-card:nth-child(3),
+  .cat-card:nth-child(4) {
+    height: 340px;
+  }
+
+  .cat-card:nth-child(5) {
+    grid-column: span 2;
+    height: 200px;
+  }
+}
+
+@media (max-width: 640px) {
+  .cat-grid {
+    grid-template-columns: 1fr;
+  }
+
+  /* every card on one column, all the same height */
+  .cat-card,
+  .cat-card:nth-child(1),
+  .cat-card:nth-child(2),
+  .cat-card:nth-child(3),
+  .cat-card:nth-child(4),
+  .cat-card:nth-child(5) {
+    grid-column: span 1;
+    height: 300px;
+  }
+
+  .cat-card__title {
+    font-size: clamp(1.7rem, 6.2vw, 2.3rem);
+  }
+
+
+  .menu__title {
+    font-size: clamp(2.4rem, 7.5vw, 3.2rem);
+  }
+
+
+  /* Cards 3 and 4 swap, CTA stays last. Every card needs an explicit order:
+     without one the CTA's implicit `order: 0` lifts it above the swapped
+     pair. */
+  .cat-card:nth-child(1) { order: 1; }
+  .cat-card:nth-child(2) { order: 2; }
+  .cat-card:nth-child(3) { order: 4; }
+  .cat-card:nth-child(4) { order: 3; }
+  .cat-card--cta         { order: 5; }
+
+}
+
+@media (max-width: 420px) {
+  .cat-grid {
+    grid-template-columns: 1fr;
+    gap: var(--space-md);
+  }
+
+  .cat-card {
+    height: 260px;
+  }
+}

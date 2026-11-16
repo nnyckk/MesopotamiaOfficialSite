@@ -1,0 +1,955 @@
+/* ================================================
+   MESOPOTAMIA — meniu.css
+   Stiluri specifice paginii de meniu
+   ================================================ */
+
+
+/* ================================================
+   0. TIPOGRAFIE — preluată de pe Acasă (index.html)
+   Helvetica Neue în loc de True Story / Mont,
+   doar pe pagina de meniu (layout.css rămâne neatins).
+   ================================================ */
+:root {
+  --font-acasa:   "Helvetica Neue", "HelveticaNeue", Helvetica, Arial, sans-serif;
+  --font-heading: var(--font-acasa);
+  --font-body:    var(--font-acasa);
+}
+
+body {
+  font-family: var(--font-acasa);
+  -webkit-font-smoothing: antialiased;
+}
+
+
+/* ================================================
+   0b. CULORI — preluate de pe Acasă (index.html)
+   Paletă: hârtie #F4F1EE, negru #0B0B0B, roșu #E3282C,
+   carduri albe, gri cald #6B625D. Se aplică în ambele
+   teme (:root[data-theme] bate [data-theme="light"] din layout.css).
+   ================================================ */
+:root,
+:root[data-theme] {
+  --acasa-red:      #E3282C;
+  --acasa-red-deep: #B81C20;
+  --acasa-green:    #053625;
+  --acasa-ink:      #0B0B0B;
+  --acasa-paper:    #F4F1EE;
+  --acasa-tile:     #E9E3DE;
+  --acasa-muted:    #6B625D;
+
+  /* Nav, footer, meniul mobil, bara de jos: negru ca pe Acasă */
+  --brand-green-night: var(--acasa-ink);
+
+  /* Accentul de interfață: roșu (era verde / galben) */
+  --color-primary:       var(--acasa-red);
+  --color-primary-dark:  var(--acasa-red-deep);
+  --color-primary-light: #F04448;
+  --color-primary-faint: rgba(227, 40, 44, 0.10);
+  --color-accent:        var(--acasa-red);
+  --color-accent-dark:   var(--acasa-red-deep);
+
+  /* Fundal, suprafețe, text */
+  --color-bg:          var(--acasa-paper);
+  --color-surface:     #FFFFFF;
+  --color-surface-2:   var(--acasa-tile);
+  --color-text:        var(--acasa-ink);
+  --color-text-muted:  var(--acasa-muted);
+  --color-text-dim:    #9A918B;
+  --color-border:      rgba(11, 11, 11, 0.10);
+  --color-overlay:     rgba(11, 11, 11, 0.55);
+  --color-price:       var(--acasa-red);
+  --color-modal-label: var(--acasa-ink);
+
+  color-scheme: light;
+}
+
+body { background: var(--color-bg); color: var(--color-text); }
+
+/* Linia de sub linkul activ din nav: roșie, ca pe Acasă (era galbenă) */
+.nav__link::after { background: var(--acasa-red); }
+.nav-bottom__item.is-active { color: var(--color-white); }
+
+
+/* ================================================
+   1. PAGE HERO
+   ================================================ */
+.page-hero {
+  padding-block: var(--space-3xl) var(--space-2xl);
+  margin-top: var(--header-h); /* overridden by JS on mobile */
+  background: var(--acasa-red);
+  text-align: center;
+}
+
+.page-hero__tagline {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-md);
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: rgba(255, 255, 255, 0.85);
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  margin-bottom: var(--space-sm);
+}
+
+.page-hero__tagline::before,
+.page-hero__tagline::after {
+  content: '';
+  display: block;
+  width: 40px;
+  height: 2px;
+  background: rgba(255, 255, 255, 0.6);
+  flex-shrink: 0;
+}
+
+.page-hero__title {
+  font-family: var(--font-heading);
+  font-size: clamp(1.8rem, 4vw, 3rem);
+  font-weight: 800;
+  color: var(--color-white);
+  text-transform: uppercase;
+  letter-spacing: -0.035em;
+  line-height: 0.96;
+  text-wrap: balance;
+}
+
+
+/* ================================================
+   2. LAYOUT — SIDEBAR + CONTENT
+   ================================================ */
+.meniu-wrapper {
+  display: flex;
+  max-width: var(--container-max);
+  margin-inline: auto;
+  padding-inline: var(--container-pad);
+}
+
+.meniu-layout {
+  flex: 1;
+  min-width: 0;
+  min-height: 60vh;
+}
+
+.meniu-sidebar-track {
+  flex-shrink: 0;
+  width: 240px;
+  align-self: flex-start;
+  position: sticky;
+  top: var(--header-h);
+  height: calc(100vh - var(--header-h));
+  transition: top 0.35s ease;
+}
+
+
+
+/* ================================================
+   3. SIDEBAR
+   ================================================ */
+.meniu-sidebar {
+  height: 100%;
+  overflow-y: auto;
+  scrollbar-width: none;
+  background: var(--color-surface);
+  border-right: 1px solid var(--color-border);
+  display: flex;
+  flex-direction: column;
+}
+
+.meniu-sidebar::-webkit-scrollbar {
+  display: none;
+}
+
+.meniu-sidebar > nav {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.sidebar-cat {
+  display: flex;
+  align-items: center;
+  flex: 1 0 auto;
+  gap: var(--space-md);
+  padding: var(--space-md) var(--space-lg);
+  text-decoration: none;
+  border-left: 3px solid transparent;
+  transition: background var(--transition-fast), border-color var(--transition-fast);
+}
+
+@media (hover: hover) {
+  .sidebar-cat:not(.is-active):hover {
+    background: var(--color-surface-2);
+    border-left-color: var(--color-primary);
+  }
+}
+
+html .sidebar-cat.is-active {
+  background: var(--color-primary-faint);
+  border-left-color: var(--color-primary);
+}
+
+.sidebar-cat__img-wrap {
+  width: 72px;
+  height: 72px;
+  flex-shrink: 0;
+}
+
+.sidebar-cat__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.sidebar-cat__icon-wrap {
+  width: 72px;
+  height: 72px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  font-size: 2.2rem;
+  color: var(--color-accent);
+  transition: color var(--transition-fast);
+}
+
+.sidebar-cat.is-active .sidebar-cat__icon-wrap {
+  color: var(--color-primary);
+}
+
+/* Steaua SVG urmează font-size-ul wrapper-ului (responsive) și culoarea via currentColor */
+.sidebar-cat__star {
+  width: 1.2em;
+  height: 1.2em;
+  display: block;
+}
+
+@media (hover: hover) {
+  .sidebar-cat:not(.is-active):hover .sidebar-cat__icon-wrap {
+    color: var(--color-accent);
+  }
+}
+
+.sidebar-cat__img--contain {
+  object-fit: contain;
+}
+
+.sidebar-cat__name {
+  font-family: var(--font-heading);
+  font-size: 0.85rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--color-text-muted);
+  transition: color var(--transition-fast);
+  text-align: left;
+}
+
+.sidebar-cat.is-active .sidebar-cat__name {
+  color: var(--color-primary);
+}
+
+@media (hover: hover) {
+  .sidebar-cat:not(.is-active):hover .sidebar-cat__name {
+    color: var(--color-text);
+  }
+}
+
+
+/* ================================================
+   4. MENU SECTIONS
+   ================================================ */
+.meniu-content {
+  background: var(--color-bg);
+}
+
+.menu-section {
+  padding: var(--space-3xl) var(--space-2xl);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.menu-section:last-child {
+  border-bottom: none;
+}
+
+.menu-section__title {
+  font-family: var(--font-heading);
+  font-size: clamp(1.6rem, 2.5vw, 2.2rem);
+  font-weight: 800;
+  color: var(--color-text);
+  text-transform: uppercase;
+  letter-spacing: -0.035em;
+  line-height: 0.96;
+  margin-bottom: var(--space-xl);
+  padding-bottom: var(--space-md);
+  position: relative;
+}
+
+.menu-section__title::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 40px;
+  height: 3px;
+  background: var(--color-primary);
+  border-radius: var(--radius-full);
+}
+
+
+/* ================================================
+   5. PRODUCT GRID & CARDS
+   ================================================ */
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-md);
+}
+
+.product-card {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  cursor: pointer;
+  transition: transform 0.4s ease, box-shadow 0.4s ease, border-color 0.3s ease;
+}
+
+@media (hover: hover) {
+  .product-card:hover {
+    transform: scale(1.03);
+    box-shadow: 0 8px 28px rgba(0, 0, 0, 0.12);
+    border-color: var(--color-primary-faint);
+  }
+}
+
+.product-card__img-wrap {
+  aspect-ratio: 1;
+  background: var(--acasa-tile);
+  overflow: hidden;
+  position: relative;
+  transition: background 0.3s ease;
+}
+
+/* Ca pe cardurile de pe Acasă: fundalul pozei devine roșu la hover */
+@media (hover: hover) {
+  .product-card:hover .product-card__img-wrap {
+    background: var(--acasa-red);
+  }
+}
+
+.product-card__promo-tag {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  background: var(--color-primary);
+  color: #fff;
+  font-family: var(--font-heading);
+  font-size: 0.6rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  padding: 3px 7px;
+  border-radius: var(--radius-sm);
+  pointer-events: none;
+  z-index: 1;
+}
+
+.product-card__img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  padding: 0.75rem;
+  box-sizing: border-box;
+  transition: transform 0.4s ease;
+}
+
+@media (hover: hover) {
+  .product-card:hover .product-card__img {
+    transform: scale(1.06);
+  }
+}
+
+.product-card__info {
+  padding: var(--space-md) var(--space-lg);
+  border-top: 1px solid var(--color-border);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+  flex: 1;
+}
+
+.product-card__name {
+  font-family: var(--font-heading);
+  font-size: 0.82rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: -0.01em;
+  color: var(--color-text);
+  line-height: 1.3;
+}
+
+.product-card__desc {
+  font-size: 0.75rem;
+  color: var(--color-text-muted);
+  line-height: 1.5;
+}
+
+.product-card__meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: auto;
+  padding-top: var(--space-xs);
+}
+
+.product-card__weight {
+  font-size: 0.72rem;
+  color: var(--color-text-dim);
+  font-weight: 500;
+}
+
+.product-card__price {
+  font-family: var(--font-heading);
+  font-size: 0.95rem;
+  font-weight: 800;
+  color: var(--color-accent);
+}
+
+
+/* ================================================
+   6. PRODUCT MODAL
+   ================================================ */
+
+.product-modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 999;
+  background: transparent;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: calc(var(--header-h) + var(--space-lg)) var(--space-lg) var(--space-lg);
+  visibility: hidden;
+  pointer-events: none;
+  backdrop-filter: blur(0);
+  -webkit-backdrop-filter: blur(0);
+  transition: background 0.3s ease, backdrop-filter 0.3s ease, visibility 0s 0.3s;
+}
+
+.product-modal-overlay.is-open {
+  visibility: visible;
+  pointer-events: auto;
+  background: var(--color-overlay);
+  backdrop-filter: blur(var(--overlay-blur));
+  -webkit-backdrop-filter: blur(var(--overlay-blur));
+  transition: background 0.3s ease, backdrop-filter 0.3s ease, visibility 0s;
+}
+
+.product-modal {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-xl);
+  width: 100%;
+  max-width: 600px;
+  max-height: calc(100vh - var(--header-h) - var(--space-2xl));
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  position: relative;
+  opacity: 0;
+  transform: translateY(16px) scale(0.97);
+  transition: transform 0.3s ease, opacity 0.3s ease;
+}
+
+.product-modal-overlay.is-open .product-modal {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+/* Tabletă cu nav-bottom (641–899px): modalul centrat ține cont de bara de jos */
+@media (min-width: 641px) and (max-width: 899px) {
+  .product-modal-overlay {
+    padding-bottom: calc(var(--nav-bottom-h) + var(--space-lg) + env(safe-area-inset-bottom, 0px));
+  }
+
+  .product-modal {
+    max-height: calc(100vh - var(--header-h) - var(--space-2xl) - var(--nav-bottom-h) - env(safe-area-inset-bottom, 0px));
+  }
+}
+
+.product-modal__handle {
+  display: none;
+}
+
+.product-modal__close {
+  position: absolute;
+  top: var(--space-md);
+  right: var(--space-md);
+  width: 36px;
+  height: 36px;
+  border-radius: var(--radius-full);
+  background: var(--color-surface-2);
+  border: 1px solid var(--color-border);
+  color: var(--color-text-muted);
+  font-size: 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  z-index: 2;
+  transition: background var(--transition-fast), color var(--transition-fast), border-color var(--transition-fast);
+}
+
+@media (hover: hover) {
+  .product-modal__close:hover {
+    background: var(--color-primary);
+    color: var(--color-white);
+    border-color: var(--color-primary);
+  }
+}
+
+.product-modal__img-wrap {
+  flex-shrink: 0;
+  width: 100%;
+  height: 320px;
+  background: var(--color-surface-2);
+  box-shadow: 0 4px 12px -4px transparent;
+  transition: box-shadow 0.25s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.product-modal__img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  padding: 0.5rem;
+  box-sizing: border-box;
+}
+
+.product-modal__body {
+  flex: 1;
+  min-width: 0;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-border) transparent;
+  padding: var(--space-md) var(--space-xl) var(--space-xl);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-lg);
+}
+
+.product-modal__header {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  column-gap: var(--space-sm);
+  row-gap: var(--space-md);
+}
+
+.product-modal__name {
+  grid-column: 1;
+  grid-row: 1;
+  align-self: end;
+  font-family: var(--font-heading);
+  font-size: clamp(1.2rem, 2.5vw, 1.7rem);
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: -0.025em;
+  line-height: 1;
+  color: var(--color-text);
+}
+
+.product-modal__meta {
+  grid-column: 2;
+  grid-row: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: var(--space-xs);
+}
+
+.product-modal__weight {
+  font-size: 0.78rem;
+  color: var(--color-text-dim);
+  font-weight: 500;
+}
+
+.product-modal__price {
+  font-family: var(--font-heading);
+  font-size: 1.4rem;
+  font-weight: 800;
+  color: var(--color-price);
+  line-height: 1;
+}
+
+.product-modal__variants {
+  grid-column: 1 / -1;
+  grid-row: 2;
+  display: flex;
+  gap: var(--space-sm);
+  align-items: center;
+  justify-content: flex-start;
+}
+
+.product-modal__variants:empty {
+  display: none;
+}
+
+.product-modal-overlay.is-scrolled .product-modal__img-wrap {
+  box-shadow: 0 2px 6px -2px rgba(0, 0, 0, 0.25);
+}
+
+.modal-variant {
+  padding: var(--space-xs) var(--space-lg);
+  border-radius: var(--radius-full);
+  border: 1px solid var(--color-border);
+  background: var(--color-surface-2);
+  color: var(--color-text-muted);
+  font-family: var(--font-heading);
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  cursor: pointer;
+  transition: background var(--transition-fast), color var(--transition-fast), border-color var(--transition-fast);
+}
+
+@media (hover: hover) {
+  .modal-variant:hover {
+    border-color: var(--color-primary);
+    color: var(--color-text);
+  }
+}
+
+.modal-variant.is-active {
+  background: var(--color-primary);
+  border-color: var(--color-primary);
+  color: var(--color-white);
+}
+
+.product-modal__nutri-link {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-sm);
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--color-text-muted);
+  text-decoration: none;
+  border-top: 1px solid var(--color-border);
+  padding-top: var(--space-lg);
+  margin-top: auto;
+  transition: color var(--transition-fast);
+}
+
+@media (hover: hover) {
+  .product-modal__nutri-link:hover {
+    color: var(--color-primary);
+  }
+}
+
+.product-modal__section {
+  border-top: 1px solid var(--color-border);
+  padding-top: var(--space-lg);
+}
+
+.product-modal__section-title {
+  font-family: var(--font-heading);
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--color-modal-label);
+  margin-bottom: var(--space-sm);
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-md);
+}
+
+.product-modal__per {
+  font-family: var(--font-body);
+  font-size: 0.68rem;
+  font-weight: 400;
+  text-transform: none;
+  letter-spacing: 0;
+  color: var(--color-text-dim);
+}
+
+.product-modal__text {
+  font-size: 0.82rem;
+  color: var(--color-text-muted);
+  line-height: 1.7;
+}
+
+.product-modal__text--bold {
+  font-weight: 600;
+}
+
+.product-modal__table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.8rem;
+}
+
+.product-modal__table tr {
+  border-bottom: 1px solid var(--color-border);
+}
+
+.product-modal__table tr:last-child {
+  border-bottom: none;
+}
+
+.product-modal__table td {
+  padding: var(--space-xs) 0;
+  color: var(--color-text-muted);
+}
+
+.product-modal__table td:last-child {
+  text-align: right;
+  font-weight: 600;
+  color: var(--color-text);
+}
+
+.nutri-subrow td {
+  padding-left: var(--space-lg);
+  font-size: 0.75rem;
+  color: var(--color-text-dim);
+}
+
+.nutri-subrow td:last-child {
+  color: var(--color-text-dim);
+}
+
+.product-card:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 3px;
+}
+
+@media (max-width: 640px) {
+  .product-modal-overlay {
+    padding: 0;
+    padding-bottom: calc(var(--nav-bottom-h) + env(safe-area-inset-bottom, 0px));
+    align-items: flex-end;
+  }
+
+  .product-modal {
+    max-height: calc(100dvh - var(--header-h) - 1rem - var(--nav-bottom-h) - env(safe-area-inset-bottom, 0px));
+    border-radius: var(--radius-xl) var(--radius-xl) 0 0;
+    max-width: 100%;
+    transform: translateY(100%);
+    transition: transform 0.3s cubic-bezier(0.32, 0.72, 0, 1);
+  }
+
+  .product-modal-overlay.is-open .product-modal {
+    transform: translateY(0);
+  }
+
+  .product-modal__handle {
+    display: block;
+    width: 40px;
+    height: 4px;
+    background: var(--color-border);
+    border-radius: var(--radius-full);
+    margin: var(--space-sm) auto;
+    flex-shrink: 0;
+  }
+
+  .product-modal__img-wrap {
+    height: 150px;
+  }
+
+  .product-modal__body {
+    padding: var(--space-lg);
+  }
+
+  .product-modal__close {
+    display: none;
+  }
+}
+
+
+/* ================================================
+   7. RESPONSIVE
+   ================================================ */
+
+/* Tablet + Mobile — sidebar moves to top bar */
+@media (max-width: 1024px) {
+  .meniu-wrapper {
+    display: flex;
+    flex-direction: column;
+    padding-inline: 0;
+  }
+
+  .meniu-layout {
+    width: 100%;
+  }
+
+  .meniu-sidebar-track {
+    width: 100%;
+    height: auto;
+    position: sticky;
+    top: var(--header-h);
+    z-index: 100;
+    background: none;
+    border-right: none;
+    transition: none;
+  }
+
+  .meniu-sidebar {
+    min-height: unset;
+    max-height: none;
+    height: auto;
+    width: 100%;
+    background: var(--color-surface);
+    border-right: none;
+    border-top: none;
+    border-bottom: 1px solid var(--color-border);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+    display: flex;
+    overflow-x: auto;
+    overflow-y: visible;
+    scrollbar-width: none;
+    transition: none;
+  }
+
+  .meniu-content {
+    padding-bottom: 0;
+  }
+
+  .meniu-sidebar nav {
+    display: flex;
+    flex-direction: row;
+    width: 100%;
+  }
+
+  .sidebar-cat {
+    flex: 1 1 0;
+    min-width: 88px;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-xs);
+    padding: var(--space-lg) var(--space-md);
+    border-left: none;
+    border-bottom: 3px solid transparent;
+  }
+
+  .sidebar-cat.is-active {
+    border-left-color: transparent;
+    border-bottom-color: var(--color-primary);
+  }
+
+  @media (hover: hover) {
+    .sidebar-cat:not(.is-active):hover {
+      border-left-color: transparent;
+      border-bottom-color: var(--color-primary);
+    }
+  }
+
+  .sidebar-cat__img-wrap {
+    width: 64px;
+    height: 64px;
+  }
+
+  .sidebar-cat__icon-wrap {
+    width: 64px;
+    height: 64px;
+    font-size: 1.5rem;
+  }
+
+  .sidebar-cat__name {
+    font-size: 0.78rem;
+    text-align: center;
+  }
+
+  .menu-section {
+    padding: var(--space-2xl) var(--space-lg);
+  }
+
+  .product-grid {
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--space-lg);
+  }
+}
+
+/* Tablete (iPad mini, Air, Pro portrait) — item-uri medii, consistente */
+@media (min-width: 641px) and (max-width: 1024px) {
+  .meniu-sidebar {
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .meniu-sidebar nav {
+    width: max-content;
+  }
+
+  .sidebar-cat {
+    flex: 0 0 120px;
+    padding: var(--space-md) var(--space-sm);
+  }
+
+  .sidebar-cat__img-wrap {
+    width: 56px;
+    height: 56px;
+  }
+
+  .sidebar-cat__icon-wrap {
+    width: 56px;
+    height: 56px;
+    font-size: 1.5rem;
+  }
+
+  .sidebar-cat__name {
+    font-size: 0.78rem;
+  }
+}
+
+/* iPad mini și mai mic — grila pe 2 coloane */
+@media (max-width: 768px) {
+  .product-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* Telefoane — bara de categorii cu item-uri mici */
+@media (max-width: 640px) {
+  .sidebar-cat {
+    flex: 1 1 0;
+    min-width: 90px;
+    padding: var(--space-sm) var(--space-xs);
+  }
+
+  .sidebar-cat__img-wrap {
+    width: 38px;
+    height: 38px;
+  }
+
+  .sidebar-cat__icon-wrap {
+    width: 38px;
+    height: 38px;
+    font-size: 1rem;
+  }
+
+  .sidebar-cat__name {
+    font-size: 0.65rem;
+    text-align: center;
+  }
+}
+
+@media (max-width: 420px) {
+  .product-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--space-md);
+  }
+
+  .product-card__name {
+    font-size: 0.7rem;
+  }
+
+  .product-card__price {
+    font-size: 0.85rem;
+  }
+}

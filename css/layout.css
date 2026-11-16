@@ -1,0 +1,1893 @@
+/* ================================================
+   MESOPOTAMIA — layout.css
+   Universal styles: variables, reset, typography,
+   container, buttons, header, footer, utilities
+   ================================================ */
+
+/* ================================================
+   0. FONTURI LOCALE
+   ================================================ */
+@font-face {
+  font-family: 'True Story';
+  src: url('../assets/font/TrueStory-RO.otf') format('opentype');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* Mont — fontul de interfata (inlocuieste Montserrat).
+   Doar greutatile folosite in CSS: 400, 500, 600, 700, 800/900. */
+@font-face {
+  font-family: 'Mont';
+  src: url('../assets/font/MONT/Mont-Regular.woff2') format('woff2'),
+       url('../assets/font/MONT/Mont-Regular.woff')  format('woff');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Mont';
+  src: url('../assets/font/MONT/Mont-SemiBold.woff2') format('woff2'),
+       url('../assets/font/MONT/Mont-SemiBold.woff')  format('woff');
+  font-weight: 500 600;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Mont';
+  src: url('../assets/font/MONT/Mont-Bold.woff2') format('woff2'),
+       url('../assets/font/MONT/Mont-Bold.woff')  format('woff');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Mont';
+  src: url('../assets/font/MONT/Mont-Heavy.woff2') format('woff2'),
+       url('../assets/font/MONT/Mont-Heavy.woff')  format('woff');
+  font-weight: 800;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Mont';
+  src: url('../assets/font/MONT/Mont-Black.woff2') format('woff2'),
+       url('../assets/font/MONT/Mont-Black.woff')  format('woff');
+  font-weight: 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* ================================================
+   1. CSS CUSTOM PROPERTIES
+   !! Actualizeaza culorile brandului aici !!
+   ================================================ */
+:root {
+  /* -----------------------------------------------
+     Culorile brute ale brandului Mesopotamia
+     (brand book 2026 — ponderi: verde 50%, rosu 30%,
+      cream 20%, negru 10%, galben 5%, kraft 5%)
+  ----------------------------------------------- */
+  --brand-green:      #0f442c;   /* verde inchis — culoare PRINCIPALA */
+  --brand-red:        #e6262b;   /* rosu viu — CTA / conversie */
+  --brand-cream:      #ffe58a;   /* cream deschis */
+  --brand-black:      #1a1717;   /* negru cald */
+  --brand-yellow:     #f6d807;   /* galben — accent */
+  --brand-kraft:      #dba76e;   /* kraft — neutru cald */
+
+  /* -----------------------------------------------
+     Variante generate (hover, dark, light)
+  ----------------------------------------------- */
+  /* Verde */
+  --brand-green-dark:  #0a2f1e;  /* hover / apasare */
+  --brand-green-light: #17603e;  /* stare focus / highlight */
+  --brand-green-faint: rgba(15, 68, 44, 0.12);
+
+  /* Rosu */
+  --brand-red-dark:   #c41419;   /* hover / apasare */
+  --brand-red-light:  #f04448;   /* stare focus / highlight */
+  --brand-red-faint:  rgba(230, 38, 43, 0.12);
+
+  /* Nuante pentru gradientele de fundal rosu (ca pe pozele de produs) */
+  --brand-red-bright: #e8342f;   /* centrul gradientului */
+  --brand-red-mid:    #c9201d;
+  --brand-red-deep:   #b81a18;
+  --brand-red-edge:   #8e120f;   /* colturile */
+
+  /* Cream */
+  --brand-cream-dark:  #f0d264;  /* hover pe suprafete cream */
+  --brand-cream-light: #fff2c4;  /* si mai deschis */
+  --brand-cream-pale:  #fdf3d7;  /* diluat — fundal de panou/card */
+  --brand-cream-faint: rgba(255, 229, 138, 0.12);
+
+  /* Galben */
+  --brand-yellow-dark:  #d4ba00; /* hover / apasare */
+  --brand-yellow-light: #ffe945; /* stare focus / highlight */
+  --brand-yellow-faint: rgba(246, 216, 7, 0.12);
+
+  /* Kraft */
+  --brand-kraft-dark:  #c08d52;  /* hover */
+  --brand-kraft-light: #e8c294;  /* mai deschis */
+  --brand-kraft-pale:  #f2dcbf;  /* diluat — varful gradientului */
+  --brand-kraft-faint: rgba(219, 167, 110, 0.12);
+
+  /* Negru cald */
+  --brand-black-light: #2a2525;  /* suprafete peste negru */
+
+  /* Verde smarald — nuantele din posterul de brand,
+     folosite pentru gradientele de sectiune */
+  --brand-green-emerald: #1a7346;  /* cel mai deschis, centrul gradientului */
+  --brand-green-mid:     #14603a;
+  --brand-green-deep:    #125636;
+  --brand-green-base:    #0d4a2c;
+  --brand-green-edge:    #0a3a22;  /* colturile, cel mai inchis */
+  --brand-green-night:   #02120a;  /* cel mai inchis — nav, suprafete adanci */
+
+  /* -----------------------------------------------
+     Roluri semantice (folosite in toata aplicatia)
+  ----------------------------------------------- */
+  /* PRIMARY = verde (50% din brand) — butoane principale,
+     linkuri active, accente de interfata */
+  --color-primary:        var(--brand-green);
+  --color-primary-dark:   var(--brand-green-dark);
+  --color-primary-light:  var(--brand-green-light);
+  --color-primary-faint:  var(--brand-green-faint);
+
+  /* CTA = rosu (30%) — doar conversie: Comanda, Rezerva, Aplica */
+  --color-cta:        var(--brand-red);
+  --color-cta-dark:   var(--brand-red-dark);
+  --color-cta-light:  var(--brand-red-light);
+  --color-cta-faint:  var(--brand-red-faint);
+
+  /* SECONDARY = rosu, alias pentru compatibilitate cu CSS-ul existent */
+  --color-secondary:       var(--brand-red);
+  --color-secondary-dark:  var(--brand-red-dark);
+  --color-secondary-light: var(--brand-red-light);
+  --color-secondary-faint: var(--brand-red-faint);
+
+  --color-accent:       var(--brand-yellow);
+  --color-accent-dark:  var(--brand-yellow-dark);
+  --color-accent-light: var(--brand-yellow-light);
+  --color-accent-faint: var(--brand-yellow-faint);
+
+  --color-cream:       var(--brand-cream);
+  --color-cream-dark:  var(--brand-cream-dark);
+  --color-cream-light: var(--brand-cream-light);
+
+  --color-kraft:       var(--brand-kraft);
+  --color-kraft-dark:  var(--brand-kraft-dark);
+  --color-kraft-light: var(--brand-kraft-light);
+  --color-kraft-pale:  var(--brand-kraft-pale);
+
+  /* Alias vechi (maroon a disparut din brand book) → verde inchis */
+  --color-maroon:       var(--brand-green-dark);
+  --color-maroon-dark:  #061c12;
+  --color-maroon-light: var(--brand-green);
+
+  /* --- UI tokens (se schimba automat intre teme) --- */
+  --color-price:       var(--color-accent);   /* galben dark, rosu light */
+  --color-modal-label: var(--color-white);    /* alb dark, rosu light */
+
+  /* -----------------------------------------------
+     Fundal si suprafete (dark mode = verde inchis)
+  ----------------------------------------------- */
+  --color-bg:        #0b2e1e;    /* fundal global — verde foarte inchis */
+  --color-surface:   #12402a;    /* carduri, sectiuni */
+  --color-surface-2: #1a4d34;    /* carduri secundare, hover state */
+
+  /* -----------------------------------------------
+     Text
+  ----------------------------------------------- */
+  --color-text:       #f7f3e8;   /* text principal — cald, spre cream */
+  --color-text-muted: #a8bfae;   /* text secundar — verde desaturat */
+  --color-text-dim:   #6d8a78;   /* text dezactivat */
+
+  /* -----------------------------------------------
+     Altele
+  ----------------------------------------------- */
+  --color-border:  rgba(255, 255, 255, 0.09);
+  --color-overlay: rgba(6, 28, 18, 0.65);
+  --color-white:   #ffffff;
+  --color-black:   var(--brand-black);
+
+  /* --- Tipografie --- */
+  --font-heading: 'True Story', 'Mont', sans-serif;
+  --font-body:    'Mont', sans-serif;
+
+  /* --- Spatiere --- */
+  --space-xs:  0.25rem;   /*  4px */
+  --space-sm:  0.5rem;    /*  8px */
+  --space-md:  1rem;      /* 16px */
+  --space-lg:  1.5rem;    /* 24px */
+  --space-xl:  2rem;      /* 32px */
+  --space-2xl: 3rem;      /* 48px */
+  --space-3xl: 4rem;      /* 64px */
+  --space-4xl: 6rem;      /* 96px */
+
+  /* --- Layout --- */
+  --container-max: 1400px;
+  --container-pad: clamp(1rem, 4vw, 2rem);
+  --header-h:      90px;
+  --nav-bottom-h:  60px;
+
+  /* --- Raze de colt --- */
+  --radius-sm:   4px;
+  --radius-md:   8px;
+  --radius-lg:   16px;
+  --radius-xl:   24px;
+  --radius-full: 9999px;
+
+  /* --- Umbre --- */
+  --shadow-sm: 0 1px 4px  rgba(0, 0, 0, 0.3);
+  --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.45);
+  --shadow-lg: 0 8px 40px rgba(0, 0, 0, 0.6);
+
+  /* --- Tranzitii --- */
+  --transition-fast:   150ms ease;
+  --transition-normal: 300ms ease;
+  --transition-slow:   500ms ease;
+
+  /* --- Backdrop --- */
+  --overlay-blur: 0.8px; /* blur aplicat pe toate overlay-urile de modal */
+}
+
+
+/* ================================================
+   1b. LIGHT THEME
+   ================================================ */
+[data-theme="light"] {
+  --color-bg:        #fdf8ec;    /* cream diluat — nu galbenul plin */
+  --color-surface:   #ffffff;
+  --color-surface-2: #fbf3e0;    /* cream ceva mai saturat */
+  --color-text:      var(--brand-black);
+  --color-text-muted:#5c5650;
+  --color-text-dim:  #9a9590;
+  --color-border:    rgba(26, 23, 23, 0.12);
+  --color-overlay:   rgba(26, 23, 23, 0.45);
+  --color-price:       var(--color-cta);
+  --color-modal-label: var(--color-text);
+}
+
+/* Logo dark/light swap */
+.nav__logo--light,
+.footer__logo--light { display: none; }
+
+/* Nav-ul SI footer-ul sunt negre in ambele teme →
+   logo-ul de dark ramane peste tot, fara swap. */
+
+/* Nav-ul ramane verde inchis si in tema light — acelasi ca in dark */
+[data-theme="light"] .header {
+  background: var(--brand-green-night);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.09);
+}
+
+@media (max-width: 899px) {
+  /* meniul mobil se deschide din nav → aceeasi culoare */
+  [data-theme="light"] .nav__links {
+    background: var(--brand-green-night);
+  }
+}
+
+
+
+/* Footerul ramane verde foarte inchis si in tema light — la fel ca nav-ul */
+[data-theme="light"] .footer {
+  background-color: var(--brand-green-night);
+}
+
+
+/* --- Texte pe fundaluri de suprafata (index.css) --- */
+[data-theme="light"] .menu__title {
+  color: var(--color-text);
+}
+
+/* --- Texte pe fundaluri de suprafata (meniu.css) --- */
+[data-theme="light"] .menu-section__title {
+  color: var(--color-text);
+}
+
+[data-theme="light"] .product-card__name {
+  color: var(--color-text);
+}
+
+[data-theme="light"] .product-card__price {
+  color: var(--color-primary);
+}
+
+
+[data-theme="light"] .product-card__desc {
+  color: var(--color-text-muted);
+}
+
+[data-theme="light"] .sidebar-cat__name {
+  color: var(--color-text-muted);
+}
+
+[data-theme="light"] .sidebar-cat.is-active .sidebar-cat__name {
+  color: var(--color-primary);
+}
+
+[data-theme="light"] .sidebar-cat.is-active .sidebar-cat__icon-wrap {
+  color: var(--color-primary);
+}
+
+@media (hover: hover) {
+  [data-theme="light"] .sidebar-cat:not(.is-active):hover .sidebar-cat__name {
+    color: var(--color-text);
+  }
+}
+
+/* --- Sidebar active icon ramane alb (pe fundal colorat) --- */
+[data-theme="light"] .sidebar-cat.is-active {
+  background: var(--color-primary-faint);
+  border-color: var(--color-primary);
+}
+
+
+/* ================================================
+   2. RESET & BAZA
+   ================================================ */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-size: 16px;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  font-family: var(--font-body);
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  line-height: 1.6;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+img,
+video {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+ul,
+ol {
+  list-style: none;
+}
+
+button {
+  cursor: pointer;
+  border: none;
+  background: none;
+  font-family: inherit;
+  color: inherit;
+}
+
+input,
+textarea,
+select {
+  font-family: inherit;
+  color: inherit;
+}
+
+
+/* ================================================
+   3. TIPOGRAFIE
+   ================================================ */
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-heading);
+  line-height: 1.15;
+  font-weight: 700;
+}
+
+h1 { font-size: clamp(2rem,   5vw,  4rem); }
+h2 { font-size: clamp(1.5rem, 3vw,  2.5rem); }
+h3 { font-size: clamp(1.1rem, 2vw,  1.75rem); }
+h4 { font-size: clamp(1rem,   1.5vw, 1.25rem); }
+
+p {
+  line-height: 1.75;
+}
+
+strong {
+  font-weight: 700;
+}
+
+/* ================================================
+   4. CONTAINER
+   ================================================ */
+.container {
+  width: 100%;
+  max-width: var(--container-max);
+  margin-inline: auto;
+  padding-inline: var(--container-pad);
+}
+
+/* ================================================
+   5. BUTOANE
+   ================================================ */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-sm);
+  padding: 0.7rem 1.75rem;
+  border-radius: var(--radius-full);
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: 0.85rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  transition: all var(--transition-normal);
+  white-space: nowrap;
+  cursor: pointer;
+  border: 2px solid transparent;
+}
+
+.btn--primary {
+  background-color: var(--color-primary);
+  color: var(--color-white);
+  border-color: var(--color-primary);
+}
+
+@media (hover: hover) {
+  .btn--primary:hover {
+    background-color: var(--color-primary-dark);
+    border-color: var(--color-primary-dark);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(15, 68, 44, 0.45);
+  }
+}
+
+.btn--outline {
+  background-color: transparent;
+  color: var(--color-white);
+  border-color: rgba(255, 255, 255, 0.6);
+}
+
+@media (hover: hover) {
+  .btn--outline:hover {
+    background-color: var(--color-white);
+    color: var(--color-bg);
+    border-color: var(--color-white);
+    transform: translateY(-2px);
+  }
+}
+
+.btn--accent {
+  background-color: var(--color-accent);
+  color: var(--color-bg);
+  border-color: var(--color-accent);
+}
+
+@media (hover: hover) {
+  .btn--accent:hover {
+    background-color: var(--color-accent-dark);
+    border-color: var(--color-accent-dark);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(250, 189, 2, 0.4);
+  }
+}
+
+.btn--secondary {
+  background-color: var(--color-secondary);
+  color: var(--color-white);
+  border-color: var(--color-secondary);
+}
+
+@media (hover: hover) {
+  .btn--secondary:hover {
+    background-color: var(--color-secondary-dark);
+    border-color: var(--color-secondary-dark);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(14, 111, 68, 0.45);
+  }
+}
+
+.btn--sm {
+  padding: 0.5rem 1.25rem;
+  font-size: 0.78rem;
+}
+
+.btn--lg {
+  padding: 0.9rem 2.25rem;
+  font-size: 0.95rem;
+}
+
+
+/* ================================================
+   6. HEADER / NAVIGATIE
+   ================================================ */
+.header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 1000;
+  height: var(--header-h);
+  background: var(--brand-green-night);
+  border-bottom: 1px solid var(--color-border);
+  /* Fara backdrop-filter: fundalul e opac, deci nu era nimic de estompat,
+     dar crea un strat de compunere care se repicta decalat la scroll —
+     nav-ul parea ca sare cativa px. Fara `transform` in transition:
+     nimic nu mai miscă header-ul (clasa .is-scrolled a fost eliminata). */
+  transition: background var(--transition-normal),
+              box-shadow var(--transition-normal);
+}
+
+
+/* Nav wrapper */
+.nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: var(--header-h);
+  gap: var(--space-xl);
+}
+
+/* Logo */
+.nav__logo {
+  flex-shrink: 0;
+  line-height: 0;
+}
+
+.nav__logo-img {
+  height: auto;
+  width: 300px;
+  max-width: none;
+}
+
+/* Links */
+.nav__links {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+  flex: 1;
+  justify-content: center;
+}
+
+.nav__link {
+  padding: 0.7rem 1.25rem;
+  /* Mont e mai lat decat True Story → font mai mic la aceeasi prezenta */
+  font-size: 0.95rem;
+  font-family: var(--font-body);
+  font-weight: 800;
+  /* alb usor stins — pe verde-noapte, muted-ul dispare */
+  color: rgba(255, 255, 255, 0.82);
+  position: relative;
+  background: none;
+  transition: color var(--transition-fast);
+  white-space: nowrap;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+/* Linia de sub link — groasa, ca trasa cu marker.
+   Fara pastila: forma perfect rotunda e prea sterila pentru food. */
+.nav__link::after {
+  content: '';
+  position: absolute;
+  left: 0.9rem;
+  right: 0.9rem;
+  bottom: 0.25rem;
+  height: 4px;
+  border-radius: 2px;
+  background: var(--brand-yellow);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 0.32s cubic-bezier(0.34, 1.45, 0.5, 1);
+}
+
+@media (hover: hover) {
+  .nav__link:hover {
+    color: var(--color-white);
+  }
+
+  .nav__link:hover::after {
+    transform: scaleX(1);
+  }
+}
+
+/* Pagina curenta — linia e mereu acolo */
+.nav__link--active {
+  color: var(--color-white);
+}
+
+.nav__link--active::after {
+  transform: scaleX(1);
+}
+
+/* Actiuni dreapta */
+.nav__actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+  flex-shrink: 0;
+}
+
+/* Buton tema dark/light */
+.nav__theme-mobile-btn {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0.3rem 0;
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--color-text-dim);
+  font-family: var(--font-body);
+}
+
+.nav__theme-mobile-item {
+  display: none;
+}
+
+.nav__theme {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: var(--radius-full);
+  border: 1px solid var(--color-border);
+  background: none;
+  color: var(--color-text-muted);
+  font-size: 1rem;
+  cursor: pointer;
+  transition: color var(--transition-fast), border-color var(--transition-fast);
+  flex-shrink: 0;
+}
+
+@media (hover: hover) {
+  .nav__theme:hover {
+    color: var(--color-white);
+    border-color: rgba(255, 255, 255, 0.3);
+  }
+  [data-theme="light"] .nav__theme:hover {
+    color: var(--color-white);
+    border-color: rgba(255, 255, 255, 0.4);
+  }
+}
+
+.nav__lang {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  /* acelasi tratament ca .nav__link, doar mai mic —
+     ca sa nu concureze cu navigatia principala */
+  font-family: var(--font-body);
+  font-size: 0.75rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: rgba(255, 255, 255, 0.6);
+  padding: 0.5rem 0.9rem;
+  border: none;
+  border-radius: var(--radius-sm);
+  transition: all var(--transition-fast);
+}
+
+@media (hover: hover) {
+  .nav__lang:hover {
+    color: var(--color-white);
+    background: rgba(255, 255, 255, 0.1);
+  }
+}
+
+.nav__lang i {
+  font-size: 0.95rem;
+}
+
+/* Mobile-only actions row (theme + lang) — hidden on desktop */
+.nav__actions-mobile {
+  display: none;
+}
+
+/* Hamburger */
+.nav__hamburger {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  width: 40px;
+  height: 40px;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-md);
+  transition: background var(--transition-fast);
+}
+
+@media (hover: hover) {
+  .nav__hamburger:hover {
+    background: rgba(255, 255, 255, 0.08);
+  }
+}
+
+.nav__hamburger span {
+  display: block;
+  width: 22px;
+  height: 2px;
+  background-color: var(--color-white);
+  border-radius: 2px;
+  transition: all var(--transition-normal);
+  transform-origin: center;
+}
+
+.nav__hamburger.is-open span:nth-child(1) {
+  transform: translateY(7px) rotate(45deg);
+}
+
+.nav__hamburger.is-open span:nth-child(2) {
+  opacity: 0;
+  transform: scaleX(0);
+}
+
+.nav__hamburger.is-open span:nth-child(3) {
+  transform: translateY(-7px) rotate(-45deg);
+}
+
+/* Limba in hamburger — ascuns pe desktop */
+.nav__lang-mobile {
+  display: none;
+}
+
+/* Responsive nav */
+@media (max-width: 899px) {
+  .nav__actions .nav__lang {
+    display: none;
+  }
+
+  .nav__actions .nav__theme {
+    display: none;
+  }
+
+  /* Itemi doar-desktop (ex. Carieră) — pe mobil există în „Mai mult" */
+  .nav__item--desktop {
+    display: none;
+  }
+
+  .nav__actions-mobile {
+    display: flex;
+    align-items: center;
+    gap: var(--space-md);
+    border-top: 1px solid var(--color-border);
+    margin-top: var(--space-lg);
+    padding-top: var(--space-lg);
+  }
+
+  .nav__links {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100dvh;
+    z-index: 999;
+    background: var(--brand-green-night);
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    padding: var(--space-4xl) clamp(2rem, 10vw, 5rem);
+    gap: var(--space-xs);
+    overflow-y: auto;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity var(--transition-normal);
+  }
+
+  .nav__links.is-open {
+    opacity: 1;
+    pointer-events: all;
+  }
+
+  /* Conținut footer în overlay Mai Mult — ascuns pe desktop și tablet */
+  .nav__more-footer {
+    display: none;
+  }
+
+  .nav__link {
+    font-family: var(--font-body);
+    font-size: clamp(1.3rem, 4.5vw, 1.7rem);
+    font-weight: 700;
+    text-align: left;
+    width: auto;
+    padding: 0.3rem 0;
+    color: var(--color-text-muted);
+    background: none;
+  }
+
+  @media (hover: hover) {
+    .nav__link:hover {
+      color: var(--color-white);
+      background: none;
+    }
+  }
+
+  .nav__link--active {
+    color: var(--color-white);
+    background: none;
+  }
+
+  /* pe mobil linia urmeaza textul mare, aliniata la stanga */
+  .nav__link::after {
+    left: 0;
+    right: auto;
+    width: 2.2rem;
+    bottom: 0;
+    height: 5px;
+  }
+
+  .nav__lang-mobile .nav__link {
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--color-text-dim);
+  }
+}
+
+@media (max-width: 640px) {
+  :root {
+    --header-h: 64px;
+  }
+
+  .nav__actions {
+    margin-left: auto;
+    gap: var(--space-sm);
+  }
+}
+
+
+/* ================================================
+   7. FOOTER
+   ================================================ */
+.footer {
+  background-color: var(--brand-green-night);   /* la fel ca nav-ul */
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  padding-block: var(--space-3xl) var(--space-2xl);
+}
+
+
+/* Body: logo stanga + 2 col linkuri */
+.footer__body {
+  display: flex;
+  /* flex-start, nu center — altfel coloana de social (mai scunda)
+     se centreaza si titlul ei nu mai e pe linie cu linkurile */
+  align-items: flex-start;
+  /* grupate spre dreapta; logo-ul ramane la stanga */
+  justify-content: flex-end;
+  gap: var(--space-4xl);
+  padding-bottom: var(--space-2xl);
+  margin-bottom: var(--space-xl);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.footer__brand {
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-xs);
+  /* logo-ul rămâne lipit la stânga, restul se grupează la dreapta */
+  margin-right: auto;
+}
+
+.footer__logo {
+  height: 52px;
+  width: auto;
+}
+
+/* Nav: 2 coloane */
+/* fara flex: 1 — altfel se intinde si impinge social la margine */
+.footer__nav {
+  flex: 0 1 auto;
+}
+
+/* auto, nu 1fr — coloanele ocupa cat au nevoie, nu se intind */
+.footer__list {
+  display: grid;
+  grid-template-columns: auto auto;
+  gap: var(--space-xs) var(--space-2xl);
+}
+
+/* Linkuri secundare — doar alb mai luminos la hover.
+   Fara linie galbena: pe 6 linkuri devine zgomot (aceea e doar in nav). */
+.footer__link {
+  font-family: var(--font-body);
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: rgba(255, 255, 255, 0.58);
+  display: inline-block;
+  padding: 0.15rem 0;
+  transition: color var(--transition-fast);
+}
+
+@media (hover: hover) {
+  .footer__link:hover {
+    color: var(--color-white);
+  }
+}
+
+/* Bottom bar */
+.footer__bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-xl);
+  flex-wrap: wrap;
+}
+
+/* Buton temă în footer */
+.footer__theme {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radius-sm);
+  border: none;
+  background: none;
+  color: rgba(255, 255, 255, 0.6);
+  font-size: 1rem;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: color var(--transition-fast),
+              border-color var(--transition-fast),
+              background var(--transition-fast);
+}
+
+@media (hover: hover) {
+  .footer__theme:hover {
+    color: var(--color-white);
+    background: rgba(255, 255, 255, 0.1);
+  }
+}
+
+/* Iconițe temă: moon în dark (default), sun în light */
+.footer__theme-icon {
+  width: 20px;
+  height: 20px;
+  display: block;
+}
+
+.footer__theme-icon--sun { display: none; }
+
+[data-theme="light"] .footer__theme-icon--moon { display: none; }
+[data-theme="light"] .footer__theme-icon--sun  { display: block; }
+
+.footer__copy-wrap {
+  text-align: left;
+}
+
+.footer__copy {
+  font-family: var(--font-body);
+  font-size: 0.75rem;
+  color: rgba(255, 255, 255, 0.4);
+}
+
+.footer__company {
+  font-size: 0.68rem;
+  color: var(--color-text-dim);
+  margin-top: 0.2rem;
+}
+
+/* ANPC */
+.footer__anpc {
+  display: flex;
+  gap: var(--space-sm);
+  align-items: center;
+}
+
+.footer__anpc-img {
+  display: block;
+  width: 175px;
+  height: auto;
+}
+
+/* Social */
+.footer__social {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+  flex-shrink: 0;
+}
+
+/* Acelasi tratament ca .footer__link */
+.footer__social-title {
+  font-family: var(--font-body);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.58);
+}
+
+.footer__social-links {
+  display: flex;
+  gap: 2px;
+}
+
+/* Culori fixe, nu de tema — footerul e verde-noapte in ambele teme */
+.footer__social-link {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  /* ca butonul English: gol in repaus, fundal doar la hover */
+  border-radius: var(--radius-sm);
+  background: none;
+  border: none;
+  color: rgba(255, 255, 255, 0.6);
+  transition: all var(--transition-fast);
+}
+
+.footer__social-icon {
+  width: 30px;
+  height: 30px;
+  display: block;
+}
+
+@media (hover: hover) {
+  .footer__social-link:hover {
+    background: rgba(255, 255, 255, 0.1);
+    color: var(--color-white);
+  }
+}
+
+/* Responsive footer */
+@media (max-width: 899px) {
+  .footer__body {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 0;
+    border-bottom: none;
+    padding-bottom: 0;
+    margin-bottom: 0;
+  }
+
+  .footer__brand {
+    width: 100%;
+    justify-content: center;
+    padding-bottom: var(--space-xl);
+    margin-bottom: var(--space-xl);
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .footer__nav {
+    width: 100%;
+    padding-bottom: var(--space-xl);
+    margin-bottom: var(--space-xl);
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .footer__list {
+    grid-template-columns: 1fr;
+    gap: var(--space-sm);
+    justify-items: center;
+  }
+
+  .footer__link {
+    font-size: 0.85rem;
+  }
+
+  .footer__social {
+    align-items: center;
+    width: 100%;
+    padding-bottom: var(--space-xl);
+    margin-bottom: var(--space-xl);
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .footer__social-title {
+    font-size: 0.85rem;
+  }
+
+  .footer__social-links {
+    justify-content: center;
+  }
+
+  .footer__social-link {
+    width: 48px;
+    height: 48px;
+    font-size: 1rem;
+  }
+
+  .footer__bottom {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: var(--space-lg);
+    padding-top: var(--space-xl);
+  }
+
+  .footer__copy-wrap {
+    text-align: center;
+  }
+
+  .footer__anpc {
+    justify-content: center;
+  }
+}
+
+@media (max-width: 640px) {
+  :root {
+    --space-4xl: 3rem;
+    --space-3xl: 2rem;
+  }
+
+}
+
+
+/* ================================================
+   8. CARD CU IMAGINE — STANDARD DE BRAND
+   Foloseste aceasta clasa ca baza pentru orice card
+   nou cu imagine plina + overlay + label jos.
+   ================================================ */
+.img-card {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--color-border);
+  cursor: pointer;
+  transition: transform 0.4s ease, box-shadow 0.4s ease;
+}
+
+@media (hover: hover) {
+  .img-card:hover {
+    transform: scale(1.015);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+  }
+}
+
+.img-card__bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.img-card__overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to top,
+    rgba(0, 0, 0, 0.75) 0%,
+    rgba(0, 0, 0, 0.15) 60%,
+    transparent 100%
+  );
+}
+
+.img-card__content {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: var(--space-xl);
+  width: 100%;
+  height: 100%;
+}
+
+.img-card__title {
+  font-family: var(--font-heading);
+  font-size: clamp(1.4rem, 2vw, 2rem);
+  font-weight: 800;
+  color: var(--color-white);
+  text-transform: uppercase;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.5);
+  margin-bottom: var(--space-sm);
+}
+
+.img-card__cta {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+  background: var(--color-primary);
+  color: var(--color-white);
+  font-family: var(--font-body);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 0.4rem 1rem;
+  border-radius: var(--radius-full);
+  width: fit-content;
+  transition: all var(--transition-fast);
+}
+
+@media (hover: hover) {
+  .img-card:hover .img-card__cta {
+    background: var(--color-accent);
+    color: var(--color-black);
+    transform: translateX(3px);
+  }
+}
+
+
+/* ================================================
+   9. UTILITARE
+   ================================================ */
+.text-center  { text-align: center; }
+.text-left    { text-align: left; }
+.text-right   { text-align: right; }
+
+.text-accent  { color: var(--color-accent); }
+.text-primary { color: var(--color-primary); }
+.text-muted   { color: var(--color-text-muted); }
+.text-white   { color: var(--color-white); }
+
+.font-heading { font-family: var(--font-heading); }
+.font-bold    { font-weight: 700; }
+
+/* ================================================
+   BUTON MESO — clasă reutilizabilă
+   .btn-meso            → roșu plin + text alb
+   .btn-meso--duotone   → roșu pal + text roșu (hover → plin)
+
+   REGULA DE BAZA: transform-ul se exprima DOAR prin variabile
+   (--tx/--ty/--sc), niciodata cu valori fixe. Asa, butoanele care
+   urmaresc mouse-ul (initTiltCards scrie --tx/--ty inline) moștenesc
+   hover-ul si press-ul fara sa rescrie nimic. Un `transform` fix
+   aici ar anula urmarirea si ar trebui rescris in fiecare varianta.
+
+   --tx/--ty = deplasarea spre cursor (px, din JS; 0 daca nu urmareste)
+   --sc      = scara; --press-y = afundarea la apasare
+   ================================================ */
+.btn-meso {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+  background: var(--color-primary);
+  color: var(--color-white);
+  border: 3px solid var(--color-primary);
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  padding: 0.95rem 2.2rem;
+  border-radius: var(--radius-full);   /* pastila, ca in postere */
+  text-decoration: none;
+  cursor: pointer;
+  --tx: 0px;
+  --ty: 0px;
+  --sc: 1;
+  transform: translate3d(var(--tx), var(--ty), 0) scale(var(--sc));
+  /* corpul rosu apare doar la hover (vezi mai jos) */
+  box-shadow: 0 0 0 0 transparent;
+  transition: background var(--transition-fast),
+              color var(--transition-fast),
+              border-color var(--transition-fast),
+              box-shadow var(--transition-fast),
+              transform 0.5s cubic-bezier(0.34, 1.85, 0.5, 1);
+}
+
+@media (hover: hover) {
+  /* Ridicare de 3px: pe butoanele care urmaresc mouse-ul se adauga
+     peste --ty, deci hover-ul si urmarirea coexista. */
+  .btn-meso:hover {
+    border-color: var(--color-cta);
+    --sc: 1.04;
+    transform: translate3d(var(--tx), calc(var(--ty) - 3px), 0) scale(var(--sc));
+    box-shadow: 0 7px 0 0 var(--color-cta);   /* corpul rosu iese mai mult */
+  }
+
+  /* `.is-pressed` vine din JS: pe linkuri navigarea taie `:active`
+     prea repede ca sa se vada apasarea. */
+  .btn-meso:active,
+  .btn-meso.is-pressed {
+    --sc: 0.96;
+    transform: translate3d(var(--tx), calc(var(--ty) + 2px), 0) scale(var(--sc));
+    box-shadow: 0 1px 0 0 var(--color-cta);   /* se afunda in placa rosie */
+    transition: transform 0.08s ease-out,
+                background var(--transition-fast),
+                border-color var(--transition-fast),
+                box-shadow 0.08s ease-out;
+  }
+
+  /* cat timp mouse-ul se misca, urmarirea e aproape instantanee */
+  .btn-meso.is-tracking {
+    transition: transform 0.12s linear,
+                background var(--transition-fast),
+                border-color var(--transition-fast),
+                box-shadow var(--transition-fast);
+  }
+
+  /* press-ul bate urmarirea rapida cat timp butonul e apasat */
+  .btn-meso.is-tracking:active,
+  .btn-meso.is-tracking.is-pressed {
+    transition: transform 0.08s ease-out,
+                background var(--transition-fast),
+                border-color var(--transition-fast),
+                box-shadow 0.08s ease-out;
+  }
+}
+
+.btn-meso--duotone {
+  background: var(--color-primary-faint);
+  color: var(--color-primary);
+}
+
+@media (hover: hover) {
+  .btn-meso--duotone:hover {
+    background: var(--color-primary);
+    color: var(--color-white);
+    border-color: var(--color-primary);
+  }
+}
+
+.d-flex       { display: flex; }
+.d-grid       { display: grid; }
+.d-none       { display: none; }
+
+.mt-auto      { margin-top: auto; }
+.mx-auto      { margin-inline: auto; }
+.mb-0         { margin-bottom: 0; }
+
+.w-full       { width: 100%; }
+
+
+/* ================================================
+   9. SCROLL REVEAL
+   ================================================ */
+/* Reveal folosește `animation`, nu `transition`.
+   ATENTIE: `forwards` tine valoarea finala a lui `transform` pe element,
+   iar o animatie bate orice transform din regula normala — inclusiv la
+   hover. De aceea JS adauga `.reveal-done` la animationend, care opreste
+   animatia si elibereaza `transform` pentru hover. */
+.reveal {
+  opacity: 0;
+}
+
+.reveal.is-visible {
+  animation: revealIn 0.6s ease forwards;
+}
+
+.reveal.reveal-done {
+  animation: none;
+  opacity: 1;
+}
+
+@keyframes revealIn {
+  from {
+    opacity: 0;
+    transform: translateY(36px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal { opacity: 1; }
+  .reveal.is-visible { animation: none; }
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Scroll offset pentru header fix */
+:target {
+  scroll-margin-top: calc(var(--header-h) + 1.5rem);
+}
+
+
+/* ================================================
+   BOTTOM NAVIGATION (mobile)
+   ================================================ */
+.nav-bottom {
+  display: none;
+}
+
+@media (max-width: 899px) {
+  /* Logo centrat pe mijloc sub 900px */
+  .nav {
+    position: relative;
+    justify-content: center;
+  }
+
+  .nav__logo {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+  }
+
+  .nav__logo-img {
+    height: auto;
+    width: 260px;
+  }
+
+  /* Overlay Mai Mult: light, list-style (înlocuiește dark overlay de la tablet) */
+  .nav__links {
+    background: var(--color-surface);
+    justify-content: flex-start;
+    align-items: stretch;
+    padding: 0;
+    padding-top: calc(var(--header-h) + var(--space-sm));
+    gap: 0;
+  }
+
+  /* Ascunde linkurile din bottom nav din overlay */
+  .nav__links li:not(.nav__actions-mobile):not(.nav__more-footer) {
+    display: none;
+  }
+
+  .nav__actions-mobile {
+    padding: var(--space-md) var(--space-xl);
+    border-top: none;
+    margin-top: 0;
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  /* Footer ascuns pe mobile */
+  .footer {
+    display: none;
+  }
+
+  .nav__more-footer {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+  }
+
+  .nav__more-section {
+    display: flex;
+    flex-direction: column;
+    border-bottom: 1px solid var(--color-border);
+    padding: var(--space-xs) 0;
+  }
+
+  .nav__more-label {
+    font-family: var(--font-body);
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--color-text-muted);
+    padding: var(--space-md) var(--space-xl) var(--space-xs);
+  }
+
+  .nav__more-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: var(--space-md) var(--space-xl);
+    color: var(--color-text);
+    text-decoration: none;
+    font-size: 0.95rem;
+    font-weight: 500;
+    border-bottom: 1px solid var(--color-border);
+    transition: background var(--transition-fast);
+  }
+
+  .nav__more-item:last-child {
+    border-bottom: none;
+  }
+
+  .nav__more-item i {
+    font-size: 0.65rem;
+    color: var(--color-text-dim);
+  }
+
+  @media (hover: hover) {
+    .nav__more-item:hover {
+      background: var(--color-surface-2);
+    }
+  }
+
+  .nav__more-item--sm {
+    font-size: 0.88rem;
+    font-weight: 400;
+    color: var(--color-text-muted);
+    padding: var(--space-sm) var(--space-xl);
+  }
+
+  .nav__more-social {
+    display: flex;
+    gap: var(--space-md);
+    padding: var(--space-md) var(--space-xl);
+  }
+
+  .nav__more-social-link {
+    width: 38px;
+    height: 38px;
+    border-radius: var(--radius-full);
+    background: var(--color-surface-2);
+    border: 1px solid var(--color-border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--color-text-muted);
+    font-size: 0.9rem;
+    text-decoration: none;
+    transition: background var(--transition-fast), color var(--transition-fast);
+  }
+
+  .nav__more-social-link:hover {
+    background: var(--color-primary);
+    border-color: var(--color-primary);
+    color: #fff;
+  }
+
+  .nav__more-bottom {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-xs);
+    padding: var(--space-xl) var(--space-xl) calc(var(--nav-bottom-h) + var(--space-xl));
+  }
+
+  .nav__more-anpc {
+    display: flex;
+    flex-direction: row;
+    gap: var(--space-sm);
+    justify-content: center;
+    margin-bottom: var(--space-sm);
+  }
+
+  .nav__more-anpc a {
+    flex: 1;
+    max-width: 160px;
+  }
+
+  .nav__more-anpc-img {
+    width: 100%;
+    height: auto;
+  }
+
+  .nav__more-copy {
+    font-size: 0.7rem;
+    color: var(--color-text-dim);
+    line-height: 1.5;
+    text-align: center;
+  }
+
+  .nav-bottom {
+    display: flex;
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    z-index: 1100;
+    height: calc(var(--nav-bottom-h) + env(safe-area-inset-bottom, 0px));
+    /* itemii au flex: 1 1 0, deci fara padding aici primul si ultimul
+       label ating marginea ecranului */
+    padding-inline: var(--space-sm);
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+    /* Same dark green as the header and footer, in both themes */
+    background: var(--brand-green-night);
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    box-shadow: none;
+    transition: box-shadow 0.3s ease;
+  }
+
+  .nav-bottom.has-sheet {
+    box-shadow: 0 -12px 24px 8px var(--brand-green-night);
+  }
+
+  .nav-bottom.is-hidden {
+    transform: translateY(100%);
+    transition: transform 0.2s ease;
+    pointer-events: none;
+  }
+
+  .nav-bottom__item {
+    flex: 1 1 0;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    padding: 0;
+    /* fixed values, not theme tokens: the bar is dark in both themes */
+    color: rgba(247, 243, 232, 0.65);
+    text-decoration: none;
+    font-size: 0.6rem;
+    font-family: var(--font-body);
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    background: none;
+    border: none;
+    cursor: pointer;
+    transition: color var(--transition-fast);
+  }
+
+  .nav-bottom__item i {
+    font-size: 1.25rem;
+  }
+
+  /* Yellow, like the active link in the header: --color-primary is the dark
+     green and would disappear against this background. */
+  .nav-bottom__item.is-active {
+    color: var(--brand-yellow);
+  }
+
+  /* Hamburger ascuns pe mobile — înlocuit de butonul More */
+  .nav__hamburger {
+    display: none !important;
+  }
+
+  /* Padding de jos pe pagini ca conținutul să nu fie acoperit */
+  body:not(.page-locatii) {
+    padding-bottom: calc(var(--nav-bottom-h) + env(safe-area-inset-bottom, 0px));
+  }
+
+}
+
+
+/* ================================================
+   MORE PAGE
+   ================================================ */
+.more-page {
+  max-width: 480px;
+  margin: 0 auto;
+  min-height: calc(100vh - var(--nav-bottom-h));
+  padding: calc(var(--header-h) + var(--space-md)) var(--space-lg) var(--space-md);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+
+.more-page__section {
+  background: var(--color-surface);
+  border-radius: 14px;
+  overflow: hidden;
+  border: 1px solid var(--color-border);
+}
+
+.more-page__item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 16px;
+  color: var(--color-text);
+  text-decoration: none;
+  font-size: 0.95rem;
+  font-weight: 500;
+  background: none;
+  border: none;
+  width: 100%;
+  text-align: left;
+  cursor: pointer;
+  transition: background var(--transition-fast);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.more-page__item:last-child {
+  border-bottom: none;
+}
+
+.more-page__item:active {
+  background: var(--color-surface-2);
+}
+
+.more-page__item-icon {
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  background: var(--color-surface-2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.9rem;
+  color: var(--color-primary);
+  flex-shrink: 0;
+}
+
+.more-page__chevron {
+  margin-left: auto;
+  font-size: 0.7rem;
+  color: var(--color-text-dim);
+}
+
+.more-page__pills {
+  display: flex;
+  flex-direction: row;
+  gap: 8px;
+}
+
+.more-page__pill {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 16px;
+  border-radius: 999px;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  color: var(--color-text-muted);
+  text-decoration: none;
+  font-size: 0.82rem;
+  font-weight: 500;
+  font-family: var(--font-body);
+  cursor: pointer;
+  transition: background var(--transition-fast), color var(--transition-fast);
+  white-space: nowrap;
+}
+
+.more-page__pill:active {
+  background: var(--color-surface-2);
+  color: var(--color-text);
+}
+
+.more-page__pill i {
+  font-size: 0.85rem;
+}
+
+
+.more-page__item--sm {
+  font-size: 0.85rem;
+  font-weight: 400;
+  color: var(--color-text-muted);
+  padding: 11px 16px;
+}
+
+.more-page__item--legal {
+  font-size: 0.88rem;
+  font-weight: 400;
+  color: var(--color-text-muted);
+}
+
+.more-page__social-wrap {
+  align-items: flex-start;
+  padding: var(--space-md) 0;
+}
+
+.more-page__social-wrap .footer__social-links {
+  justify-content: flex-start;
+}
+
+.more-page__social-wrap .footer__social-link {
+  width: 64px;
+  height: 44px;
+  border-radius: 999px;
+  background: var(--color-surface);
+}
+
+.more-page__social-wrap .footer__social-link:active {
+  background-color: var(--color-primary);
+  border-color: var(--color-primary);
+  color: var(--color-white);
+}
+
+.more-page__bottom {
+  margin-top: auto;
+  padding-top: var(--space-lg);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  padding-bottom: var(--space-sm);
+}
+
+.more-page__anpc {
+  display: flex;
+  gap: 12px;
+  align-items: stretch;
+  width: 100%;
+}
+
+.more-page__anpc a {
+  flex: 1 1 0;
+}
+
+.more-page__anpc-img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.more-page__copy,
+.more-page__copy * {
+  font-size: 0.72rem;
+  color: var(--color-text-dim);
+  text-align: center;
+  line-height: 1.5;
+  text-decoration: none;
+}
+
+
+/* ================================================
+   LEGAL PAGE (Termeni, Privacy, Cookies)
+   ================================================ */
+.legal-page {
+  padding: calc(var(--header-h) + var(--space-lg)) var(--space-lg) var(--space-3xl);
+}
+
+.legal-page__inner {
+  max-width: 760px;
+  margin: 0 auto;
+}
+
+.legal-page__title {
+  font-family: var(--font-heading);
+  font-size: clamp(1.4rem, 4vw, 2rem);
+  font-weight: 800;
+  line-height: 1.3;
+  color: var(--color-text);
+  margin-bottom: var(--space-sm);
+}
+
+.legal-page__meta {
+  color: var(--color-text-dim);
+  font-size: 0.85rem;
+  margin-bottom: var(--space-2xl);
+}
+
+.legal-page__section {
+  margin-bottom: var(--space-2xl);
+}
+
+.legal-page__section h2 {
+  font-family: var(--font-heading);
+  font-size: clamp(1.05rem, 2.5vw, 1.25rem);
+  font-weight: 700;
+  color: var(--color-text);
+  margin-bottom: var(--space-md);
+}
+
+.legal-page__section p {
+  color: var(--color-text-muted);
+  font-size: 0.95rem;
+  line-height: 1.7;
+  margin-bottom: var(--space-md);
+}
+
+.legal-page__section p:last-child {
+  margin-bottom: 0;
+}
+
+.legal-page__list {
+  list-style: disc;
+  padding-left: var(--space-lg);
+  margin-bottom: var(--space-md);
+}
+
+.legal-page__list li {
+  color: var(--color-text-muted);
+  font-size: 0.95rem;
+  line-height: 1.7;
+  margin-bottom: var(--space-xs);
+}
+
+.legal-page__list .legal-page__list {
+  list-style: circle;
+  margin-top: var(--space-xs);
+  margin-bottom: 0;
+}
+
+.legal-page a {
+  color: var(--color-primary);
+  text-decoration: underline;
+}
