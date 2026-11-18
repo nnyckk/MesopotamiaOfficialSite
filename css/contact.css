@@ -20,7 +20,8 @@
 .page-hero {
   padding-block: var(--space-3xl) var(--space-2xl);
   margin-top: var(--header-h); /* overridden by JS on mobile */
-  background: linear-gradient(135deg, var(--brand-green-dark) 0%, var(--brand-green) 50%, var(--brand-green-dark) 100%);
+  /* Banda roșie de pe Meniu / Acasă (era gradient verde) */
+  background: var(--acasa-red);
   text-align: center;
 }
 
@@ -30,7 +31,7 @@
   gap: var(--space-md);
   font-size: 0.85rem;
   font-weight: 700;
-  color: var(--color-accent);
+  color: rgba(255, 255, 255, 0.85);
   text-transform: uppercase;
   letter-spacing: 0.15em;
   margin-bottom: var(--space-sm);
@@ -42,17 +43,20 @@
   display: block;
   width: 40px;
   height: 2px;
-  background: var(--color-accent);
+  background: rgba(255, 255, 255, 0.6);
   flex-shrink: 0;
 }
 
+/* Stilul .display de pe Acasă */
 .page-hero__title {
   font-family: var(--font-heading);
   font-size: clamp(1.8rem, 4vw, 3rem);
-  font-weight: 900;
+  font-weight: 800;
   color: var(--color-white);
   text-transform: uppercase;
-  letter-spacing: 0.04em;
+  letter-spacing: -0.035em;
+  line-height: 0.96;
+  text-wrap: balance;
 }
 
 .page-hero__subtitle {
@@ -151,9 +155,9 @@
 .contact-card__title {
   font-family: var(--font-heading);
   font-size: 0.95rem;
-  font-weight: 700;
+  font-weight: 800;
   text-transform: uppercase;
-  letter-spacing: 0.02em;
+  letter-spacing: 0.01em;
   color: var(--color-text);
   line-height: 1.2;
 }
@@ -287,7 +291,7 @@
   font-size: clamp(1.1rem, 2.5vw, 1.5rem);
   font-weight: 800;
   text-transform: uppercase;
-  letter-spacing: 0.03em;
+  letter-spacing: -0.02em;
   color: var(--color-text);
 }
 
@@ -639,9 +643,10 @@
 .faq__title {
   font-family: var(--font-heading);
   font-size: clamp(1.4rem, 3vw, 2rem);
-  font-weight: 900;
+  font-weight: 800;
   text-transform: uppercase;
-  letter-spacing: 0.03em;
+  letter-spacing: -0.035em;
+  line-height: 0.96;
   color: var(--color-text);
 }
 

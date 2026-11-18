@@ -211,7 +211,7 @@
   /* --- Layout --- */
   --container-max: 1400px;
   --container-pad: clamp(1rem, 4vw, 2rem);
-  --header-h:      90px;
+  --header-h:      84px;   /* la fel ca nav-ul de pe Acasă (index.html) */
   --nav-bottom-h:  60px;
 
   /* --- Raze de colt --- */
@@ -259,16 +259,16 @@
 /* Nav-ul SI footer-ul sunt negre in ambele teme →
    logo-ul de dark ramane peste tot, fara swap. */
 
-/* Nav-ul ramane verde inchis si in tema light — acelasi ca in dark */
+/* Nav-ul e negru in ambele teme — identic cu cel de pe Acasă */
 [data-theme="light"] .header {
-  background: var(--brand-green-night);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.09);
+  background: var(--acasa-ink);
+  border-bottom: 0;
 }
 
 @media (max-width: 899px) {
   /* meniul mobil se deschide din nav → aceeasi culoare */
   [data-theme="light"] .nav__links {
-    background: var(--brand-green-night);
+    background: var(--acasa-ink);
   }
 }
 
@@ -512,7 +512,16 @@ strong {
 
 /* ================================================
    6. HEADER / NAVIGATIE
+   Aspectul copiaza 1:1 nav-ul de pe Acasă (index.html):
+   negru, 84px, logo 34px, Helvetica Neue 14px bold,
+   linie rosie de 2px sub link la hover / pagina curenta.
    ================================================ */
+:root {
+  --acasa-ink:  #0B0B0B;
+  --acasa-red:  #E3282C;
+  --acasa-font: "Helvetica Neue", "HelveticaNeue", Helvetica, Arial, sans-serif;
+}
+
 .header {
   position: fixed;
   top: 0;
@@ -520,8 +529,9 @@ strong {
   right: 0;
   z-index: 1000;
   height: var(--header-h);
-  background: var(--brand-green-night);
-  border-bottom: 1px solid var(--color-border);
+  background: var(--acasa-ink);
+  color: var(--color-white);
+  border-bottom: 0;
   /* Fara backdrop-filter: fundalul e opac, deci nu era nimic de estompat,
      dar crea un strat de compunere care se repicta decalat la scroll —
      nav-ul parea ca sare cativa px. Fara `transform` in transition:
@@ -531,13 +541,27 @@ strong {
 }
 
 
+/* Acelasi container ca .wrap de pe Acasă: max 1360px, 16px / 40px margini */
+.header > .container {
+  max-width: 1360px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+
+@media (min-width: 900px) {
+  .header > .container {
+    padding-left: max(40px, env(safe-area-inset-left, 0px));
+    padding-right: max(40px, env(safe-area-inset-right, 0px));
+  }
+}
+
 /* Nav wrapper */
 .nav {
   display: flex;
   align-items: center;
   justify-content: space-between;
   height: var(--header-h);
-  gap: var(--space-xl);
+  gap: 30px;
 }
 
 /* Logo */
@@ -547,76 +571,66 @@ strong {
 }
 
 .nav__logo-img {
-  height: auto;
-  width: 300px;
+  height: 34px;
+  width: auto;
   max-width: none;
 }
 
-/* Links */
+/* Links — aliniate la dreapta, ca pe Acasă.
+   Font-size 17px / line-height 1.5 = body-ul de pe Acasă: linkurile sunt
+   inline in <li>, deci linia rosie si pastila EN se pozitioneaza fata de
+   acest rand de text — altfel ies mai jos / mai inalte decat pe Acasă. */
+.nav__links,
+.nav__actions {
+  font-family: var(--acasa-font);
+  font-size: 17px;
+  line-height: 1.5;
+}
+
 .nav__links {
   display: flex;
   align-items: center;
-  gap: var(--space-md);
+  gap: 30px;
   flex: 1;
-  justify-content: center;
+  justify-content: flex-end;
+  list-style: none;
+  margin: 0;
+  padding: 0;
 }
 
+/* Inline (nu inline-block): border-ul se deseneaza in jurul textului,
+   exact ca pe Acasă */
 .nav__link {
-  padding: 0.7rem 1.25rem;
-  /* Mont e mai lat decat True Story → font mai mic la aceeasi prezenta */
-  font-size: 0.95rem;
-  font-family: var(--font-body);
-  font-weight: 800;
-  /* alb usor stins — pe verde-noapte, muted-ul dispare */
-  color: rgba(255, 255, 255, 0.82);
-  position: relative;
-  background: none;
-  transition: color var(--transition-fast);
-  white-space: nowrap;
+  display: inline;
+  padding: 6px 0;
+  font-family: var(--acasa-font);
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
   text-transform: uppercase;
-  letter-spacing: 0.04em;
+  text-decoration: none;
+  color: var(--color-white);
+  background: none;
+  border-bottom: 2px solid transparent;
+  transition: border-color .2s, color .2s;
+  white-space: nowrap;
 }
 
-/* Linia de sub link — groasa, ca trasa cu marker.
-   Fara pastila: forma perfect rotunda e prea sterila pentru food. */
+/* Fara linia galbena veche — efectul e border-bottom rosu */
 .nav__link::after {
-  content: '';
-  position: absolute;
-  left: 0.9rem;
-  right: 0.9rem;
-  bottom: 0.25rem;
-  height: 4px;
-  border-radius: 2px;
-  background: var(--brand-yellow);
-  transform: scaleX(0);
-  transform-origin: left center;
-  transition: transform 0.32s cubic-bezier(0.34, 1.45, 0.5, 1);
+  content: none;
 }
 
-@media (hover: hover) {
-  .nav__link:hover {
-    color: var(--color-white);
-  }
-
-  .nav__link:hover::after {
-    transform: scaleX(1);
-  }
-}
-
-/* Pagina curenta — linia e mereu acolo */
+.nav__link:hover,
 .nav__link--active {
   color: var(--color-white);
+  border-color: var(--acasa-red);
 }
 
-.nav__link--active::after {
-  transform: scaleX(1);
-}
-
-/* Actiuni dreapta */
+/* Actiuni dreapta — block (nu flex), ca EN sa ramana inline ca pe Acasă.
+   Hamburgerul din interior e ascuns la toate latimile. */
 .nav__actions {
-  display: flex;
-  align-items: center;
-  gap: var(--space-md);
+  display: block;
   flex-shrink: 0;
 }
 
@@ -666,33 +680,25 @@ strong {
   }
 }
 
+/* Butonul EN — pastila cu contur alb, ca pe Acasă */
 .nav__lang {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  /* acelasi tratament ca .nav__link, doar mai mic —
-     ca sa nu concureze cu navigatia principala */
-  font-family: var(--font-body);
-  font-size: 0.75rem;
-  font-weight: 800;
+  display: inline;
+  font-family: var(--acasa-font);
+  font-size: 14px;
+  font-weight: 700;
   text-transform: uppercase;
-  letter-spacing: 0.04em;
-  color: rgba(255, 255, 255, 0.6);
-  padding: 0.5rem 0.9rem;
-  border: none;
-  border-radius: var(--radius-sm);
-  transition: all var(--transition-fast);
+  letter-spacing: 0.06em;
+  text-decoration: none;
+  color: var(--color-white);
+  padding: 5px 12px;
+  border: 1.5px solid rgba(255, 255, 255, .4);
+  border-radius: 999px;
+  background: none;
 }
 
-@media (hover: hover) {
-  .nav__lang:hover {
-    color: var(--color-white);
-    background: rgba(255, 255, 255, 0.1);
-  }
-}
-
+/* Pe Acasă butonul EN nu are iconita de glob */
 .nav__lang i {
-  font-size: 0.95rem;
+  display: none;
 }
 
 /* Mobile-only actions row (theme + lang) — hidden on desktop */
@@ -840,9 +846,7 @@ strong {
 }
 
 @media (max-width: 640px) {
-  :root {
-    --header-h: 64px;
-  }
+  /* --header-h ramane 84px si pe telefon, ca pe Acasă */
 
   .nav__actions {
     margin-left: auto;
@@ -1409,21 +1413,14 @@ strong {
 }
 
 @media (max-width: 899px) {
-  /* Logo centrat pe mijloc sub 900px */
+  /* Logo in stanga, 34px — la fel ca pe Acasă */
   .nav {
     position: relative;
-    justify-content: center;
-  }
-
-  .nav__logo {
-    position: absolute;
-    left: 50%;
-    transform: translateX(-50%);
   }
 
   .nav__logo-img {
-    height: auto;
-    width: 260px;
+    height: 34px;
+    width: auto;
   }
 
   /* Overlay Mai Mult: light, list-style (înlocuiește dark overlay de la tablet) */

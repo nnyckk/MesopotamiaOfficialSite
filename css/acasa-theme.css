@@ -1,0 +1,84 @@
+/* ================================================
+   MESOPOTAMIA — acasa-theme.css
+   Fonturile și culorile paginii Acasă (index.html),
+   aplicate peste layout.css pe paginile interioare:
+   Meniu, Locații, Carieră, Contact.
+
+   Se încarcă DUPĂ layout.css și ÎNAINTEA CSS-ului de pagină.
+   ================================================ */
+
+
+/* ------------------------------------------------
+   1. TIPOGRAFIE
+   Helvetica Neue în loc de True Story / Mont
+   ------------------------------------------------ */
+:root {
+  --font-acasa:   "Helvetica Neue", "HelveticaNeue", Helvetica, Arial, sans-serif;
+  --font-heading: var(--font-acasa);
+  --font-body:    var(--font-acasa);
+}
+
+body {
+  font-family: var(--font-acasa);
+  -webkit-font-smoothing: antialiased;
+}
+
+
+/* ------------------------------------------------
+   2. CULORI
+   Paletă: hârtie #F4F1EE, negru #0B0B0B, roșu #E3282C,
+   carduri albe, gri cald #6B625D. Se aplică în ambele
+   teme (:root[data-theme] bate [data-theme="light"] din layout.css).
+   ------------------------------------------------ */
+:root,
+:root[data-theme] {
+  --acasa-red:      #E3282C;
+  --acasa-red-deep: #B81C20;
+  --acasa-green:    #053625;
+  --acasa-ink:      #0B0B0B;
+  --acasa-paper:    #F4F1EE;
+  --acasa-tile:     #E9E3DE;
+  --acasa-muted:    #6B625D;
+
+  /* Nav, footer, meniul mobil, bara de jos: negru ca pe Acasă */
+  --brand-green-night: var(--acasa-ink);
+
+  /* Accentul de interfață: roșu (era verde / galben) */
+  --color-primary:       var(--acasa-red);
+  --color-primary-dark:  var(--acasa-red-deep);
+  --color-primary-light: #F04448;
+  --color-primary-faint: rgba(227, 40, 44, 0.10);
+  --color-accent:        var(--acasa-red);
+  --color-accent-dark:   var(--acasa-red-deep);
+  --color-cta:           var(--acasa-red);
+  --color-cta-dark:      var(--acasa-red-deep);
+  --color-secondary:     var(--acasa-red);
+  --color-secondary-dark: var(--acasa-red-deep);
+
+  /* Fundal, suprafețe, text */
+  --color-bg:          var(--acasa-paper);
+  --color-surface:     #FFFFFF;
+  --color-surface-2:   var(--acasa-tile);
+  --color-text:        var(--acasa-ink);
+  --color-text-muted:  var(--acasa-muted);
+  --color-text-dim:    #9A918B;
+  --color-border:      rgba(11, 11, 11, 0.10);
+  --color-overlay:     rgba(11, 11, 11, 0.55);
+  --color-price:       var(--acasa-red);
+  --color-modal-label: var(--acasa-ink);
+
+  color-scheme: light;
+}
+
+body { background: var(--color-bg); color: var(--color-text); }
+
+/* Bara de jos (mobil): itemul activ alb pe negru */
+.nav-bottom__item.is-active { color: var(--color-white); }
+
+/* Umbra de hover a butoanelor era verde → roșie */
+@media (hover: hover) {
+  .btn--primary:hover {
+    box-shadow: 0 6px 20px rgba(227, 40, 44, 0.35);
+  }
+}
+

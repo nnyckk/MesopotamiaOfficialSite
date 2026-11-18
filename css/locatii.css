@@ -68,7 +68,8 @@
   align-items: stretch;
   border-radius: var(--radius-full);
   border: 1px solid var(--color-border);
-  background: rgba(34, 34, 34, 0.95);
+  /* Alb, ca inputul de email de pe Acasă (era gri închis) */
+  background: #FFFFFF;
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
   overflow: hidden;
@@ -138,7 +139,7 @@
 }
 
 [data-theme="light"] .rest-toolbar__search {
-  background: rgba(253, 248, 236, 0.92);
+  background: #FFFFFF;
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
   border-color: rgba(0,0,0,0.15);
@@ -781,9 +782,10 @@
 }
 
 .rest-badge--cafe {
-  background: rgba(250, 189, 2, 0.15);
-  color: var(--color-accent);
-  border: 1px solid rgba(250, 189, 2, 0.3);
+  /* roșu Acasă (era galben) */
+  background: var(--color-primary-faint);
+  color: var(--color-primary);
+  border: 1px solid rgba(227, 40, 44, 0.3);
 }
 
 .rest-badge--kids {
@@ -857,7 +859,8 @@
 .rest-status--closing-soon,
 .rest-status--opening-soon {
   background: rgba(250, 189, 2, 0.12);
-  color: var(--color-accent-dark);
+  /* chihlimbar fix: accentul e acum roșu și s-ar confunda cu „Închis” */
+  color: #A86A00;
   border: 1px solid rgba(250, 189, 2, 0.3);
 }
 
