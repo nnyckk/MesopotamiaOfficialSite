@@ -18,7 +18,7 @@
   <link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/duotone/style.css">
   <link rel="stylesheet" href="css/layout.css?v=9">
   <link rel="stylesheet" href="css/acasa-theme.css?v=1">
-  <link rel="stylesheet" href="css/meniu.css?v=8">
+  <link rel="stylesheet" href="css/meniu.css?v=12">
   <script>(function(){if(localStorage.getItem('theme')!=='dark')document.documentElement.dataset.theme='light';})()</script>
 </head>
 <body>
@@ -224,8 +224,8 @@
           <h2 class="product-modal__name" id="modalName"></h2>
           <div class="product-modal__variants" id="modalVariants"></div>
           <div class="product-modal__meta">
-            <span class="product-modal__weight" id="modalWeight"></span>
             <span class="product-modal__price" id="modalPrice"></span>
+            <span class="product-modal__weight" id="modalWeight"></span>
           </div>
         </div>
 
@@ -239,22 +239,24 @@
           <p class="product-modal__text product-modal__text--bold" id="modalAllergens"></p>
         </div>
 
-        <div class="product-modal__section" id="modalNutritionalSection">
-          <h3 class="product-modal__section-title">
+        <details class="product-modal__section product-modal__nutri" id="modalNutritionalSection">
+          <summary class="product-modal__nutri-toggle">
             Valori nutriționale
-            <span class="product-modal__per">per 100 g / 100 ml</span>
-          </h3>
-          <table class="product-modal__table" aria-label="Valori nutriționale per 100g">
-            <tbody id="modalNutriBody"></tbody>
-          </table>
-        </div>
-
-        <a href="https://www.mesopotamia.ro/wp-content/uploads/2026/02/2026-mesopotamia-valorinutritionale.pdf"
-           target="_blank" rel="noopener"
-           class="product-modal__nutri-link">
-          <i class="ph-bold ph-file-text" aria-hidden="true"></i>
-          Informații nutriționale complete
-        </a>
+            <span class="product-modal__nutri-chev" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span>
+          </summary>
+          <div class="product-modal__nutri-body">
+            <p class="product-modal__per">Valori per 100 g / 100 ml</p>
+            <table class="product-modal__table" aria-label="Valori nutriționale per 100g">
+              <tbody id="modalNutriBody"></tbody>
+            </table>
+            <a href="https://www.mesopotamia.ro/wp-content/uploads/2026/02/2026-mesopotamia-valorinutritionale.pdf"
+               target="_blank" rel="noopener"
+               class="product-modal__nutri-link">
+              <i class="ph-bold ph-file-text" aria-hidden="true"></i>
+              Informații nutriționale complete
+            </a>
+          </div>
+        </details>
 
       </div>
     </div>
@@ -262,7 +264,7 @@
 
   <script src="js/main.js?v=8"></script>
   <script src="js/meniu.js?v=10"></script>
-  <script src="js/products.js?v=7"></script>
+  <script src="js/products.js?v=9"></script>
 
   <nav class="nav-bottom" id="navBottom" aria-label="Navigare principală">
     <a href="index.html"      class="nav-bottom__item"><i class="ph-bold ph-house"></i><span>Acasă</span></a>

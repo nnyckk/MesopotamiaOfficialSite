@@ -542,20 +542,24 @@
   transition: background 0.3s ease, backdrop-filter 0.3s ease, visibility 0s;
 }
 
+/* Modalul în stilul paginii Acasă: alb, colțuri mari, poza pe gri-cald,
+   butoane-pastilă cu contur negru (roșii când sunt active), titluri
+   mari în sentence case, text citibil. */
 .product-modal {
-  background: var(--color-surface);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-xl);
+  background: #fff;
+  border: 0;
+  border-radius: 28px;
   width: 100%;
-  max-width: 600px;
+  max-width: 640px;
   max-height: calc(100vh - var(--header-h) - var(--space-2xl));
   display: flex;
   flex-direction: column;
   overflow: hidden;
   position: relative;
+  box-shadow: 0 30px 80px rgba(11, 11, 11, 0.28);
   opacity: 0;
-  transform: translateY(16px) scale(0.97);
-  transition: transform 0.3s ease, opacity 0.3s ease;
+  transform: translateY(28px) scale(0.96);
+  transition: transform 0.55s cubic-bezier(.2, .8, .2, 1), opacity 0.3s ease;
 }
 
 .product-modal-overlay.is-open .product-modal {
@@ -578,38 +582,38 @@
   display: none;
 }
 
+/* Închide: cercul cu contur negru, ca săgeata de pe carduri */
 .product-modal__close {
   position: absolute;
-  top: var(--space-md);
-  right: var(--space-md);
-  width: 36px;
-  height: 36px;
-  border-radius: var(--radius-full);
-  background: var(--color-surface-2);
-  border: 1px solid var(--color-border);
-  color: var(--color-text-muted);
-  font-size: 1rem;
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  top: 18px;
+  right: 18px;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: #fff;
+  border: 2px solid var(--acasa-ink);
+  color: var(--acasa-ink);
+  font-size: 1.05rem;
+  display: grid;
+  place-items: center;
   cursor: pointer;
   z-index: 2;
-  transition: background var(--transition-fast), color var(--transition-fast), border-color var(--transition-fast);
+  transition: background 0.2s, color 0.2s, border-color 0.2s;
 }
 
 @media (hover: hover) {
   .product-modal__close:hover {
-    background: var(--color-primary);
-    color: var(--color-white);
-    border-color: var(--color-primary);
+    background: var(--acasa-red);
+    border-color: var(--acasa-red);
+    color: #fff;
   }
 }
 
 .product-modal__img-wrap {
   flex-shrink: 0;
   width: 100%;
-  height: 320px;
-  background: var(--color-surface-2);
+  height: 420px;
+  background: var(--acasa-tile);
   box-shadow: 0 4px 12px -4px transparent;
   transition: box-shadow 0.25s ease;
   display: flex;
@@ -621,8 +625,9 @@
   width: 100%;
   height: 100%;
   object-fit: contain;
-  padding: 0.5rem;
+  padding: 3% 4%;
   box-sizing: border-box;
+  filter: drop-shadow(0 18px 22px rgba(0, 0, 0, 0.16));
 }
 
 .product-modal__body {
@@ -630,64 +635,66 @@
   min-width: 0;
   overflow-y: auto;
   scrollbar-width: thin;
-  scrollbar-color: var(--color-border) transparent;
-  padding: var(--space-md) var(--space-xl) var(--space-xl);
+  scrollbar-color: var(--acasa-tile) transparent;
+  padding: 30px 36px 34px;
   display: flex;
   flex-direction: column;
-  gap: var(--space-lg);
+  gap: 26px;
 }
 
 .product-modal__header {
   display: grid;
   grid-template-columns: 1fr auto;
-  align-items: center;
-  column-gap: var(--space-sm);
-  row-gap: var(--space-md);
+  align-items: start;
+  column-gap: 16px;
+  row-gap: 20px;
 }
 
 .product-modal__name {
   grid-column: 1;
   grid-row: 1;
-  align-self: end;
   font-family: var(--font-heading);
-  font-size: clamp(1.2rem, 2.5vw, 1.7rem);
+  font-size: clamp(26px, 3vw, 36px);
   font-weight: 800;
   text-transform: uppercase;
   letter-spacing: -0.025em;
   line-height: 1;
-  color: var(--color-text);
+  color: var(--acasa-ink);
 }
 
+/* Prețul primul, mare și roșu; gramajul dedesubt, mai mic */
 .product-modal__meta {
   grid-column: 2;
   grid-row: 1;
   display: flex;
   flex-direction: column;
   align-items: flex-end;
-  gap: var(--space-xs);
-}
-
-.product-modal__weight {
-  font-size: 0.78rem;
-  color: var(--color-text-dim);
-  font-weight: 500;
+  gap: 6px;
 }
 
 .product-modal__price {
   font-family: var(--font-heading);
-  font-size: 1.4rem;
+  font-size: clamp(26px, 2.8vw, 34px);
   font-weight: 800;
-  color: var(--color-price);
+  letter-spacing: -0.02em;
+  color: var(--acasa-red);
   line-height: 1;
+  white-space: nowrap;
+}
+
+.product-modal__weight {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--acasa-muted);
 }
 
 .product-modal__variants {
   grid-column: 1 / -1;
   grid-row: 2;
   display: flex;
-  gap: var(--space-sm);
+  flex-wrap: wrap;
+  gap: 10px;
   align-items: center;
-  justify-content: flex-start;
 }
 
 .product-modal__variants:empty {
@@ -699,99 +706,84 @@
 }
 
 .modal-variant {
-  padding: var(--space-xs) var(--space-lg);
-  border-radius: var(--radius-full);
-  border: 1px solid var(--color-border);
-  background: var(--color-surface-2);
-  color: var(--color-text-muted);
+  min-height: 44px;
+  min-width: 96px;
+  padding: 0 22px;
+  border-radius: 999px;
+  border: 2px solid var(--acasa-ink);
+  background: #fff;
+  color: var(--acasa-ink);
   font-family: var(--font-heading);
-  font-size: 0.78rem;
+  font-size: 15px;
   font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
+  letter-spacing: 0;
+  text-transform: none;
   cursor: pointer;
-  transition: background var(--transition-fast), color var(--transition-fast), border-color var(--transition-fast);
+  transition: background 0.2s, color 0.2s, border-color 0.2s;
 }
 
 @media (hover: hover) {
   .modal-variant:hover {
-    border-color: var(--color-primary);
-    color: var(--color-text);
+    border-color: var(--acasa-red);
+    color: var(--acasa-red);
   }
 }
 
-.modal-variant.is-active {
-  background: var(--color-primary);
-  border-color: var(--color-primary);
-  color: var(--color-white);
-}
-
-.product-modal__nutri-link {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: var(--space-sm);
-  font-size: 0.78rem;
-  font-weight: 600;
-  color: var(--color-text-muted);
-  text-decoration: none;
-  border-top: 1px solid var(--color-border);
-  padding-top: var(--space-lg);
-  margin-top: auto;
-  transition: color var(--transition-fast);
-}
-
-@media (hover: hover) {
-  .product-modal__nutri-link:hover {
-    color: var(--color-primary);
-  }
+.modal-variant.is-active,
+.modal-variant.is-active:hover {
+  background: var(--acasa-red);
+  border-color: var(--acasa-red);
+  color: #fff;
 }
 
 .product-modal__section {
-  border-top: 1px solid var(--color-border);
-  padding-top: var(--space-lg);
+  border-top: 1px solid var(--acasa-tile);
+  padding-top: 24px;
 }
 
 .product-modal__section-title {
   font-family: var(--font-heading);
-  font-size: 0.72rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.12em;
-  color: var(--color-modal-label);
-  margin-bottom: var(--space-sm);
+  font-size: 19px;
+  font-weight: 800;
+  text-transform: none;
+  letter-spacing: -0.015em;
+  line-height: 1.2;
+  color: var(--acasa-ink);
+  margin-bottom: 10px;
   display: flex;
   align-items: baseline;
-  gap: var(--space-md);
+  gap: 10px;
 }
 
 .product-modal__per {
   font-family: var(--font-body);
-  font-size: 0.68rem;
-  font-weight: 400;
+  font-size: 13px;
+  font-weight: 500;
   text-transform: none;
   letter-spacing: 0;
-  color: var(--color-text-dim);
+  color: var(--acasa-muted);
 }
 
 .product-modal__text {
-  font-size: 0.82rem;
-  color: var(--color-text-muted);
-  line-height: 1.7;
+  font-size: 15px;
+  font-weight: 400;
+  color: var(--acasa-muted);
+  line-height: 1.6;
 }
 
 .product-modal__text--bold {
   font-weight: 600;
+  color: var(--acasa-ink);
 }
 
 .product-modal__table {
   width: 100%;
   border-collapse: collapse;
-  font-size: 0.8rem;
+  font-size: 15px;
 }
 
 .product-modal__table tr {
-  border-bottom: 1px solid var(--color-border);
+  border-bottom: 1px solid #EFEAE6;
 }
 
 .product-modal__table tr:last-child {
@@ -799,24 +791,181 @@
 }
 
 .product-modal__table td {
-  padding: var(--space-xs) 0;
-  color: var(--color-text-muted);
+  padding: 10px 0;
+  color: var(--acasa-ink);
+  font-weight: 500;
 }
 
 .product-modal__table td:last-child {
   text-align: right;
-  font-weight: 600;
-  color: var(--color-text);
+  font-weight: 700;
+  color: var(--acasa-ink);
+  white-space: nowrap;
 }
 
 .nutri-subrow td {
-  padding-left: var(--space-lg);
-  font-size: 0.75rem;
-  color: var(--color-text-dim);
+  padding-left: 18px;
+  font-size: 13.5px;
+  color: var(--acasa-muted);
 }
 
-.nutri-subrow td:last-child {
-  color: var(--color-text-dim);
+.product-modal__table .nutri-subrow td:last-child {
+  font-weight: 600;
+  color: var(--acasa-muted);
+}
+
+/* Link-ul spre PDF: pastilă cu contur, ca butoanele de pe Acasă */
+.product-modal__nutri-link {
+  align-self: center;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 48px;
+  padding: 0 26px;
+  border: 2px solid var(--acasa-ink);
+  border-radius: 999px;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--acasa-ink);
+  text-decoration: none;
+  margin-top: 18px;
+  transition: background 0.2s, color 0.2s, border-color 0.2s;
+}
+
+/* Valori nutriționale: închise implicit; se deschid din butonul-pastilă
+   lunguieț de pe mijloc (roșu cât timp sunt deschise) */
+.product-modal__nutri-toggle {
+  list-style: none;
+  cursor: pointer;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: min(100%, 340px);
+  min-height: 52px;
+  margin: 0 auto;
+  padding: 0 28px;
+  border: 2px solid var(--acasa-ink);
+  border-radius: 999px;
+  background: #fff;
+  color: var(--acasa-ink);
+  font-family: var(--font-heading);
+  font-size: 16px;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  transition: background 0.2s, color 0.2s, border-color 0.2s;
+}
+
+.product-modal__nutri-toggle::-webkit-details-marker {
+  display: none;
+}
+
+.product-modal__nutri-toggle:focus-visible {
+  outline: 2px solid var(--acasa-red);
+  outline-offset: 4px;
+}
+
+@media (hover: hover) {
+  .product-modal__nutri-toggle:hover {
+    border-color: var(--acasa-red);
+    color: var(--acasa-red);
+  }
+}
+
+.product-modal__nutri[open]:not(.is-closing) .product-modal__nutri-toggle {
+  background: var(--acasa-red);
+  border-color: var(--acasa-red);
+  color: #fff;
+}
+
+.product-modal__nutri-chev {
+  display: grid;
+  place-items: center;
+  transition: transform 0.35s cubic-bezier(.2, .8, .2, 1);
+}
+
+.product-modal__nutri[open]:not(.is-closing) .product-modal__nutri-chev {
+  transform: rotate(180deg);
+}
+
+.product-modal__nutri .product-modal__per {
+  display: block;
+  margin: 22px 0 6px;
+  text-align: center;
+}
+
+.product-modal__nutri-body {
+  overflow: hidden;
+}
+
+/* ------------------------------------------------
+   Animații de deschidere — în stilul paginii Acasă:
+   produsul „intră” rotit din dreapta-jos (ca kebabul
+   din CTA), textul urcă pe rând (ca literele „Meso.”).
+   ------------------------------------------------ */
+@keyframes modalImgIn {
+  from { opacity: 0; transform: translate(16%, 12%) rotate(12deg) scale(0.9); }
+  to   { opacity: 1; transform: none; }
+}
+
+@keyframes modalUp {
+  from { opacity: 0; transform: translateY(18px); }
+  to   { opacity: 1; transform: none; }
+}
+
+.product-modal-overlay.is-open .product-modal__img {
+  animation: modalImgIn 0.9s cubic-bezier(.2, .8, .2, 1) 0.08s both;
+}
+
+.product-modal-overlay.is-open .product-modal__body > * {
+  animation: modalUp 0.6s cubic-bezier(.2, .8, .2, 1) both;
+}
+
+.product-modal-overlay.is-open .product-modal__body > :nth-child(1) { animation-delay: 0.14s; }
+.product-modal-overlay.is-open .product-modal__body > :nth-child(2) { animation-delay: 0.22s; }
+.product-modal-overlay.is-open .product-modal__body > :nth-child(3) { animation-delay: 0.30s; }
+.product-modal-overlay.is-open .product-modal__body > :nth-child(4) { animation-delay: 0.38s; }
+
+/* Rândurile din tabel urcă pe rând când se deschid valorile */
+.product-modal__nutri[open]:not(.is-closing) .product-modal__table tr {
+  animation: modalUp 0.5s cubic-bezier(.2, .8, .2, 1) both;
+  animation-delay: calc(var(--i, 0) * 40ms + 60ms);
+}
+
+.product-modal__nutri[open]:not(.is-closing) .product-modal__nutri-link {
+  animation: modalUp 0.5s cubic-bezier(.2, .8, .2, 1) 0.4s both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .product-modal-overlay.is-open .product-modal__img,
+  .product-modal-overlay.is-open .product-modal__body > *,
+  .product-modal__nutri[open] .product-modal__table tr,
+  .product-modal__nutri[open] .product-modal__nutri-link {
+    animation: none;
+  }
+
+  .product-modal,
+  .product-modal__nutri-chev {
+    transition: none;
+  }
+}
+
+.product-modal__nutri .product-modal__nutri-link {
+  display: flex;
+  width: fit-content;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+@media (hover: hover) {
+  .product-modal__nutri-link:hover {
+    background: var(--acasa-red);
+    border-color: var(--acasa-red);
+    color: #fff;
+  }
 }
 
 .product-card:focus-visible {
@@ -833,7 +982,7 @@
 
   .product-modal {
     max-height: calc(100dvh - var(--header-h) - 1rem - var(--nav-bottom-h) - env(safe-area-inset-bottom, 0px));
-    border-radius: var(--radius-xl) var(--radius-xl) 0 0;
+    border-radius: 24px 24px 0 0;
     max-width: 100%;
     transform: translateY(100%);
     transition: transform 0.3s cubic-bezier(0.32, 0.72, 0, 1);
@@ -847,18 +996,41 @@
     display: block;
     width: 40px;
     height: 4px;
-    background: var(--color-border);
-    border-radius: var(--radius-full);
-    margin: var(--space-sm) auto;
+    background: #D6CFC9;
+    border-radius: 999px;
+    margin: 10px auto;
     flex-shrink: 0;
   }
 
   .product-modal__img-wrap {
-    height: 150px;
+    height: 280px;
   }
 
   .product-modal__body {
-    padding: var(--space-lg);
+    padding: 22px 20px 26px;
+    gap: 22px;
+  }
+
+  .product-modal__name {
+    font-size: 24px;
+  }
+
+  .product-modal__price {
+    font-size: 24px;
+  }
+
+  .product-modal__weight,
+  .product-modal__text,
+  .product-modal__table {
+    font-size: 14px;
+  }
+
+  .product-modal__section-title {
+    font-size: 17px;
+  }
+
+  .product-modal__nutri .product-modal__nutri-link {
+    width: auto;
   }
 
   .product-modal__close {

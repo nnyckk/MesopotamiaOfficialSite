@@ -90,10 +90,58 @@
     ].forEach(function (id) { M[id] = document.getElementById(id); });
   }
 
+  /* Valori nutriționale: deschidere animată (înălțime + rânduri care urcă),
+     în același ritm ca animațiile de pe Acasă — cubic-bezier(.2,.8,.2,1). */
+  var EASE = 'cubic-bezier(.2,.8,.2,1)';
+  var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+  function resetNutri() {
+    var det = M.modalNutritionalSection;
+    if (det._anim) { det._anim.cancel(); det._anim = null; }
+    det.classList.remove('is-closing');
+    det.open = false;
+  }
+
+  function initNutriToggle() {
+    var det = M.modalNutritionalSection;
+    var sum = det && det.querySelector('summary');
+    var body = det && det.querySelector('.product-modal__nutri-body');
+    if (!sum || !body) return;
+
+    sum.addEventListener('click', function (e) {
+      if (reduceMotion.matches || !body.animate) return; /* comportament nativ */
+      e.preventDefault();
+
+      var opening = !det.open || det.classList.contains('is-closing');
+      var from = det.open ? body.getBoundingClientRect().height : 0;
+      if (det._anim) det._anim.cancel();
+
+      det.open = true;
+      det.classList.toggle('is-closing', !opening);
+      var to = opening ? body.scrollHeight : 0;
+
+      var anim = body.animate(
+        { height: [from + 'px', to + 'px'] },
+        { duration: opening ? 560 : 380, easing: EASE }
+      );
+      det._anim = anim;
+      anim.onfinish = function () {
+        det._anim = null;
+        det.classList.remove('is-closing');
+        if (!opening) { det.open = false; return; }
+        /* Dacă tabelul a ieșit sub marginea modalului, îl aducem în vedere */
+        var scroller = det.closest('.product-modal__body');
+        var over = det.getBoundingClientRect().bottom - scroller.getBoundingClientRect().bottom;
+        if (over > 0) scroller.scrollBy({ top: over + 8, behavior: 'smooth' });
+      };
+    });
+  }
+
   function initModal() {
     cacheModalRefs();
     var overlay = M.productModal;
     if (!overlay) return;
+    initNutriToggle();
 
     main.addEventListener('click', function (e) {
       var card = e.target.closest('.product-card');
@@ -234,11 +282,12 @@
         { label: 'Proteine', value: fmt(n.protein, 'g'), sub: false },
         { label: 'Sare', value: fmt(n.salt, 'g'), sub: false }
       ];
-      M.modalNutriBody.innerHTML = rows.map(function (r) {
-        return '<tr' + (r.sub ? ' class="nutri-subrow"' : '') + '>' +
+      M.modalNutriBody.innerHTML = rows.map(function (r, i) {
+        return '<tr' + (r.sub ? ' class="nutri-subrow"' : '') + ' style="--i:' + i + '">' +
           '<td>' + r.label + '</td><td>' + r.value + '</td></tr>';
       }).join('');
       M.modalNutritionalSection.hidden = false;
+      resetNutri();
     } else {
       M.modalNutritionalSection.hidden = true;
     }
