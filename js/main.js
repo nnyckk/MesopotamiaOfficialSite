@@ -28,6 +28,7 @@ ready(function () {
   initTiltCards();
   initTeamFloats();
   initScrollReveal();
+  initFooterWordmark();
   /* Menu products render async, so reveal must run again on their markup. */
   document.addEventListener('products:rendered', function () {
     initScrollReveal();
@@ -174,6 +175,26 @@ function initBottomNav() {
   }
 }
 
+
+/* ------------------------------------------------
+   FOOTER: literele „Meso.” urcă pe rând când
+   footerul intră în ecran — la fel ca pe Acasă.
+   Fără IntersectionObserver sau cu reduced motion
+   literele rămân pur și simplu vizibile.
+------------------------------------------------ */
+function initFooterWordmark() {
+  var wm = document.querySelector('.footer .wordmark');
+  if (!wm || !('IntersectionObserver' in window)) return;
+  if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+  wm.classList.add('is-animated');
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) {
+      if (e.isIntersecting) { wm.classList.add('is-in'); io.disconnect(); }
+    });
+  }, { threshold: 0.25 });
+  io.observe(wm);
+}
 
 /* ------------------------------------------------
    2. SCROLL REVEAL

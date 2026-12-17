@@ -119,6 +119,11 @@ img { display: block; max-width: 100%; height: auto; }
 .card__img img { width: 86%; height: 86% !important; object-fit: contain; transition: transform .45s cubic-bezier(.2,.8,.2,1); filter: drop-shadow(0 18px 22px rgba(0,0,0,.14)); }
 .card:hover .card__img { background: var(--red); }
 .card:hover .card__img img { transform: scale(1.08) rotate(-3deg); }
+/* Cardul MesoCafe: clătita și cafeaua, una peste alta */
+.card__img--duo img { position: absolute; height: auto !important; }
+.card__img--duo .duo__crepe { width: 74%; left: 6%; top: 0; }
+.card__img--duo .duo__cafe { width: 68%; left: 36%; top: 24%; }
+.card:hover .card__img--duo .duo__cafe { transform: scale(1.08) rotate(4deg); }
 .card__row { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
 .card h3 { margin: 0; font-weight: 800; font-size: clamp(20px, 2.1vw, 30px); letter-spacing: -0.025em; text-transform: uppercase; line-height: 1; }
 .card__go { flex: none; width: 40px; height: 40px; border-radius: 50%; border: 2px solid var(--ink); display: grid; place-items: center; transition: background .2s, color .2s, border-color .2s; }
@@ -279,7 +284,7 @@ img { display: block; max-width: 100%; height: auto; }
   <div class="wrap">
     <div class="sec-head">
       <h2 class="display" id="prodTitle">Descoperă<br>meniul</h2>
-      <p>Opt categorii, un singur loc. De la kebabul care ne-a făcut cunoscuți până la cafeaua de dimineață din MesoCafe.</p>
+      <p>Favoritele noastre, într-un singur loc. De la kebabul care ne-a făcut cunoscuți până la clătita și cafeaua de dimineață din MesoCafe.</p>
     </div>
     <div class="grid" id="productGrid"></div>
     <div class="products__all"><a class="btn btn--solid" href="meniu.html">Vezi tot meniul</a></div>
@@ -447,21 +452,23 @@ img { display: block; max-width: 100%; height: auto; }
     }).join('') + '</span>';
   }).join(' ');
 
-  /* Cele 8 produse (din meniu.html / data/products.json) */
+  /* Cele 4 categorii de pe prima pagină (din meniu.html / data/products.json) */
   var products = [
-    { cat: 'Kebab',    id: 'kebab',          img: 'images/products/kebab/DonerKebab_600px600px.png',                    alt: 'Doner Kebab' },
-    { cat: 'Pizza',    id: 'pizza',          img: 'images/home/pizza-meso.webp',                              alt: 'Pizza Mesopotamia' },
-    { cat: 'Salate',   id: 'salate',         img: 'images/products/salate/SalataKebab_600px600px.png',                  alt: 'Salată Kebab' },
-    { cat: 'Cartofi & Sosuri', id: 'cartofi-sosuri', img: 'images/products/cartofi-sosuri/cartofi_600x600.png',         alt: 'Cartofi prăjiți' },
-    { cat: 'Crepes',   id: 'crepes',         img: 'images/products/crepes/Nutella_Crepes_NoShadow_600px600px.png',      alt: 'Crepes cu Nutella' },
-        { cat: 'Cafea',    id: 'cafea',          img: 'images/products/cafea/Cappuccino_Coffee_NoShadow_600px600px.png',    alt: 'Cappuccino' },
-    { cat: 'Limonadă', id: 'limonada',       img: 'images/products/limonada/Mango_Limonade_NoShadow_600px600px.png',    alt: 'Limonadă Mango' },
-    { cat: 'Înghețată', id: 'inghetata',     img: 'images/products/inghetata/capsuniSundae_600x600.png',                alt: 'Sundae Căpșuni' }
+    { cat: 'Kebab',     id: 'kebab',  imgs: [{ src: 'images/products/kebab/DonerKebab_600px600px.png', alt: 'Doner Kebab' }] },
+    { cat: 'Pizza',     id: 'pizza',  imgs: [{ src: 'images/home/pizza-meso.webp', alt: 'Pizza Mesopotamia' }] },
+    { cat: 'Salate',    id: 'salate', imgs: [{ src: 'images/products/salate/SalataKebab_600px600px.png', alt: 'Salată Kebab' }] },
+    { cat: 'Meso Cafe', id: 'cafea',  imgs: [
+      { src: 'images/products/crepes/Nutella_Crepes_NoShadow_600px600px.png', alt: 'Clătită cu Nutella', cls: 'duo__crepe' },
+      { src: 'images/products/cafea/Cappuccino_Coffee_NoShadow_600px600px.png', alt: 'Cappuccino MesoCafe', cls: 'duo__cafe' }
+    ] }
   ];
   var arrow = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
   document.getElementById('productGrid').innerHTML = products.map(function (p) {
+    var pics = p.imgs.map(function (i) {
+      return '<img' + (i.cls ? ' class="' + i.cls + '"' : '') + ' src="' + i.src + '" alt="' + i.alt + '" width="600" height="600" loading="lazy">';
+    }).join('');
     return '<a class="card" href="meniu.html#' + p.id + '">' +
-      '<div class="card__img"><img src="' + p.img + '" alt="' + p.alt + '" width="600" height="600" loading="lazy"></div>' +
+      '<div class="card__img' + (p.imgs.length > 1 ? ' card__img--duo' : '') + '">' + pics + '</div>' +
       '<div class="card__row"><h3>' + p.cat + '</h3><span class="card__go">' + arrow + '</span></div></a>';
   }).join('');
 

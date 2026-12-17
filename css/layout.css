@@ -253,10 +253,9 @@
 }
 
 /* Logo dark/light swap */
-.nav__logo--light,
-.footer__logo--light { display: none; }
+.nav__logo--light { display: none; }
 
-/* Nav-ul SI footer-ul sunt negre in ambele teme →
+/* Nav-ul e negru in ambele teme →
    logo-ul de dark ramane peste tot, fara swap. */
 
 /* Nav-ul e negru in ambele teme — identic cu cel de pe Acasă */
@@ -273,11 +272,6 @@
 }
 
 
-
-/* Footerul ramane verde foarte inchis si in tema light — la fel ca nav-ul */
-[data-theme="light"] .footer {
-  background-color: var(--brand-green-night);
-}
 
 
 /* --- Texte pe fundaluri de suprafata (index.css) --- */
@@ -856,155 +850,171 @@ strong {
 
 
 /* ================================================
-   7. FOOTER
+   7. FOOTER — același ca pe Acasă (index.html)
+   Negru, 3 coloane (date firmă + ANPC / Informații /
+   Urmărește-ne) și wordmark-ul mare „Meso.” dedesubt.
+   Fonturile și culorile sunt fixe, ca să arate la fel
+   și pe paginile fără acasa-theme.css.
+   Pe mobil (≤899px) e ascuns — vezi BOTTOM NAVIGATION.
    ================================================ */
 .footer {
-  background-color: var(--brand-green-night);   /* la fel ca nav-ul */
-  border-top: 1px solid rgba(255, 255, 255, 0.1);
-  padding-block: var(--space-3xl) var(--space-2xl);
+  --footer-font: "Helvetica Neue", "HelveticaNeue", Helvetica, Arial, sans-serif;
+  background: #0B0B0B;
+  color: #C9C3BF;
+  font-family: var(--footer-font);
+  font-size: 17px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  overflow: hidden;
 }
 
-
-/* Body: logo stanga + 2 col linkuri */
-.footer__body {
-  display: flex;
-  /* flex-start, nu center — altfel coloana de social (mai scunda)
-     se centreaza si titlul ei nu mai e pe linie cu linkurile */
-  align-items: flex-start;
-  /* grupate spre dreapta; logo-ul ramane la stanga */
-  justify-content: flex-end;
-  gap: var(--space-4xl);
-  padding-bottom: var(--space-2xl);
-  margin-bottom: var(--space-xl);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+/* Același container ca .wrap de pe Acasă: max 1360px, 16px / 40px margini */
+.footer .wrap {
+  max-width: 1360px;
+  margin-inline: auto;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
 }
 
-.footer__brand {
-  flex-shrink: 0;
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: var(--space-xs);
-  /* logo-ul rămâne lipit la stânga, restul se grupează la dreapta */
-  margin-right: auto;
+@media (min-width: 900px) {
+  .footer .wrap {
+    padding-left: max(40px, env(safe-area-inset-left, 0px));
+    padding-right: max(40px, env(safe-area-inset-right, 0px));
+  }
 }
 
-.footer__logo {
-  height: 52px;
-  width: auto;
-}
-
-/* Nav: 2 coloane */
-/* fara flex: 1 — altfel se intinde si impinge social la margine */
-.footer__nav {
-  flex: 0 1 auto;
-}
-
-/* auto, nu 1fr — coloanele ocupa cat au nevoie, nu se intind */
-.footer__list {
+.footer__top {
   display: grid;
-  grid-template-columns: auto auto;
-  gap: var(--space-xs) var(--space-2xl);
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr) minmax(0, .8fr);
+  gap: 40px;
+  padding-block: 72px 40px;
+  border-bottom: 1px solid #262220;
 }
 
-/* Linkuri secundare — doar alb mai luminos la hover.
-   Fara linie galbena: pe 6 linkuri devine zgomot (aceea e doar in nav). */
-.footer__link {
-  font-family: var(--font-body);
-  font-size: 0.78rem;
+@media (max-width: 860px) {
+  .footer__top { grid-template-columns: 1fr; gap: 32px; }
+}
+
+.footer__legal {
+  display: grid;
+  gap: 14px;
+  align-content: start;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.footer__legal p {
+  margin: 0;
+  line-height: 1.5;
+}
+
+.footer h4 {
+  margin: 0 0 16px;
+  font-family: var(--footer-font);
+  font-size: 13px;
   font-weight: 700;
+  line-height: 1.5;
+  letter-spacing: .12em;
   text-transform: uppercase;
-  letter-spacing: 0.04em;
-  color: rgba(255, 255, 255, 0.58);
-  display: inline-block;
-  padding: 0.15rem 0;
-  transition: color var(--transition-fast);
+  color: #FFFFFF;
 }
 
-@media (hover: hover) {
-  .footer__link:hover {
-    color: var(--color-white);
-  }
+.footer ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 8px;
+  font-size: 14px;
 }
 
-/* Bottom bar */
-.footer__bottom {
+.footer a {
+  text-decoration: none;
+  transition: color .2s;
+}
+
+.footer a:hover { color: #FFFFFF; }
+
+/* Rețele sociale: cercuri cu contur, roșii la hover */
+.footer .social {
   display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--space-xl);
-  flex-wrap: wrap;
+  gap: 10px;
 }
 
-/* Buton temă în footer */
-.footer__theme {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.5rem;
-  width: 40px;
-  height: 40px;
-  border-radius: var(--radius-sm);
-  border: none;
-  background: none;
-  color: rgba(255, 255, 255, 0.6);
-  font-size: 1rem;
-  cursor: pointer;
-  flex-shrink: 0;
-  transition: color var(--transition-fast),
-              border-color var(--transition-fast),
-              background var(--transition-fast);
+.footer .social a {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1.5px solid #3A3533;
+  display: grid;
+  place-items: center;
+  color: #FFFFFF;
+  transition: background .2s, border-color .2s;
 }
 
-@media (hover: hover) {
-  .footer__theme:hover {
-    color: var(--color-white);
-    background: rgba(255, 255, 255, 0.1);
-  }
+.footer .social a:hover {
+  background: #E3282C;
+  border-color: #E3282C;
 }
 
-/* Iconițe temă: moon în dark (default), sun în light */
-.footer__theme-icon {
-  width: 20px;
-  height: 20px;
-  display: block;
-}
-
-.footer__theme-icon--sun { display: none; }
-
-[data-theme="light"] .footer__theme-icon--moon { display: none; }
-[data-theme="light"] .footer__theme-icon--sun  { display: block; }
-
-.footer__copy-wrap {
-  text-align: left;
-}
-
-.footer__copy {
-  font-family: var(--font-body);
-  font-size: 0.75rem;
-  color: rgba(255, 255, 255, 0.4);
-}
-
-.footer__company {
-  font-size: 0.68rem;
-  color: var(--color-text-dim);
-  margin-top: 0.2rem;
+.footer .social svg {
+  width: 22px;
+  height: 22px;
 }
 
 /* ANPC */
-.footer__anpc {
+.footer .anpc {
   display: flex;
-  gap: var(--space-sm);
-  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 6px;
 }
 
-.footer__anpc-img {
-  display: block;
-  width: 175px;
+.footer .anpc img {
+  height: 40px;
+  width: auto;
+}
+
+/* Wordmark-ul mare „Meso.” */
+.footer .wordmark {
+  padding-block: 24px clamp(20px, 3vw, 44px);
+}
+
+.footer .wordmark svg {
+  width: 100%;
   height: auto;
+  display: block;
+  overflow: visible;
 }
 
-/* Social */
+.footer .wordmark .l  { fill: #FFFFFF; }
+.footer .wordmark .sq { fill: #E3282C; }
+
+.footer .wordmark .l,
+.footer .wordmark .sq {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  transition: transform .9s cubic-bezier(.2,.8,.2,1), opacity .9s ease;
+  transition-delay: calc(var(--i) * 140ms);
+}
+
+/* Literele urcă pe rând când footerul intră în ecran.
+   .is-animated o pune main.js — fără JS literele rămân vizibile. */
+.footer .wordmark.is-animated:not(.is-in) .l,
+.footer .wordmark.is-animated:not(.is-in) .sq {
+  opacity: 0;
+  transform: translateY(45%);
+}
+
+.footer .wordmark.is-animated:not(.is-in) .sq {
+  transform: translateY(160%) scale(.6);
+}
+
+
+/* ------------------------------------------------
+   Blocul social .footer__social* nu mai e în footer:
+   îl folosește pagina „Mai mult” (more.html).
+   ------------------------------------------------ */
 .footer__social {
   display: flex;
   flex-direction: column;
@@ -1012,7 +1022,6 @@ strong {
   flex-shrink: 0;
 }
 
-/* Acelasi tratament ca .footer__link */
 .footer__social-title {
   font-family: var(--font-body);
   font-size: 0.78rem;
@@ -1027,7 +1036,6 @@ strong {
   gap: 2px;
 }
 
-/* Culori fixe, nu de tema — footerul e verde-noapte in ambele teme */
 .footer__social-link {
   display: flex;
   align-items: center;
@@ -1055,43 +1063,8 @@ strong {
   }
 }
 
-/* Responsive footer */
+/* Mobil: blocul social din pagina „Mai mult” */
 @media (max-width: 899px) {
-  .footer__body {
-    flex-direction: column;
-    align-items: center;
-    text-align: center;
-    gap: 0;
-    border-bottom: none;
-    padding-bottom: 0;
-    margin-bottom: 0;
-  }
-
-  .footer__brand {
-    width: 100%;
-    justify-content: center;
-    padding-bottom: var(--space-xl);
-    margin-bottom: var(--space-xl);
-    border-bottom: 1px solid var(--color-border);
-  }
-
-  .footer__nav {
-    width: 100%;
-    padding-bottom: var(--space-xl);
-    margin-bottom: var(--space-xl);
-    border-bottom: 1px solid var(--color-border);
-  }
-
-  .footer__list {
-    grid-template-columns: 1fr;
-    gap: var(--space-sm);
-    justify-items: center;
-  }
-
-  .footer__link {
-    font-size: 0.85rem;
-  }
-
   .footer__social {
     align-items: center;
     width: 100%;
@@ -1112,22 +1085,6 @@ strong {
     width: 48px;
     height: 48px;
     font-size: 1rem;
-  }
-
-  .footer__bottom {
-    flex-direction: column;
-    align-items: center;
-    text-align: center;
-    gap: var(--space-lg);
-    padding-top: var(--space-xl);
-  }
-
-  .footer__copy-wrap {
-    text-align: center;
-  }
-
-  .footer__anpc {
-    justify-content: center;
   }
 }
 
