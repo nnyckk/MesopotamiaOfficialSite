@@ -9,126 +9,91 @@
 
 
 /* ================================================
-   1. PAGE HERO
+   1. BARA DE CATEGORII — orizontală, sub header
+   Slider de categorii: săgeți în cerc de o parte și
+   de alta, poză + nume, categoria activă cu nume roșu
+   și linie roșie dedesubt. Stă lipită sub header și
+   se derulează pe orizontală (touch, trackpad, rotița
+   mouse-ului sau săgețile — vezi js/meniu.js).
    ================================================ */
-.page-hero {
-  padding-block: var(--space-3xl) var(--space-2xl);
-  margin-top: var(--header-h); /* overridden by JS on mobile */
-  background: var(--acasa-red);
-  text-align: center;
-}
-
-.page-hero__tagline {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-md);
-  font-size: 0.85rem;
-  font-weight: 700;
-  color: rgba(255, 255, 255, 0.85);
-  text-transform: uppercase;
-  letter-spacing: 0.15em;
-  margin-bottom: var(--space-sm);
-}
-
-.page-hero__tagline::before,
-.page-hero__tagline::after {
-  content: '';
-  display: block;
-  width: 40px;
-  height: 2px;
-  background: rgba(255, 255, 255, 0.6);
-  flex-shrink: 0;
-}
-
-.page-hero__title {
-  font-family: var(--font-heading);
-  font-size: clamp(1.8rem, 4vw, 3rem);
-  font-weight: 800;
-  color: var(--color-white);
-  text-transform: uppercase;
-  letter-spacing: -0.035em;
-  line-height: 0.96;
-  text-wrap: balance;
-}
-
-
-/* ================================================
-   2. LAYOUT — SIDEBAR + CONTENT
-   ================================================ */
-.meniu-wrapper {
-  display: flex;
-  max-width: var(--container-max);
-  margin-inline: auto;
-  padding-inline: var(--container-pad);
-}
-
-.meniu-layout {
-  flex: 1;
-  min-width: 0;
-  min-height: 60vh;
-}
-
 .meniu-sidebar-track {
-  flex-shrink: 0;
-  width: 240px;
-  align-self: flex-start;
   position: sticky;
   top: var(--header-h);
-  height: calc(100vh - var(--header-h));
-  transition: top 0.35s ease;
-}
-
-
-
-/* ================================================
-   3. SIDEBAR
-   ================================================ */
-.meniu-sidebar {
-  height: 100%;
-  overflow-y: auto;
-  scrollbar-width: none;
+  margin-top: var(--header-h);   /* header-ul e fix */
+  z-index: 100;
   background: var(--color-surface);
-  border-right: 1px solid var(--color-border);
-  display: flex;
-  flex-direction: column;
+  border-bottom: 1px solid var(--color-border);
 }
 
-.meniu-sidebar::-webkit-scrollbar {
+/* Rândul: [săgeată] [categorii] [săgeată], aliniat cu header-ul (max 1360px) */
+.meniu-sidebar {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+  max-width: 1360px;
+  margin-inline: auto;
+  padding-inline: max(16px, env(safe-area-inset-left, 0px)) max(16px, env(safe-area-inset-right, 0px));
+}
+
+@media (min-width: 900px) {
+  .meniu-sidebar {
+    padding-inline: max(40px, env(safe-area-inset-left, 0px)) max(40px, env(safe-area-inset-right, 0px));
+  }
+}
+
+/* nav-ul e containerul care se derulează. Nu se taie niciodată o categorie:
+   js/meniu.js împarte lățimea vizibilă exact la câte categorii încap
+   (cel puțin --cat-min fiecare) și pune rezultatul în --cat-w, iar
+   scroll-snap oprește derularea mereu la începutul unei categorii. */
+.meniu-sidebar > nav {
+  --cat-min: 150px;
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  overflow-x: auto;
+  overflow-y: hidden;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+}
+
+.meniu-sidebar > nav::-webkit-scrollbar {
   display: none;
 }
 
-.meniu-sidebar > nav {
-  display: flex;
-  flex-direction: column;
-  flex: 1;
-}
+/* Dacă încap toate, stau centrate. Nu justify-content: center — aceea ar
+   tăia începutul barei când nu încape (n-ai mai putea derula la primul item). */
+.sidebar-cat:first-child { margin-left: auto; }
+.sidebar-cat:last-child  { margin-right: auto; }
 
 .sidebar-cat {
+  flex: 0 0 var(--cat-w, 156px);
+  min-width: 0;
+  scroll-snap-align: start;
   display: flex;
+  flex-direction: column;
   align-items: center;
-  flex: 1 0 auto;
-  gap: var(--space-md);
-  padding: var(--space-md) var(--space-lg);
+  gap: 6px;
+  padding: 12px var(--space-sm) 10px;
   text-decoration: none;
-  border-left: 3px solid transparent;
-  transition: background var(--transition-fast), border-color var(--transition-fast);
+  border-bottom: 3px solid transparent;
+  transition: border-color var(--transition-fast);
 }
 
 @media (hover: hover) {
   .sidebar-cat:not(.is-active):hover {
-    background: var(--color-surface-2);
-    border-left-color: var(--color-primary);
+    border-bottom-color: var(--color-border);
   }
 }
 
-html .sidebar-cat.is-active {
-  background: var(--color-primary-faint);
-  border-left-color: var(--color-primary);
+.sidebar-cat.is-active {
+  border-bottom-color: var(--color-primary);
 }
 
 .sidebar-cat__img-wrap {
-  width: 72px;
-  height: 72px;
+  width: 56px;
+  height: 56px;
   flex-shrink: 0;
 }
 
@@ -138,60 +103,127 @@ html .sidebar-cat.is-active {
   object-fit: cover;
 }
 
+.sidebar-cat__img--contain {
+  object-fit: contain;
+}
+
 .sidebar-cat__icon-wrap {
-  width: 72px;
-  height: 72px;
+  width: 56px;
+  height: 56px;
   display: flex;
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
-  font-size: 2.2rem;
-  color: var(--color-accent);
-  transition: color var(--transition-fast);
-}
-
-.sidebar-cat.is-active .sidebar-cat__icon-wrap {
+  font-size: 1.6rem;
   color: var(--color-primary);
 }
 
-/* Steaua SVG urmează font-size-ul wrapper-ului (responsive) și culoarea via currentColor */
+/* Steaua SVG urmează font-size-ul wrapper-ului și culoarea via currentColor */
 .sidebar-cat__star {
   width: 1.2em;
   height: 1.2em;
   display: block;
 }
 
-@media (hover: hover) {
-  .sidebar-cat:not(.is-active):hover .sidebar-cat__icon-wrap {
-    color: var(--color-accent);
-  }
-}
-
-.sidebar-cat__img--contain {
-  object-fit: contain;
-}
-
+/* Numele: normal (nu majuscule), închis; activ = roșu și îngroșat */
 .sidebar-cat__name {
   font-family: var(--font-heading);
-  font-size: 0.85rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
-  color: var(--color-text-muted);
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: 0;
+  white-space: nowrap;
+  text-align: center;
+  color: var(--color-text);
   transition: color var(--transition-fast);
-  text-align: left;
 }
 
 .sidebar-cat.is-active .sidebar-cat__name {
   color: var(--color-primary);
+  font-weight: 800;
 }
 
 @media (hover: hover) {
   .sidebar-cat:not(.is-active):hover .sidebar-cat__name {
-    color: var(--color-text);
+    color: var(--color-primary);
   }
 }
 
+/* Săgețile în cerc de pe margini (de la 900px în sus): roșii când se poate
+   derula în direcția lor, gri și inactive la capăt. Starea o pune js/meniu.js. */
+.meniu-sidebar__arrow {
+  display: none;
+}
+
+@media (min-width: 900px) {
+  .meniu-sidebar__arrow {
+    flex: none;
+    display: block;
+    width: 40px;
+    height: 40px;
+    padding: 0;
+    border: 0;
+    background: none;
+    cursor: pointer;
+  }
+
+  .meniu-sidebar__arrow-circle {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    border: 1.5px solid var(--color-primary);
+    color: var(--color-primary);
+    background: var(--color-surface);
+    display: grid;
+    place-items: center;
+    transition: background var(--transition-fast), color var(--transition-fast), border-color var(--transition-fast);
+  }
+
+  .meniu-sidebar__arrow svg {
+    width: 18px;
+    height: 18px;
+  }
+
+  .meniu-sidebar__arrow:not(:disabled):hover .meniu-sidebar__arrow-circle {
+    background: var(--color-primary);
+    color: var(--color-white);
+  }
+
+  .meniu-sidebar__arrow:disabled {
+    cursor: default;
+  }
+
+  .meniu-sidebar__arrow:disabled .meniu-sidebar__arrow-circle {
+    border-color: #C9C3BF;
+    color: #B5ADA8;
+  }
+
+  /* Totul încape → nu e nevoie de săgeți */
+  .meniu-sidebar__arrow[hidden] {
+    display: none;
+  }
+}
+
+
+/* ================================================
+   2. CONȚINUT — aliniat cu header-ul (max 1360px)
+   ================================================ */
+.meniu-wrapper {
+  max-width: 1360px;
+  margin-inline: auto;
+  padding-inline: max(16px, env(safe-area-inset-left, 0px)) max(16px, env(safe-area-inset-right, 0px));
+}
+
+@media (min-width: 900px) {
+  .meniu-wrapper {
+    padding-inline: max(40px, env(safe-area-inset-left, 0px)) max(40px, env(safe-area-inset-right, 0px));
+  }
+}
+
+.meniu-layout {
+  min-width: 0;
+  min-height: 60vh;
+}
 
 /* ================================================
    4. MENU SECTIONS
@@ -200,8 +232,9 @@ html .sidebar-cat.is-active {
   background: var(--color-bg);
 }
 
+/* Marginile laterale le dă .meniu-wrapper */
 .menu-section {
-  padding: var(--space-3xl) var(--space-2xl);
+  padding: var(--space-3xl) 0;
   border-bottom: 1px solid var(--color-border);
 }
 
@@ -237,10 +270,17 @@ html .sidebar-cat.is-active {
 /* ================================================
    5. PRODUCT GRID & CARDS
    ================================================ */
+/* 4 pe rând pe desktop, ca pe Acasă; 3 pe ecrane medii; 2 pe telefon */
 .product-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: var(--space-md);
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(28px, 3vw, 44px) clamp(14px, 2vw, 28px);
+}
+
+@media (max-width: 1199px) {
+  .product-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
 }
 
 .product-card {
@@ -354,6 +394,122 @@ html .sidebar-cat.is-active {
   font-size: 0.95rem;
   font-weight: 800;
   color: var(--color-accent);
+}
+
+
+/* ------------------------------------------------
+   Cardurile din meniu: același stil ca pe Acasă
+   (index.html → .card): fără cutie albă, poza pe
+   fundal gri-cald cu colțuri de 22px, numele mare
+   lângă săgeata din cerc, apoi descriere și preț.
+   Doar în .product-grid — caruselul de pe
+   alege-ti-favoritele.html își păstrează cutia.
+   ------------------------------------------------ */
+.product-grid .product-card {
+  background: none;
+  border: 0;
+  border-radius: 0;
+  overflow: visible;
+  gap: 14px;
+}
+
+@media (hover: hover) {
+  .product-grid .product-card:hover {
+    transform: none;
+    box-shadow: none;
+  }
+}
+
+.product-grid .product-card__img-wrap {
+  border-radius: 22px;
+}
+
+.product-grid .product-card__img {
+  padding: 7%;
+  filter: drop-shadow(0 18px 22px rgba(0, 0, 0, 0.14));
+  transition: transform 0.45s cubic-bezier(.2, .8, .2, 1);
+}
+
+@media (hover: hover) {
+  .product-grid .product-card:hover .product-card__img {
+    transform: scale(1.08) rotate(-3deg);
+  }
+}
+
+.product-grid .product-card__promo-tag {
+  top: 14px;
+  left: 14px;
+}
+
+.product-grid .product-card__info {
+  padding: 0;
+  border-top: 0;
+  gap: 12px;
+}
+
+.product-card__row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.product-grid .product-card__name {
+  font-size: clamp(18px, 1.7vw, 26px);
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  line-height: 1;
+}
+
+.product-card__go {
+  flex: none;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 2px solid var(--color-text);
+  color: var(--color-text);
+  display: grid;
+  place-items: center;
+  transition: background 0.2s, color 0.2s;
+}
+
+.product-card__go svg {
+  width: 18px;
+  height: 18px;
+}
+
+@media (hover: hover) {
+  .product-grid .product-card:hover .product-card__go {
+    background: var(--color-text);
+    color: var(--color-white);
+  }
+}
+
+/* Prețul (mare, roșu) urmat de gramaj (mai mic, gri), pe aceeași linie de bază.
+   margin-top: auto le aliniază pe un rând chiar dacă un nume are 2 rânduri. */
+.product-grid .product-card__meta {
+  justify-content: flex-start;
+  align-items: baseline;
+  gap: 12px;
+  padding-top: 0;
+}
+
+.product-grid .product-card__price {
+  font-size: clamp(20px, 1.7vw, 26px);
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+
+.product-grid .product-card__weight {
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1;
+  color: var(--color-text-muted);
+}
+
+.product-grid .product-card:focus-visible {
+  outline-offset: 6px;
+  border-radius: 22px;
 }
 
 
@@ -715,117 +871,24 @@ html .sidebar-cat.is-active {
    7. RESPONSIVE
    ================================================ */
 
-/* Tablet + Mobile — sidebar moves to top bar */
+/* Tabletă + telefon: aceeași bară, item-uri mai mici; numele pot trece pe 2 rânduri */
 @media (max-width: 1024px) {
-  .meniu-wrapper {
-    display: flex;
-    flex-direction: column;
-    padding-inline: 0;
-  }
-
-  .meniu-layout {
-    width: 100%;
-  }
-
-  .meniu-sidebar-track {
-    width: 100%;
-    height: auto;
-    position: sticky;
-    top: var(--header-h);
-    z-index: 100;
-    background: none;
-    border-right: none;
-    transition: none;
-  }
-
-  .meniu-sidebar {
-    min-height: unset;
-    max-height: none;
-    height: auto;
-    width: 100%;
-    background: var(--color-surface);
-    border-right: none;
-    border-top: none;
-    border-bottom: 1px solid var(--color-border);
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
-    display: flex;
-    overflow-x: auto;
-    overflow-y: visible;
-    scrollbar-width: none;
-    transition: none;
-  }
-
-  .meniu-content {
-    padding-bottom: 0;
-  }
-
-  .meniu-sidebar nav {
-    display: flex;
-    flex-direction: row;
-    width: 100%;
-  }
-
-  .sidebar-cat {
-    flex: 1 1 0;
-    min-width: 88px;
-    flex-direction: column;
-    align-items: center;
-    gap: var(--space-xs);
-    padding: var(--space-lg) var(--space-md);
-    border-left: none;
-    border-bottom: 3px solid transparent;
-  }
-
-  .sidebar-cat.is-active {
-    border-left-color: transparent;
-    border-bottom-color: var(--color-primary);
-  }
-
-  @media (hover: hover) {
-    .sidebar-cat:not(.is-active):hover {
-      border-left-color: transparent;
-      border-bottom-color: var(--color-primary);
-    }
-  }
-
-  .sidebar-cat__img-wrap {
-    width: 64px;
-    height: 64px;
-  }
-
-  .sidebar-cat__icon-wrap {
-    width: 64px;
-    height: 64px;
-    font-size: 1.5rem;
-  }
-
   .sidebar-cat__name {
-    font-size: 0.78rem;
-    text-align: center;
+    white-space: normal;
   }
 
   .menu-section {
-    padding: var(--space-2xl) var(--space-lg);
-  }
-
-  .product-grid {
-    grid-template-columns: repeat(3, 1fr);
-    gap: var(--space-lg);
+    padding: var(--space-2xl) 0;
   }
 }
 
 /* Tablete (iPad mini, Air, Pro portrait) — item-uri medii, consistente */
 @media (min-width: 641px) and (max-width: 1024px) {
-  .meniu-sidebar {
-    -webkit-overflow-scrolling: touch;
-  }
-
-  .meniu-sidebar nav {
-    width: max-content;
+  .meniu-sidebar > nav {
+    --cat-min: 116px;
   }
 
   .sidebar-cat {
-    flex: 0 0 120px;
     padding: var(--space-md) var(--space-sm);
   }
 
@@ -841,22 +904,24 @@ html .sidebar-cat.is-active {
   }
 
   .sidebar-cat__name {
-    font-size: 0.78rem;
+    font-size: 0.9rem;
   }
 }
 
 /* iPad mini și mai mic — grila pe 2 coloane */
 @media (max-width: 768px) {
   .product-grid {
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
 /* Telefoane — bara de categorii cu item-uri mici */
 @media (max-width: 640px) {
+  .meniu-sidebar > nav {
+    --cat-min: 84px;
+  }
+
   .sidebar-cat {
-    flex: 1 1 0;
-    min-width: 90px;
     padding: var(--space-sm) var(--space-xs);
   }
 
@@ -872,15 +937,42 @@ html .sidebar-cat.is-active {
   }
 
   .sidebar-cat__name {
-    font-size: 0.65rem;
+    font-size: 0.8rem;
     text-align: center;
+  }
+
+  /* Cardurile din meniu pe telefon: text și cerc mai mici */
+  .product-grid .product-card__img-wrap {
+    border-radius: 18px;
+  }
+
+  .product-grid .product-card__name {
+    font-size: 16px;
+  }
+
+  .product-card__go {
+    width: 32px;
+    height: 32px;
+  }
+
+  .product-card__go svg {
+    width: 15px;
+    height: 15px;
+  }
+
+  .product-grid .product-card__price {
+    font-size: 19px;
+  }
+
+  .product-grid .product-card__weight {
+    font-size: 13px;
   }
 }
 
 @media (max-width: 420px) {
   .product-grid {
-    grid-template-columns: repeat(2, 1fr);
-    gap: var(--space-md);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px 12px;
   }
 
   .product-card__name {

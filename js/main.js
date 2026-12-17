@@ -36,47 +36,25 @@ ready(function () {
 });
 
 /*
- * Pe mobile/tablet: mută sidebar-ul între page-hero și wrapper (sticky funcționează corect).
- * Pe desktop: readuce sidebar-ul înăuntrul wrapper-ului ca flex child.
- * Setează scroll-margin-top pe secțiuni după ce produsele sunt randate asincron.
+ * Meniu: bara de categorii stă lipită sub header pe toate ecranele, deci
+ * secțiunile au nevoie de scroll-margin-top = header + bară, ca titlul
+ * să nu ajungă sub ele. Secțiunile sunt randate asincron.
  */
 function initSidebarOffset() {
-  var track   = document.querySelector('.meniu-sidebar-track');
-  var wrapper = document.querySelector('.meniu-wrapper');
-  if (!track || !wrapper) return;
+  var track = document.querySelector('.meniu-sidebar-track');
+  if (!track) return;
 
   var headerEl = document.querySelector('.header');
-  var movedOut = false;
 
   function updateScrollMargins() {
-    if (window.innerWidth > 1024) return;
     var total = (headerEl ? headerEl.offsetHeight : 60) + track.offsetHeight;
     document.querySelectorAll('.menu-section').forEach(function (s) {
       s.style.scrollMarginTop = total + 'px';
     });
   }
 
-  function applyOffset() {
-    if (window.innerWidth <= 1024) {
-      if (!movedOut) {
-        wrapper.parentNode.insertBefore(track, wrapper);
-        movedOut = true;
-      }
-      updateScrollMargins();
-    } else {
-      if (movedOut) {
-        wrapper.insertBefore(track, wrapper.querySelector('.meniu-layout'));
-        movedOut = false;
-      }
-      document.querySelectorAll('.menu-section').forEach(function (s) {
-        s.style.scrollMarginTop = '';
-      });
-    }
-  }
-
-  applyOffset();
-  window.addEventListener('resize', applyOffset);
-  // Secțiunile sunt randate asincron — aplică scroll-margin-top după render
+  updateScrollMargins();
+  window.addEventListener('resize', updateScrollMargins);
   document.addEventListener('products:rendered', updateScrollMargins);
 }
 

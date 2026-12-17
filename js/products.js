@@ -4,6 +4,9 @@
 
   var _categories = [];
 
+  /* Săgeata din cerc de sub poză — aceeași ca pe cardurile de pe Acasă */
+  var ARROW = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
+
   /* Escapează text pentru inserare sigură în HTML (previne ruperea
      markup-ului dacă un nume/descriere conține <, >, ", & sau '). */
   function esc(str) {
@@ -59,11 +62,14 @@
       (p.promotie ? '<span class="product-card__promo-tag">PROMOȚIE</span>' : '') +
       '</div>' +
       '<div class="product-card__info">' +
+      '<div class="product-card__row">' +
       '<h3 class="product-card__name">' + esc(p.name) + '</h3>' +
-      '<p class="product-card__desc">' + esc(p.desc) + '</p>' +
+      '<span class="product-card__go" aria-hidden="true">' + ARROW + '</span>' +
+      '</div>' +
+      /* Fără descriere pe card (e în modal, la ingrediente): doar prețul, apoi gramajul */
       '<div class="product-card__meta">' +
-      '<span class="product-card__weight">' + esc(displayWeight) + '</span>' +
       '<span class="product-card__price">' + esc(displayPrice) + '</span>' +
+      '<span class="product-card__weight">' + esc(displayWeight) + '</span>' +
       '</div>' +
       '</div>' +
       '</div>';

@@ -16,9 +16,9 @@
   <link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/bold/style.css">
   <link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/fill/style.css">
   <link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/duotone/style.css">
-  <link rel="stylesheet" href="css/layout.css?v=7">
+  <link rel="stylesheet" href="css/layout.css?v=9">
   <link rel="stylesheet" href="css/acasa-theme.css?v=1">
-  <link rel="stylesheet" href="css/meniu.css?v=6">
+  <link rel="stylesheet" href="css/meniu.css?v=8">
   <script>(function(){if(localStorage.getItem('theme')!=='dark')document.documentElement.dataset.theme='light';})()</script>
 </head>
 <body>
@@ -61,21 +61,14 @@
   </header>
 
 
-  <!-- PAGE HERO -->
-  <section class="page-hero">
-    <div class="container">
-      <p class="page-hero__tagline">Tot ce iubești</p>
-      <h1 class="page-hero__title">Meniul Mesopotamia</h1>
-    </div>
-  </section>
+  <h1 class="sr-only">Meniul Mesopotamia</h1>
 
-
-  <!-- MENIU WRAPPER -->
-  <div class="meniu-wrapper">
-
-  <!-- SIDEBAR -->
+  <!-- BARA DE CATEGORII — orizontală, sub header, cu scroll orizontal -->
   <div class="meniu-sidebar-track">
   <aside class="meniu-sidebar" id="meniuSidebar">
+    <button type="button" class="meniu-sidebar__arrow meniu-sidebar__arrow--prev" aria-label="Categoriile anterioare">
+      <span class="meniu-sidebar__arrow-circle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></span>
+    </button>
     <nav aria-label="Categorii meniu">
 
       <a href="#noutati" class="sidebar-cat is-active" data-section="noutati">
@@ -149,8 +142,14 @@
       </a>
 
     </nav>
+    <button type="button" class="meniu-sidebar__arrow meniu-sidebar__arrow--next" aria-label="Categoriile următoare">
+      <span class="meniu-sidebar__arrow-circle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></span>
+    </button>
   </aside>
   </div><!-- /.meniu-sidebar-track -->
+
+  <!-- MENIU WRAPPER -->
+  <div class="meniu-wrapper">
 
   <!-- MENIU LAYOUT -->
   <div class="meniu-layout">
@@ -261,9 +260,9 @@
     </div>
   </div>
 
-  <script src="js/main.js?v=7"></script>
-  <script src="js/meniu.js?v=6"></script>
-  <script src="js/products.js?v=6"></script>
+  <script src="js/main.js?v=8"></script>
+  <script src="js/meniu.js?v=10"></script>
+  <script src="js/products.js?v=7"></script>
 
   <nav class="nav-bottom" id="navBottom" aria-label="Navigare principală">
     <a href="index.html"      class="nav-bottom__item"><i class="ph-bold ph-house"></i><span>Acasă</span></a>

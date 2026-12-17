@@ -297,29 +297,7 @@
   color: var(--color-text-muted);
 }
 
-[data-theme="light"] .sidebar-cat__name {
-  color: var(--color-text-muted);
-}
-
-[data-theme="light"] .sidebar-cat.is-active .sidebar-cat__name {
-  color: var(--color-primary);
-}
-
-[data-theme="light"] .sidebar-cat.is-active .sidebar-cat__icon-wrap {
-  color: var(--color-primary);
-}
-
-@media (hover: hover) {
-  [data-theme="light"] .sidebar-cat:not(.is-active):hover .sidebar-cat__name {
-    color: var(--color-text);
-  }
-}
-
-/* --- Sidebar active icon ramane alb (pe fundal colorat) --- */
-[data-theme="light"] .sidebar-cat.is-active {
-  background: var(--color-primary-faint);
-  border-color: var(--color-primary);
-}
+/* Bara de categorii din meniu își are toate culorile în meniu.css */
 
 
 /* ================================================
@@ -599,11 +577,12 @@ strong {
   padding: 6px 0;
   font-family: var(--acasa-font);
   font-size: 14px;
-  font-weight: 700;
+  font-weight: 800;   /* 700 părea gri pe negru; 800 se vede alb plin */
   letter-spacing: 0.06em;
   text-transform: uppercase;
   text-decoration: none;
   color: var(--color-white);
+  -webkit-font-smoothing: subpixel-antialiased;
   background: none;
   border-bottom: 2px solid transparent;
   transition: border-color .2s, color .2s;
@@ -679,11 +658,12 @@ strong {
   display: inline;
   font-family: var(--acasa-font);
   font-size: 14px;
-  font-weight: 700;
+  font-weight: 800;
   text-transform: uppercase;
   letter-spacing: 0.06em;
   text-decoration: none;
   color: var(--color-white);
+  -webkit-font-smoothing: subpixel-antialiased;
   padding: 5px 12px;
   border: 1.5px solid rgba(255, 255, 255, .4);
   border-radius: 999px;
