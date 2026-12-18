@@ -10,10 +10,10 @@
 
 /* ------------------------------------------------
    1. TIPOGRAFIE
-   Helvetica Neue în loc de True Story / Mont
+   Fontul vine din fonts.css
    ------------------------------------------------ */
 :root {
-  --font-acasa:   "Helvetica Neue", "HelveticaNeue", Helvetica, Arial, sans-serif;
+  --font-acasa:   var(--font-meso);
   --font-heading: var(--font-acasa);
   --font-body:    var(--font-acasa);
 }

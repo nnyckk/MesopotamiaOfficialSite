@@ -5,64 +5,6 @@
    ================================================ */
 
 /* ================================================
-   0. FONTURI LOCALE
-   ================================================ */
-@font-face {
-  font-family: 'True Story';
-  src: url('../assets/font/TrueStory-RO.otf') format('opentype');
-  font-weight: 700;
-  font-style: normal;
-  font-display: swap;
-}
-
-/* Mont — fontul de interfata (inlocuieste Montserrat).
-   Doar greutatile folosite in CSS: 400, 500, 600, 700, 800/900. */
-@font-face {
-  font-family: 'Mont';
-  src: url('../assets/font/MONT/Mont-Regular.woff2') format('woff2'),
-       url('../assets/font/MONT/Mont-Regular.woff')  format('woff');
-  font-weight: 400;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: 'Mont';
-  src: url('../assets/font/MONT/Mont-SemiBold.woff2') format('woff2'),
-       url('../assets/font/MONT/Mont-SemiBold.woff')  format('woff');
-  font-weight: 500 600;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: 'Mont';
-  src: url('../assets/font/MONT/Mont-Bold.woff2') format('woff2'),
-       url('../assets/font/MONT/Mont-Bold.woff')  format('woff');
-  font-weight: 700;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: 'Mont';
-  src: url('../assets/font/MONT/Mont-Heavy.woff2') format('woff2'),
-       url('../assets/font/MONT/Mont-Heavy.woff')  format('woff');
-  font-weight: 800;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: 'Mont';
-  src: url('../assets/font/MONT/Mont-Black.woff2') format('woff2'),
-       url('../assets/font/MONT/Mont-Black.woff')  format('woff');
-  font-weight: 900;
-  font-style: normal;
-  font-display: swap;
-}
-
-/* ================================================
    1. CSS CUSTOM PROPERTIES
    !! Actualizeaza culorile brandului aici !!
    ================================================ */
@@ -195,8 +137,8 @@
   --color-black:   var(--brand-black);
 
   /* --- Tipografie --- */
-  --font-heading: 'True Story', 'Mont', sans-serif;
-  --font-body:    'Mont', sans-serif;
+  --font-heading: var(--font-meso);
+  --font-body:    var(--font-meso);
 
   /* --- Spatiere --- */
   --space-xs:  0.25rem;   /*  4px */
@@ -485,13 +427,13 @@ strong {
 /* ================================================
    6. HEADER / NAVIGATIE
    Aspectul copiaza 1:1 nav-ul de pe Acasă (index.html):
-   negru, 84px, logo 34px, Helvetica Neue 14px bold,
+   negru, 84px, logo 34px, 14px bold,
    linie rosie de 2px sub link la hover / pagina curenta.
    ================================================ */
 :root {
   --acasa-ink:  #0B0B0B;
   --acasa-red:  #E3282C;
-  --acasa-font: "Helvetica Neue", "HelveticaNeue", Helvetica, Arial, sans-serif;
+  --acasa-font: var(--font-meso);
 }
 
 .header {
@@ -838,7 +780,7 @@ strong {
    Pe mobil (≤899px) e ascuns — vezi BOTTOM NAVIGATION.
    ================================================ */
 .footer {
-  --footer-font: "Helvetica Neue", "HelveticaNeue", Helvetica, Arial, sans-serif;
+  --footer-font: var(--font-meso);
   background: #0B0B0B;
   color: #C9C3BF;
   font-family: var(--footer-font);

@@ -755,14 +755,6 @@
   gap: 10px;
 }
 
-/* Text de citit: fără "Helvetica Neue" în listă. Unde e instalată doar
-   varianta Bold Condensed, browserul o folosește și la greutatea 400. */
-.product-modal__text,
-.product-modal__per,
-.product-modal__table {
-  font-family: "HelveticaNeue", Arial, sans-serif;
-}
-
 .product-modal__text {
   font-size: 15px;
   font-weight: 400;
