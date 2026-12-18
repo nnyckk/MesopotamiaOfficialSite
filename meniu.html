@@ -19,7 +19,7 @@
   <link rel="stylesheet" href="css/fonts.css?v=1">
   <link rel="stylesheet" href="css/layout.css?v=10">
   <link rel="stylesheet" href="css/acasa-theme.css?v=2">
-  <link rel="stylesheet" href="css/meniu.css?v=17">
+  <link rel="stylesheet" href="css/meniu.css?v=24">
   <script>(function(){if(localStorage.getItem('theme')!=='dark')document.documentElement.dataset.theme='light';})()</script>
 </head>
 <body>
@@ -223,7 +223,10 @@
 
         <div class="product-modal__header">
           <h2 class="product-modal__name" id="modalName"></h2>
-          <div class="product-modal__variants" id="modalVariants"></div>
+          <div class="product-modal__options">
+            <div class="modal-switch modal-switch--meat" id="modalMeats" role="group" aria-label="Alege carnea" hidden></div>
+            <div class="modal-switch" id="modalVariants" role="group" aria-label="Alege mărimea" hidden></div>
+          </div>
           <div class="product-modal__meta">
             <span class="product-modal__price" id="modalPrice"></span>
             <span class="product-modal__weight" id="modalWeight"></span>
@@ -265,7 +268,7 @@
 
   <script src="js/main.js?v=8"></script>
   <script src="js/meniu.js?v=10"></script>
-  <script src="js/products.js?v=9"></script>
+  <script src="js/products.js?v=13"></script>
 
   <nav class="nav-bottom" id="navBottom" aria-label="Navigare principală">
     <a href="index.html"      class="nav-bottom__item"><i class="ph-bold ph-house"></i><span>Acasă</span></a>

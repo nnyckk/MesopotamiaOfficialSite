@@ -83,7 +83,7 @@
 
   function cacheModalRefs() {
     [
-      'productModal', 'modalImg', 'modalName', 'modalVariants', 'modalWeight',
+      'productModal', 'modalImg', 'modalName', 'modalMeats', 'modalVariants', 'modalWeight',
       'modalPrice', 'modalIngredientsSection', 'modalIngredients',
       'modalAllergensSection', 'modalAllergens', 'modalNutritionalSection',
       'modalNutriBody', 'modalClose'
@@ -226,35 +226,125 @@
     return _categories[ci].products[pi];
   }
 
+  /* Comutator tip slider: pastila colorată alunecă sub opțiunea aleasă.
+     onSelect primește opțiunea; prima e aleasă la deschidere. */
+  function renderSwitch(box, options, onSelect) {
+    box.innerHTML = '';
+    box.hidden = !(options && options.length);
+    if (box.hidden) return;
+
+    box.style.setProperty('--n', options.length);
+    var thumb = document.createElement('span');
+    thumb.className = 'modal-switch__thumb';
+    box.appendChild(thumb);
+
+    var btns = options.map(function (opt, i) {
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'modal-switch__btn';
+      btn.textContent = opt.label;
+      btn.addEventListener('click', function () { select(i); });
+      box.appendChild(btn);
+      return btn;
+    });
+
+    function select(i) {
+      thumb.style.transform = 'translateX(' + i * 100 + '%)';
+      btns.forEach(function (b, k) { b.setAttribute('aria-pressed', k === i ? 'true' : 'false'); });
+      onSelect(options[i]);
+    }
+    select(0);
+  }
+
+  /* Poza crește cu mărimea aleasă: cea mai mică la 84%, cea mai mare la 100%.
+     La creștere sare puțin peste și revine (is-growing, în CSS). */
+  var _imgScale = 1;
+  function setImgScale(scale, animate) {
+    var img = M.modalImg;
+    img.classList.toggle('is-growing', animate && scale > _imgScale);
+    img.style.transition = animate ? '' : 'none';
+    img.style.transform = 'scale(' + scale + ')';
+    if (!animate) {
+      img.getBoundingClientRect(); /* aplică mărimea pe loc, fără animație */
+      img.style.transition = '';
+    }
+    _imgScale = scale;
+  }
+
+  /* Schimbă poza: cea veche se estompează și alunecă puțin, cea nouă intră
+     din partea opțiunii alese (dir: 1 = din dreapta, -1 = din stânga). */
+  var _imgSwap = 0;
+  function clearImgSwap() {
+    _imgSwap++;
+    M.modalImg.parentNode.querySelectorAll('.product-modal__img--out').forEach(function (g) { g.remove(); });
+    M.modalImg.getAnimations().forEach(function (a) {
+      if (a.id === 'swap') a.cancel();
+    });
+  }
+
+  function swapImg(src, alt, dir) {
+    var img = M.modalImg;
+    clearImgSwap();
+    var token = _imgSwap;
+
+    var next = new Image();
+    next.src = src;
+    /* Așteaptă poza nouă, ca să nu clipească; la eroare schimbă oricum */
+    next.decode().catch(function () {}).then(function () {
+      if (token !== _imgSwap) return; /* între timp s-a ales altceva */
+      var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      var shift = reduce ? 0 : dir * 28;
+      var opts = { duration: 380, easing: 'cubic-bezier(.2, .8, .2, 1)', id: 'swap' };
+
+      var old = img.cloneNode();
+      old.removeAttribute('id');
+      old.alt = '';
+      old.classList.add('product-modal__img--out');
+      img.parentNode.appendChild(old);
+      img.src = src;
+      img.alt = alt;
+
+      img.animate([{ opacity: 0, translate: shift + 'px 0' }, { opacity: 1, translate: '0 0' }], opts);
+      old.animate([{ opacity: 1, translate: '0 0' }, { opacity: 0, translate: -shift + 'px 0' }],
+        { duration: 260, easing: 'ease-out', fill: 'forwards' }).onfinish = function () { old.remove(); };
+    });
+  }
+
   function openModal(p) {
     var overlay = M.productModal;
+    var opened = false; /* la deschidere, comutatoarele nu animă nimic */
 
+    clearImgSwap();
     M.modalImg.src = p.imgModal || p.img;
     M.modalImg.alt = p.name;
     M.modalName.textContent = p.name;
 
-    var varSection = M.modalVariants;
-    if (p.variants && p.variants.length) {
-      varSection.innerHTML = p.variants.map(function (v, i) {
-        return '<button class="modal-variant' + (i === 0 ? ' is-active' : '') + '" data-weight="' + esc(v.weight) + '" data-price="' + esc(v.price) + '">' + esc(v.label) + '</button>';
-      }).join('');
-      varSection.hidden = false;
-      varSection.querySelectorAll('.modal-variant').forEach(function (btn) {
-        btn.addEventListener('click', function () {
-          varSection.querySelectorAll('.modal-variant').forEach(function (b) { b.classList.remove('is-active'); });
-          btn.classList.add('is-active');
-          M.modalWeight.textContent = btn.dataset.weight;
-          M.modalPrice.textContent = btn.dataset.price;
-        });
-      });
-      M.modalWeight.textContent = p.variants[0].weight;
-      M.modalPrice.textContent = p.variants[0].price;
-    } else {
-      varSection.hidden = true;
-      varSection.innerHTML = '';
-      M.modalWeight.textContent = p.weight || '';
-      M.modalPrice.textContent = p.price || '';
-    }
+    /* Curcan / Pui: schimbă doar poza (preîncărcată, ca să apară imediat) */
+    (p.meats || []).forEach(function (m) { new Image().src = m.img; });
+    var meat = 0;
+    renderSwitch(M.modalMeats, p.meats, function (m) {
+      var i = p.meats.indexOf(m);
+      var alt = p.name + ' – ' + m.label;
+      if (!opened) {
+        M.modalImg.src = m.img;
+        M.modalImg.alt = alt;
+      } else if (i !== meat) {
+        swapImg(m.img, alt, i > meat ? 1 : -1);
+      }
+      meat = i;
+    });
+
+    /* Mărimea: schimbă prețul, gramajul și cât de mare e poza */
+    setImgScale(1, false);
+    M.modalWeight.textContent = p.weight || '';
+    M.modalPrice.textContent = p.price || '';
+    renderSwitch(M.modalVariants, p.variants, function (v) {
+      M.modalWeight.textContent = v.weight;
+      M.modalPrice.textContent = v.price;
+      var last = p.variants.length - 1;
+      setImgScale(last ? 0.84 + 0.16 * p.variants.indexOf(v) / last : 1, opened);
+    });
+    opened = true;
 
     if (p.ingredients) {
       M.modalIngredients.innerHTML = p.ingredients;

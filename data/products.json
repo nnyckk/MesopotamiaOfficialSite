@@ -10,7 +10,7 @@
           "weight": "230 g",
           "price": "19.99 lei",
           "promotie": false,
-          "img": "images/products/kebab/RoyalCheesy_600px600px.png",
+          "img": "images/products/kebab/RoyalCheesy.png",
           "ingredients": "Panini 70g – făină albă de <strong>grâu</strong> (<strong>gluten</strong>), sare, drojdie, ulei de floarea-soarelui / ulei de măsline; sos cheddar 50g – săruri de topire, agent de îngroșare, conservanți, coloranți, <strong>proteine din lapte</strong>; carne kebab rotisată 45g – curcan și vițel amestec (produs decongelat, <strong>proteine din soia</strong>, proteină din carne de pasăre, condimente, sare, amidon, extracte de drojdie); cartofi prăjiți 30g (produs decongelat, ulei vegetal); roșii 25g; salată verde 25g; ceapă roșie.",
           "allergens": ["Cereale cu gluten (grâu)", "Lapte (lactoză)", "Soia", "Muștar", "Țelină"],
           "nutritional": {
@@ -49,7 +49,11 @@
         {
           "name": "Doner Kebab",
           "desc": "Carne de vită și miel, salată, roșie, ceapă, sos alb, lipie",
-          "img": "images/products/kebab/DonerKebab_600px600px.png",
+          "img": "images/products/kebab/DonerKebab_Curcan.png",
+          "meats": [
+            { "label": "Curcan", "img": "images/products/kebab/DonerKebab_Curcan.png" },
+            { "label": "Pui",    "img": "images/products/kebab/DonerKebab_Pui.png" }
+          ],
           "variants": [
             { "label": "Mediu", "weight": "300 g", "price": "35.99 lei" },
             { "label": "Mare",  "weight": "370 g", "price": "40.99 lei" }
@@ -71,8 +75,11 @@
         {
           "name": "Piatto Kebab",
           "desc": "Carne de vită și miel, cartofi prăjiți, salată, roșie, sos special",
-          "img": "images/products/kebab/PiattoKebab_600px600px.png",
-          "imgModal": "images/products/kebab/imgModal/PiattoKebab-imgModal_800px400px.png",
+          "img": "images/products/kebab/PiattoKebab_Curcan.png",
+          "meats": [
+            { "label": "Curcan", "img": "images/products/kebab/PiattoKebab_Curcan.png" },
+            { "label": "Pui",    "img": "images/products/kebab/PiattoKebab_Pui.png" }
+          ],
           "variants": [
             { "label": "Mediu", "weight": "430 g", "price": "41.99 lei" },
             { "label": "Mare",  "weight": "540 g", "price": "47.99 lei" }
@@ -94,7 +101,11 @@
         {
           "name": "Roll Kebab",
           "desc": "Carne de vită și miel, salată, roșie, varză, sos alb, lipie",
-          "img": "images/products/kebab/rollKebab_600x600.png",
+          "img": "images/products/kebab/RollKebab_Curcan.png",
+          "meats": [
+            { "label": "Curcan", "img": "images/products/kebab/RollKebab_Curcan.png" },
+            { "label": "Pui",    "img": "images/products/kebab/RollKebab_Pui.png" }
+          ],
           "variants": [
             { "label": "Mediu", "weight": "320 g", "price": "35.99 lei" },
             { "label": "Mare",  "weight": "400 g", "price": "40.99 lei" }
@@ -118,7 +129,7 @@
           "desc": "Carne de vită, brânzeturi topite, salată, roșie, sos cheesy, lipie",
           "weight": "230 g",
           "price": "19.99 lei",
-          "img": "images/products/kebab/RoyalCheesy_600px600px.png",
+          "img": "images/products/kebab/RoyalCheesy.png",
           "ingredients": "Panini 70g – făină albă de <strong>grâu</strong> (<strong>gluten</strong>), sare, drojdie, ulei de floarea-soarelui / ulei de măsline; sos cheddar 50g – săruri de topire, agent de îngroșare, conservanți, coloranți, <strong>proteine din lapte</strong>; carne kebab rotisată 45g – curcan și vițel amestec (produs decongelat, <strong>proteine din soia</strong>, proteină din carne de pasăre, condimente, sare, amidon, extracte de drojdie); cartofi prăjiți 30g (produs decongelat, ulei vegetal); roșii 25g; salată verde 25g; ceapă roșie.",
           "allergens": ["Cereale cu gluten (grâu)", "Lapte (lactoză)", "Soia", "Muștar", "Țelină"],
           "nutritional": {
@@ -138,7 +149,7 @@
           "desc": "Piept de pui, salată, roșie, ceapă, sos de iaurt, lipie",
           "weight": "230 g",
           "price": "19.99 lei",
-          "img": "images/products/kebab/SmartDoner_600px600px.png",
+          "img": "images/products/kebab/SmartDoner.png",
           "ingredients": "Panini 70g – făină albă de <strong>grâu</strong> (<strong>gluten</strong>), sare, drojdie, ulei de floarea-soarelui / ulei de măsline; sos alb 50g (<strong>lapte</strong>, acidifiant, stabilizator, conservanți, colorant, antioxidant); carne kebab rotisată 45g – curcan și vițel amestec (produs decongelat, <strong>lapte</strong>, <strong>proteine din soia</strong>, proteină din carne de pasăre, condimente, sare, amidon, extracte de drojdie); cartofi prăjiți 30g (produs decongelat, ulei vegetal); roșii 25g; salată verde 20g; ceapă roșie. Conține dioxid de sulf în mod natural.",
           "allergens": ["Cereale cu gluten (grâu)", "Lapte (lactoză)", "Ouă", "Soia", "Muștar", "Țelină"],
           "nutritional": {

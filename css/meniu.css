@@ -610,6 +610,7 @@
 }
 
 .product-modal__img-wrap {
+  position: relative;
   flex-shrink: 0;
   width: 100%;
   height: 420px;
@@ -625,9 +626,22 @@
   width: 100%;
   height: 100%;
   object-fit: contain;
-  padding: 3% 4%;
+  padding: 5% 14%; /* loc de respirat în jurul produsului */
   box-sizing: border-box;
   filter: drop-shadow(0 18px 22px rgba(0, 0, 0, 0.16));
+  transition: transform 0.3s cubic-bezier(.2, .8, .2, 1);
+}
+
+/* Poza veche, cât timp se estompează peste cea nouă */
+.product-modal__img--out {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+/* Trecerea la o mărime mai mare: mic „bump” */
+.product-modal__img.is-growing {
+  transition: transform 0.45s cubic-bezier(.34, 1.9, .64, 1);
 }
 
 .product-modal__body {
@@ -662,14 +676,13 @@
   color: var(--acasa-ink);
 }
 
-/* Prețul primul, mare și roșu; gramajul dedesubt, mai mic */
+/* Prețul mare și roșu, apoi gramajul, pe aceeași linie (ca pe carduri) */
 .product-modal__meta {
   grid-column: 2;
   grid-row: 1;
   display: flex;
-  flex-direction: column;
-  align-items: flex-end;
-  gap: 6px;
+  align-items: baseline;
+  gap: 10px;
 }
 
 .product-modal__price {
@@ -683,57 +696,91 @@
 }
 
 .product-modal__weight {
+  white-space: nowrap;
   font-size: 15px;
   font-weight: 600;
   color: var(--acasa-muted);
 }
 
-.product-modal__variants {
+/* Comutatoarele Curcan / Pui și mărime, pe același rând */
+.product-modal__options {
   grid-column: 1 / -1;
-  grid-row: 2;
   display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
-  align-items: center;
+  gap: 12px;
 }
 
-.product-modal__variants:empty {
+.product-modal__options:not(:has(.modal-switch:not([hidden]))) {
   display: none;
 }
 
-.product-modal-overlay.is-scrolled .product-modal__img-wrap {
-  box-shadow: 0 2px 6px -2px rgba(0, 0, 0, 0.25);
+/* Slider: pastila alunecă sub opțiunea aleasă (poziția vine din JS) */
+.modal-switch {
+  --thumb: var(--acasa-red);
+  position: relative;
+  flex: 0 1 calc(var(--n, 2) * 112px);
+  min-width: 0;
+  display: grid;
+  grid-template-columns: repeat(var(--n, 2), 1fr);
+  padding: 4px;
+  border-radius: 999px;
+  background: var(--acasa-tile);
 }
 
-.modal-variant {
-  min-height: 44px;
-  min-width: 96px;
-  padding: 0 22px;
+.modal-switch[hidden] {
+  display: none;
+}
+
+.modal-switch--meat {
+  --thumb: var(--acasa-ink);
+}
+
+.modal-switch__thumb {
+  position: absolute;
+  top: 4px;
+  bottom: 4px;
+  left: 4px;
+  width: calc((100% - 8px) / var(--n, 2));
   border-radius: 999px;
-  border: 2px solid var(--acasa-ink);
-  background: #fff;
+  background: var(--thumb);
+  transition: transform 0.35s cubic-bezier(.2, .8, .2, 1);
+}
+
+.modal-switch__btn {
+  position: relative;
+  min-width: 0;
+  min-height: 44px;
+  padding: 0 6px;
+  border: 0;
+  border-radius: 999px;
+  background: none;
   color: var(--acasa-ink);
   font-family: var(--font-heading);
   font-size: 15px;
   font-weight: 700;
-  letter-spacing: 0;
-  text-transform: none;
+  white-space: nowrap;
   cursor: pointer;
-  transition: background 0.2s, color 0.2s, border-color 0.2s;
+  transition: color 0.25s;
 }
 
-@media (hover: hover) {
-  .modal-variant:hover {
-    border-color: var(--acasa-red);
-    color: var(--acasa-red);
+.modal-switch__btn[aria-pressed="true"] {
+  color: #fff;
+}
+
+.modal-switch__btn:focus-visible {
+  outline: 2px solid var(--acasa-ink);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .product-modal__img,
+  .product-modal__img.is-growing,
+  .modal-switch__thumb {
+    transition: none;
   }
 }
 
-.modal-variant.is-active,
-.modal-variant.is-active:hover {
-  background: var(--acasa-red);
-  border-color: var(--acasa-red);
-  color: #fff;
+.product-modal-overlay.is-scrolled .product-modal__img-wrap {
+  box-shadow: 0 2px 6px -2px rgba(0, 0, 0, 0.25);
 }
 
 .product-modal__section {
