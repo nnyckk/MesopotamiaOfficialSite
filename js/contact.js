@@ -1,227 +1,89 @@
 /* ================================================
    MESOPOTAMIA — contact.js
-   Pagina de contact: carduri → modal cu formular,
-   validare front-end, upload UI, submit stub.
+   Pagina de contact: taburi pe tipul solicitării,
+   upload de fișiere, validare front-end, trimitere Web3Forms.
    ================================================ */
 
 (function () {
   'use strict';
 
-  var TITLES = {
-    sesizari: 'Sugestii și Reclamații',
-    contact:  'Formular Contact',
-    factura:  'Solicitare Factură',
-    delivery: 'Probleme Delivery',
-    cariera:  'Carieră Meso'
-  };
-
   var EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-  var MAX_MB_DEFAULT = 5;
+  var MAX_MB_DEFAULT = 8;
 
   function init() {
-    var overlay = document.getElementById('contactModal');
-    if (!overlay) return;
+    var root = document.querySelector('.ct');
+    if (!root) return;
 
-    var modal     = overlay.querySelector('.contact-modal');
-    var body      = overlay.querySelector('.contact-modal__body');
-    var titleEl   = document.getElementById('contactModalTitle');
-    var closeBtn  = document.getElementById('contactModalClose');
-    var panels    = overlay.querySelectorAll('.contact-form-panel');
-    var lastTrigger = null;
-    var savedScrollY = 0;
+    initTabs(root);
+    initForms(root);
+  }
 
-    /* ---- Open from cards ---- */
-    document.querySelectorAll('.contact-card').forEach(function (card) {
-      card.addEventListener('click', function () {
-        openModal(card.dataset.form, card);
+
+  /* ------------------------------------------------
+     TABURI — un singur panou vizibil; ?form=<cheie>
+     deschide direct tabul (ex. link din footer / more.html)
+  ------------------------------------------------ */
+  function initTabs(root) {
+    var tabs = Array.prototype.slice.call(root.querySelectorAll('.ct-tab'));
+    if (!tabs.length) return;
+
+    function select(tab, opts) {
+      opts = opts || {};
+      tabs.forEach(function (t) {
+        var on = t === tab;
+        t.setAttribute('aria-selected', on ? 'true' : 'false');
+        t.tabIndex = on ? 0 : -1;
+        var panel = document.getElementById(t.getAttribute('aria-controls'));
+        if (panel) panel.hidden = !on;
+      });
+
+      /* Dacă bara de taburi nu încape pe lățime, tabul ales intră în zona ei
+         vizibilă (doar orizontal — pagina nu se mișcă) */
+      var bar = tab.parentNode;
+      if (bar && bar.scrollWidth > bar.clientWidth + 1) {
+        var left = tab.offsetLeft - (bar.clientWidth - tab.offsetWidth) / 2;
+        try { bar.scrollTo({ left: left, behavior: opts.instant ? 'auto' : 'smooth' }); }
+        catch (e) { bar.scrollLeft = left; }
+      }
+      if (opts.focus) tab.focus();
+
+      /* Linkul din bara de adrese arată formularul ales */
+      if (!opts.keepUrl && window.history && history.replaceState) {
+        var url = new URL(window.location.href);
+        url.searchParams.set('form', tab.dataset.tab);
+        history.replaceState(null, '', url);
+      }
+    }
+
+    tabs.forEach(function (tab, i) {
+      tab.addEventListener('click', function () { select(tab); });
+
+      /* Tastatură: săgeți stânga/dreapta, Home/End */
+      tab.addEventListener('keydown', function (e) {
+        var next = null;
+        if (e.key === 'ArrowRight' || e.key === 'ArrowDown') next = tabs[(i + 1) % tabs.length];
+        else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') next = tabs[(i - 1 + tabs.length) % tabs.length];
+        else if (e.key === 'Home') next = tabs[0];
+        else if (e.key === 'End') next = tabs[tabs.length - 1];
+        if (next) {
+          e.preventDefault();
+          select(next, { focus: true });
+        }
       });
     });
 
-    /* ---- Close handlers ---- */
-    closeBtn.addEventListener('click', closeModal);
-
-    overlay.addEventListener('click', function (e) {
-      if (e.target === overlay) closeModal();
-    });
-
-    document.addEventListener('keydown', function (e) {
-      if (e.key === 'Escape' && overlay.classList.contains('is-open')) closeModal();
-    });
-
-    /* ---- Scroll shadow on header ---- */
-    body.addEventListener('scroll', function () {
-      overlay.classList.toggle('is-scrolled', body.scrollTop > 4);
-    });
-
-    /* ---- Focus trap (Tab cycles within modal) ---- */
-    modal.addEventListener('keydown', function (e) {
-      if (e.key !== 'Tab') return;
-      var focusables = getFocusable();
-      if (!focusables.length) return;
-      var first = focusables[0];
-      var last  = focusables[focusables.length - 1];
-      if (e.shiftKey && document.activeElement === first) {
-        e.preventDefault();
-        last.focus();
-      } else if (!e.shiftKey && document.activeElement === last) {
-        e.preventDefault();
-        first.focus();
-      }
-    });
-
-    function getFocusable() {
-      var panel = overlay.querySelector('.contact-form-panel:not([hidden])');
-      var sel = 'a[href], button:not([disabled]), input:not([hidden]), textarea, select, [tabindex]:not([tabindex="-1"])';
-      var list = [closeBtn];
-      if (panel) {
-        panel.querySelectorAll(sel).forEach(function (el) {
-          if (el.offsetParent !== null || el === document.activeElement) list.push(el);
-        });
-      }
-      return list;
-    }
-
-    function openModal(form, trigger) {
-      lastTrigger = trigger || null;
-      titleEl.textContent = TITLES[form] || 'Contact';
-
-      panels.forEach(function (p) {
-        var match = p.dataset.panel === form;
-        p.hidden = !match;
-        if (match) resetPanel(p);
-      });
-
-      overlay.classList.add('is-open');
-      overlay.classList.remove('is-scrolled');
-      overlay.setAttribute('aria-hidden', 'false');
-      /* Blocheaza scroll-ul de fundal (fix pt. iOS, unde overflow:hidden nu e suficient) */
-      savedScrollY = window.scrollY || window.pageYOffset || 0;
-      document.body.style.position = 'fixed';
-      document.body.style.top = '-' + savedScrollY + 'px';
-      document.body.style.left = '0';
-      document.body.style.right = '0';
-      document.body.style.width = '100%';
-      document.body.style.overflow = 'hidden';
-      body.scrollTop = 0;
-
-      setTimeout(function () { closeBtn.focus(); }, 50);
-    }
-
-    function closeModal() {
-      overlay.classList.remove('is-open', 'is-scrolled');
-      overlay.setAttribute('aria-hidden', 'true');
-      /* Restaureaza body-ul si pozitia de scroll */
-      document.body.style.position = '';
-      document.body.style.top = '';
-      document.body.style.left = '';
-      document.body.style.right = '';
-      document.body.style.width = '';
-      document.body.style.overflow = '';
-      window.scrollTo(0, savedScrollY);
-      if (lastTrigger) {
-        lastTrigger.focus();
-        lastTrigger = null;
-      }
-    }
-
-    /* ---- Deschide automat un formular din ?form=... (ex. link din more.html) ---- */
     var requested = new URLSearchParams(window.location.search).get('form');
-    if (requested && TITLES[requested]) {
-      openModal(requested, null);
-    }
-
-    initSwipeToDismiss(overlay, modal, body, closeModal);
-    initForms(overlay);
+    var start = tabs.filter(function (t) { return t.dataset.tab === requested; })[0];
+    if (start) select(start, { instant: true, keepUrl: true });
   }
 
 
   /* ------------------------------------------------
-     Reset panel to its initial state (form visible,
-     errors cleared, success hidden)
+     FORMULARE: fișiere + validare + trimitere
   ------------------------------------------------ */
-  function resetPanel(panel) {
-    var form    = panel.querySelector('.contact-form');
-    var success = panel.querySelector('.contact-form__success');
-    if (form) {
-      form.hidden = false;
-      form.reset();
-      panel.querySelectorAll('.contact-field[aria-invalid="true"]').forEach(function (f) {
-        f.removeAttribute('aria-invalid');
-      });
-      panel.querySelectorAll('.contact-consent__error.is-active').forEach(function (e) {
-        e.classList.remove('is-active');
-      });
-      panel.querySelectorAll('.contact-file.is-invalid').forEach(function (f) {
-        f.classList.remove('is-invalid');
-      });
-      panel.querySelectorAll('.contact-file__list.is-active').forEach(function (l) {
-        l.classList.remove('is-active');
-        l.innerHTML = '';
-      });
-      var neterr = panel.querySelector('.contact-form__neterror');
-      if (neterr) neterr.hidden = true;
-      var btn = form.querySelector('button[type="submit"]');
-      if (btn) { btn.disabled = false; btn.textContent = 'Trimite'; }
-    }
-    if (success) success.hidden = true;
-  }
-
-
-  /* ------------------------------------------------
-     Swipe to dismiss (mobile) — mirror products.js
-  ------------------------------------------------ */
-  function initSwipeToDismiss(overlay, modal, body, closeFn) {
-    var header = overlay.querySelector('.contact-modal__header');
-    var handle = overlay.querySelector('.contact-modal__handle');
-    var startY = 0, currentY = 0, dragging = false, fromTop = false;
-
-    modal.addEventListener('touchstart', function (e) {
-      var t = e.target;
-      fromTop = (header && header.contains(t)) || (handle && handle.contains(t));
-      if (!fromTop && body.scrollTop > 0) return;
-      startY = e.touches[0].clientY;
-      currentY = startY;
-      dragging = true;
-      modal.style.transition = 'none';
-    }, { passive: true });
-
-    modal.addEventListener('touchmove', function (e) {
-      if (!dragging) return;
-      currentY = e.touches[0].clientY;
-      var diff = Math.max(0, currentY - startY);
-      modal.style.transform = 'translateY(' + diff + 'px)';
-    }, { passive: true });
-
-    modal.addEventListener('touchend', function () {
-      if (!dragging) return;
-      dragging = false;
-      var diff = currentY - startY;
-      modal.style.transition = '';
-      if (diff > 100) {
-        modal.style.transform = '';
-        closeFn();
-      } else {
-        modal.style.transform = 'translateY(0)';
-        setTimeout(function () { modal.style.transform = ''; }, 300);
-      }
-    });
-
-    modal.addEventListener('touchcancel', function () {
-      if (!dragging) return;
-      dragging = false;
-      modal.style.transition = '';
-      modal.style.transform = 'translateY(0)';
-      setTimeout(function () { modal.style.transform = ''; }, 300);
-    });
-  }
-
-
-  /* ------------------------------------------------
-     Forms: file UI + validation + stub submit
-  ------------------------------------------------ */
-  function initForms(overlay) {
-    /* ---- File dropzones ---- */
-    overlay.querySelectorAll('.contact-file').forEach(function (wrap) {
+  function initForms(root) {
+    /* ---- Zone de încărcare fișiere ---- */
+    root.querySelectorAll('.contact-file').forEach(function (wrap) {
       var input = wrap.querySelector('input[type="file"]');
       var zone  = wrap.querySelector('.contact-file__zone');
       var list  = wrap.querySelector('.contact-file__list');
@@ -248,66 +110,81 @@
 
       input.addEventListener('change', function () {
         wrap.classList.remove('is-invalid');
-        if (!input.files.length) {
-          if (list) { list.classList.remove('is-active'); list.innerHTML = ''; }
-          return;
-        }
-        var file = input.files[0];
-        var maxMb = parseInt(input.dataset.maxmb, 10) || MAX_MB_DEFAULT;
-        if (file.size > maxMb * 1024 * 1024) {
+        clearList(list);
+        if (!input.files.length) return;
+
+        var maxBytes = (parseInt(input.dataset.maxmb, 10) || MAX_MB_DEFAULT) * 1024 * 1024;
+        var tooBig = Array.prototype.some.call(input.files, function (f) { return f.size > maxBytes; });
+        if (tooBig) {
           wrap.classList.add('is-invalid');
           input.value = '';
-          if (list) { list.classList.remove('is-active'); list.innerHTML = ''; }
           return;
         }
-        if (list) {
-          list.classList.add('is-active');
-          list.innerHTML = '<i class="ph-bold ph-paperclip" aria-hidden="true"></i> <span>' +
-            escapeHtml(file.name) + '</span>';
-          var rm = document.createElement('button');
-          rm.type = 'button';
-          rm.setAttribute('aria-label', 'Elimină fișierul');
-          rm.innerHTML = '<i class="ph-bold ph-x"></i>';
-          rm.addEventListener('click', function (e) {
-            e.preventDefault();
-            input.value = '';
-            list.classList.remove('is-active');
-            list.innerHTML = '';
-          });
-          list.appendChild(rm);
-        }
+        renderList(input, list);
       });
     });
 
-    /* ---- Clear error state as user types ---- */
-    overlay.querySelectorAll('.contact-input, .contact-textarea').forEach(function (el) {
+    /* ---- Eroarea dispare când utilizatorul corectează ---- */
+    root.querySelectorAll('.contact-input, .contact-textarea').forEach(function (el) {
       el.addEventListener('input', function () {
         var field = el.closest('.contact-field');
         if (field) field.removeAttribute('aria-invalid');
       });
     });
-    overlay.querySelectorAll('.contact-consent input[type="checkbox"]').forEach(function (cb) {
+    root.querySelectorAll('.contact-consent input[type="checkbox"]').forEach(function (cb) {
       cb.addEventListener('change', function () {
-        var err = cb.closest('.contact-consent')
-          .parentNode.querySelector('.contact-consent__error');
+        var err = consentError(cb);
         if (err && cb.checked) err.classList.remove('is-active');
       });
     });
 
-    /* ---- Submit (trimitere reală către Web3Forms) ---- */
-    overlay.querySelectorAll('.contact-form').forEach(function (form) {
+    /* ---- Trimitere ---- */
+    root.querySelectorAll('.contact-form').forEach(function (form) {
       form.addEventListener('submit', function (e) {
         e.preventDefault();
+        var success = form.querySelector('.contact-form__success');
+        if (success) success.hidden = true;
         if (!validateForm(form)) return;
         sendForm(form);
       });
     });
   }
 
+  function renderList(input, list) {
+    if (!list) return;
+    Array.prototype.forEach.call(input.files, function (file) {
+      var row = document.createElement('div');
+      row.className = 'contact-file__item';
+      row.innerHTML = '<i class="ph-bold ph-paperclip" aria-hidden="true"></i><span>' + escapeHtml(file.name) + '</span>';
+      list.appendChild(row);
+    });
+    var rm = document.createElement('button');
+    rm.type = 'button';
+    rm.className = 'contact-file__clear';
+    rm.setAttribute('aria-label', 'Elimină fișierele');
+    rm.innerHTML = '<i class="ph-bold ph-x" aria-hidden="true"></i>';
+    rm.addEventListener('click', function (e) {
+      e.preventDefault();
+      input.value = '';
+      clearList(list);
+    });
+    list.firstChild.appendChild(rm);
+    list.classList.add('is-active');
+  }
+
+  function clearList(list) {
+    if (!list) return;
+    list.classList.remove('is-active');
+    list.innerHTML = '';
+  }
+
+  function consentError(cb) {
+    return cb.closest('.contact-consent').parentNode.querySelector('.contact-consent__error');
+  }
+
   function sendForm(form) {
-    var panel  = form.closest('.contact-form-panel');
     var btn    = form.querySelector('button[type="submit"]');
-    var errBox = panel.querySelector('.contact-form__neterror');
+    var errBox = form.querySelector('.contact-form__neterror');
     var btnTxt = btn ? btn.textContent : '';
 
     if (btn) { btn.disabled = true; btn.textContent = 'Se trimite...'; }
@@ -324,37 +201,29 @@
       body: data,
       headers: { 'Accept': 'application/json' }
     })
-      .then(function (res) { return res.json().then(function (data) { return { ok: res.ok, data: data }; }); })
+      .then(function (res) { return res.json().then(function (json) { return { ok: res.ok, data: json }; }); })
       .then(function (r) {
+        if (btn) { btn.disabled = false; btn.textContent = btnTxt; }
         if (r.ok && r.data.success) {
           form.reset();
-          if (btn) { btn.disabled = false; btn.textContent = btnTxt; }
-          panel.querySelectorAll('.contact-file__list.is-active').forEach(function (l) {
-            l.classList.remove('is-active');
-            l.innerHTML = '';
-          });
+          form.querySelectorAll('.contact-file__list').forEach(clearList);
           var success = form.querySelector('.contact-form__success');
           if (success) success.hidden = false;
-        } else {
-          showNetError(panel, btn, btnTxt);
+        } else if (errBox) {
+          errBox.hidden = false;
         }
       })
       .catch(function () {
-        showNetError(panel, btn, btnTxt);
+        if (btn) { btn.disabled = false; btn.textContent = btnTxt; }
+        if (errBox) errBox.hidden = false;
       });
-  }
-
-  function showNetError(panel, btn, btnTxt) {
-    if (btn) { btn.disabled = false; btn.textContent = btnTxt; }
-    var errBox = panel.querySelector('.contact-form__neterror');
-    if (errBox) errBox.hidden = false;
   }
 
   function validateForm(form) {
     var ok = true;
     var firstInvalid = null;
 
-    /* Required text/email/tel inputs + textareas */
+    /* Câmpuri text/email/tel + textarea obligatorii */
     form.querySelectorAll('input[required], textarea[required]').forEach(function (el) {
       if (el.type === 'checkbox' || el.type === 'file') return;
       var field = el.closest('.contact-field');
@@ -369,29 +238,30 @@
       }
     });
 
-    /* Required file inputs */
+    /* Fișiere obligatorii (poza bonului fiscal) */
     form.querySelectorAll('input[type="file"][data-required="true"]').forEach(function (input) {
-      var wrap = input.closest('.contact-file');
       if (!input.files.length) {
         ok = false;
+        var wrap = input.closest('.contact-file');
         if (wrap) wrap.classList.add('is-invalid');
         if (!firstInvalid) firstInvalid = wrap;
       }
     });
 
-    /* Required consent */
+    /* Acordul obligatoriu */
     form.querySelectorAll('.contact-consent input[type="checkbox"][required]').forEach(function (cb) {
       if (!cb.checked) {
         ok = false;
-        var err = cb.closest('.contact-consent').parentNode.querySelector('.contact-consent__error');
+        var err = consentError(cb);
         if (err) err.classList.add('is-active');
         if (!firstInvalid) firstInvalid = cb.closest('.contact-consent');
       }
     });
 
-    if (firstInvalid && firstInvalid.focus) {
-      var focusEl = firstInvalid.querySelector ? (firstInvalid.querySelector('input, textarea') || firstInvalid) : firstInvalid;
-      try { focusEl.focus(); } catch (e) {}
+    if (firstInvalid) {
+      firstInvalid.scrollIntoView({ block: 'center', behavior: 'smooth' });
+      var focusEl = firstInvalid.matches('input, textarea') ? firstInvalid : firstInvalid.querySelector('input:not([hidden]), textarea');
+      if (focusEl) { try { focusEl.focus({ preventScroll: true }); } catch (e) {} }
     }
     return ok;
   }
@@ -402,51 +272,6 @@
     return div.innerHTML;
   }
 
-  ready(init);
-})();
-
-
-/* ================================================
-   FAQ — accordion animat (deschidere + închidere)
-   <details> nativ nu animează height; controlăm manual
-   atributul [open] și clasa .is-open pe care o animă CSS.
-   ================================================ */
-(function () {
-  'use strict';
-
-  function initFaq() {
-    var items = document.querySelectorAll('.faq__item');
-    if (!items.length) return;
-
-    items.forEach(function (item) {
-      var summary = item.querySelector('.faq__q');
-      if (!summary) return;
-
-      summary.addEventListener('click', function (e) {
-        e.preventDefault(); // preluăm controlul; nu lăsăm <details> să comute brusc
-
-        if (item.classList.contains('is-open')) {
-          // Închidere: animă întâi, scoate [open] la final
-          item.classList.remove('is-open');
-          item.addEventListener('transitionend', function onEnd(ev) {
-            if (ev.propertyName !== 'grid-template-rows') return;
-            item.removeEventListener('transitionend', onEnd);
-            if (!item.classList.contains('is-open')) item.open = false;
-          });
-        } else {
-          // Deschidere: pune [open] ca să fie vizibil, apoi animă pe frame-ul următor
-          item.open = true;
-          requestAnimationFrame(function () {
-            item.classList.add('is-open');
-          });
-        }
-      });
-    });
-  }
-
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', initFaq);
-  } else {
-    initFaq();
-  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+  else init();
 })();

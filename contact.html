@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#02120a">
+  <meta name="theme-color" content="#0B0B0B">
   <link rel="manifest" href="manifest.webmanifest">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -18,7 +18,7 @@
   <link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/duotone/style.css">
   <link rel="stylesheet" href="css/layout.css?v=9">
   <link rel="stylesheet" href="css/acasa-theme.css?v=1">
-  <link rel="stylesheet" href="css/contact.css?v=6">
+  <link rel="stylesheet" href="css/contact.css?v=9">
   <script>(function(){if(localStorage.getItem('theme')!=='dark')document.documentElement.dataset.theme='light';})()</script>
 </head>
 <body>
@@ -60,466 +60,390 @@
   </header>
 
 
-  <!-- PAGE HERO -->
-  <section class="page-hero">
-    <div class="container">
-      <p class="page-hero__tagline">Suntem aici pentru tine</p>
-      <h1 class="page-hero__title">Te putem ajuta?</h1>
-      <p class="page-hero__subtitle">
-        Alege tipul de solicitare potrivit și completează formularul. Te vom contacta cât mai rapid.
-      </p>
-    </div>
-  </section>
+  <main class="ct" id="main">
 
-
-  <!-- CARDS -->
-  <main class="contact-section" aria-label="Tipuri de solicitări">
-    <div class="container">
-      <div class="contact-grid">
-
-        <button type="button" class="contact-card" data-form="sesizari">
-          <span class="contact-card__icon"><svg class="contact-card__svg" xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 256 256" aria-hidden="true"><path d="M224,64V192a8,8,0,0,1-8,8H80L45.15,230.11A8,8,0,0,1,32,224V64a8,8,0,0,1,8-8H216A8,8,0,0,1,224,64Z" opacity="0.2"></path><path d="M216,48H40A16,16,0,0,0,24,64V224a15.85,15.85,0,0,0,9.24,14.5A16.13,16.13,0,0,0,40,240a15.89,15.89,0,0,0,10.25-3.78l.09-.07L83,208H216a16,16,0,0,0,16-16V64A16,16,0,0,0,216,48ZM40,224h0ZM216,192H80a8,8,0,0,0-5.23,1.95L40,224V64H216ZM88,112a8,8,0,0,1,8-8h64a8,8,0,0,1,0,16H96A8,8,0,0,1,88,112Zm0,32a8,8,0,0,1,8-8h64a8,8,0,1,1,0,16H96A8,8,0,0,1,88,144Z"></path></svg></span>
-          <span class="contact-card__title">Sugestii și Reclamații</span>
-          <span class="contact-card__desc">Spune-ne cum ne putem îmbunătăți</span>
-          <i class="ph-bold ph-caret-right contact-card__arrow" aria-hidden="true"></i>
-        </button>
-
-        <button type="button" class="contact-card" data-form="contact">
-          <span class="contact-card__icon"><svg class="contact-card__svg" xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 256 256" aria-hidden="true"><path d="M224,56l-96,88L32,56Z" opacity="0.2"></path><path d="M224,48H32a8,8,0,0,0-8,8V192a16,16,0,0,0,16,16H216a16,16,0,0,0,16-16V56A8,8,0,0,0,224,48Zm-96,85.15L52.57,64H203.43ZM98.71,128,40,181.81V74.19Zm11.84,10.85,12,11.05a8,8,0,0,0,10.82,0l12-11.05,58,53.15H52.57ZM157.29,128,216,74.18V181.82Z"></path></svg></span>
-          <span class="contact-card__title">Formular Contact</span>
-          <span class="contact-card__desc">Ai o întrebare? Scrie-ne</span>
-          <i class="ph-bold ph-caret-right contact-card__arrow" aria-hidden="true"></i>
-        </button>
-
-        <button type="button" class="contact-card" data-form="factura">
-          <span class="contact-card__icon"><svg class="contact-card__svg" xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 256 256" aria-hidden="true"><path d="M224,56V208l-32-16-32,16-32-16L96,208,64,192,32,208V56a8,8,0,0,1,8-8H216A8,8,0,0,1,224,56Z" opacity="0.2"></path><path d="M72,104a8,8,0,0,1,8-8h96a8,8,0,0,1,0,16H80A8,8,0,0,1,72,104Zm8,40h96a8,8,0,0,0,0-16H80a8,8,0,0,0,0,16ZM232,56V208a8,8,0,0,1-11.58,7.15L192,200.94l-28.42,14.21a8,8,0,0,1-7.16,0L128,200.94,99.58,215.15a8,8,0,0,1-7.16,0L64,200.94,35.58,215.15A8,8,0,0,1,24,208V56A16,16,0,0,1,40,40H216A16,16,0,0,1,232,56Zm-16,0H40V195.06l20.42-10.22a8,8,0,0,1,7.16,0L96,199.06l28.42-14.22a8,8,0,0,1,7.16,0L160,199.06l28.42-14.22a8,8,0,0,1,7.16,0L216,195.06Z"></path></svg></span>
-          <span class="contact-card__title">Solicitare Factură</span>
-          <span class="contact-card__desc">Cere factura pentru comanda ta</span>
-          <i class="ph-bold ph-caret-right contact-card__arrow" aria-hidden="true"></i>
-        </button>
-
-        <button type="button" class="contact-card" data-form="delivery">
-          <span class="contact-card__icon"><svg class="contact-card__svg" xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 256 256" aria-hidden="true"><path d="M131,168H8a48,48,0,0,1,32-45.27V96h64Z" opacity="0.2"></path><path d="M216,128a39.3,39.3,0,0,0-6.27.5L175.49,37.19A8,8,0,0,0,168,32H136a8,8,0,0,0,0,16h26.46l32.3,86.13a40.13,40.13,0,0,0-18,25.87H136.54l-25-66.81A8,8,0,0,0,104,88H24a8,8,0,0,0,0,16h8v13.39A56.12,56.12,0,0,0,0,168a8,8,0,0,0,8,8h8.8a40,40,0,0,0,78.4,0h81.6A40,40,0,1,0,216,128ZM56,192a24,24,0,0,1-22.62-16H78.62A24,24,0,0,1,56,192ZM16.81,160a40.07,40.07,0,0,1,25.86-29.73A8,8,0,0,0,48,122.73V104H98.46l21,56ZM216,192a24,24,0,0,1-15.43-42.36l7.94,21.17a8,8,0,0,0,15-5.62L215.55,144H216a24,24,0,0,1,0,48Z"></path></svg></span>
-          <span class="contact-card__title">Probleme Delivery</span>
-          <span class="contact-card__desc">Glovo, Bolt, Wolt</span>
-          <i class="ph-bold ph-caret-right contact-card__arrow" aria-hidden="true"></i>
-        </button>
-
-        <button type="button" class="contact-card" data-form="cariera">
-          <span class="contact-card__icon"><svg class="contact-card__svg" xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 256 256" aria-hidden="true"><path d="M224,118.31V200a8,8,0,0,1-8,8H40a8,8,0,0,1-8-8V118.31h0A191.14,191.14,0,0,0,128,144,191.08,191.08,0,0,0,224,118.31Z" opacity="0.2"></path><path d="M104,112a8,8,0,0,1,8-8h32a8,8,0,0,1,0,16H112A8,8,0,0,1,104,112ZM232,72V200a16,16,0,0,1-16,16H40a16,16,0,0,1-16-16V72A16,16,0,0,1,40,56H80V48a24,24,0,0,1,24-24h48a24,24,0,0,1,24,24v8h40A16,16,0,0,1,232,72ZM96,56h64V48a8,8,0,0,0-8-8H104a8,8,0,0,0-8,8ZM40,72v41.62A184.07,184.07,0,0,0,128,136a184,184,0,0,0,88-22.39V72ZM216,200V131.63A200.25,200.25,0,0,1,128,152a200.19,200.19,0,0,1-88-20.36V200H216Z"></path></svg></span>
-          <span class="contact-card__title">Carieră Meso</span>
-          <span class="contact-card__desc">Alătură-te echipei Mesopotamia</span>
-          <i class="ph-bold ph-caret-right contact-card__arrow" aria-hidden="true"></i>
-        </button>
-
+    <!-- ============ HERO — secțiune separată, cu video-ul de pe Acasă ============ -->
+    <section class="ct-hero" aria-labelledby="ctTitle">
+      <video class="ct-hero__video" autoplay muted loop playsinline aria-hidden="true">
+        <source src="images/video/mesopotamia-add.mp4" type="video/mp4">
+      </video>
+      <div class="ct-wrap ct-hero__in">
+        <div>
+          <p class="ct-eyebrow">Contact</p>
+          <h1 class="ct-display ct-hero__title" id="ctTitle">Te putem ajuta?</h1>
+        </div>
+        <p class="ct-hero__lead">
+          Pe această pagină găsiți mai multe formulare, fiecare dedicat unui anumit tip de solicitare.
+          Fie că este vorba despre o sesizare, o reclamație sau un mesaj general de contact. Vă rugăm să
+          alegeți formularul potrivit și să ne oferiți informațiile necesare pentru a vă putea răspunde
+          cât mai rapid și eficient.
+        </p>
       </div>
-    </div>
-  </main>
+    </section>
 
 
-  <!-- FAQ -->
-  <section class="faq" aria-label="Întrebări frecvente">
-    <div class="container">
-      <div class="faq__head">
-        <p class="faq__tagline">Întrebări frecvente</p>
-        <h2 class="faq__title">Răspunsuri rapide</h2>
-      </div>
+    <!-- ============ TABURI + PANOURI ============ -->
+    <section class="ct-body" aria-label="Formulare de contact">
+      <div class="ct-wrap">
 
-      <div class="faq__list">
+        <div class="ct-tabs" role="tablist" aria-label="Tipul solicitării">
+          <button type="button" class="ct-tab" role="tab" id="tab-sesizari" data-tab="sesizari" aria-controls="panel-sesizari" aria-selected="true"><i class="ph-bold ph-chat-text" aria-hidden="true"></i><span>Sugestii și Reclamații</span></button>
+          <button type="button" class="ct-tab" role="tab" id="tab-contact"  data-tab="contact"  aria-controls="panel-contact"  aria-selected="false" tabindex="-1"><i class="ph-bold ph-envelope-simple" aria-hidden="true"></i><span>Formular Contact</span></button>
+          <button type="button" class="ct-tab" role="tab" id="tab-factura"  data-tab="factura"  aria-controls="panel-factura"  aria-selected="false" tabindex="-1"><i class="ph-bold ph-receipt" aria-hidden="true"></i><span>Solicitare Factură</span></button>
+          <button type="button" class="ct-tab" role="tab" id="tab-delivery" data-tab="delivery" aria-controls="panel-delivery" aria-selected="false" tabindex="-1"><i class="ph-bold ph-moped" aria-hidden="true"></i><span>Livrare Glovo, Bolt, Wolt</span></button>
+          <button type="button" class="ct-tab" role="tab" id="tab-cariera"  data-tab="cariera"  aria-controls="panel-cariera"  aria-selected="false" tabindex="-1"><i class="ph-bold ph-briefcase" aria-hidden="true"></i><span>Angajare</span></button>
+        </div>
 
-        <details class="faq__item">
-          <summary class="faq__q">
-            <span>Cât durează până primesc un răspuns?</span>
-            <i class="ph-bold ph-caret-down faq__icon" aria-hidden="true"></i>
-          </summary>
-          <div class="faq__a">
-            <div class="faq__a-inner">
-              <p>
-                Răspundem la majoritatea solicitărilor în maximum 1–2 zile lucrătoare. Sesizările
-                urgente legate de o comandă sunt tratate prioritar.
-              </p>
-            </div>
-          </div>
-        </details>
-
-        <details class="faq__item">
-          <summary class="faq__q">
-            <span>Cum solicit o factură pentru comanda mea?</span>
-            <i class="ph-bold ph-caret-down faq__icon" aria-hidden="true"></i>
-          </summary>
-          <div class="faq__a">
-            <div class="faq__a-inner">
-              <p>
-                Alege cardul <strong>Solicitare Factură</strong> de mai sus, completează datele firmei
-                și încarcă o poză a bonului fiscal. Vei primi factura pe e-mail în cel mai scurt timp.
-              </p>
-            </div>
-          </div>
-        </details>
-
-        <details class="faq__item">
-          <summary class="faq__q">
-            <span>Am o problemă cu o comandă prin Glovo, Bolt sau Wolt. Ce fac?</span>
-            <i class="ph-bold ph-caret-down faq__icon" aria-hidden="true"></i>
-          </summary>
-          <div class="faq__a">
-            <div class="faq__a-inner">
-              <p>
-                Aceste comenzi sunt gestionate integral de aplicațiile de livrare, iar noi nu avem
-                acces la detaliile lor. Te rugăm să transmiți sesizarea direct prin aplicația folosită
-                — vezi cardul <strong>Probleme Delivery</strong> pentru linkuri.
-              </p>
-            </div>
-          </div>
-        </details>
-
-        <details class="faq__item">
-          <summary class="faq__q">
-            <span>Cum mă pot alătura echipei Mesopotamia?</span>
-            <i class="ph-bold ph-caret-down faq__icon" aria-hidden="true"></i>
-          </summary>
-          <div class="faq__a">
-            <div class="faq__a-inner">
-              <p>
-                Accesează cardul <strong>Carieră Meso</strong>, care te conduce la pagina dedicată de
-                recrutare, unde poți încărca CV-ul și completa formularul de angajare.
-              </p>
-            </div>
-          </div>
-        </details>
-
-      </div>
-    </div>
-  </section>
-
-
-  <!-- CONTACT MODAL (single shell, panels swapped via JS) -->
-  <div class="contact-modal-overlay" id="contactModal" aria-hidden="true">
-    <div class="contact-modal" role="dialog" aria-modal="true" aria-labelledby="contactModalTitle">
-
-      <div class="contact-modal__handle" aria-hidden="true"></div>
-
-      <button class="contact-modal__close" id="contactModalClose" aria-label="Închide">
-        <i class="ph-bold ph-x" aria-hidden="true"></i>
-      </button>
-
-      <div class="contact-modal__header">
-        <h2 class="contact-modal__title" id="contactModalTitle"></h2>
-      </div>
-
-      <div class="contact-modal__body" id="contactModalBody">
 
         <!-- ===== Panel: Sugestii și Reclamații ===== -->
-        <div class="contact-form-panel" data-panel="sesizari" hidden>
-          <p class="contact-form__intro">
-            Dacă ai întâmpinat o problemă sau ai o sugestie, completează formularul de mai jos.
-            Orice reclamație, sesizare sau recomandare este analizată cu atenție.
-          </p>
-          <form class="contact-form" action="https://api.web3forms.com/submit" method="POST" novalidate>
-            <input type="hidden" name="access_key" value="fd678a10-e714-48d2-a684-920d8a63ed3d">
-            <input type="hidden" name="subject" value="Sesizare sau Reclamare nouă – Mesopotamia">
-            <input type="checkbox" name="botcheck" class="contact-honeypot" tabindex="-1" autocomplete="off" aria-hidden="true">
-            <div class="contact-form__row">
-              <div class="contact-field">
-                <label class="contact-field__label is-required" for="ses-nume">Nume</label>
-                <input class="contact-input" type="text" id="ses-nume" name="nume" required>
-                <span class="contact-field__error">Acest câmp este obligatoriu.</span>
-              </div>
+        <div class="ct-panel" role="tabpanel" id="panel-sesizari" aria-labelledby="tab-sesizari" data-panel="sesizari">
+          <div class="ct-panel__head">
+            <h2 class="ct-display ct-panel__title">Sugestii și Reclamații</h2>
+            <div class="ct-panel__text">
+              <p>Dacă ați întâmpinat o problemă sau aveți o sugestie care ne poate ajuta să ne îmbunătățim serviciile, vă rugăm să completați formularul de mai jos. Orice reclamație, sesizare sau recomandare este analizată cu atenție, iar feedback-ul dumneavoastră este extrem de valoros pentru noi.</p>
+              <p>Vă mulțumim pentru că ne ajutați să devenim mai buni.</p>
             </div>
-            <div class="contact-form__row contact-form__row--2">
-              <div class="contact-field">
-                <label class="contact-field__label is-required" for="ses-email">E-mail</label>
-                <input class="contact-input" type="email" id="ses-email" name="email" required>
-                <span class="contact-field__error">Introdu o adresă de e-mail validă.</span>
+          </div>
+
+          <div class="ct-panel__main">
+            <form class="contact-form" action="https://api.web3forms.com/submit" method="POST" novalidate>
+              <input type="hidden" name="access_key" value="fd678a10-e714-48d2-a684-920d8a63ed3d">
+              <input type="hidden" name="subject" value="Sesizare sau Reclamare nouă – Mesopotamia">
+              <input type="checkbox" name="botcheck" class="contact-honeypot" tabindex="-1" autocomplete="off" aria-hidden="true">
+
+              <div class="contact-form__row">
+                <div class="contact-field">
+                  <label class="contact-field__label is-required" for="ses-nume">Nume</label>
+                  <input class="contact-input" type="text" id="ses-nume" name="nume" autocomplete="name" required>
+                  <span class="contact-field__error">Acest câmp este obligatoriu.</span>
+                </div>
               </div>
-              <div class="contact-field">
-                <label class="contact-field__label" for="ses-telefon">Telefon</label>
-                <input class="contact-input" type="tel" id="ses-telefon" name="telefon">
+              <div class="contact-form__row contact-form__row--2">
+                <div class="contact-field">
+                  <label class="contact-field__label is-required" for="ses-email">E-mail</label>
+                  <input class="contact-input" type="email" id="ses-email" name="email" autocomplete="email" required>
+                  <span class="contact-field__error">Introdu o adresă de e-mail validă.</span>
+                </div>
+                <div class="contact-field">
+                  <label class="contact-field__label is-required" for="ses-telefon">Telefon</label>
+                  <input class="contact-input" type="tel" id="ses-telefon" name="telefon" autocomplete="tel" required>
+                  <span class="contact-field__error">Acest câmp este obligatoriu.</span>
+                </div>
               </div>
-            </div>
-            <div class="contact-form__row contact-form__row--2">
-              <div class="contact-field">
-                <label class="contact-field__label is-required" for="ses-oras">Oraș</label>
-                <input class="contact-input" type="text" id="ses-oras" name="oras" required>
-                <span class="contact-field__error">Acest câmp este obligatoriu.</span>
+              <div class="contact-form__row contact-form__row--2">
+                <div class="contact-field">
+                  <label class="contact-field__label is-required" for="ses-oras">Oraș</label>
+                  <input class="contact-input" type="text" id="ses-oras" name="oras" required>
+                  <span class="contact-field__error">Acest câmp este obligatoriu.</span>
+                </div>
+                <div class="contact-field">
+                  <label class="contact-field__label is-required" for="ses-locatie">Locația Restaurantului</label>
+                  <input class="contact-input" type="text" id="ses-locatie" name="locatie" required>
+                  <span class="contact-field__error">Acest câmp este obligatoriu.</span>
+                </div>
               </div>
-              <div class="contact-field">
-                <label class="contact-field__label is-required" for="ses-locatie">Locația Restaurantului</label>
-                <input class="contact-input" type="text" id="ses-locatie" name="locatie" required>
-                <span class="contact-field__error">Acest câmp este obligatoriu.</span>
+              <div class="contact-form__row">
+                <div class="contact-field">
+                  <label class="contact-field__label" for="ses-ziua">Ziua/Ora</label>
+                  <input class="contact-input" type="text" id="ses-ziua" name="ziua_ora" placeholder="ex: 12.06.2026, ora 14:00">
+                </div>
               </div>
-            </div>
-            <div class="contact-form__row">
-              <div class="contact-field">
-                <label class="contact-field__label" for="ses-ziua">Ziua/Ora</label>
-                <input class="contact-input" type="text" id="ses-ziua" name="ziua_ora" placeholder="ex: 12.06.2026, ora 14:00">
+              <div class="contact-form__row">
+                <div class="contact-field">
+                  <label class="contact-field__label" for="ses-mesaj">Descrie situația sau problema apărută.</label>
+                  <textarea class="contact-textarea" id="ses-mesaj" name="mesaj" rows="5"></textarea>
+                </div>
               </div>
-            </div>
-            <div class="contact-form__row">
-              <div class="contact-field">
-                <label class="contact-field__label is-required" for="ses-mesaj">Descrie situația sau problema apărută</label>
-                <textarea class="contact-textarea" id="ses-mesaj" name="mesaj" rows="4" required></textarea>
-                <span class="contact-field__error">Acest câmp este obligatoriu.</span>
+              <div class="contact-form__row">
+                <label class="contact-file">
+                  <span class="contact-field__label">Încarcă fișiere - maxim 8mb</span>
+                  <input type="file" name="fisiere" accept="image/*,.pdf" data-maxmb="8" multiple hidden>
+                  <span class="contact-file__zone">
+                    <i class="ph-bold ph-cloud-arrow-up" aria-hidden="true"></i>
+                    <span>Trage și plasează <strong>sau alege fișiere</strong></span>
+                    <span class="contact-file__hint">Imagini sau PDF, maxim 8 MB</span>
+                  </span>
+                  <span class="contact-file__list"></span>
+                  <span class="contact-field__error contact-file__error">Fișierul depășește 8 MB.</span>
+                </label>
               </div>
-            </div>
-            <div class="contact-form__row">
-              <label class="contact-file">
-                <span class="contact-field__label">Încarcă fișiere</span>
-                <input type="file" name="fisier" accept="image/*,.pdf" data-maxmb="5" hidden>
-                <span class="contact-file__zone">
-                  <i class="ph-bold ph-cloud-arrow-up" aria-hidden="true"></i>
-                  <span>Trage și plasează <strong>sau alege fișiere</strong></span>
-                  <span class="contact-file__hint">maxim 5MB</span>
+
+              <label class="contact-consent">
+                <input type="checkbox" name="consent" value="Da" required>
+                <span class="contact-consent__box" aria-hidden="true"></span>
+                <span class="contact-consent__text is-required">
+                  <span class="contact-consent__title">Consens preluare date personale</span>
+                  Am citit și sunt de acord cu
+                  <a href="privacy.html" target="_blank">politica de confidențialitate</a>,
+                  <a href="termeni.html" target="_blank">Termeni și condiții</a>,
+                  <a href="cookies.html" target="_blank">Politica Cookies</a>.
                 </span>
-                <span class="contact-file__list"></span>
               </label>
-            </div>
-            <label class="contact-consent">
-              <input type="checkbox" name="consent" required>
-              <span class="contact-consent__box" aria-hidden="true"></span>
-              <span class="contact-consent__text is-required">
-                Am citit și sunt de acord cu
-                <a href="privacy.html" target="_blank">politica de confidențialitate</a>,
-                <a href="termeni.html" target="_blank">Termeni și condiții</a>,
-                <a href="cookies.html" target="_blank">Politica Cookies</a>.
-              </span>
-            </label>
-            <span class="contact-field__error contact-consent__error">Trebuie să accepți pentru a continua.</span>
-            <p class="contact-form__neterror" hidden>
-              <i class="ph-bold ph-warning-circle"></i>
-              A apărut o eroare la trimitere. Te rugăm să încerci din nou.
-            </p>
-            <p class="contact-form__success" hidden>
-              <i class="ph-bold ph-check-circle"></i>
-              Mulțumim! Mesajul tău a fost trimis. Te vom contacta cât mai curând.
-            </p>
-            <div class="contact-form__actions">
-              <button type="submit" class="btn-meso">Trimite</button>
-            </div>
-          </form>
-        </div>
+              <span class="contact-field__error contact-consent__error">Trebuie să accepți pentru a continua.</span>
 
-        <!-- ===== Panel: Formular Contact ===== -->
-        <div class="contact-form-panel" data-panel="contact" hidden>
-          <p class="contact-form__intro">
-            Folosește acest formular pentru întrebări, propuneri de colaborare sau orice mesaj
-            legat de serviciile și activitatea firmei.
-          </p>
-          <form class="contact-form" action="https://api.web3forms.com/submit" method="POST" novalidate>
-            <input type="hidden" name="access_key" value="fd678a10-e714-48d2-a684-920d8a63ed3d">
-            <input type="hidden" name="subject" value="Mesaj contact – Mesopotamia">
-            <input type="checkbox" name="botcheck" class="contact-honeypot" tabindex="-1" autocomplete="off" aria-hidden="true">
-            <div class="contact-form__row">
-              <div class="contact-field">
-                <label class="contact-field__label is-required" for="con-nume">Nume</label>
-                <input class="contact-input" type="text" id="con-nume" name="nume" required>
-                <span class="contact-field__error">Acest câmp este obligatoriu.</span>
+              <p class="contact-form__neterror" hidden>
+                <i class="ph-bold ph-warning-circle" aria-hidden="true"></i>
+                A apărut o eroare la trimitere. Te rugăm să încerci din nou.
+              </p>
+              <p class="contact-form__success" role="status" hidden>
+                <i class="ph-bold ph-check-circle" aria-hidden="true"></i>
+                Mulțumim! Mesajul tău a fost trimis. Te vom contacta cât mai curând.
+              </p>
+              <div class="contact-form__actions">
+                <button type="submit" class="ct-btn">Trimite</button>
               </div>
-            </div>
-            <div class="contact-form__row contact-form__row--2">
-              <div class="contact-field">
-                <label class="contact-field__label is-required" for="con-email">Email</label>
-                <input class="contact-input" type="email" id="con-email" name="email" required>
-                <span class="contact-field__error">Introdu o adresă de e-mail validă.</span>
-              </div>
-              <div class="contact-field">
-                <label class="contact-field__label" for="con-telefon">Telefon</label>
-                <input class="contact-input" type="tel" id="con-telefon" name="telefon">
-              </div>
-            </div>
-            <div class="contact-form__row">
-              <div class="contact-field">
-                <label class="contact-field__label is-required" for="con-subiect">Subiect</label>
-                <input class="contact-input" type="text" id="con-subiect" name="subiect" required>
-                <span class="contact-field__error">Acest câmp este obligatoriu.</span>
-              </div>
-            </div>
-            <div class="contact-form__row">
-              <div class="contact-field">
-                <label class="contact-field__label is-required" for="con-mesaj">Mesaj</label>
-                <textarea class="contact-textarea" id="con-mesaj" name="mesaj" rows="5" required></textarea>
-                <span class="contact-field__error">Acest câmp este obligatoriu.</span>
-              </div>
-            </div>
-            <label class="contact-consent">
-              <input type="checkbox" name="consent" required>
-              <span class="contact-consent__box" aria-hidden="true"></span>
-              <span class="contact-consent__text is-required">
-                Am citit și sunt de acord cu
-                <a href="privacy.html" target="_blank">politica de confidențialitate</a>,
-                <a href="termeni.html" target="_blank">Termeni și condiții</a>,
-                <a href="cookies.html" target="_blank">Politica Cookies</a>.
-              </span>
-            </label>
-            <span class="contact-field__error contact-consent__error">Trebuie să accepți pentru a continua.</span>
-            <p class="contact-form__neterror" hidden>
-              <i class="ph-bold ph-warning-circle"></i>
-              A apărut o eroare la trimitere. Te rugăm să încerci din nou.
-            </p>
-            <p class="contact-form__success" hidden>
-              <i class="ph-bold ph-check-circle"></i>
-              Mulțumim! Mesajul tău a fost trimis.
-            </p>
-            <div class="contact-form__actions">
-              <button type="submit" class="btn-meso">Trimite</button>
-            </div>
-          </form>
-        </div>
-
-        <!-- ===== Panel: Solicitare Factură ===== -->
-        <div class="contact-form-panel" data-panel="factura" hidden>
-          <p class="contact-form__intro">
-            Completează datele companiei și încarcă o fotografie a bonului fiscal. Echipa noastră
-            contabilă va procesa solicitarea și îți va trimite factura.
-          </p>
-          <form class="contact-form" action="https://api.web3forms.com/submit" method="POST" novalidate>
-            <input type="hidden" name="access_key" value="fd678a10-e714-48d2-a684-920d8a63ed3d">
-            <input type="hidden" name="subject" value="Solicitare factură – Mesopotamia">
-            <input type="checkbox" name="botcheck" class="contact-honeypot" tabindex="-1" autocomplete="off" aria-hidden="true">
-            <div class="contact-form__row">
-              <div class="contact-field">
-                <label class="contact-field__label is-required" for="fac-nume">Nume</label>
-                <input class="contact-input" type="text" id="fac-nume" name="nume" required>
-                <span class="contact-field__error">Acest câmp este obligatoriu.</span>
-              </div>
-            </div>
-            <div class="contact-form__row contact-form__row--2">
-              <div class="contact-field">
-                <label class="contact-field__label is-required" for="fac-email">E-mail</label>
-                <input class="contact-input" type="email" id="fac-email" name="email" required>
-                <span class="contact-field__error">Introdu o adresă de e-mail validă.</span>
-              </div>
-              <div class="contact-field">
-                <label class="contact-field__label is-required" for="fac-telefon">Telefon</label>
-                <input class="contact-input" type="tel" id="fac-telefon" name="telefon" required>
-                <span class="contact-field__error">Acest câmp este obligatoriu.</span>
-              </div>
-            </div>
-            <div class="contact-form__row contact-form__row--2">
-              <div class="contact-field">
-                <label class="contact-field__label is-required" for="fac-oras">Oraș</label>
-                <input class="contact-input" type="text" id="fac-oras" name="oras" required>
-                <span class="contact-field__error">Acest câmp este obligatoriu.</span>
-              </div>
-              <div class="contact-field">
-                <label class="contact-field__label is-required" for="fac-locatie">Locația Restaurantului</label>
-                <input class="contact-input" type="text" id="fac-locatie" name="locatie" required>
-                <span class="contact-field__error">Acest câmp este obligatoriu.</span>
-              </div>
-            </div>
-            <div class="contact-form__row contact-form__row--2">
-              <div class="contact-field">
-                <label class="contact-field__label is-required" for="fac-ziua">Ziua/Ora</label>
-                <input class="contact-input" type="text" id="fac-ziua" name="ziua_ora" placeholder="ex: 12.06.2026, ora 14:00" required>
-                <span class="contact-field__error">Acest câmp este obligatoriu.</span>
-              </div>
-              <div class="contact-field">
-                <label class="contact-field__label is-required" for="fac-cif">Cif firmă</label>
-                <input class="contact-input" type="text" id="fac-cif" name="cif" required>
-                <span class="contact-field__error">Acest câmp este obligatoriu.</span>
-              </div>
-            </div>
-            <div class="contact-form__row">
-              <div class="contact-field">
-                <label class="contact-field__label is-required" for="fac-adresa">Adresă Firmă</label>
-                <input class="contact-input" type="text" id="fac-adresa" name="adresa_firma" required>
-                <span class="contact-field__error">Acest câmp este obligatoriu.</span>
-              </div>
-            </div>
-            <div class="contact-form__row">
-              <div class="contact-field">
-                <label class="contact-field__label is-required" for="fac-mesaj">Descrie situația</label>
-                <textarea class="contact-textarea" id="fac-mesaj" name="mesaj" rows="3" required></textarea>
-                <span class="contact-field__error">Acest câmp este obligatoriu.</span>
-              </div>
-            </div>
-            <div class="contact-form__row">
-              <label class="contact-file">
-                <span class="contact-field__label is-required">Poză bon fiscal</span>
-                <input type="file" name="bon_fiscal" accept="image/*" data-maxmb="5" data-required="true" hidden>
-                <span class="contact-file__zone">
-                  <i class="ph-bold ph-cloud-arrow-up" aria-hidden="true"></i>
-                  <span>Trage și plasează <strong>sau alege fișiere</strong></span>
-                  <span class="contact-file__hint">maxim 5MB</span>
-                </span>
-                <span class="contact-file__list"></span>
-                <span class="contact-field__error contact-file__error">Te rugăm să încarci poza bonului fiscal.</span>
-              </label>
-            </div>
-            <label class="contact-consent">
-              <input type="checkbox" name="consent" required>
-              <span class="contact-consent__box" aria-hidden="true"></span>
-              <span class="contact-consent__text is-required">
-                Am citit și sunt de acord cu
-                <a href="privacy.html" target="_blank">politica de confidențialitate</a>,
-                <a href="termeni.html" target="_blank">Termeni și condiții</a>,
-                <a href="cookies.html" target="_blank">Politica Cookies</a>.
-              </span>
-            </label>
-            <span class="contact-field__error contact-consent__error">Trebuie să accepți pentru a continua.</span>
-            <p class="contact-form__neterror" hidden>
-              <i class="ph-bold ph-warning-circle"></i>
-              A apărut o eroare la trimitere. Te rugăm să încerci din nou.
-            </p>
-            <p class="contact-form__success" hidden>
-              <i class="ph-bold ph-check-circle"></i>
-              Mulțumim! Solicitarea de factură a fost trimisă. O vei primi în cel mai scurt timp.
-            </p>
-            <div class="contact-form__actions">
-              <button type="submit" class="btn-meso">Trimite</button>
-            </div>
-          </form>
-        </div>
-
-        <!-- ===== Panel: Probleme Delivery (info) ===== -->
-        <div class="contact-form-panel" data-panel="delivery" hidden>
-          <div class="contact-info">
-            <p>
-              Dacă ai întâmpinat probleme cu livrarea sau cu o comandă efectuată prin aplicațiile
-              Glovo, Bolt sau Wolt, te rugăm să transmiți sesizarea direct prin platforma folosită.
-            </p>
-            <p>
-              Aceste servicii gestionează integral procesul de livrare, iar noi nu avem acces la
-              detaliile comenzii și, din acest motiv, nu putem interveni sau oferi suport pentru
-              astfel de situații.
-            </p>
-            <p>Îți mulțumim pentru înțelegere și pentru că urmezi procedura corectă de raportare.</p>
-            <div class="contact-info__links">
-              <a href="https://glovoapp.com" target="_blank" rel="noopener" class="contact-info__link">
-                <i class="ph-bold ph-map-pin" aria-hidden="true"></i><span>Glovo</span>
-              </a>
-              <a href="https://food.bolt.eu" target="_blank" rel="noopener" class="contact-info__link">
-                <i class="ph-bold ph-lightning" aria-hidden="true"></i><span>Bolt Food</span>
-              </a>
-              <a href="https://wolt.com" target="_blank" rel="noopener" class="contact-info__link">
-                <i class="ph-bold ph-fork-knife" aria-hidden="true"></i><span>Wolt</span>
-              </a>
-            </div>
+            </form>
           </div>
         </div>
 
-        <!-- ===== Panel: Carieră Meso (info) ===== -->
-        <div class="contact-form-panel" data-panel="cariera" hidden>
-          <div class="contact-info">
-            <p>
-              Dacă dorești să trimiți un CV sau să depui o cerere de angajare, te rugăm să accesezi
-              pagina noastră de Carieră. Acolo vei găsi un formular dedicat procesului de recrutare,
-              unde poți încărca documentele necesare și completa toate informațiile relevante.
-            </p>
-            <p>
-              Pentru o procesare corectă și rapidă, te rugăm să folosești exclusiv formularul din
-              secțiunea de Carieră.
-            </p>
-            <p>Îți mulțumim pentru interesul acordat și pentru înțelegere!</p>
-            <div class="contact-info__links">
-              <a href="cariera.html" class="btn-meso">Mergi la Carieră</a>
+
+        <!-- ===== Panel: Formular Contact ===== -->
+        <div class="ct-panel" role="tabpanel" id="panel-contact" aria-labelledby="tab-contact" data-panel="contact" hidden>
+          <div class="ct-panel__head">
+            <h2 class="ct-display ct-panel__title">Formular de Contact</h2>
+            <div class="ct-panel__text">
+              <p>Acest formular este destinat comunicării directe cu echipa noastră. Îl poți folosi pentru a ne trimite întrebări, propuneri de colaborare, solicitări de informații sau orice alt mesaj legat de serviciile și activitatea firmei.</p>
+              <p>Completează și trimite, iar noi îți vom răspunde în cel mai scurt timp posibil. Suntem aici să te ajutăm!</p>
             </div>
+          </div>
+
+          <div class="ct-panel__main">
+            <form class="contact-form" action="https://api.web3forms.com/submit" method="POST" novalidate>
+              <input type="hidden" name="access_key" value="fd678a10-e714-48d2-a684-920d8a63ed3d">
+              <input type="hidden" name="subject" value="Mesaj contact – Mesopotamia">
+              <input type="checkbox" name="botcheck" class="contact-honeypot" tabindex="-1" autocomplete="off" aria-hidden="true">
+
+              <div class="contact-form__row">
+                <div class="contact-field">
+                  <label class="contact-field__label is-required" for="con-nume">Nume</label>
+                  <input class="contact-input" type="text" id="con-nume" name="nume" autocomplete="name" required>
+                  <span class="contact-field__error">Acest câmp este obligatoriu.</span>
+                </div>
+              </div>
+              <div class="contact-form__row contact-form__row--2">
+                <div class="contact-field">
+                  <label class="contact-field__label is-required" for="con-email">Email</label>
+                  <input class="contact-input" type="email" id="con-email" name="email" autocomplete="email" required>
+                  <span class="contact-field__error">Introdu o adresă de e-mail validă.</span>
+                </div>
+                <div class="contact-field">
+                  <label class="contact-field__label" for="con-telefon">Telefon</label>
+                  <input class="contact-input" type="tel" id="con-telefon" name="telefon" autocomplete="tel">
+                </div>
+              </div>
+              <div class="contact-form__row">
+                <div class="contact-field">
+                  <label class="contact-field__label" for="con-subiect">Subiect</label>
+                  <input class="contact-input" type="text" id="con-subiect" name="subiect">
+                </div>
+              </div>
+              <div class="contact-form__row">
+                <div class="contact-field">
+                  <label class="contact-field__label" for="con-mesaj">Mesaj</label>
+                  <textarea class="contact-textarea" id="con-mesaj" name="mesaj" rows="6"></textarea>
+                </div>
+              </div>
+
+              <label class="contact-consent">
+                <input type="checkbox" name="consent" value="Da">
+                <span class="contact-consent__box" aria-hidden="true"></span>
+                <span class="contact-consent__text">
+                  Bifează aici daca ești deacord cu politica de confidentialitate și îți dai consimțământul pentru colectarea datelor personale in cazul formularului de angajare.
+                </span>
+              </label>
+
+              <p class="contact-form__neterror" hidden>
+                <i class="ph-bold ph-warning-circle" aria-hidden="true"></i>
+                A apărut o eroare la trimitere. Te rugăm să încerci din nou.
+              </p>
+              <p class="contact-form__success" role="status" hidden>
+                <i class="ph-bold ph-check-circle" aria-hidden="true"></i>
+                Mulțumim! Mesajul tău a fost trimis.
+              </p>
+              <div class="contact-form__actions">
+                <button type="submit" class="ct-btn">Trimite</button>
+              </div>
+            </form>
+          </div>
+        </div>
+
+
+        <!-- ===== Panel: Solicitare Factură ===== -->
+        <div class="ct-panel" role="tabpanel" id="panel-factura" aria-labelledby="tab-factura" data-panel="factura" hidden>
+          <div class="ct-panel__head">
+            <h2 class="ct-display ct-panel__title">Solicitare Factură</h2>
+            <div class="ct-panel__text">
+              <p>Dacă aveți nevoie de emiterea unei facturi, vă rugăm să completați formularul de mai jos cu datele companiei și să încărcați o fotografie a bonului fiscal. Echipa noastră contabilă va procesa solicitarea și vă va trimite factura în cel mai scurt timp posibil.</p>
+              <p>Vă rugăm să vă asigurați că informațiile introduse sunt corecte și complete, pentru a evita întârzierile în procesare.</p>
+            </div>
+          </div>
+
+          <div class="ct-panel__main">
+            <form class="contact-form" action="https://api.web3forms.com/submit" method="POST" novalidate>
+              <input type="hidden" name="access_key" value="fd678a10-e714-48d2-a684-920d8a63ed3d">
+              <input type="hidden" name="subject" value="Solicitare factură – Mesopotamia">
+              <input type="checkbox" name="botcheck" class="contact-honeypot" tabindex="-1" autocomplete="off" aria-hidden="true">
+
+              <div class="contact-form__row">
+                <div class="contact-field">
+                  <label class="contact-field__label is-required" for="fac-nume">Nume</label>
+                  <input class="contact-input" type="text" id="fac-nume" name="nume" autocomplete="name" required>
+                  <span class="contact-field__error">Acest câmp este obligatoriu.</span>
+                </div>
+              </div>
+              <div class="contact-form__row contact-form__row--2">
+                <div class="contact-field">
+                  <label class="contact-field__label is-required" for="fac-email">E-mail</label>
+                  <input class="contact-input" type="email" id="fac-email" name="email" autocomplete="email" required>
+                  <span class="contact-field__error">Introdu o adresă de e-mail validă.</span>
+                </div>
+                <div class="contact-field">
+                  <label class="contact-field__label is-required" for="fac-telefon">Telefon</label>
+                  <input class="contact-input" type="tel" id="fac-telefon" name="telefon" autocomplete="tel" required>
+                  <span class="contact-field__error">Acest câmp este obligatoriu.</span>
+                </div>
+              </div>
+              <div class="contact-form__row contact-form__row--2">
+                <div class="contact-field">
+                  <label class="contact-field__label is-required" for="fac-oras">Oraș</label>
+                  <input class="contact-input" type="text" id="fac-oras" name="oras" required>
+                  <span class="contact-field__error">Acest câmp este obligatoriu.</span>
+                </div>
+                <div class="contact-field">
+                  <label class="contact-field__label is-required" for="fac-locatie">Locația Restaurantului</label>
+                  <input class="contact-input" type="text" id="fac-locatie" name="locatie" required>
+                  <span class="contact-field__error">Acest câmp este obligatoriu.</span>
+                </div>
+              </div>
+              <div class="contact-form__row">
+                <div class="contact-field">
+                  <label class="contact-field__label" for="fac-ziua">Ziua/Ora</label>
+                  <input class="contact-input" type="text" id="fac-ziua" name="ziua_ora" placeholder="ex: 12.06.2026, ora 14:00">
+                </div>
+              </div>
+              <div class="contact-form__row contact-form__row--2">
+                <div class="contact-field">
+                  <label class="contact-field__label is-required" for="fac-cif">CIF firmă</label>
+                  <input class="contact-input" type="text" id="fac-cif" name="cif" required>
+                  <span class="contact-field__error">Acest câmp este obligatoriu.</span>
+                </div>
+                <div class="contact-field">
+                  <label class="contact-field__label is-required" for="fac-adresa">Adresă Firmă</label>
+                  <input class="contact-input" type="text" id="fac-adresa" name="adresa_firma" required>
+                  <span class="contact-field__error">Acest câmp este obligatoriu.</span>
+                </div>
+              </div>
+              <div class="contact-form__row">
+                <div class="contact-field">
+                  <label class="contact-field__label" for="fac-mesaj">Descrie situația</label>
+                  <textarea class="contact-textarea" id="fac-mesaj" name="mesaj" rows="4"></textarea>
+                </div>
+              </div>
+              <div class="contact-form__row">
+                <label class="contact-file">
+                  <span class="contact-field__label is-required">Poză bon fiscal - maxim 8mb</span>
+                  <input type="file" name="bon_fiscal" accept="image/*,.pdf" data-maxmb="8" data-required="true" multiple hidden>
+                  <span class="contact-file__zone">
+                    <i class="ph-bold ph-cloud-arrow-up" aria-hidden="true"></i>
+                    <span>Trage și plasează <strong>sau alege fișiere</strong></span>
+                    <span class="contact-file__hint">Fotografia bonului fiscal, maxim 8 MB</span>
+                  </span>
+                  <span class="contact-file__list"></span>
+                  <span class="contact-field__error contact-file__error">Te rugăm să încarci poza bonului fiscal (maxim 8 MB).</span>
+                </label>
+              </div>
+
+              <label class="contact-consent">
+                <input type="checkbox" name="consent" value="Da" required>
+                <span class="contact-consent__box" aria-hidden="true"></span>
+                <span class="contact-consent__text is-required">
+                  <span class="contact-consent__title">Consens preluare date personale</span>
+                  Am citit și sunt de acord cu
+                  <a href="privacy.html" target="_blank">politica de confidențialitate</a>,
+                  <a href="termeni.html" target="_blank">Termeni și condiții</a>,
+                  <a href="cookies.html" target="_blank">Politica Cookies</a>.
+                </span>
+              </label>
+              <span class="contact-field__error contact-consent__error">Trebuie să accepți pentru a continua.</span>
+
+              <p class="contact-form__neterror" hidden>
+                <i class="ph-bold ph-warning-circle" aria-hidden="true"></i>
+                A apărut o eroare la trimitere. Te rugăm să încerci din nou.
+              </p>
+              <p class="contact-form__success" role="status" hidden>
+                <i class="ph-bold ph-check-circle" aria-hidden="true"></i>
+                Mulțumim! Solicitarea de factură a fost trimisă. O vei primi în cel mai scurt timp.
+              </p>
+              <div class="contact-form__actions">
+                <button type="submit" class="ct-btn">Trimite</button>
+              </div>
+            </form>
+          </div>
+        </div>
+
+
+        <!-- ===== Panel: Probleme Delivery (fără formular, ca pe live) ===== -->
+        <div class="ct-panel" role="tabpanel" id="panel-delivery" aria-labelledby="tab-delivery" data-panel="delivery" hidden>
+          <div class="ct-panel__head">
+            <h2 class="ct-display ct-panel__title">Probleme Delivery</h2>
+            <div class="ct-panel__text">
+              <p>Dacă ați întâmpinat probleme cu livrarea sau cu o comandă efectuată prin intermediul aplicațiilor Glovo, Bolt sau Wolt, vă rugăm să transmiteți sesizarea direct prin platforma folosită.</p>
+              <p>Aceste servicii gestionează integral procesul de livrare, iar noi nu avem acces la detaliile comenzii și, din acest motiv, nu putem interveni sau oferi suport pentru astfel de situații.</p>
+              <p>Vă mulțumim pentru înțelegere și pentru că urmați procedura corectă de raportare.</p>
+            </div>
+          </div>
+
+          <div class="ct-panel__main">
+            <ul class="ct-platforms" role="list">
+              <li>
+                <a class="ct-platform ct-platform--glovo" href="https://glovoapp.com/ro/ro/" target="_blank" rel="noopener">
+                  <span class="ct-platform__dot" aria-hidden="true"></span>
+                  <span class="ct-platform__name">Glovo</span>
+                  <span class="ct-platform__go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+                </a>
+              </li>
+              <li>
+                <a class="ct-platform ct-platform--bolt" href="https://bolt.eu/ro-ro/food/" target="_blank" rel="noopener">
+                  <span class="ct-platform__dot" aria-hidden="true"></span>
+                  <span class="ct-platform__name">Bolt Food</span>
+                  <span class="ct-platform__go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+                </a>
+              </li>
+              <li>
+                <a class="ct-platform ct-platform--wolt" href="https://wolt.com/ro/rou" target="_blank" rel="noopener">
+                  <span class="ct-platform__dot" aria-hidden="true"></span>
+                  <span class="ct-platform__name">Wolt</span>
+                  <span class="ct-platform__go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+                </a>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+
+        <!-- ===== Panel: Angajare (fără formular, trimite la Carieră) ===== -->
+        <div class="ct-panel" role="tabpanel" id="panel-cariera" aria-labelledby="tab-cariera" data-panel="cariera" hidden>
+          <div class="ct-panel__head">
+            <h2 class="ct-display ct-panel__title">Carieră Meso</h2>
+            <div class="ct-panel__text">
+              <p>Dacă doriți să trimiteți un CV sau să depuneți o cerere de angajare, vă rugăm să accesați pagina noastră de <a href="cariera.html">Carieră</a>. Acolo veți găsi un formular dedicat procesului de recrutare, unde puteți încărca documentele necesare și completa toate informațiile relevante.</p>
+              <p>Pentru o procesare corectă și rapidă, vă rugăm să folosiți exclusiv formularul din secțiunea de <a href="cariera.html">Carieră</a>.</p>
+              <p>Vă mulțumim pentru interesul acordat și pentru înțelegere!</p>
+            </div>
+            <a class="ct-btn ct-panel__cta" href="cariera.html">Mergi la Carieră
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          </div>
+
+          <div class="ct-panel__main">
+            <figure class="ct-photo">
+              <img src="images/promo/cariera/Cariera_01.jpg" alt="Echipa Mesopotamia" loading="lazy">
+            </figure>
           </div>
         </div>
 
       </div>
-    </div>
-  </div>
+    </section>
+  </main>
 
 
   <!-- FOOTER -->
@@ -566,7 +490,7 @@
   </footer>
 
   <script src="js/main.js?v=7"></script>
-  <script src="js/contact.js?v=6"></script>
+  <script src="js/contact.js?v=8"></script>
 
   <nav class="nav-bottom" id="navBottom" aria-label="Navigare principală">
     <a href="index.html"       class="nav-bottom__item"><i class="ph-bold ph-house"></i><span>Acasă</span></a>

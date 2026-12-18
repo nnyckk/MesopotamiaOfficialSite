@@ -1,6 +1,9 @@
 /* ================================================
    MESOPOTAMIA — contact.css
-   Pagina de contact: hero, carduri, modal, formulare
+   1. Pagina Contact în stilul Acasă: titlu mare,
+      taburi pe tipul solicitării, card alb cu text + formular
+      (structura și textele paginii live mesopotamia.ro/contact).
+   2. Formulare (.contact-*) — folosite și pe Carieră.
    ================================================ */
 
 /* Honeypot anti-spam (Web3Forms) — invizibil pentru useri reali */
@@ -15,307 +18,613 @@
 
 
 /* ================================================
-   1. PAGE HERO (duplicat din meniu.css ca să rămână decuplat)
+   1. PAGINA CONTACT — stil Acasă
    ================================================ */
-.page-hero {
-  padding-block: var(--space-3xl) var(--space-2xl);
-  margin-top: var(--header-h); /* overridden by JS on mobile */
-  /* Banda roșie de pe Meniu / Acasă (era gradient verde) */
-  background: var(--acasa-red);
-  text-align: center;
+.ct {
+  margin-top: var(--header-h);
+  color: var(--acasa-ink);
+  font-family: var(--font-acasa);
+  font-size: 15px;
+  line-height: 1.6;
 }
 
-.page-hero__tagline {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-md);
-  font-size: 0.85rem;
-  font-weight: 700;
-  color: rgba(255, 255, 255, 0.85);
-  text-transform: uppercase;
-  letter-spacing: 0.15em;
-  margin-bottom: var(--space-sm);
+/* Container = .wrap de pe Acasă */
+.ct-wrap {
+  max-width: 1360px;
+  margin-inline: auto;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
 }
 
-.page-hero__tagline::before,
-.page-hero__tagline::after {
-  content: '';
-  display: block;
-  width: 40px;
-  height: 2px;
-  background: rgba(255, 255, 255, 0.6);
-  flex-shrink: 0;
+@media (min-width: 900px) {
+  .ct-wrap {
+    padding-left: max(40px, env(safe-area-inset-left, 0px));
+    padding-right: max(40px, env(safe-area-inset-right, 0px));
+  }
 }
 
-/* Stilul .display de pe Acasă */
-.page-hero__title {
-  font-family: var(--font-heading);
-  font-size: clamp(1.8rem, 4vw, 3rem);
+/* Titlurile mari = .display de pe Acasă */
+.ct-display {
+  font-family: var(--font-acasa);
   font-weight: 800;
-  color: var(--color-white);
   text-transform: uppercase;
   letter-spacing: -0.035em;
   line-height: 0.96;
   text-wrap: balance;
+  margin: 0;
 }
 
-.page-hero__subtitle {
-  max-width: 560px;
-  margin: var(--space-md) auto 0;
-  color: rgba(255, 255, 255, 0.85);
-  font-size: 0.95rem;
-  line-height: 1.6;
+.ct-eyebrow {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--acasa-red);
+  margin: 0 0 12px;
 }
 
-
-/* ================================================
-   2. CARDURI
-   ================================================ */
-.contact-section {
-  padding-block: var(--space-2xl);
-}
-
-.contact-grid {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: var(--space-md);
-}
-
-@media (min-width: 640px) {
-  .contact-grid {
-    grid-template-columns: repeat(2, 1fr);
-  }
-}
-
-@media (min-width: 1024px) {
-  .contact-grid {
-    grid-template-columns: repeat(6, 1fr);
-  }
-
-  /* Fiecare card ocupă 2 din 6 coloane → 3 pe rând */
-  .contact-card {
-    grid-column: span 2;
-  }
-
-  /* Ultimele 2 carduri (rând orfan): offset cu o coloană → centrate */
-  .contact-card:nth-child(4) {
-    grid-column: 2 / span 2;
-  }
-
-  .contact-card:nth-child(5) {
-    grid-column: 4 / span 2;
-  }
-}
-
-.contact-card {
-  display: grid;
-  grid-template-columns: auto 1fr auto;
+/* Butonul = .btn .btn--solid de pe Acasă */
+.ct-btn {
+  display: inline-flex;
   align-items: center;
-  column-gap: var(--space-md);
-  text-align: left;
-  padding: var(--space-lg);
-  background: var(--color-surface);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-lg);
+  justify-content: center;
+  gap: 10px;
+  font-family: var(--font-acasa);
+  font-weight: 700;
+  font-size: 13px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  text-decoration: none;
+  padding: 12px 22px;
+  border-radius: 999px;
+  border: 2px solid var(--acasa-ink);
+  background: var(--acasa-ink);
+  color: var(--color-white);
   cursor: pointer;
-  transition: transform var(--transition-fast), border-color var(--transition-fast), background var(--transition-fast);
+  transition: background .2s, border-color .2s, color .2s, transform .2s;
 }
 
-@media (hover: hover) {
-  .contact-card:hover {
-    transform: translateY(-2px);
-    border-color: var(--color-primary);
-  }
+.ct-btn:hover {
+  background: var(--acasa-red);
+  border-color: var(--acasa-red);
+  transform: translateY(-2px);
 }
 
-.contact-card:active {
-  background: var(--color-surface-2);
+.ct-btn:disabled {
+  opacity: .6;
+  cursor: wait;
+  transform: none;
 }
 
-.contact-card:focus-visible {
-  outline: 2px solid var(--color-primary);
+.ct :focus-visible {
+  outline: 3px solid var(--acasa-red);
   outline-offset: 3px;
 }
 
-.contact-card__icon {
-  flex-shrink: 0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 1.6rem;
-  color: var(--color-primary);
-}
 
-.contact-card__svg {
-  width: 56px;
-  height: 56px;
-  display: block;
-}
-
-.contact-card__title {
-  font-family: var(--font-heading);
-  font-size: 0.95rem;
-  font-weight: 800;
-  text-transform: uppercase;
-  letter-spacing: 0.01em;
-  color: var(--color-text);
-  line-height: 1.2;
-}
-
-.contact-card__desc {
-  display: block;
-  font-size: 0.82rem;
-  color: var(--color-text-muted);
-  margin-top: 2px;
-}
-
-.contact-card__icon { grid-row: 1 / 3; grid-column: 1; }
-.contact-card__title { grid-column: 2; grid-row: 1; align-self: end; }
-.contact-card__desc { grid-column: 2; grid-row: 2; align-self: start; }
-
-.contact-card__arrow {
-  grid-column: 3;
-  grid-row: 1 / 3;
-  font-size: 0.8rem;
-  color: var(--color-text-dim);
-}
-
-
-/* ================================================
-   3. MODAL (oglindit din product modal — meniu.css)
-   ================================================ */
-.contact-modal-overlay {
-  position: fixed;
-  inset: 0;
-  z-index: 999;
-  background: transparent;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: calc(var(--header-h) + var(--space-lg)) var(--space-lg) var(--space-lg);
-  visibility: hidden;
-  pointer-events: none;
-  backdrop-filter: blur(0);
-  -webkit-backdrop-filter: blur(0);
-  transition: background 0.3s ease, backdrop-filter 0.3s ease, visibility 0s 0.3s;
-}
-
-.contact-modal-overlay.is-open {
-  visibility: visible;
-  pointer-events: auto;
-  background: var(--color-overlay);
-  backdrop-filter: blur(var(--overlay-blur));
-  -webkit-backdrop-filter: blur(var(--overlay-blur));
-  transition: background 0.3s ease, backdrop-filter 0.3s ease, visibility 0s;
-}
-
-.contact-modal {
-  background: var(--color-surface);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-xl);
-  width: 100%;
-  max-width: 600px;
-  max-height: calc(100vh - var(--header-h) - var(--space-2xl));
-  display: flex;
-  flex-direction: column;
-  overflow: hidden;
+/* ---------- HERO — secțiune separată, cu video-ul de pe Acasă ---------- */
+.ct-hero {
   position: relative;
-  opacity: 0;
-  transform: translateY(16px) scale(0.97);
-  transition: transform 0.3s ease, opacity 0.3s ease;
+  overflow: hidden;
+  isolation: isolate;
+  background: var(--acasa-ink);
+  color: var(--color-white);
+  min-height: clamp(280px, 38vh, 400px);
+  display: flex;
+  align-items: flex-end;
 }
 
-.contact-modal-overlay.is-open .contact-modal {
-  opacity: 1;
-  transform: translateY(0) scale(1);
+.ct-hero__video {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
 }
 
-/* Tabletă cu nav-bottom (641–899px): modalul centrat ține cont de bara de jos */
-@media (min-width: 641px) and (max-width: 899px) {
-  .contact-modal-overlay {
-    padding-bottom: calc(var(--nav-bottom-h) + var(--space-lg) + env(safe-area-inset-bottom, 0px));
-  }
-
-  .contact-modal {
-    max-height: calc(100vh - var(--header-h) - var(--space-2xl) - var(--nav-bottom-h) - env(safe-area-inset-bottom, 0px));
-  }
+/* Voalul de pe Acasă, puțin mai închis ca textul să se citească */
+.ct-hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(180deg, rgba(0, 0, 0, .35) 0%, rgba(0, 0, 0, .25) 40%, rgba(0, 0, 0, .8) 100%);
 }
 
-.contact-modal__handle {
+.ct-hero__in {
+  width: 100%;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  justify-content: space-between;
+  gap: 16px 40px;
+  padding-block: 48px 40px;
+}
+
+.ct-hero__title {
+  font-size: clamp(32px, 4vw, 52px);
+}
+
+/* Roșul nu se citește peste video */
+.ct-hero .ct-eyebrow {
+  color: rgba(255, 255, 255, .75);
+}
+
+.ct-hero__lead {
+  margin: 0;
+  max-width: 52ch;
+  font-size: 15px;
+  color: rgba(255, 255, 255, .85);
+}
+
+
+/* ---------- TABURI (ca taburile din browser) ---------- */
+.ct-body {
+  padding-block: clamp(40px, 5vw, 64px) clamp(64px, 8vw, 104px);
+}
+
+/* Bara de taburi: gri-cald, colțuri rotunjite sus */
+.ct-tabs {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  gap: 0;
+  padding: 8px 14px 0;
+  background: var(--acasa-tile);
+  border-radius: 20px 20px 0 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scrollbar-width: none;
+}
+
+.ct-tabs::-webkit-scrollbar {
   display: none;
 }
 
-.contact-modal__close {
-  position: absolute;
-  top: var(--space-md);
-  right: var(--space-md);
-  width: 36px;
-  height: 36px;
-  border-radius: var(--radius-full);
-  background: var(--color-surface-2);
-  border: 1px solid var(--color-border);
-  color: var(--color-text-muted);
-  font-size: 1rem;
-  display: flex;
+.ct-tab {
+  position: relative;
+  flex: none;
+  display: inline-flex;
   align-items: center;
-  justify-content: center;
+  gap: 8px;
+  height: 42px;
+  padding: 0 18px;
+  font-family: var(--font-acasa);
+  font-weight: 600;
+  font-size: 13px;
+  line-height: 1;
+  white-space: nowrap;
+  color: var(--acasa-muted);
+  border: 0;
+  border-radius: 12px 12px 0 0;
+  /* separatorul subțire dintre taburi, ca în Chrome */
+  background: linear-gradient(rgba(11, 11, 11, .18), rgba(11, 11, 11, .18)) left center / 1px 18px no-repeat;
   cursor: pointer;
-  z-index: 2;
-  transition: background var(--transition-fast), color var(--transition-fast), border-color var(--transition-fast);
+  transition: background-color .15s, color .15s;
 }
 
-@media (hover: hover) {
-  .contact-modal__close:hover {
-    background: var(--color-primary);
-    color: var(--color-white);
-    border-color: var(--color-primary);
+.ct-tab:first-child,
+.ct-tab:hover,
+.ct-tab:hover + .ct-tab,
+.ct-tab[aria-selected="true"],
+.ct-tab[aria-selected="true"] + .ct-tab {
+  background-image: none;
+}
+
+.ct-tab i {
+  font-size: 16px;
+}
+
+.ct-tab:hover {
+  background-color: rgba(255, 255, 255, .55);
+  color: var(--acasa-ink);
+}
+
+/* Tabul activ: alb, lipit de card, cu colțurile curbate spre exterior */
+.ct-tab[aria-selected="true"] {
+  background-color: var(--color-white);
+  color: var(--acasa-ink);
+  font-weight: 700;
+}
+
+.ct-tab[aria-selected="true"] i {
+  color: var(--acasa-red);
+}
+
+.ct-tab[aria-selected="true"]::before,
+.ct-tab[aria-selected="true"]::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  width: 12px;
+  height: 12px;
+  pointer-events: none;
+}
+
+.ct-tab[aria-selected="true"]::before {
+  left: -12px;
+  background: radial-gradient(circle at 0 0, transparent 11.5px, var(--color-white) 12px);
+}
+
+.ct-tab[aria-selected="true"]::after {
+  right: -12px;
+  background: radial-gradient(circle at 100% 0, transparent 11.5px, var(--color-white) 12px);
+}
+
+.ct-tab:focus-visible {
+  outline-offset: -3px;
+}
+
+/* Pe telefon: taburile unul sub altul, ca o listă (fără scroll orizontal) */
+@media (max-width: 699px) {
+  .ct-tabs {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 6px;
+    padding: 8px;
+    border-radius: 18px 18px 0 0;
+    overflow: visible;
+  }
+
+  .ct-tab {
+    width: 100%;
+    height: 48px;
+    padding: 0 16px;
+    gap: 12px;
+    font-size: 14px;
+    border-radius: 12px;
+    background-image: none;
+    background-color: rgba(255, 255, 255, .45);
+  }
+
+  /* săgeata din dreapta fiecărui tab */
+  .ct-tab::after {
+    content: "\203A";
+    margin-left: auto;
+    font-size: 20px;
+    line-height: 1;
+    color: rgba(11, 11, 11, .3);
+  }
+
+  .ct-tab i {
+    font-size: 18px;
+  }
+
+  .ct-tab[aria-selected="true"] {
+    background-color: var(--color-white);
+    box-shadow: inset 3px 0 0 var(--acasa-red);
+  }
+
+  /* fără colțurile „browser” — tabul activ e un rând evidențiat */
+  .ct-tab[aria-selected="true"]::before {
+    content: none;
+  }
+
+  .ct-tab[aria-selected="true"]::after {
+    position: static;
+    width: auto;
+    height: auto;
+    background: none;
+    content: "\2713";
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--acasa-red);
+  }
+
+  .ct-panel {
+    border-radius: 0 0 18px 18px;
   }
 }
 
-.contact-modal__header {
-  flex-shrink: 0;
-  padding: var(--space-lg) var(--space-xl);
-  padding-right: calc(var(--space-xl) + 40px);
-  border-bottom: 1px solid transparent;
-  box-shadow: 0 4px 12px -8px transparent;
-  transition: border-color 0.25s ease, box-shadow 0.25s ease;
+/* Tabletă: bara ocupă toată lățimea și se derulează orizontal */
+@media (min-width: 700px) and (max-width: 899px) {
+  .ct-tabs {
+    margin-inline: calc(-1 * max(16px, env(safe-area-inset-left, 0px)));
+    border-radius: 0;
+    padding-inline: max(16px, env(safe-area-inset-left, 0px));
+  }
 }
 
-.contact-modal-overlay.is-scrolled .contact-modal__header {
-  border-bottom-color: var(--color-border);
-  box-shadow: 0 4px 12px -6px rgba(0, 0, 0, 0.35);
+
+/* ---------- PANOU (cardul alb de sub taburi) ---------- */
+.ct-panel {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+  gap: clamp(32px, 4vw, 72px);
+  align-items: start;
+  background: var(--color-white);
+  border-radius: 0 0 24px 24px;
+  padding: clamp(24px, 4vw, 56px);
+  animation: ct-in .35s cubic-bezier(.2, .8, .2, 1);
 }
 
-.contact-modal__title {
-  font-family: var(--font-heading);
-  font-size: clamp(1.1rem, 2.5vw, 1.5rem);
+@media (min-width: 700px) and (max-width: 899px) {
+  .ct-panel {
+    margin-inline: calc(-1 * max(16px, env(safe-area-inset-left, 0px)));
+    border-radius: 0;
+  }
+}
+
+.ct-panel[hidden] {
+  display: none;
+}
+
+@keyframes ct-in {
+  from { opacity: 0; transform: translateY(14px); }
+  to   { opacity: 1; transform: none; }
+}
+
+@media (max-width: 899px) {
+  .ct-panel {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Textul rămâne pe loc cât derulezi formularul lung */
+@media (min-width: 900px) {
+  .ct-panel__head {
+    position: sticky;
+    top: calc(var(--header-h) + 32px);
+  }
+}
+
+.ct-panel__title {
+  font-size: clamp(24px, 2.4vw, 34px);
+}
+
+.ct-panel__text {
+  margin-top: 18px;
+  color: var(--acasa-muted);
+  max-width: 46ch;
+}
+
+.ct-panel__text p {
+  margin: 0 0 1em;
+}
+
+.ct-panel__text p:last-child {
+  margin-bottom: 0;
+}
+
+.ct-panel__text a {
+  color: var(--acasa-ink);
+  font-weight: 700;
+  text-decoration: underline;
+  text-decoration-color: var(--acasa-red);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 3px;
+}
+
+.ct-panel__cta {
+  margin-top: 24px;
+}
+
+
+/* ---------- Delivery: platformele (ca cardurile de produs de pe Acasă) ---------- */
+.ct-platforms {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 14px;
+}
+
+.ct-platform {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 16px 20px;
+  border-radius: 16px;
+  background: var(--acasa-tile);
+  color: var(--acasa-ink);
+  text-decoration: none;
+  transition: background .3s, color .3s;
+}
+
+.ct-platform__dot {
+  flex: none;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--brand);
+  box-shadow: 0 0 0 4px rgba(255, 255, 255, .7);
+}
+
+.ct-platform--glovo { --brand: #FFC244; }
+.ct-platform--bolt  { --brand: #34D186; }
+.ct-platform--wolt  { --brand: #009DE0; }
+
+.ct-platform__name {
+  flex: 1;
   font-weight: 800;
+  font-size: 17px;
+  letter-spacing: -0.01em;
   text-transform: uppercase;
-  letter-spacing: -0.02em;
-  color: var(--color-text);
+  line-height: 1;
 }
 
-.contact-modal__body {
+.ct-platform__go {
+  flex: none;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 2px solid currentColor;
+  display: grid;
+  place-items: center;
+  transition: background .2s, color .2s;
+}
+
+.ct-platform__go svg {
+  width: 15px;
+  height: 15px;
+}
+
+.ct-platform:hover {
+  background: var(--acasa-red);
+  color: var(--color-white);
+}
+
+.ct-platform:hover .ct-platform__go {
+  background: var(--color-white);
+  color: var(--acasa-red);
+  border-color: var(--color-white);
+}
+
+
+/* ---------- Carieră: fotografia ---------- */
+.ct-photo {
+  margin: 0;
+  border-radius: 16px;
+  overflow: hidden;
+  aspect-ratio: 4 / 3;
+  max-width: 480px;
+  background: var(--acasa-tile);
+}
+
+.ct-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+
+/* ---------- Formularele din pagina Contact: inputuri ca pe Acasă ---------- */
+.ct .contact-form {
+  gap: 14px;
+}
+
+.ct .contact-field__label {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: var(--acasa-ink);
+}
+
+.ct .contact-input,
+.ct .contact-textarea {
+  font-family: var(--font-acasa);
+  font-size: 16px; /* sub 16px iOS face zoom pe input */
+  padding: 10px 18px;
+  background: var(--acasa-paper);
+  border: 2px solid var(--acasa-tile);
+  border-radius: 999px;
+  color: var(--acasa-ink);
+}
+
+.ct .contact-textarea {
+  border-radius: 16px;
+  min-height: 110px;
+}
+
+.ct .contact-input:focus,
+.ct .contact-textarea:focus {
+  border-color: var(--acasa-ink);
+}
+
+.ct .contact-field[aria-invalid="true"] .contact-input,
+.ct .contact-field[aria-invalid="true"] .contact-textarea {
+  border-color: var(--acasa-red);
+}
+
+.ct .contact-field__error {
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.ct .contact-file__zone {
+  background: var(--acasa-paper);
+  border: 2px dashed rgba(11, 11, 11, 0.18);
+  border-radius: 16px;
+  font-size: 13px;
+  padding: 20px;
+}
+
+.ct .contact-file__hint {
+  font-size: 12px;
+}
+
+.ct .contact-file__list {
+  flex-direction: column;
+  align-items: stretch;
+  gap: 6px;
+}
+
+.ct .contact-file__item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+}
+
+.ct .contact-file__item span {
   flex: 1;
   min-width: 0;
-  overflow-y: auto;
-  scrollbar-width: thin;
-  scrollbar-color: var(--color-border) transparent;
-  padding: var(--space-lg) var(--space-xl) var(--space-xl);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ct .contact-consent {
+  font-size: 13px;
+}
+
+.ct .contact-consent__title {
+  display: block;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: var(--acasa-ink);
+  margin-bottom: 2px;
+}
+
+.ct .contact-consent__text.is-required::before {
+  content: none;
+}
+
+.ct .contact-consent__text.is-required .contact-consent__title::after {
+  content: ' *';
+  color: var(--acasa-red);
+}
+
+.ct .contact-consent__text a {
+  color: var(--acasa-ink);
+  text-decoration-color: var(--acasa-red);
+}
+
+.ct .contact-form__actions .ct-btn {
+  width: auto;
+}
+
+/* Mesajul de succes: verdele de pe Acasă (.notify__msg) */
+.ct .contact-form__success {
+  background: rgba(5, 54, 37, 0.08);
+  color: var(--acasa-green);
+  font-size: 14px;
+  font-weight: 600;
+  border-radius: 12px;
+  padding: 12px 16px;
+}
+
+.ct .contact-form__neterror {
+  font-size: 14px;
+  font-weight: 600;
+  border-radius: 12px;
+  padding: 12px 16px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ct-panel { animation: none; }
+  .ct-btn, .ct-tab, .ct-platform { transition: none; }
 }
 
 
 /* ================================================
-   4. FORMULARE
+   2. FORMULARE (.contact-*) — comune cu pagina Carieră
    ================================================ */
-.contact-form__intro,
-.contact-info p {
-  color: var(--color-text-muted);
-  font-size: 0.9rem;
-  line-height: 1.6;
-  margin-bottom: var(--space-lg);
-}
-
 .contact-form {
   display: flex;
   flex-direction: column;
@@ -587,207 +896,3 @@
   display: none;
 }
 
-
-/* ===== Info panels (Delivery / Carieră) ===== */
-.contact-info__links {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-sm);
-  margin-top: var(--space-md);
-}
-
-.contact-info__link {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-sm);
-  padding: 0.6rem 1.1rem;
-  border-radius: var(--radius-full);
-  background: var(--color-surface-2);
-  border: 1px solid var(--color-border);
-  color: var(--color-text);
-  font-size: 0.85rem;
-  font-weight: 600;
-  text-decoration: none;
-  transition: border-color var(--transition-fast), color var(--transition-fast);
-}
-
-@media (hover: hover) {
-  .contact-info__link:hover {
-    border-color: var(--color-primary);
-    color: var(--color-primary);
-  }
-}
-
-
-/* ================================================
-   5. FAQ (details/summary nativ, fără JS)
-   ================================================ */
-.faq {
-  padding-block: var(--space-2xl) var(--space-3xl);
-}
-
-.faq__head {
-  text-align: center;
-  margin-bottom: var(--space-xl);
-}
-
-.faq__tagline {
-  font-size: 0.8rem;
-  font-weight: 700;
-  color: var(--color-primary);
-  text-transform: uppercase;
-  letter-spacing: 0.15em;
-  margin-bottom: var(--space-xs);
-}
-
-.faq__title {
-  font-family: var(--font-heading);
-  font-size: clamp(1.4rem, 3vw, 2rem);
-  font-weight: 800;
-  text-transform: uppercase;
-  letter-spacing: -0.035em;
-  line-height: 0.96;
-  color: var(--color-text);
-}
-
-.faq__list {
-  max-width: 760px;
-  margin-inline: auto;
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-md);
-}
-
-.faq__item {
-  background: var(--color-surface);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-lg);
-  overflow: hidden;
-  transition: border-color var(--transition-fast);
-}
-
-.faq__item[open] {
-  border-color: var(--color-primary);
-}
-
-.faq__q {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--space-md);
-  padding: var(--space-lg);
-  cursor: pointer;
-  list-style: none;
-  font-family: var(--font-heading);
-  font-size: 0.95rem;
-  font-weight: 700;
-  color: var(--color-text);
-  line-height: 1.3;
-}
-
-.faq__q::-webkit-details-marker {
-  display: none;
-}
-
-.faq__q:focus-visible {
-  outline: 2px solid var(--color-primary);
-  outline-offset: -2px;
-}
-
-@media (hover: hover) {
-  .faq__item:not([open]) .faq__q:hover {
-    color: var(--color-primary);
-  }
-}
-
-.faq__icon {
-  flex-shrink: 0;
-  font-size: 0.8rem;
-  color: var(--color-text-dim);
-  transition: transform var(--transition-fast), color var(--transition-fast);
-}
-
-.faq__item[open] .faq__icon {
-  transform: rotate(180deg);
-  color: var(--color-primary);
-}
-
-/* Animație deschidere/închidere: grila colapsează 0fr → 1fr.
-   JS adaugă/scoate .is-open și ține [open] pe durata închiderii. */
-.faq__a {
-  display: grid;
-  grid-template-rows: 0fr;
-  transition: grid-template-rows var(--transition-normal);
-}
-
-.faq__item.is-open .faq__a {
-  grid-template-rows: 1fr;
-}
-
-.faq__a-inner {
-  overflow: hidden;
-  min-height: 0;
-  padding: 0 var(--space-lg);
-  transition: padding-bottom var(--transition-normal);
-}
-
-.faq__item.is-open .faq__a-inner {
-  padding-bottom: var(--space-lg);
-}
-
-.faq__a p {
-  color: var(--color-text-muted);
-  font-size: 0.9rem;
-  line-height: 1.6;
-}
-
-.faq__a strong {
-  color: var(--color-text);
-  font-weight: 600;
-}
-
-
-/* ================================================
-   6. MOBILE — bottom sheet (≤640px)
-   ================================================ */
-@media (max-width: 640px) {
-  .contact-modal-overlay {
-    padding: 0;
-    padding-bottom: calc(var(--nav-bottom-h) + env(safe-area-inset-bottom, 0px));
-    align-items: flex-end;
-  }
-
-  .contact-modal {
-    max-height: calc(100dvh - var(--header-h) - 1rem - var(--nav-bottom-h) - env(safe-area-inset-bottom, 0px));
-    border-radius: var(--radius-xl) var(--radius-xl) 0 0;
-    max-width: 100%;
-    transform: translateY(100%);
-    transition: transform 0.3s cubic-bezier(0.32, 0.72, 0, 1);
-  }
-
-  .contact-modal-overlay.is-open .contact-modal {
-    transform: translateY(0);
-  }
-
-  .contact-modal__handle {
-    display: block;
-    width: 40px;
-    height: 4px;
-    background: var(--color-border);
-    border-radius: var(--radius-full);
-    margin: var(--space-sm) auto;
-    flex-shrink: 0;
-  }
-
-  .contact-modal__header {
-    padding: var(--space-md) var(--space-lg);
-  }
-
-  .contact-modal__body {
-    padding: var(--space-lg);
-  }
-
-  .contact-modal__close {
-    display: none;
-  }
-}
