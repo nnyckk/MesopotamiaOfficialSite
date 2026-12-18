@@ -758,6 +758,7 @@
 /* Text de citit: fără "Helvetica Neue" în listă. Unde e instalată doar
    varianta Bold Condensed, browserul o folosește și la greutatea 400. */
 .product-modal__text,
+.product-modal__per,
 .product-modal__table {
   font-family: "HelveticaNeue", Arial, sans-serif;
 }
@@ -890,9 +891,13 @@
   transform: rotate(180deg);
 }
 
-/* Spațiul de deasupra tabelului stă în interiorul zonei animate */
-.product-modal__nutri .product-modal__table {
-  margin-top: 18px;
+/* Spațiul de deasupra textului stă în interiorul zonei animate (padding, nu margin) */
+.product-modal__per {
+  padding: 20px 0 6px;
+  font-size: 13.5px;
+  font-weight: 400;
+  text-align: center;
+  color: var(--acasa-muted);
 }
 
 .product-modal__nutri-body {
