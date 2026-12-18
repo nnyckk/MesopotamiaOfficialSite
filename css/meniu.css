@@ -558,8 +558,8 @@
   position: relative;
   box-shadow: 0 30px 80px rgba(11, 11, 11, 0.28);
   opacity: 0;
-  transform: translateY(28px) scale(0.96);
-  transition: transform 0.55s cubic-bezier(.2, .8, .2, 1), opacity 0.3s ease;
+  transform: translateY(16px) scale(0.97);
+  transition: transform 0.3s ease, opacity 0.3s ease;
 }
 
 .product-modal-overlay.is-open .product-modal {
@@ -755,24 +755,27 @@
   gap: 10px;
 }
 
-.product-modal__per {
-  font-family: var(--font-body);
-  font-size: 13px;
-  font-weight: 500;
-  text-transform: none;
-  letter-spacing: 0;
-  color: var(--acasa-muted);
+/* Text de citit: fără "Helvetica Neue" în listă. Unde e instalată doar
+   varianta Bold Condensed, browserul o folosește și la greutatea 400. */
+.product-modal__text,
+.product-modal__table {
+  font-family: "HelveticaNeue", Arial, sans-serif;
 }
 
 .product-modal__text {
   font-size: 15px;
   font-weight: 400;
   color: var(--acasa-muted);
-  line-height: 1.6;
+  line-height: 1.75;
 }
 
-.product-modal__text--bold {
+/* Alergenii din lista de ingrediente rămân evidențiați */
+.product-modal__text strong {
   font-weight: 600;
+  color: var(--acasa-ink);
+}
+
+.product-modal__text--allergens {
   color: var(--acasa-ink);
 }
 
@@ -791,27 +794,23 @@
 }
 
 .product-modal__table td {
-  padding: 10px 0;
+  padding: 12px 0;
   color: var(--acasa-ink);
-  font-weight: 500;
+  font-weight: 400;
 }
 
 .product-modal__table td:last-child {
   text-align: right;
-  font-weight: 700;
-  color: var(--acasa-ink);
   white-space: nowrap;
 }
 
-.nutri-subrow td {
-  padding-left: 18px;
+.product-modal__table .nutri-subrow td {
   font-size: 13.5px;
   color: var(--acasa-muted);
 }
 
-.product-modal__table .nutri-subrow td:last-child {
-  font-weight: 600;
-  color: var(--acasa-muted);
+.product-modal__table .nutri-subrow td:first-child {
+  padding-left: 18px;
 }
 
 /* Link-ul spre PDF: pastilă cu contur, ca butoanele de pe Acasă */
@@ -891,10 +890,9 @@
   transform: rotate(180deg);
 }
 
-.product-modal__nutri .product-modal__per {
-  display: block;
-  margin: 22px 0 6px;
-  text-align: center;
+/* Spațiul de deasupra tabelului stă în interiorul zonei animate */
+.product-modal__nutri .product-modal__table {
+  margin-top: 18px;
 }
 
 .product-modal__nutri-body {
@@ -902,32 +900,13 @@
 }
 
 /* ------------------------------------------------
-   Animații de deschidere — în stilul paginii Acasă:
-   produsul „intră” rotit din dreapta-jos (ca kebabul
-   din CTA), textul urcă pe rând (ca literele „Meso.”).
+   Animație doar la deschiderea valorilor nutriționale:
+   zona se lungește lin (JS), rândurile urcă pe rând.
    ------------------------------------------------ */
-@keyframes modalImgIn {
-  from { opacity: 0; transform: translate(16%, 12%) rotate(12deg) scale(0.9); }
-  to   { opacity: 1; transform: none; }
-}
-
 @keyframes modalUp {
   from { opacity: 0; transform: translateY(18px); }
   to   { opacity: 1; transform: none; }
 }
-
-.product-modal-overlay.is-open .product-modal__img {
-  animation: modalImgIn 0.9s cubic-bezier(.2, .8, .2, 1) 0.08s both;
-}
-
-.product-modal-overlay.is-open .product-modal__body > * {
-  animation: modalUp 0.6s cubic-bezier(.2, .8, .2, 1) both;
-}
-
-.product-modal-overlay.is-open .product-modal__body > :nth-child(1) { animation-delay: 0.14s; }
-.product-modal-overlay.is-open .product-modal__body > :nth-child(2) { animation-delay: 0.22s; }
-.product-modal-overlay.is-open .product-modal__body > :nth-child(3) { animation-delay: 0.30s; }
-.product-modal-overlay.is-open .product-modal__body > :nth-child(4) { animation-delay: 0.38s; }
 
 /* Rândurile din tabel urcă pe rând când se deschid valorile */
 .product-modal__nutri[open]:not(.is-closing) .product-modal__table tr {
@@ -940,14 +919,11 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .product-modal-overlay.is-open .product-modal__img,
-  .product-modal-overlay.is-open .product-modal__body > *,
   .product-modal__nutri[open] .product-modal__table tr,
   .product-modal__nutri[open] .product-modal__nutri-link {
     animation: none;
   }
 
-  .product-modal,
   .product-modal__nutri-chev {
     transition: none;
   }
