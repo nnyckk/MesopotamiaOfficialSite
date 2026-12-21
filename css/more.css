@@ -226,6 +226,53 @@
 
 
 /* ================================================
+   FÂȘIA NEAGRĂ DE SUB BARA DE STARE (telefon și tabletă)
+   Pe iPhone, Safari 26 nu mai folosește theme-color: colorează zona de
+   sub ceas după elementul fix pe care îl găsește la marginea de sus.
+   Regulile lui: un element real (nu ::before/::after), fix, opac și mai
+   gros de 10px; altfel arată conținutul estompat. Header-ul se ascunde
+   la derulare, așa că fâșia asta rămâne mereu acolo, deasupra a tot,
+   și ține bara neagră (și peste meniul lateral).
+   În aplicația instalată bara de stare e opacă și neagră (theme-color),
+   deci acolo fâșia nu mai trebuie: are doar înălțimea zonei de sub ceas
+   (0, sau cât e ea la instalările vechi, făcute cu bara transparentă).
+   ================================================ */
+:root {
+  --statusbar-h: 0px;
+}
+
+.statusbar {
+  display: none;
+}
+
+@media (max-width: 899px) {
+  :root {
+    --statusbar-h: max(env(safe-area-inset-top, 0px), 12px);
+  }
+
+  .statusbar {
+    display: block;
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 1400;
+    height: var(--statusbar-h);
+    background: #0B0B0B;
+    pointer-events: none;
+    /* Rămâne pe loc la trecerea dintre pagini, nu se stinge cu restul */
+    view-transition-name: meso-statusbar;
+  }
+}
+
+@media (max-width: 899px) and (display-mode: standalone) {
+  :root {
+    --statusbar-h: env(safe-area-inset-top, 0px);
+  }
+}
+
+
+/* ================================================
    MENIUL LATERAL (js/drawer.js), doar pe telefon și tabletă.
    Folosește aceleași rânduri ca pagina de mai sus (.more__*).
    ================================================ */
@@ -295,16 +342,18 @@
   transition: opacity 0.32s ease;
 }
 
+/* Panoul începe sub fâșia neagră de sus (.statusbar), ca să i se vadă și
+   colțul de sus rotunjit, nu doar cel de jos. */
 .drawer__panel {
   position: absolute;
-  top: 0;
+  top: var(--statusbar-h);
   bottom: 0;
   left: 0;
   width: min(86vw, 380px);
   display: flex;
   flex-direction: column;
   gap: 24px;
-  padding: calc(env(safe-area-inset-top, 0px) + 14px) 16px calc(env(safe-area-inset-bottom, 0px) + 24px);
+  padding: 14px 16px calc(env(safe-area-inset-bottom, 0px) + 24px);
   overflow-y: auto;
   overscroll-behavior: contain;
   -webkit-overflow-scrolling: touch;
