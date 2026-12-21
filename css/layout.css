@@ -482,12 +482,24 @@ strong {
     opacity: 0;
   }
 
-  /* În aplicația instalată: fâșia de sub bara de stare e mereu neagră */
+  /* Zona de sub bara de stare e mereu neagră. Safari pe iOS 26 nu mai
+     folosește theme-color: ia culoarea de la un element fix lipit de
+     marginea de sus. Când header-ul pleacă, fâșia asta (minim 2px, și în
+     browser unde safe-area e 0) rămâne acolo și ține bara neagră, în loc
+     de conținutul estompat de dedesubt. */
+  html {
+    background: #0B0B0B;
+  }
+
+  body {
+    min-height: 100vh;
+  }
+
   body::after {
     content: "";
     position: fixed;
     inset: 0 0 auto;
-    height: env(safe-area-inset-top, 0px);
+    height: max(env(safe-area-inset-top, 0px), 2px);
     background: #0B0B0B;
     z-index: 1001;
     pointer-events: none;

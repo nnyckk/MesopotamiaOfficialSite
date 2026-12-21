@@ -50,7 +50,7 @@ body {
   line-height: 1.5;
   -webkit-font-smoothing: antialiased;
 }
-body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 60; background: var(--ink); }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: max(env(safe-area-inset-top, 0px), 2px); z-index: 60; background: var(--ink); }
 a { color: inherit; }
 img { display: block; max-width: 100%; height: auto; }
 .wrap { max-width: var(--max); margin-inline: auto; padding-left: var(--gutter-l); padding-right: var(--gutter-r); }

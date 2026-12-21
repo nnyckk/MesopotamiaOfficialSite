@@ -1,7 +1,7 @@
 /* Mesopotamia — service worker.
    Bump CACHE when shipping changes, or clients keep serving the old files. */
 
-var CACHE = 'meso-v6';
+var CACHE = 'meso-v7';
 
 /* Only the shell: pages and the assets every page needs. Product images are
    left out on purpose — they are many and heavy, and the runtime cache below
