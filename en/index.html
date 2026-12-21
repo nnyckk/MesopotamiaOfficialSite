@@ -15,7 +15,7 @@
 <meta name="description" content="Mesopotamia – A taste you won't forget. Kebab, pizza, MesoCafe and 90 locations in Romania and Hungary.">
 <link rel="alternate" hreflang="ro" href="../index.html">
 <link rel="alternate" hreflang="en" href="index.html">
-<link rel="stylesheet" href="../css/fonts.css?v=1">
+<link rel="stylesheet" href="../css/fonts.css?v=2">
 <link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/bold/style.css" media="print" onload="this.media='all'">
 <link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/regular/style.css" media="print" onload="this.media='all'">
 <style>
@@ -121,16 +121,36 @@ img { display: block; max-width: 100%; height: auto; }
 
 /* ---------- HERO ---------- */
 .hero { position: relative; min-height: clamp(520px, 84svh, 900px); display: flex; align-items: flex-end; color: var(--white); overflow: hidden; background: var(--ink); }
-.hero__video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.hero__video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity 1s ease; }
+/* Videourile din hero se succed ca slide-uri: cel activ e vizibil, trecerea e o estompare */
+.hero__video.is-active { opacity: 1; }
+/* Slide-urile cu text propriu (data-plain, ex. Ayran): titlul, textul și umbrirea se sting cât rulează */
+.hero__in, .hero::after { transition: opacity .8s ease; }
+.hero--plain .hero__in, .hero--plain::after { opacity: 0; }
+.hero--plain .hero__in { pointer-events: none; }
 .hero::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,.15) 0%, rgba(0,0,0,.05) 40%, rgba(0,0,0,.72) 100%); }
 .hero__in { position: relative; z-index: 1; width: 100%; padding-block: 64px 56px; }
 .hero__title { font-size: clamp(54px, 11.5vw, 188px); max-width: 12ch; }
 .hero__title .w { display: inline-block; white-space: nowrap; }
 .hero__title .ch { display: inline-block; opacity: 0; transform: translateY(0.45em); animation: up .7s cubic-bezier(.2,.8,.2,1) forwards; }
 @keyframes up { to { opacity: 1; transform: none; } }
+/* Indiciu de derulare (telefon și tabletă): săgeată care coboară lin, jos pe mijloc; dispare după primul scroll */
+.hero__scroll { display: none; }
+@media (max-width: 899px) {
+  /* Hero-ul umple exact ecranul dintre bara de sus și bara de jos, ca indiciul să se vadă deasupra barei */
+  .hero { min-height: max(460px, calc(100svh - var(--nav-h) - 60px - max(env(safe-area-inset-bottom, 0px), 14px))); }
+  .hero__in { padding-bottom: 92px; }
+  .hero__scroll { position: absolute; z-index: 2; left: 0; right: 0; margin-inline: auto; width: max-content; bottom: 18px; display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 6px 14px; color: rgba(255,255,255,.85); text-decoration: none; font-size: 11px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; opacity: 0; transform: translateY(8px); transition: opacity .9s ease, transform .9s cubic-bezier(.2,.8,.2,1); }
+  .hero__scroll.is-shown { opacity: 1; transform: none; }
+  .hero__scroll svg { width: 22px; height: 22px; animation: hero-nudge 1.8s 3s ease-in-out infinite; }
+  /* La primul scroll se stinge lin și coboară puțin, ca să nu dispară brusc */
+  .hero-scrolled .hero__scroll { opacity: 0; transform: translateY(12px); transition-duration: .7s, .7s; pointer-events: none; }
+}
+@keyframes hero-nudge { 0%, 100% { transform: translateY(0); opacity: .9; } 50% { transform: translateY(6px); opacity: .5; } }
+@media (prefers-reduced-motion: reduce) { .hero__scroll, .hero-scrolled .hero__scroll { transform: none; } .hero__scroll svg { animation: none; } }
 .hero__foot { margin-top: 32px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px; opacity: 0; animation: up .8s 1.5s ease forwards; }
 .hero__foot p { margin: 0; font-size: clamp(17px, 1.6vw, 21px); font-weight: 500; max-width: 34ch; }
-.hero__foot strong { font-weight: 800; }
+.hero__foot strong { font-family: 'Meso Inter', var(--font); font-weight: 700; } /* bold în același font cu restul frazei */
 
 /* ---------- PRODUSE ---------- */
 .products { padding-block: clamp(72px, 9vw, 128px); }
@@ -304,8 +324,11 @@ img { display: block; max-width: 100%; height: auto; }
 <main>
 <!-- ============ HERO VIDEO ============ -->
 <section class="hero" aria-label="A taste you won't forget">
-  <video class="hero__video" autoplay muted loop playsinline aria-hidden="true">
+  <video class="hero__video is-active" autoplay muted playsinline aria-hidden="true">
     <source src="../images/video/mesopotamia-add.mp4" type="video/mp4">
+  </video>
+  <video class="hero__video" data-plain muted playsinline preload="none" aria-hidden="true">
+    <source src="../images/video/ayran.mp4" type="video/mp4">
   </video>
   <div class="wrap hero__in">
     <h1 class="display hero__title" id="heroTitle" aria-label="A taste you won't forget">A taste you won't forget</h1>
@@ -315,10 +338,11 @@ img { display: block; max-width: 100%; height: auto; }
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
     </div>
   </div>
+  <a class="hero__scroll" href="#produse" aria-label="Scroll down">Scroll<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></a>
 </section>
 
 <!-- ============ PRODUCTS ============ -->
-<section class="products" aria-labelledby="prodTitle">
+<section class="products" id="produse" aria-labelledby="prodTitle">
   <div class="wrap">
     <div class="sec-head">
       <h2 class="display" id="prodTitle">Discover<br>the menu</h2>
@@ -509,6 +533,38 @@ img { display: block; max-width: 100%; height: auto; }
   }).join('');
 
   /* Scroll animations */
+  /* Indiciul „Derulează” din hero dispare după ce pagina a fost derulată puțin */
+  /* Hero: videourile rulează pe rând (Meso, apoi Ayran, apoi iar Meso...).
+     Următorul începe să se încarce după ce pagina s-a încărcat, ca să nu
+     încetinească prima afișare. */
+  (function () {
+    var hero = document.querySelector('.hero');
+    var vids = Array.prototype.slice.call(document.querySelectorAll('.hero__video'));
+    if (vids.length < 2) { if (vids[0]) vids[0].loop = true; return; }
+    var cur = 0;
+    window.addEventListener('load', function () {
+      vids.forEach(function (v, i) { if (i && v.preload === 'none') { v.preload = 'auto'; v.load(); } });
+    });
+    vids.forEach(function (v, i) {
+      v.addEventListener('ended', function () {
+        if (i !== cur) return;
+        var next = (i + 1) % vids.length, nv = vids[next];
+        try { nv.currentTime = 0; } catch (e) {}
+        var p = nv.play();
+        var show = function () { nv.classList.add('is-active'); v.classList.remove('is-active'); cur = next; hero.classList.toggle('hero--plain', nv.hasAttribute('data-plain')); };
+        if (p && p.then) p.then(show, function () { try { v.currentTime = 0; v.play(); } catch (e) {} });
+        else show();
+      });
+    });
+  })();
+
+  /* Apare după titlu și buton; clasele (nu animații) lasă și ieșirea să fie lină */
+  var heroHint = document.querySelector('.hero__scroll');
+  if (heroHint) setTimeout(function () { heroHint.classList.add('is-shown'); }, 2200);
+  window.addEventListener('scroll', function onHeroScroll() {
+    if (window.scrollY > 40) { document.documentElement.classList.add('hero-scrolled'); window.removeEventListener('scroll', onHeroScroll); }
+  }, { passive: true });
+
   /* Pe iPhone, efectul de apăsare (:active) pornește doar dacă pagina ascultă atingerile */
   document.addEventListener('touchstart', function () {}, { passive: true });
 
