@@ -218,7 +218,18 @@ img { display: block; max-width: 100%; height: auto; }
 /* Pe cardul roșu textul mic e mai îngust (3 rânduri), ca poza să rămână mare */
 .cta--red .cta__sub { max-width: 7em; text-wrap: balance; }
 /* Telefon: textul stă sus, sub titlu, iar poza are tot spațiul de jos, fără să intre peste text */
-@media (max-width: 520px) { .cta { justify-content: flex-start; gap: 22px; min-height: 580px; } .cta__doner { width: 86%; right: -12%; bottom: -3%; } .cta__team { max-width: 62%; height: 56% !important; } }
+@media (max-width: 520px) {
+  /* Telefon: card mai scund (proporție fixă), titlu pe 2 rânduri, textul mic și săgeata în stânga,
+     poza jos în dreapta, mare; colțul ei de sus din stânga e gol, deci textul stă acolo fără să se atingă */
+  .cta { justify-content: flex-start; gap: 16px; min-height: 0; aspect-ratio: 10 / 11.6; }
+  .cta h2 { font-size: clamp(36px, 10.5vw, 48px); max-width: 11.5ch; text-wrap: balance; } /* titlul pe 2 rânduri egale */
+  /* Textul mic: normal (nu majuscule), mai aerisit, ca o frază de citit */
+  .cta .cta__sub { max-width: 15em; font-size: 15px; font-weight: 500; text-transform: none; letter-spacing: 0; line-height: 1.4; opacity: .92; text-wrap: balance; }
+  .cta--red .cta__sub { max-width: 11em; } /* pe 2 rânduri, departe de cartofi */
+  .cta__arrow { margin-top: 14px; width: 46px; height: 46px; }
+  .cta__doner { width: 96%; max-width: none; right: -8%; bottom: -2%; }
+  .cta__team { max-width: 62%; height: 62% !important; right: 0; }
+}
 
 /* ---------- LOIALITATE ---------- */
 .loyal { padding-block: 0 clamp(80px, 10vw, 140px); }
@@ -395,7 +406,7 @@ img { display: block; max-width: 100%; height: auto; }
       </svg>
       <h2 class="display">Join the Meso Team</h2>
       <div>
-        <p class="cta__sub">No experience? We'll teach you everything you need.</p>
+        <p class="cta__sub">No experience?<br> We'll teach you everything you need.</p>
         <span class="cta__arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
       </div>
       <img class="cta__team" src="../images/home/meso-team-cutout.webp" alt="Mesopotamia team member in a Meso T-shirt" width="610" height="750">
