@@ -141,7 +141,7 @@ img { display: block; max-width: 100%; height: auto; }
 .manifest p { font-size: clamp(17px, 1.5vw, 20px); max-width: 46ch; margin: 32px 0 34px; font-weight: 500; }
 .manifest__btns { display: flex; flex-wrap: wrap; gap: 12px; }
 /* Farfuria: centrul stă pe marginea dreaptă a ecranului, se vede doar jumătatea cu carnea */
-.manifest__img { position: absolute; z-index: 1; top: 50%; right: 0; width: min(66vw, 1040px); transform: translate(45%, -50%); }
+.manifest__img { position: absolute; z-index: 1; top: 50%; right: 0; width: min(66vw, 1040px); transform: translate(45%, -50%); filter: drop-shadow(0 10px 16px rgba(0,0,0,.25)); }
 .manifest__img img { width: 100%; max-width: none; transform-origin: 45% 50%; transform: rotate(130deg) scale(.92); transition: transform 1.6s cubic-bezier(.2,.8,.2,1); }
 .manifest__img.is-in img { transform: rotate(180deg) scale(1); }
 .manifest__img.is-in:hover img { transform: rotate(196deg) scale(1.02); }
@@ -306,7 +306,7 @@ img { display: block; max-width: 100%; height: auto; }
       </div>
     </div>
     <div class="manifest__img" data-reveal>
-      <img src="../images/home/piatto-kebab.webp" alt="Mesopotamia Piatto Kebab: kebab, fries, salad and garlic sauce" width="1200" height="1105">
+      <img src="../images/home/piatto-kebab-fara-umbra.webp" alt="Mesopotamia Piatto Kebab: kebab, fries, salad and garlic sauce" width="1200" height="1105">
     </div>
   </div>
 </section>
@@ -456,7 +456,7 @@ img { display: block; max-width: 100%; height: auto; }
   /* The 8 categories (ids match the sections in meniu.html) */
   var products = [
     { cat: 'Kebab',          id: 'kebab',          img: '../images/products/kebab/DonerKebab_Curcan.png',                  alt: 'Döner Kebab' },
-    { cat: 'Pizza',          id: 'pizza',          img: '../images/home/pizza-meso.webp',                                      alt: 'Mesopotamia pizza' },
+    { cat: 'Pizza',          id: 'pizza',          img: '../images/products/pizza/pizza_family.png',                       alt: 'Family pizza' },
     { cat: 'Salads',         id: 'salate',         img: '../images/products/salate/salata_kebab-curcan.png',                alt: 'Kebab salad' },
     { cat: 'Fries &amp; Sauces', id: 'cartofi-sosuri', img: '../images/products/cartofi-sosuri/cartofi-prajiti.png',           alt: 'French fries' },
     { cat: 'Crepes',         id: 'crepes',         img: '../images/products/crepes/Crepes_Nutella.png',    alt: 'Nutella crepes' },
