@@ -4,42 +4,24 @@
       "id": "noutati",
       "title": "Noutăți",
       "products": [
-        {
-          "name": "Royal Cheesy",
-          "desc": "Carne de vită, brânzeturi topite, salată, roșie, sos cheesy, lipie",
-          "weight": "230 g",
-          "price": "19.99 lei",
-          "promotie": false,
-          "img": "images/products/kebab/RoyalCheesy.png",
-          "ingredients": "Panini 70g – făină albă de <strong>grâu</strong> (<strong>gluten</strong>), sare, drojdie, ulei de floarea-soarelui / ulei de măsline; sos cheddar 50g – săruri de topire, agent de îngroșare, conservanți, coloranți, <strong>proteine din lapte</strong>; carne kebab rotisată 45g – curcan și vițel amestec (produs decongelat, <strong>proteine din soia</strong>, proteină din carne de pasăre, condimente, sare, amidon, extracte de drojdie); cartofi prăjiți 30g (produs decongelat, ulei vegetal); roșii 25g; salată verde 25g; ceapă roșie.",
-          "allergens": ["Cereale cu gluten (grâu)", "Lapte (lactoză)", "Soia", "Muștar", "Țelină"],
-          "nutritional": {
-            "energy_kj": 999,
-            "energy_kcal": 237,
-            "fat": 7.68,
-            "saturated_fat": 3.32,
-            "carbs": 31.69,
-            "sugars": 2.3,
-            "fibre": 0.98,
-            "protein": 9.88,
-            "salt": 2.03
-          }
-        },
-        {
-          "name": "Coffee Tonic",
-          "desc": "Espresso, apă tonică, gheață, lămâie",
-          "weight": "300 ml",
-          "price": "19 lei",
-          "promotie": false,
-          "img": "images/products/cafea/Coffee-Tonic_Coffee_NoShadow_600px600px.png"
-        },
-        {
-          "name": "Ciocolată Albă & Fistic",
-          "desc": "Aluat crepes, ciocolată albă, fistic măcinat, frișcă",
-          "weight": "200 g",
-          "price": "22 lei",
-          "img": "images/products/crepes/Ciocolata-alba-si-fistic_Crepes_NoShadow_600px600px.png"
-        }
+        { "cat": "crepes", "ref": "Ciocolată Albă & Fistic Cacao" },
+        { "cat": "crepes", "ref": "Dulceață Cacao" },
+        { "cat": "crepes", "ref": "Nutella Cacao" },
+        { "cat": "pizza", "ref": "Pepperoni", "name": "Pizza Pepperoni" },
+        { "cat": "kebab", "ref": "Royal Cheesy" },
+        { "cat": "cartofi-sosuri", "ref": "Cheesy Dip" }
+      ]
+    },
+    {
+      "id": "best-sellers",
+      "title": "Best Sellers",
+      "products": [
+        { "cat": "kebab", "ref": "Doner Kebab" },
+        { "cat": "kebab", "ref": "Piatto Kebab" },
+        { "cat": "pizza", "ref": "Kebab", "name": "Pizza Kebab" },
+        { "cat": "pizza", "ref": "Kinder", "name": "Pizza Kinder" },
+        { "cat": "crepes", "ref": "Nutella", "name": "Crepes Nutella" },
+        { "cat": "cartofi-sosuri", "ref": "Twister" }
       ]
     },
     {
@@ -47,122 +29,67 @@
       "title": "Kebab",
       "products": [
         {
+          "id": "doner-kebab",
           "name": "Doner Kebab",
-          "desc": "Carne de vită și miel, salată, roșie, ceapă, sos alb, lipie",
+          "desc": "Carne de kebab rotisată, tăiată subțire, în panini cald, cu salată verde, roșii, ceapă roșie și pătrunjel. Peste toate, sos alb și sos roz.",
           "img": "images/products/kebab/DonerKebab_Curcan.png",
           "meats": [
             { "label": "Curcan", "img": "images/products/kebab/DonerKebab_Curcan.png" },
-            { "label": "Pui",    "img": "images/products/kebab/DonerKebab_Pui.png" }
+            { "label": "Pui", "img": "images/products/kebab/DonerKebab_Pui.png" }
           ],
           "variants": [
             { "label": "Mediu", "weight": "300 g", "price": "35.99 lei" },
-            { "label": "Mare",  "weight": "370 g", "price": "40.99 lei" }
+            { "label": "Mare", "weight": "370 g", "price": "40.99 lei" }
           ],
-          "ingredients": "Carne kebab rotisată (curcan și vițel sau pui picant, produs decongelat), panini – făină de <strong>grâu</strong> (<strong>gluten</strong>), apă, sare iodată, drojdie, ulei de măsline (100g Mediu / 110g Mare); salată verde; roșii; ceapă roșie; pătrunjel; sos alb (<strong>lapte</strong>); sos roz (<strong>ouă</strong>, <strong>lapte</strong>); condimente (conțin <strong>muștar</strong>, <strong>țelină</strong>); <strong>proteine din soia</strong>; amidon de porumb; extract de drojdie; sare alimentară. Conține dioxid de sulf în mod natural. Sosurile conțin alergeni — a se vedea secțiunea Sosuri.",
-          "allergens": ["Cereale cu gluten (grâu)", "Lapte (lactoză)", "Ouă", "Soia", "Muștar", "Țelină", "Dioxid de sulf"],
-          "nutritional": {
-            "energy_kj": 1107,
-            "energy_kcal": 264,
-            "fat": 7.44,
-            "saturated_fat": 3.21,
-            "carbs": 35.43,
-            "sugars": 3.09,
-            "fibre": 1.68,
-            "protein": 13.08,
-            "salt": 0.63
-          }
+          "info": true
         },
         {
+          "id": "piatto-kebab",
           "name": "Piatto Kebab",
-          "desc": "Carne de vită și miel, cartofi prăjiți, salată, roșie, sos special",
+          "desc": "Kebabul pe farfurie: carne rotisată, cartofi prăjiți, salată de varză, legume proaspete și sos alb, cu panini alături. Pentru când ți-e foame serios.",
           "img": "images/products/kebab/PiattoKebab_Curcan.png",
           "meats": [
             { "label": "Curcan", "img": "images/products/kebab/PiattoKebab_Curcan.png" },
-            { "label": "Pui",    "img": "images/products/kebab/PiattoKebab_Pui.png" }
+            { "label": "Pui", "img": "images/products/kebab/PiattoKebab_Pui.png" }
           ],
           "variants": [
             { "label": "Mediu", "weight": "430 g", "price": "41.99 lei" },
-            { "label": "Mare",  "weight": "540 g", "price": "47.99 lei" }
+            { "label": "Mare", "weight": "540 g", "price": "47.99 lei" }
           ],
-          "ingredients": "Carne kebab rotisată (curcan și vițel sau pui picant, produs decongelat), panini – făină de <strong>grâu</strong> (<strong>gluten</strong>), apă, sare iodată, drojdie, ulei de măsline (½ panini Mic / 1 panini Mare); cartofi prăjiți (produs decongelat, ulei vegetal de palmier, sare iodată); salată de varză (varză, ulei, oțet, sare); salată verde; roșii; ceapă roșie; pătrunjel; sos alb (<strong>lapte</strong>); sos cu aromă de lămâie; condimente (conțin <strong>muștar</strong>, <strong>țelină</strong>); <strong>proteine din soia</strong>; amidon de porumb; extract de drojdie; sare alimentară. Conține dioxid de sulf în mod natural. Sosurile conțin alergeni — a se vedea secțiunea Sosuri.",
-          "allergens": ["Cereale cu gluten (grâu)", "Lapte (lactoză)", "Ouă", "Soia", "Muștar", "Țelină", "Dioxid de sulf"],
-          "nutritional": {
-            "energy_kj": 1143,
-            "energy_kcal": 273,
-            "fat": 8.62,
-            "saturated_fat": 3.54,
-            "carbs": 38.02,
-            "sugars": 2.2,
-            "fibre": 2.53,
-            "protein": 9.56,
-            "salt": 0.48
-          }
+          "info": true
         },
         {
+          "id": "roll-kebab",
           "name": "Roll Kebab",
-          "desc": "Carne de vită și miel, salată, roșie, varză, sos alb, lipie",
+          "desc": "Carne rotisată și cartofi prăjiți, rulate strâns în lipie subțire, cu legume proaspete, sos alb și sos de usturoi. Se mănâncă ușor, chiar și din mers.",
           "img": "images/products/kebab/RollKebab_Curcan.png",
           "meats": [
             { "label": "Curcan", "img": "images/products/kebab/RollKebab_Curcan.png" },
-            { "label": "Pui",    "img": "images/products/kebab/RollKebab_Pui.png" }
+            { "label": "Pui", "img": "images/products/kebab/RollKebab_Pui.png" }
           ],
           "variants": [
             { "label": "Mediu", "weight": "320 g", "price": "35.99 lei" },
-            { "label": "Mare",  "weight": "400 g", "price": "40.99 lei" }
+            { "label": "Mare", "weight": "400 g", "price": "40.99 lei" }
           ],
-          "ingredients": "Carne kebab rotisată (curcan și vițel sau pui picant, produs decongelat), lipie – făină de <strong>grâu</strong> (<strong>gluten</strong>), drojdie, zahăr, sare iodată (60g Mediu / 70g Mare); cartofi prăjiți (produs decongelat, ulei vegetal de palmier, sare); salată verde; roșii; ceapă roșie; pătrunjel; sos alb (<strong>lapte</strong>); sos usturoi (<strong>lapte</strong>, <strong>ouă</strong>); condimente (conțin <strong>muștar</strong>, <strong>țelină</strong>); <strong>proteine din soia</strong>; amidon de porumb; extract de drojdie; sare alimentară. Conține dioxid de sulf în mod natural. Sosurile conțin alergeni — a se vedea secțiunea Sosuri.",
-          "allergens": ["Cereale cu gluten (grâu)", "Lapte (lactoză)", "Ouă", "Soia", "Muștar", "Țelină", "Dioxid de sulf"],
-          "nutritional": {
-            "energy_kj": 982,
-            "energy_kcal": 235,
-            "fat": 11.42,
-            "saturated_fat": 3.98,
-            "carbs": 20.11,
-            "sugars": 1.04,
-            "fibre": 3.39,
-            "protein": 11.16,
-            "salt": 0.52
-          }
+          "info": true
         },
         {
+          "id": "royal-cheesy",
           "name": "Royal Cheesy",
-          "desc": "Carne de vită, brânzeturi topite, salată, roșie, sos cheesy, lipie",
+          "desc": "Carne de kebab și cartofi prăjiți în panini, legate de un sos cheddar cald, cu roșii, salată și ceapă roșie. Brânză în fiecare mușcătură.",
           "weight": "230 g",
           "price": "19.99 lei",
           "img": "images/products/kebab/RoyalCheesy.png",
-          "ingredients": "Panini 70g – făină albă de <strong>grâu</strong> (<strong>gluten</strong>), sare, drojdie, ulei de floarea-soarelui / ulei de măsline; sos cheddar 50g – săruri de topire, agent de îngroșare, conservanți, coloranți, <strong>proteine din lapte</strong>; carne kebab rotisată 45g – curcan și vițel amestec (produs decongelat, <strong>proteine din soia</strong>, proteină din carne de pasăre, condimente, sare, amidon, extracte de drojdie); cartofi prăjiți 30g (produs decongelat, ulei vegetal); roșii 25g; salată verde 25g; ceapă roșie.",
-          "allergens": ["Cereale cu gluten (grâu)", "Lapte (lactoză)", "Soia", "Muștar", "Țelină"],
-          "nutritional": {
-            "energy_kj": 999,
-            "energy_kcal": 237,
-            "fat": 7.68,
-            "saturated_fat": 3.32,
-            "carbs": 31.69,
-            "sugars": 2.3,
-            "fibre": 0.98,
-            "protein": 9.88,
-            "salt": 2.03
-          }
+          "info": true
         },
         {
+          "id": "smart-doner",
           "name": "Smart Doner",
-          "desc": "Piept de pui, salată, roșie, ceapă, sos de iaurt, lipie",
+          "desc": "Doner într-o porție mai mică: carne rotisată, câțiva cartofi prăjiți, legume și sos alb, în panini. Cât să te sature la prânz.",
           "weight": "230 g",
           "price": "19.99 lei",
           "img": "images/products/kebab/SmartDoner.png",
-          "ingredients": "Panini 70g – făină albă de <strong>grâu</strong> (<strong>gluten</strong>), sare, drojdie, ulei de floarea-soarelui / ulei de măsline; sos alb 50g (<strong>lapte</strong>, acidifiant, stabilizator, conservanți, colorant, antioxidant); carne kebab rotisată 45g – curcan și vițel amestec (produs decongelat, <strong>lapte</strong>, <strong>proteine din soia</strong>, proteină din carne de pasăre, condimente, sare, amidon, extracte de drojdie); cartofi prăjiți 30g (produs decongelat, ulei vegetal); roșii 25g; salată verde 20g; ceapă roșie. Conține dioxid de sulf în mod natural.",
-          "allergens": ["Cereale cu gluten (grâu)", "Lapte (lactoză)", "Ouă", "Soia", "Muștar", "Țelină"],
-          "nutritional": {
-            "energy_kj": 1029,
-            "energy_kcal": 244,
-            "fat": 7.91,
-            "saturated_fat": 3.42,
-            "carbs": 30.95,
-            "sugars": 2.7,
-            "fibre": 1.1,
-            "protein": 11.82,
-            "salt": 1.83
-          }
+          "info": true
         }
       ]
     },
@@ -171,187 +98,137 @@
       "title": "Pizza",
       "products": [
         {
-          "name": "Dinamita",
-          "desc": "Sos roșu, mozzarella, salam picant, ardei iute, jalapeño",
-          "img": "images/products/pizza/dinamita_pizza_1000x1000.png",
-          "variants": [
-            { "label": "Mică",   "weight": "300 g",  "price": "35.99 lei" },
-            { "label": "Medie",  "weight": "500 g",  "price": "45.99 lei" },
-            { "label": "Family", "weight": "1000 g", "price": "70.99 lei" }
-          ]
-        },
-        {
+          "id": "pizza-family",
           "name": "Family",
-          "desc": "Sos roșu, mozzarella, șuncă, ciuperci, ardei gras, porumb",
-          "img": "images/products/pizza/family_pizza_1000x1000.png",
-          "variants": [
-            { "label": "Mică",   "weight": "300 g",  "price": "35.99 lei" },
-            { "label": "Medie",  "weight": "500 g",  "price": "45.99 lei" },
-            { "label": "Family", "weight": "1000 g", "price": "70.99 lei" }
-          ]
+          "desc": "Pizza mare, cu de toate: kebab de curcan și de pui, salam Milano, salam picant, șuncă, ciuperci, ardei, măsline și sos alb. Pentru masa cu toată gașca.",
+          "weight": "1000 g",
+          "price": "70.99 lei",
+          "img": "images/products/pizza/pizza_family.png",
+          "info": true
         },
         {
-          "name": "Funghi",
-          "desc": "Sos roșu, mozzarella, ciuperci mixte, usturoi, oregano",
-          "img": "images/products/pizza/funghi_pizza_1000x1000.png",
+          "id": "pizza-kebab",
+          "name": "Kebab",
+          "desc": "Sos de roșii, mozzarella și carne de kebab rotisată, terminată cu sos alb și salată verde. Doner-ul tău preferat, pe blat de pizza.",
+          "img": "images/products/pizza/pizza_kebab-curcan.png",
+          "meats": [
+            { "label": "Curcan", "img": "images/products/pizza/pizza_kebab-curcan.png" },
+            { "label": "Pui", "img": "images/products/pizza/pizza_kebab-pui.png" }
+          ],
           "variants": [
-            { "label": "Mică",   "weight": "300 g",  "price": "35.99 lei" },
-            { "label": "Medie",  "weight": "500 g",  "price": "45.99 lei" },
-            { "label": "Family", "weight": "1000 g", "price": "70.99 lei" }
-          ]
-        },
-        {
-          "name": "Kebab Curcan",
-          "desc": "Sos alb, mozzarella, carne curcan, ceapă, ardei gras",
-          "img": "images/products/pizza/kebab-curcan_pizza_1000x1000.png",
-          "variants": [
-            { "label": "Mică",   "weight": "300 g",  "price": "35.99 lei" },
-            { "label": "Medie",  "weight": "500 g",  "price": "45.99 lei" },
-            { "label": "Family", "weight": "1000 g", "price": "70.99 lei" }
-          ]
-        },
-        {
-          "name": "Kebab Pui",
-          "desc": "Sos alb, mozzarella, piept de pui, ceapă, roșie",
-          "img": "images/products/pizza/kebab-pui_pizza_1000x1000.png",
-          "variants": [
-            { "label": "Mică",   "weight": "300 g",  "price": "35.99 lei" },
-            { "label": "Medie",  "weight": "500 g",  "price": "45.99 lei" },
-            { "label": "Family", "weight": "1000 g", "price": "70.99 lei" }
-          ]
-        },
-        {
-          "name": "Kinder",
-          "desc": "Sos alb, mozzarella, Nutella, banane, căpșuni, frișcă",
-          "img": "images/products/pizza/kinder_pizza_1000x1000.png",
-          "variants": [
-            { "label": "Mică",   "weight": "300 g",  "price": "35.99 lei" },
-            { "label": "Medie",  "weight": "500 g",  "price": "45.99 lei" },
-            { "label": "Family", "weight": "1000 g", "price": "70.99 lei" }
-          ]
-        },
-        {
-          "name": "Margherita",
-          "desc": "Sos roșu, mozzarella, busuioc proaspăt, ulei de măsline",
-          "img": "images/products/pizza/margherita_pizza_1000x1000.png",
-          "variants": [
-            { "label": "Mică",   "weight": "300 g",  "price": "35.99 lei" },
-            { "label": "Medie",  "weight": "500 g",  "price": "45.99 lei" },
+            { "label": "Mică", "weight": "300 g", "price": "35.99 lei" },
+            { "label": "Medie", "weight": "500 g", "price": "45.99 lei" },
             { "label": "Family", "weight": "1000 g", "price": "70.99 lei" }
           ],
-          "ingredients": "Aluat din făină de <strong>grâu</strong> (<strong>gluten</strong>), apă, drojdie, sare, sos de roșii (roșii, sare, busuioc), mozzarella (<strong>lapte</strong> pasteurizat, sare, cheag), busuioc proaspăt, ulei de măsline extravirgin.",
-          "allergens": ["Gluten (grâu)", "Lapte"],
-          "nutritional": {
-            "energy_kj": 960,
-            "energy_kcal": 229,
-            "fat": 7.8,
-            "saturated_fat": 3.9,
-            "carbs": 28.6,
-            "sugars": 3.1,
-            "fibre": 2.0,
-            "protein": 11.2,
-            "salt": 1.6
-          }
+          "info": true
         },
         {
+          "id": "pizza-pepperoni",
+          "name": "Pepperoni",
+          "desc": "Mozzarella topită și felii de salam picant care se rumenesc la margini, pe sos de roșii cu oregano. Simplă și cu personalitate.",
+          "img": "images/products/pizza/pizza_pepperoni.png",
+          "variants": [
+            { "label": "Mică", "weight": "280 g", "price": "35.99 lei" },
+            { "label": "Medie", "weight": "450 g", "price": "45.99 lei" },
+            { "label": "Mare", "weight": "850 g", "price": "70.99 lei" }
+          ],
+          "info": true
+        },
+        {
+          "id": "pizza-kinder",
+          "name": "Kinder",
+          "desc": "Pizza pentru cei mici: sos de roșii, mozzarella, șuncă și porumb dulce. Gusturi blânde, pe care le recunosc din prima.",
+          "img": "images/products/pizza/pizza_kinder.png",
+          "variants": [
+            { "label": "Mică", "weight": "300 g", "price": "35.99 lei" },
+            { "label": "Medie", "weight": "500 g", "price": "45.99 lei" },
+            { "label": "Family", "weight": "1000 g", "price": "70.99 lei" }
+          ],
+          "info": true
+        },
+        {
+          "id": "pizza-margherita",
+          "name": "Margherita",
+          "desc": "Clasica: sos de roșii cu oregano, mozzarella și busuioc. Când vrei să simți blatul și brânza, fără nimic în plus.",
+          "img": "images/products/pizza/pizza_margherita.png",
+          "variants": [
+            { "label": "Mică", "weight": "280 g", "price": "35.99 lei" },
+            { "label": "Medie", "weight": "450 g", "price": "45.99 lei" },
+            { "label": "Family", "weight": "850 g", "price": "70.99 lei" }
+          ],
+          "info": true
+        },
+        {
+          "id": "pizza-meso-capriciosa",
           "name": "Meso Capriciosa",
-          "desc": "Sos roșu, mozzarella, șuncă, ciuperci, măsline, ardei gras",
-          "img": "images/products/pizza/mesocapriciosa_pizza_1000x1000.png",
+          "desc": "Șuncă, ciuperci, ardei și măsline, pe sos de roșii și mozzarella. Câte puțin din toate, bine echilibrat.",
+          "img": "images/products/pizza/pizza_mesocapriciosa.png",
           "variants": [
-            { "label": "Mică",   "weight": "300 g",  "price": "35.99 lei" },
-            { "label": "Medie",  "weight": "500 g",  "price": "45.99 lei" },
+            { "label": "Mică", "weight": "300 g", "price": "35.99 lei" },
+            { "label": "Medie", "weight": "500 g", "price": "45.99 lei" },
             { "label": "Family", "weight": "1000 g", "price": "70.99 lei" }
-          ]
+          ],
+          "info": true
         },
         {
+          "id": "pizza-mesopotamia",
           "name": "Mesopotamia",
-          "desc": "Sos roșu, mozzarella, carne de vită, ardei, ceapă, sos special",
-          "img": "images/products/pizza/mesopotamia_pizza_1000x1000.png",
+          "desc": "Pizza casei: șuncă Praga, salam Milano și ciuperci, pe sos de roșii cu mozzarella din belșug.",
+          "img": "images/products/pizza/pizza_mesopotamia.png",
           "variants": [
-            { "label": "Mică",   "weight": "300 g",  "price": "35.99 lei" },
-            { "label": "Medie",  "weight": "500 g",  "price": "45.99 lei" },
+            { "label": "Mică", "weight": "300 g", "price": "35.99 lei" },
+            { "label": "Medie", "weight": "500 g", "price": "45.99 lei" },
             { "label": "Family", "weight": "1000 g", "price": "70.99 lei" }
-          ]
+          ],
+          "info": true
         },
         {
+          "id": "pizza-mexicana",
           "name": "Mexicana",
-          "desc": "Sos roșu, mozzarella, carne tocată, ardei iute, fasole, nachos",
-          "img": "images/products/pizza/mexicana_pizza_1000x1000.png",
+          "desc": "Salam picant, jalapeño și măsline, pe sos de roșii și mozzarella. Iute cât să se simtă, fără să te doboare.",
+          "img": "images/products/pizza/pizza_mexicana.png",
           "variants": [
-            { "label": "Mică",   "weight": "300 g",  "price": "35.99 lei" },
-            { "label": "Medie",  "weight": "500 g",  "price": "45.99 lei" },
+            { "label": "Mică", "weight": "300 g", "price": "35.99 lei" },
+            { "label": "Medie", "weight": "500 g", "price": "45.99 lei" },
             { "label": "Family", "weight": "1000 g", "price": "70.99 lei" }
-          ]
+          ],
+          "info": true
         },
         {
+          "id": "pizza-quattro-formaggi",
           "name": "Quattro Formaggi",
-          "desc": "Sos alb, mozzarella, gorgonzola, parmezan, emmental",
-          "img": "images/products/pizza/quattro-formaggi_pizza_1000x1000.png",
+          "desc": "Patru brânzeturi pe același blat: mozzarella, Emmentaler, Danish Blue și Grana Padano. Cremoasă, sărată și cu gust intens.",
+          "img": "images/products/pizza/pizza_quattrofromaggi.png",
           "variants": [
-            { "label": "Mică",   "weight": "300 g",  "price": "35.99 lei" },
-            { "label": "Medie",  "weight": "500 g",  "price": "45.99 lei" },
-            { "label": "Family", "weight": "1000 g", "price": "70.99 lei" }
-          ]
+            { "label": "Mică", "weight": "280 g", "price": "35.99 lei" },
+            { "label": "Medie", "weight": "450 g", "price": "45.99 lei" },
+            { "label": "Family", "weight": "850 g", "price": "70.99 lei" }
+          ],
+          "info": true
         },
         {
-          "name": "Quattro Stagioni",
-          "desc": "Sos roșu, mozzarella, șuncă, ciuperci, ardei, măsline",
-          "img": "images/products/pizza/quattro-stagioni_pizza_1000x1000.png",
-          "variants": [
-            { "label": "Mică",   "weight": "300 g",  "price": "35.99 lei" },
-            { "label": "Medie",  "weight": "500 g",  "price": "45.99 lei" },
-            { "label": "Family", "weight": "1000 g", "price": "70.99 lei" }
-          ]
-        },
-        {
-          "name": "Șuncă și Ciuperci",
-          "desc": "Sos roșu, mozzarella, șuncă presată, ciuperci champignon",
-          "img": "images/products/pizza/sunca-si-ciuperci_pizza_1000x1000.png",
-          "variants": [
-            { "label": "Mică",   "weight": "300 g",  "price": "35.99 lei" },
-            { "label": "Medie",  "weight": "500 g",  "price": "45.99 lei" },
-            { "label": "Family", "weight": "1000 g", "price": "70.99 lei" }
-          ]
-        },
-        {
+          "id": "pizza-sunca-si-salam",
           "name": "Șuncă și Salam",
-          "desc": "Sos roșu, mozzarella, șuncă presată, salam italian",
-          "img": "images/products/pizza/sunca-si-salam_pizza_1000x1000.png",
+          "desc": "Șuncă Praga și salam Milano, pe sos de roșii cu mozzarella. Alegerea sigură, când nu stai pe gânduri.",
+          "img": "images/products/pizza/pizza_sunca-si-salam.png",
           "variants": [
-            { "label": "Mică",   "weight": "300 g",  "price": "35.99 lei" },
-            { "label": "Medie",  "weight": "500 g",  "price": "45.99 lei" },
+            { "label": "Mică", "weight": "300 g", "price": "35.99 lei" },
+            { "label": "Medie", "weight": "500 g", "price": "45.99 lei" },
             { "label": "Family", "weight": "1000 g", "price": "70.99 lei" }
-          ]
+          ],
+          "info": true
         },
         {
-          "name": "Șuncă",
-          "desc": "Sos roșu, mozzarella, șuncă presată, oregano",
-          "img": "images/products/pizza/sunca_pizza_1000x1000.png",
-          "variants": [
-            { "label": "Mică",   "weight": "300 g",  "price": "35.99 lei" },
-            { "label": "Medie",  "weight": "500 g",  "price": "45.99 lei" },
-            { "label": "Family", "weight": "1000 g", "price": "70.99 lei" }
-          ]
-        },
-        {
+          "id": "pizza-tonno-e-cipolla",
           "name": "Tonno e Cipolla",
-          "desc": "Sos roșu, mozzarella, ton, ceapă roșie, capere",
-          "img": "images/products/pizza/tonno-e-cipolla_pizza_1000x1000.png",
+          "desc": "Ton, ceapă roșie și o felie de lămâie, pe sos de roșii cu mozzarella. Proaspătă și ușor acrișoară.",
+          "img": "images/products/pizza/pizza_tonno-e-cipola.png",
           "variants": [
-            { "label": "Mică",   "weight": "300 g",  "price": "35.99 lei" },
-            { "label": "Medie",  "weight": "500 g",  "price": "45.99 lei" },
+            { "label": "Mică", "weight": "300 g", "price": "35.99 lei" },
+            { "label": "Medie", "weight": "500 g", "price": "45.99 lei" },
             { "label": "Family", "weight": "1000 g", "price": "70.99 lei" }
-          ]
-        },
-        {
-          "name": "Vegetală",
-          "desc": "Sos roșu, mozzarella, ardei gras, roșie, ciuperci, porumb",
-          "img": "images/products/pizza/vegetala_pizza_1000x1000.png",
-          "variants": [
-            { "label": "Mică",   "weight": "300 g",  "price": "35.99 lei" },
-            { "label": "Medie",  "weight": "500 g",  "price": "45.99 lei" },
-            { "label": "Family", "weight": "1000 g", "price": "70.99 lei" }
-          ]
+          ],
+          "info": true
         }
       ]
     },
@@ -360,25 +237,35 @@
       "title": "Salate",
       "products": [
         {
+          "id": "salata-kebab",
           "name": "Salată Kebab",
-          "desc": "Salată verde, roșie, castraveți, ceapă, carne kebab, sos alb",
-          "weight": "300 g",
+          "desc": "Salată verde, roșii, ardei gras, ceapă și măsline, cu feta și oțet balsamic, plus carne de kebab caldă și sos alb. Vine cu jumătate de panini.",
+          "weight": "410 g",
           "price": "28 lei",
-          "img": "images/products/salate/SalataKebab_600px600px.png"
+          "img": "images/products/salate/salata_kebab-curcan.png",
+          "meats": [
+            { "label": "Curcan", "img": "images/products/salate/salata_kebab-curcan.png" },
+            { "label": "Pui", "img": "images/products/salate/salata_kebab-pui.png" }
+          ],
+          "info": true
         },
         {
+          "id": "salata-sunca",
           "name": "Salată Șuncă",
-          "desc": "Salată verde, roșie, castraveți, șuncă, smântână, ouă fierte",
-          "weight": "280 g",
+          "desc": "Salată verde cu roșii, ardei gras, măsline și feta, cu șuncă feliată și sos alb. Alături, jumătate de panini.",
+          "weight": "410 g",
           "price": "26 lei",
-          "img": "images/products/salate/SalataSunca_600px600px.png"
+          "img": "images/products/salate/salata_sunca.png",
+          "info": true
         },
         {
+          "id": "salata-ton",
           "name": "Salată Ton",
-          "desc": "Salată verde, roșie, castraveți, ton, măsline, lămâie",
-          "weight": "280 g",
+          "desc": "Ton, feta și măsline peste salată verde cu roșii, ardei gras și ceapă, stropite cu oțet balsamic. Vine cu jumătate de panini.",
+          "weight": "340 g",
           "price": "26 lei",
-          "img": "images/products/salate/SalataTon_600px600px.png"
+          "img": "images/products/salate/salata_ton.png",
+          "info": true
         }
       ]
     },
@@ -387,184 +274,86 @@
       "title": "Cartofi & Sosuri",
       "products": [
         {
+          "id": "cartofi-prajiti",
           "name": "Cartofi Prăjiți",
-          "desc": "Cartofi prăjiți crocant, condimentați cu mix de condimente speciale",
-          "weight": "200 g",
+          "desc": "Cartofi prăjiți aurii, crocanți pe dinafară și moi înăuntru, sărați cât trebuie.",
+          "weight": "130 g",
           "price": "9.99 lei",
-          "img": "images/products/cartofi-sosuri/cartofi_600x600.png",
-          "ingredients": "Cartofi prăjiți 130g — produs decongelat, ulei vegetal rafinat de palmier (antioxidanți BHT – E 321, antispumant E900), sare iodată.",
-          "allergens": [],
-          "nutritional": {
-            "energy_kj": 877.13,
-            "energy_kcal": 208.78,
-            "fat": 7.78,
-            "saturated_fat": 3.37,
-            "carbs": 25.26,
-            "sugars": 3.2,
-            "fibre": 0.92,
-            "protein": 8.97,
-            "salt": 2.05
-          }
+          "img": "images/products/cartofi-sosuri/cartofi-prajiti.png",
+          "imgScale": 0.75,
+          "info": true
         },
         {
+          "id": "twister",
           "name": "Twister",
-          "desc": "Cartofi spiralați crocant, prăjiți în ulei vegetal",
-          "weight": "180 g",
+          "desc": "Cartofi în spirală, într-o crustă cu boia, piper și usturoi. Crocanți și ușor iuți.",
+          "weight": "110 g",
           "price": "9.99 lei",
-          "img": "images/products/cartofi-sosuri/twister_600x600.png",
-          "ingredients": "Cartofi twister 110g — cartofi (80%), topping (12%) [făină de <strong>grâu</strong>, sare, amidon modificat, condimente (piper negru, ardei iute, boia de ardei), pudră de usturoi, pudră de ceapă, agenți de afânare (E450, E500), extract de drojdie, extracte de condimente (piper negru), dextroză], uleiuri vegetale (rapiță, floarea-soarelui, în proporții variabile) (8%).",
-          "allergens": ["Cereale cu gluten (grâu)"],
-          "nutritional": {
-            "energy_kj": 1390.41,
-            "energy_kcal": 331.05,
-            "fat": 16.59,
-            "saturated_fat": 11.56,
-            "carbs": 37.69,
-            "sugars": 1.22,
-            "fibre": 2.95,
-            "protein": 6.27,
-            "salt": 1.36
-          }
+          "img": "images/products/cartofi-sosuri/cartofi-twister.png",
+          "info": true
         },
         {
+          "id": "cheesy-dip",
           "name": "Cheesy Dip",
-          "desc": "Sos cremos de brânză, perfect pentru dipping",
+          "desc": "Sos cremos de cheddar, cald și catifelat. Merge la cartofi, la twister și chiar în doner.",
           "weight": "100 g",
           "price": "11.99 lei",
           "img": "images/products/cartofi-sosuri/cheesydip_600x600.png",
-          "ingredients": "APĂ, CEDAR 39%, UNT, AMIDON MODIFICAT, SĂRURI DE TOPIRE (citrat de sodiu și polifosfați), SARE, OȚET DIN VIN, PROTEINE DIN <strong>LAPTE</strong>, AGENT DE ÎNGROȘARE (Gumă de xantan), CONSERVANT (Acid sorbic), COLORANȚI (Extract de ardei roșu și caroteni).",
-          "allergens": ["Lapte (lactoză)"],
-          "nutritional": {
-            "energy_kj": 807,
-            "energy_kcal": 195,
-            "fat": 16,
-            "saturated_fat": 10,
-            "carbs": 1.5,
-            "sugars": 0.5,
-            "fibre": 0,
-            "protein": 11,
-            "salt": 2.5
-          }
+          "info": true
         },
         {
+          "id": "sos-alb",
           "name": "Sos Alb",
-          "desc": "Sos alb cremos cu ierburi aromate și usturoi",
+          "desc": "Sosul nostru de bază, din iaurt, cu usturoi și mărar. Răcoros și ușor, merge cu orice.",
           "weight": "70 g",
           "price": "4.99 lei",
           "img": "images/products/cartofi-sosuri/sosAlb_600x600.png",
-          "ingredients": "SOS DE MAIONEZĂ (ulei rafinat de rapiță; apă; <strong>muștar</strong>: apă, boabe de muștar, oțet, zahăr, sare iodată; zahăr; oțet; amidonuri modificate; sare; acidifiant E 270; E 415; praf de <strong>ou</strong> integral; conservanți E 211 și E 202; colorant beta caroten; antioxidant E 385); DELIKAT (sare; zahăr; potențiatori de aromă E 621 și E 627; legume – morcov, ardei gras roșu, păstârnac, pudră de <strong>țelină</strong>, ceapă; arome – conțin orz (<strong>gluten</strong>), <strong>ou</strong>; extract de drojdie; verdețuri – pătrunjel, leuștean; condiment – piper, cucurmă, usturoi; carne deshidratată de găină; colorant E 101; antioxidant – extract de rozmarin); MĂRAR; IAURT NATURAL (3% grăsime); <strong>LAPTE</strong> DE VACĂ UHT 1.5% (lactoză); USTUROI (conține dioxid de sulf în mod natural).",
-          "allergens": ["Lapte (lactoză)", "Ouă", "Cereale cu gluten (orz)", "Țelină", "Muștar", "Dioxid de sulf"],
-          "nutritional": {
-            "energy_kj": 1236.86,
-            "energy_kcal": 295.42,
-            "fat": 7.7,
-            "saturated_fat": 3.4,
-            "carbs": 53.13,
-            "sugars": 3.4,
-            "fibre": 0.5,
-            "protein": 3.15,
-            "salt": 0.32
-          }
+          "info": true
         },
         {
+          "id": "sos-chilli-harissa",
           "name": "Sos Chilli Harissa",
-          "desc": "Sos picant harissa cu ardei chilli și condimente nordafricane",
+          "desc": "Iaurt cremos cu harissa și sriracha. Iute, cu aromă de ardei copt.",
           "weight": "70 g",
           "price": "4.99 lei",
           "img": "images/products/cartofi-sosuri/sosChilliHarissa_600x600.png",
-          "ingredients": "SOS DE MAIONEZĂ (ulei rafinat de rapiță; apă; <strong>muștar</strong>: apă, boabe de muștar, oțet, zahăr, sare iodată; zahăr; oțet; amidonuri modificate; sare; acidifiant E 270; E 415; praf de <strong>ou</strong> integral; conservanți E 211 și E 202; colorant beta caroten; antioxidant E 385); DELIKAT (sare; zahăr; potențiatori de aromă E 621 și E 627; legume – morcov, ardei gras roșu, păstârnac, pudră de <strong>țelină</strong>, ceapă; arome – conțin orz (<strong>gluten</strong>), <strong>ou</strong>; extract de drojdie; verdețuri – pătrunjel, leuștean; condiment – piper, cucurmă, usturoi; carne deshidratată de găină; colorant E 101; antioxidant – extract de rozmarin); IAURT NATURAL (3% grăsime); <strong>LAPTE</strong> DE VACĂ UHT 1.5% (lactoză); MĂRAR; USTUROI GRANULAT; SOS SRIRACHA; CHILLI HARISSA.",
-          "allergens": ["Lapte (lactoză)", "Ouă", "Cereale cu gluten (orz)", "Țelină", "Muștar", "Dioxid de sulf"],
-          "nutritional": {
-            "energy_kj": 1186.2,
-            "energy_kcal": 283.1,
-            "fat": 7.6,
-            "saturated_fat": 3.3,
-            "carbs": 51.2,
-            "sugars": 3.2,
-            "fibre": 0.5,
-            "protein": 3.2,
-            "salt": 0.33
-          }
+          "info": true
         },
         {
+          "id": "sos-rosu-dulce",
           "name": "Sos Roșu Dulce",
-          "desc": "Sos roșu dulce pe bază de roșii coapte și ardei dulce",
+          "desc": "Sos de roșii cu oregano și busuioc, dulce și fără iuțeală.",
           "weight": "70 g",
           "price": "4.99 lei",
           "img": "images/products/cartofi-sosuri/sosRosuDulce_600x600.png",
-          "ingredients": "PASTĂ DE ROȘII (roșii 98.5%, sare 1.5%), OREGANO, BUSUIOC, ZAHĂR, SARE.",
-          "allergens": [],
-          "nutritional": {
-            "energy_kj": 207.5,
-            "energy_kcal": 49.56,
-            "fat": 0.7,
-            "saturated_fat": 0.1,
-            "carbs": 9.09,
-            "sugars": 4.4,
-            "fibre": 1.8,
-            "protein": 1.5,
-            "salt": 0.72
-          }
+          "info": true
         },
         {
+          "id": "sos-rosu-picant",
           "name": "Sos Roșu Picant",
-          "desc": "Sos roșu cu ardei iute, pentru cei care iubesc picantul",
+          "desc": "Sos de roșii cu harissa, oregano și busuioc. Pentru cine vrea să simtă iuțeala.",
           "weight": "70 g",
           "price": "4.99 lei",
           "img": "images/products/cartofi-sosuri/sosRosuPicant_600x600.png",
-          "ingredients": "PASTĂ DE ROȘII, OREGANO, BUSUIOC, ZAHĂR, SARE, HARISSA.",
-          "allergens": [],
-          "nutritional": {
-            "energy_kj": 244.19,
-            "energy_kcal": 58.28,
-            "fat": 0.7,
-            "saturated_fat": 0.1,
-            "carbs": 9.34,
-            "sugars": 5.3,
-            "fibre": 2.8,
-            "protein": 2.7,
-            "salt": 1.45
-          }
+          "info": true
         },
         {
+          "id": "sos-roz",
           "name": "Sos Roz",
-          "desc": "Sos roz special, combinație de maioneză și ketchup cu ierburi",
+          "desc": "Sos cremos de iaurt cu un strop de harissa, ușor picant. Undeva între sosul alb și cel iute.",
           "weight": "70 g",
           "price": "4.99 lei",
           "img": "images/products/cartofi-sosuri/sosRoz_600x600.png",
-          "ingredients": "SOS DE MAIONEZĂ (ulei rafinat de rapiță; apă; <strong>muștar</strong>: apă, boabe de muștar, oțet, zahăr, sare iodată; zahăr; oțet; amidonuri modificate; sare; acidifiant E 270; E 415; praf de <strong>ou</strong> integral; conservanți E 211 și E 202; colorant beta caroten; antioxidant E 385); DELIKAT (sare; zahăr; potențiatori de aromă E 621 și E 627; legume – morcov, ardei gras roșu, păstârnac, pudră de <strong>țelină</strong>, ceapă; arome – conțin orz (<strong>gluten</strong>), <strong>ou</strong>; extract de drojdie; verdețuri – pătrunjel, leuștean; condiment – piper, cucurmă, usturoi; carne deshidratată de găină; colorant E 101; antioxidant – extract de rozmarin); MĂRAR; IAURT NATURAL (3% grăsime); <strong>LAPTE</strong> DE VACĂ UHT 1.5% (lactoză); USTUROI (conține dioxid de sulf în mod natural); HARISSA.",
-          "allergens": ["Lapte (lactoză)", "Ouă", "Cereale cu gluten (orz)", "Țelină", "Muștar", "Dioxid de sulf"],
-          "nutritional": {
-            "energy_kj": 1186.2,
-            "energy_kcal": 283.1,
-            "fat": 7.6,
-            "saturated_fat": 3.3,
-            "carbs": 51.2,
-            "sugars": 3.2,
-            "fibre": 0.5,
-            "protein": 3.2,
-            "salt": 0.33
-          }
+          "info": true
         },
         {
+          "id": "sos-usturoi",
           "name": "Sos Usturoi",
-          "desc": "Sos cremos de usturoi, preparat după rețeta tradițională Mesopotamia",
+          "desc": "Iaurt și maioneză cu mult usturoi, mărar, busuioc și puțină boia. Usturoiul se simte din plin.",
           "weight": "70 g",
           "price": "4.99 lei",
           "img": "images/products/cartofi-sosuri/sosUsturoi_600x600.png",
-          "ingredients": "SOS DE MAIONEZĂ (ulei rafinat de rapiță; apă; <strong>muștar</strong>: apă, boabe de muștar, oțet, zahăr, sare iodată; zahăr; oțet; amidonuri modificate; sare; acidifiant E 270; E 415; praf de <strong>ou</strong> integral; conservanți E 211 și E 202; colorant beta caroten; antioxidant E 385); DELIKAT (sare; zahăr; potențiatori de aromă E 621 și E 627; legume – morcov, ardei gras roșu, păstârnac, pudră de <strong>țelină</strong>, ceapă; arome – conțin orz (<strong>gluten</strong>), <strong>ou</strong>; extract de drojdie; verdețuri – pătrunjel, leuștean; condiment – piper, cucurmă, usturoi; carne deshidratată de găină; colorant E 101; antioxidant – extract de rozmarin); MĂRAR; IAURT NATURAL (3% grăsime); <strong>LAPTE</strong> DE VACĂ UHT 1.5% (lactoză); USTUROI (conține dioxid de sulf în mod natural); BUSUIOC; USTUROI GRANULAT; BOIA DULCE.",
-          "allergens": ["Lapte (lactoză)", "Ouă", "Cereale cu gluten (orz)", "Țelină", "Muștar", "Dioxid de sulf"],
-          "nutritional": {
-            "energy_kj": 1236.86,
-            "energy_kcal": 295.42,
-            "fat": 7.7,
-            "saturated_fat": 3.4,
-            "carbs": 53.13,
-            "sugars": 3.4,
-            "fibre": 0.5,
-            "protein": 3.15,
-            "salt": 0.32
-          }
+          "info": true
         }
       ]
     },
@@ -573,38 +362,69 @@
       "title": "Crepes",
       "products": [
         {
-          "name": "Ciocolată Albă & Fistic",
-          "desc": "Aluat crepes, ciocolată albă, fistic măcinat, frișcă",
-          "weight": "200 g",
+          "id": "crepes-ciocolata-alba-fistic-cacao",
+          "name": "Ciocolată Albă & Fistic Cacao",
+          "desc": "Clătită cu cacao, umplută cu cremă de ciocolată albă și fistic. Un contrast fin între amărui și dulce.",
+          "weight": "160 g",
           "price": "22 lei",
-          "img": "images/products/crepes/Ciocolata-alba-si-fistic_Crepes_NoShadow_600px600px.png"
+          "img": "images/products/crepes/Crepes_FisticCacao.png",
+          "info": true
         },
         {
-          "name": "Dulceață",
-          "desc": "Aluat crepes, dulceață de căpșuni, zahăr pudră",
-          "weight": "180 g",
+          "id": "crepes-dulceata-cacao",
+          "name": "Dulceață Cacao",
+          "desc": "Clătită cu cacao și dulceață de căpșuni. Fructul acrișor se potrivește surprinzător de bine cu cacaoa.",
+          "weight": "160 g",
           "price": "18 lei",
-          "img": "images/products/crepes/Dulceata_Crepes_NoShadow_600px600px.png"
+          "img": "images/products/crepes/Crepes_DulceataCacao.png"
         },
         {
-          "name": "Nutella",
-          "desc": "Aluat crepes, Nutella, banane, frișcă",
-          "weight": "200 g",
+          "id": "crepes-nutella-cacao",
+          "name": "Nutella Cacao",
+          "desc": "Clătită cu cacao, umplută generos cu Nutella. Pentru cine nu are niciodată destulă ciocolată.",
+          "weight": "160 g",
           "price": "20 lei",
-          "img": "images/products/crepes/Nutella_Crepes_NoShadow_600px600px.png",
-          "ingredients": "Aluat crepes (făină de <strong>grâu</strong>, <strong>ouă</strong>, <strong>lapte</strong>, unt, sare), cremă de alune cu cacao Nutella (<strong>alune</strong>, zahăr, ulei de palmier, cacao, vanilie), banane proaspete, frișcă vegetală.",
-          "allergens": ["Gluten (grâu)", "Ouă", "Lapte", "Fructe cu coajă (alune)"],
-          "nutritional": {
-            "energy_kj": 1460,
-            "energy_kcal": 349,
-            "fat": 16.2,
-            "saturated_fat": 6.8,
-            "carbs": 43.5,
-            "sugars": 26.1,
-            "fibre": 2.2,
-            "protein": 6.4,
-            "salt": 0.3
-          }
+          "img": "images/products/crepes/Crepes_NutellaCacao.png",
+          "info": true
+        },
+        {
+          "id": "crepes-ciocolata-alba-fistic",
+          "name": "Ciocolată Albă & Fistic",
+          "desc": "Clătită fină, umplută cu cremă de ciocolată albă și fistic. O poți lua și cu aluat de cacao.",
+          "weight": "160 g",
+          "price": "22 lei",
+          "img": "images/products/crepes/Crepes_Fistic.png",
+          "meats": [
+            { "label": "Clasic", "img": "images/products/crepes/Crepes_Fistic.png" },
+            { "label": "Cacao", "img": "images/products/crepes/Crepes_FisticCacao.png" }
+          ],
+          "info": true
+        },
+        {
+          "id": "crepes-dulceata",
+          "name": "Dulceață",
+          "desc": "Clătită subțire cu dulceață de căpșuni. Simplă, dulce și puțin acrișoară. O poți lua și cu aluat de cacao.",
+          "weight": "160 g",
+          "price": "18 lei",
+          "img": "images/products/crepes/Crepes_Dulceata.png",
+          "meats": [
+            { "label": "Clasic", "img": "images/products/crepes/Crepes_Dulceata.png" },
+            { "label": "Cacao", "img": "images/products/crepes/Crepes_DulceataCacao.png" }
+          ],
+          "info": ["Clasic"]
+        },
+        {
+          "id": "crepes-nutella",
+          "name": "Nutella",
+          "desc": "Clătită caldă, umplută cu Nutella care se topește ușor. Varianta clasică sau cu aluat de cacao.",
+          "weight": "160 g",
+          "price": "20 lei",
+          "img": "images/products/crepes/Crepes_Nutella.png",
+          "meats": [
+            { "label": "Clasic", "img": "images/products/crepes/Crepes_Nutella.png" },
+            { "label": "Cacao", "img": "images/products/crepes/Crepes_NutellaCacao.png" }
+          ],
+          "info": true
         }
       ]
     },
@@ -613,36 +433,41 @@
       "title": "Prăjituri",
       "products": [
         {
+          "id": "croissant",
           "name": "Croissant",
-          "desc": "Aluat foietaj, unt franțuzesc, crocant la exterior",
+          "desc": "Foietaj cu unt, crocant la exterior și pufos înăuntru. Bun lângă o cafea.",
           "weight": "90 g",
           "price": "14 lei",
           "img": "images/products/prajituri/coissant_600x600.png"
         },
         {
+          "id": "muffin-cirese",
           "name": "Muffin Cireșe",
-          "desc": "Muffin pufos cu cireșe proaspete și zahăr pudră",
+          "desc": "Muffin pufos cu cireșe și zahăr pudră deasupra.",
           "weight": "120 g",
           "price": "16 lei",
           "img": "images/products/prajituri/muffinCirese_600x600.png"
         },
         {
+          "id": "tort-capsuni",
           "name": "Tort Căpșuni",
-          "desc": "Blat pufos, cremă de vanilie, căpșuni proaspete",
+          "desc": "Blat pufos, cremă de vanilie și căpșuni. O felie ușoară, de după masă.",
           "weight": "180 g",
           "price": "26 lei",
           "img": "images/products/prajituri/tortCapsuni_600x600.png"
         },
         {
+          "id": "tort-cirese",
           "name": "Tort Cireșe",
-          "desc": "Blat de cacao, cremă de frișcă, cireșe",
+          "desc": "Blat de cacao cu cremă de frișcă și cireșe.",
           "weight": "180 g",
           "price": "26 lei",
           "img": "images/products/prajituri/tortCirese_600x600.png"
         },
         {
+          "id": "tort-mere",
           "name": "Tort Mere",
-          "desc": "Blat pufos, mere caramelizate, scorțișoară",
+          "desc": "Blat pufos cu mere caramelizate și scorțișoară.",
           "weight": "180 g",
           "price": "24 lei",
           "img": "images/products/prajituri/tortMere_600x600.png"
@@ -654,73 +479,76 @@
       "title": "Cafea",
       "products": [
         {
+          "id": "caffee-latte",
           "name": "Caffee Latte",
-          "desc": "Espresso, lapte aburit, cremă de lapte",
-          "weight": "250 ml",
-          "price": "16 lei",
-          "img": "images/products/cafea/Caffee-Latte_Coffee_NoShadow_600px600px.png"
-        },
-        {
-          "name": "Cappuccino Flavour",
-          "desc": "Espresso, lapte aburit, sirop de vanilie",
-          "weight": "250 ml",
-          "price": "17 lei",
-          "img": "images/products/cafea/Cappuccino-Flavour_Coffee_NoShadow_600px600px.png"
-        },
-        {
-          "name": "Cappuccino",
-          "desc": "Espresso, lapte aburit, spumă de lapte",
+          "desc": "Espresso Kimbo cu mult lapte cald. Blând și cremos.",
           "weight": "200 ml",
+          "price": "16 lei",
+          "img": "images/products/cafea/Caffee-Latte_Coffee_NoShadow_600px600px.png",
+          "info": true
+        },
+        {
+          "id": "cappuccino-flavour",
+          "name": "Cappuccino Flavour",
+          "desc": "Cappuccino cu sirop de caramel, scorțișoară sau alune, la alegere.",
+          "weight": "300 ml",
+          "price": "17 lei",
+          "img": "images/products/cafea/Cappuccino-Flavour_Coffee_NoShadow_600px600px.png",
+          "info": true
+        },
+        {
+          "id": "cappuccino",
+          "name": "Cappuccino",
+          "desc": "Espresso Kimbo, lapte aburit și spumă deasă. Echilibrul clasic.",
+          "weight": "250 ml",
           "price": "14 lei",
           "img": "images/products/cafea/Cappuccino_Coffee_NoShadow_600px600px.png",
-          "ingredients": "Cafea espresso (10%), <strong>lapte</strong> integral pasteurizat (90%), dioxid de carbon.",
-          "allergens": ["Lapte"],
-          "nutritional": {
-            "energy_kj": 188,
-            "energy_kcal": 45,
-            "fat": 1.8,
-            "saturated_fat": 1.2,
-            "carbs": 4.6,
-            "sugars": 4.5,
-            "fibre": 0,
-            "protein": 3.1,
-            "salt": 0.1
-          }
+          "info": true
         },
         {
+          "id": "coffee-ice",
           "name": "Coffee Ice",
-          "desc": "Espresso, gheață, lapte, sirop de zahăr",
-          "weight": "300 ml",
+          "desc": "Cafea rece cu lapte, sos de ciocolată și gheață.",
+          "weight": "200 ml",
           "price": "18 lei",
-          "img": "images/products/cafea/Coffee-Ice_Coffee_NoShadow_600px600px.png"
+          "img": "images/products/cafea/Coffee-Ice_Coffee_NoShadow_600px600px.png",
+          "info": true
         },
         {
+          "id": "coffee-tonic",
           "name": "Coffee Tonic",
-          "desc": "Espresso, apă tonică, gheață, lămâie",
-          "weight": "300 ml",
+          "desc": "Espresso turnat peste apă tonică și gheață. Amărui, acidulat și foarte răcoritor.",
+          "weight": "250 ml",
           "price": "19 lei",
-          "img": "images/products/cafea/Coffee-Tonic_Coffee_NoShadow_600px600px.png"
+          "img": "images/products/cafea/Coffee-Tonic_Coffee_NoShadow_600px600px.png",
+          "info": true
         },
         {
+          "id": "iced-latte",
           "name": "Iced Latte",
-          "desc": "Espresso, lapte rece, gheață, sirop",
-          "weight": "350 ml",
-          "price": "18 lei",
-          "img": "images/products/cafea/Iced-Latte_Coffee_NoShadow_600px600px.png"
-        },
-        {
-          "name": "Latte Macchiato",
-          "desc": "Lapte aburit, espresso, spumă de lapte",
-          "weight": "300 ml",
-          "price": "17 lei",
-          "img": "images/products/cafea/Latte-Machiato_Coffee_NoShadow_600px600px.png"
-        },
-        {
-          "name": "Viennese Cappuccino",
-          "desc": "Espresso, frișcă, pudră de cacao",
+          "desc": "Espresso și lapte rece peste gheață, ușor îndulcit. Poți cere sirop de caramel, scorțișoară sau alune.",
           "weight": "250 ml",
           "price": "18 lei",
-          "img": "images/products/cafea/Viennese-Cappuccino_Coffee_NoShadow_600px600px.png"
+          "img": "images/products/cafea/Iced-Latte_Coffee_NoShadow_600px600px.png",
+          "info": true
+        },
+        {
+          "id": "latte-macchiato",
+          "name": "Latte Macchiato",
+          "desc": "Lapte cald în straturi, cu espresso turnat la final. Se bea încet.",
+          "weight": "285 ml",
+          "price": "17 lei",
+          "img": "images/products/cafea/Latte-Machiato_Coffee_NoShadow_600px600px.png",
+          "info": true
+        },
+        {
+          "id": "viennese-cappuccino",
+          "name": "Viennese Cappuccino",
+          "desc": "Cappuccino cu frișcă deasupra. Mai dulce și mai cremos.",
+          "weight": "280 ml",
+          "price": "18 lei",
+          "img": "images/products/cafea/Viennese-Cappuccino_Coffee_NoShadow_600px600px.png",
+          "info": true
         }
       ]
     },
@@ -729,25 +557,31 @@
       "title": "Limonada & Fresh",
       "products": [
         {
+          "id": "limonada-cherry",
           "name": "Cherry",
-          "desc": "Apă, suc de cireșe, zahăr, gheață, lămâie",
-          "weight": "400 ml",
+          "desc": "Limonadă cu lămâie, mentă și piure de cireșe. Dulce și acrișoară, cu multă gheață.",
+          "weight": "270 ml",
           "price": "14 lei",
-          "img": "images/products/limonada/Cherry_Limonade_NoShadow_600px600px.png"
+          "img": "images/products/limonada/Cherry_Limonade_NoShadow_600px600px.png",
+          "info": true
         },
         {
+          "id": "limonada-mango",
           "name": "Mango",
-          "desc": "Apă, suc de mango, zahăr, gheață, mentă proaspătă",
-          "weight": "400 ml",
+          "desc": "Limonadă cu lămâie, mentă și piure de mango. Răcoritoare, cu gust tropical.",
+          "weight": "270 ml",
           "price": "14 lei",
-          "img": "images/products/limonada/Mango_Limonade_NoShadow_600px600px.png"
+          "img": "images/products/limonada/Mango_Limonade_NoShadow_600px600px.png",
+          "info": true
         },
         {
+          "id": "limonada-orange-fresh",
           "name": "Orange Fresh",
-          "desc": "Portocale proaspăt stoarse, gheață, zahăr",
-          "weight": "400 ml",
+          "desc": "Portocale proaspăt stoarse, nimic altceva.",
+          "weight": "300 ml",
           "price": "15 lei",
-          "img": "images/products/limonada/Orange_Fresh_NoShadow_600px600px.png"
+          "img": "images/products/limonada/Orange_Fresh_NoShadow_600px600px.png",
+          "info": true
         }
       ]
     },
@@ -756,43 +590,49 @@
       "title": "Înghețată",
       "products": [
         {
+          "id": "sundae-capsuni",
           "name": "Sundae Căpșuni",
-          "desc": "Înghețată căpșuni, sos de fructe, frișcă",
+          "desc": "Înghețată cremoasă cu topping de căpșuni.",
           "weight": "300 g",
           "price": "22 lei",
           "img": "images/products/inghetata/capsuniSundae_600x600.png"
         },
         {
+          "id": "sundae-caramel",
           "name": "Sundae Caramel",
-          "desc": "Înghețată vanilie, sos caramel, frișcă",
+          "desc": "Înghețată cremoasă cu topping de caramel.",
           "weight": "300 g",
           "price": "22 lei",
           "img": "images/products/inghetata/caramelSundae_600x600.png"
         },
         {
+          "id": "kitkat-caramel",
           "name": "KitKat Caramel",
-          "desc": "Înghețată caramel cu bucăți de KitKat crocant",
+          "desc": "Înghețată cu bucăți crocante de KitKat și topping de caramel.",
           "weight": "300 g",
           "price": "24 lei",
           "img": "images/products/inghetata/kitkatCaramel_600x600.png"
         },
         {
+          "id": "kitkat-ciocolata",
           "name": "KitKat Ciocolată",
-          "desc": "Înghețată ciocolată cu bucăți de KitKat crocant",
+          "desc": "Înghețată cu bucăți crocante de KitKat și topping de ciocolată.",
           "weight": "300 g",
           "price": "24 lei",
           "img": "images/products/inghetata/kitkatCiocolata_600x600.png"
         },
         {
+          "id": "oreo-caramel",
           "name": "Oreo Caramel",
-          "desc": "Înghețată caramel cu biscuiți Oreo sfărâmați",
+          "desc": "Înghețată cu biscuiți Oreo sfărâmați și topping de caramel.",
           "weight": "300 g",
           "price": "24 lei",
           "img": "images/products/inghetata/oreoCaramel_600x600.png"
         },
         {
+          "id": "oreo-ciocolata",
           "name": "Oreo Ciocolată",
-          "desc": "Înghețată ciocolată cu biscuiți Oreo sfărâmați",
+          "desc": "Înghețată cu biscuiți Oreo sfărâmați și topping de ciocolată.",
           "weight": "300 g",
           "price": "24 lei",
           "img": "images/products/inghetata/oreoCiocolata_600x600.png"

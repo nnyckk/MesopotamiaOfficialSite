@@ -118,7 +118,8 @@
   color: var(--color-primary);
 }
 
-/* Steaua SVG urmează font-size-ul wrapper-ului și culoarea via currentColor */
+/* Iconițele SVG (scânteia de la Noutăți, flacăra de la Best Sellers) urmează
+   font-size-ul wrapper-ului și culoarea via currentColor */
 .sidebar-cat__star {
   width: 1.2em;
   height: 1.2em;
@@ -138,9 +139,11 @@
   transition: color var(--transition-fast);
 }
 
+/* Doar culoarea se schimbă. Grosimea rămâne 600: de la 700 în sus familia
+   Meso trece pe Archivo Narrow (vezi fonts.css), iar numele activ ar apărea
+   cu alt font, îngust. */
 .sidebar-cat.is-active .sidebar-cat__name {
   color: var(--color-primary);
-  font-weight: 800;
 }
 
 @media (hover: hover) {
@@ -228,6 +231,8 @@
 /* ================================================
    4. MENU SECTIONS
    ================================================ */
+/* Fundalul site-ului (#F8F8F8, din acasa-theme.css); cardurile sunt albe,
+   cu o umbră fină (mai jos, la .product-card__img-wrap). */
 .meniu-content {
   background: var(--color-bg);
 }
@@ -270,16 +275,28 @@
 /* ================================================
    5. PRODUCT GRID & CARDS
    ================================================ */
-/* 4 pe rând pe desktop, ca pe Acasă; 3 pe ecrane medii; 2 pe telefon */
-.product-grid {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: clamp(28px, 3vw, 44px) clamp(14px, 2vw, 28px);
+/* 3 pe rând pe desktop și pe ecrane medii; 2 pe telefon. */
+.menu-section {
+  --gap-4: clamp(14px, 2vw, 28px);     /* spațiul de când erau 4 pe rând */
+  --gap-col: clamp(32px, 4vw, 64px);   /* spațiul dintre carduri acum */
 }
 
-@media (max-width: 1199px) {
-  .product-grid {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(32px, 3.4vw, 52px) var(--gap-col);
+}
+
+/* Pe desktop cardurile păstrează mărimea de când erau 4 pe rând (o coloană
+   din 4, cu spațiul vechi), deci rândul de 3 nu umple toată lățimea: titlul
+   și grila stau într-o coloană de lățimea rândului, centrată în pagină, așa
+   că titlul rămâne aliniat cu primul card. Linia dintre secțiuni rămâne pe
+   toată lățimea. */
+@media (min-width: 1200px) {
+  .menu-section {
+    display: grid;
+    grid-template-columns: calc(3 * (100% - 3 * var(--gap-4)) / 4 + 2 * var(--gap-col));
+    justify-content: center;
   }
 }
 
@@ -373,6 +390,12 @@
   font-size: 0.75rem;
   color: var(--color-text-muted);
   line-height: 1.5;
+  /* Descrierile din meniu sunt mai lungi; pe carduri (pagina ofertei) rămân pe 3 rânduri */
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  line-clamp: 3;
+  overflow: hidden;
 }
 
 .product-card__meta {
@@ -422,6 +445,9 @@
 
 .product-grid .product-card__img-wrap {
   border-radius: 22px;
+  background: #fff;
+  /* Alb pe fundalul #F8F8F8, cu o umbră foarte fină. La hover tot roșu. */
+  box-shadow: 0 1px 2px rgba(11, 11, 11, 0.04), 0 4px 14px rgba(11, 11, 11, 0.05);
 }
 
 .product-grid .product-card__img {
@@ -439,6 +465,50 @@
 .product-grid .product-card__promo-tag {
   top: 14px;
   left: 14px;
+}
+
+/* Eticheta NOU: un cerc roșu, ușor înclinat ca un sticker, în colțul pozei.
+   La hover fundalul pozei devine roșu, așa că cercul trece pe negru și se
+   îndreaptă, la fel cum se mișcă poza. */
+.product-card__new {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  z-index: 1;
+  width: clamp(44px, 19%, 60px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--acasa-red);
+  color: #fff;
+  display: grid;
+  place-items: center;
+  font-family: var(--font-heading);
+  font-size: clamp(12px, 1.05vw, 15px);
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  line-height: 1;
+  box-shadow: 0 6px 14px rgba(227, 40, 44, 0.28);
+  transform: rotate(-12deg);
+  pointer-events: none;
+  transition: background 0.3s ease, box-shadow 0.3s ease,
+              transform 0.45s cubic-bezier(.2, .8, .2, 1);
+}
+
+@media (hover: hover) {
+  .product-card:hover .product-card__new {
+    background: var(--acasa-ink);
+    box-shadow: 0 6px 14px rgba(11, 11, 11, 0.25);
+    transform: rotate(0deg) scale(1.06);
+  }
+}
+
+@media (max-width: 640px) {
+  .product-card__new {
+    top: 10px;
+    left: 10px;
+    font-size: 11px;
+  }
 }
 
 .product-grid .product-card__info {
@@ -546,6 +616,10 @@
    butoane-pastilă cu contur negru (roșii când sunt active), titluri
    mari în sentence case, text citibil. */
 .product-modal {
+  /* Ca pe site: poza pe alb (ca un card), textul pe fundalul off-white
+     #F8F8F8 al site-ului. Griurile sunt neutre, nu bejul cald de dinainte. */
+  --modal-grey: #EEEEEE;
+  --modal-line: rgba(11, 11, 11, 0.08);
   background: #fff;
   border: 0;
   border-radius: 28px;
@@ -582,30 +656,34 @@
   display: none;
 }
 
-/* Închide: cercul cu contur negru, ca săgeata de pe carduri */
+/* Închide: același cerc ca săgeata de pe carduri (40px, contur 2px, X de 18px) */
 .product-modal__close {
   position: absolute;
   top: 18px;
   right: 18px;
-  width: 44px;
-  height: 44px;
+  width: 40px;
+  height: 40px;
+  padding: 0;
   border-radius: 50%;
   background: #fff;
-  border: 2px solid var(--acasa-ink);
-  color: var(--acasa-ink);
-  font-size: 1.05rem;
+  border: 2px solid var(--color-text);
+  color: var(--color-text);
   display: grid;
   place-items: center;
   cursor: pointer;
   z-index: 2;
-  transition: background 0.2s, color 0.2s, border-color 0.2s;
+  transition: background 0.2s, color 0.2s;
+}
+
+.product-modal__close svg {
+  width: 18px;
+  height: 18px;
 }
 
 @media (hover: hover) {
   .product-modal__close:hover {
-    background: var(--acasa-red);
-    border-color: var(--acasa-red);
-    color: #fff;
+    background: var(--color-text);
+    color: var(--color-white);
   }
 }
 
@@ -613,8 +691,9 @@
   position: relative;
   flex-shrink: 0;
   width: 100%;
-  height: 420px;
-  background: var(--acasa-tile);
+  /* Pe ecrane joase (laptop mic) poza nu ia mai mult de ~40% din înălțime */
+  height: min(420px, 42vh);
+  background: #fff; /* alb, ca pozele de pe cardurile din meniu */
   box-shadow: 0 4px 12px -4px transparent;
   transition: box-shadow 0.25s ease;
   display: flex;
@@ -647,9 +726,10 @@
 .product-modal__body {
   flex: 1;
   min-width: 0;
+  background: var(--color-bg); /* #F8F8F8, ca fundalul site-ului */
   overflow-y: auto;
   scrollbar-width: thin;
-  scrollbar-color: var(--acasa-tile) transparent;
+  scrollbar-color: var(--modal-grey) transparent;
   padding: 30px 36px 34px;
   display: flex;
   flex-direction: column;
@@ -723,7 +803,9 @@
   grid-template-columns: repeat(var(--n, 2), 1fr);
   padding: 4px;
   border-radius: 999px;
-  background: var(--acasa-tile);
+  /* Alb pe fundalul #F8F8F8 al modalului, cu umbra fină a cardurilor din meniu */
+  background: #fff;
+  box-shadow: 0 1px 2px rgba(11, 11, 11, 0.04), 0 4px 14px rgba(11, 11, 11, 0.05);
 }
 
 .modal-switch[hidden] {
@@ -783,209 +865,61 @@
   box-shadow: 0 2px 6px -2px rgba(0, 0, 0, 0.25);
 }
 
-.product-modal__section {
-  border-top: 1px solid var(--acasa-tile);
-  padding-top: 24px;
-}
-
-.product-modal__section-title {
-  font-family: var(--font-heading);
-  font-size: 19px;
-  font-weight: 800;
-  text-transform: none;
-  letter-spacing: -0.015em;
-  line-height: 1.2;
-  color: var(--acasa-ink);
-  margin-bottom: 10px;
-  display: flex;
-  align-items: baseline;
-  gap: 10px;
-}
-
-.product-modal__text {
-  font-size: 15px;
-  font-weight: 400;
-  color: var(--acasa-muted);
-  line-height: 1.75;
-}
-
-/* Alergenii din lista de ingrediente rămân evidențiați */
-.product-modal__text strong {
-  font-weight: 600;
-  color: var(--acasa-ink);
-}
-
-.product-modal__text--allergens {
-  color: var(--acasa-ink);
-}
-
-.product-modal__table {
-  width: 100%;
-  border-collapse: collapse;
-  font-size: 15px;
-}
-
-.product-modal__table tr {
-  border-bottom: 1px solid #EFEAE6;
-}
-
-.product-modal__table tr:last-child {
-  border-bottom: none;
-}
-
-.product-modal__table td {
-  padding: 12px 0;
-  color: var(--acasa-ink);
-  font-weight: 400;
-}
-
-.product-modal__table td:last-child {
-  text-align: right;
-  white-space: nowrap;
-}
-
-.product-modal__table .nutri-subrow td {
-  font-size: 13.5px;
-  color: var(--acasa-muted);
-}
-
-.product-modal__table .nutri-subrow td:first-child {
-  padding-left: 18px;
-}
-
-/* Link-ul spre PDF: pastilă cu contur, ca butoanele de pe Acasă */
-.product-modal__nutri-link {
-  align-self: center;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  min-height: 48px;
-  padding: 0 26px;
-  border: 2px solid var(--acasa-ink);
-  border-radius: 999px;
-  font-size: 15px;
-  font-weight: 700;
-  color: var(--acasa-ink);
-  text-decoration: none;
-  margin-top: 18px;
-  transition: background 0.2s, color 0.2s, border-color 0.2s;
-}
-
-/* Valori nutriționale: închise implicit; se deschid din butonul-pastilă
-   lunguieț de pe mijloc (roșu cât timp sunt deschise) */
-.product-modal__nutri-toggle {
-  list-style: none;
-  cursor: pointer;
-  user-select: none;
-  -webkit-tap-highlight-color: transparent;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 10px;
-  width: min(100%, 340px);
-  min-height: 52px;
-  margin: 0 auto;
-  padding: 0 28px;
-  border: 2px solid var(--acasa-ink);
-  border-radius: 999px;
-  background: #fff;
-  color: var(--acasa-ink);
-  font-family: var(--font-heading);
+/* Descrierea, direct sub nume și preț, fără titlu */
+.product-modal__desc {
   font-size: 16px;
-  font-weight: 800;
-  letter-spacing: -0.01em;
-  transition: background 0.2s, color 0.2s, border-color 0.2s;
+  font-weight: 400;
+  line-height: 1.65;
+  color: var(--acasa-ink);
+  max-width: 56ch;
 }
 
-.product-modal__nutri-toggle::-webkit-details-marker {
+.product-modal__desc[hidden] {
   display: none;
 }
 
-.product-modal__nutri-toggle:focus-visible {
-  outline: 2px solid var(--acasa-red);
-  outline-offset: 4px;
-}
-
-@media (hover: hover) {
-  .product-modal__nutri-toggle:hover {
-    border-color: var(--acasa-red);
-    color: var(--acasa-red);
-  }
-}
-
-.product-modal__nutri[open]:not(.is-closing) .product-modal__nutri-toggle {
-  background: var(--acasa-red);
-  border-color: var(--acasa-red);
-  color: #fff;
-}
-
-.product-modal__nutri-chev {
-  display: grid;
-  place-items: center;
-  transition: transform 0.35s cubic-bezier(.2, .8, .2, 1);
-}
-
-.product-modal__nutri[open]:not(.is-closing) .product-modal__nutri-chev {
-  transform: rotate(180deg);
-}
-
-/* Spațiul de deasupra textului stă în interiorul zonei animate (padding, nu margin) */
-.product-modal__per {
-  padding: 20px 0 6px;
+/* Link mic și discret spre pagina cu ingrediente și valori nutriționale */
+.product-modal__info {
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: -8px;
+  padding: 4px 0;
   font-size: 13.5px;
-  font-weight: 400;
-  text-align: center;
+  font-weight: 600;
   color: var(--acasa-muted);
+  text-decoration: underline;
+  text-decoration-color: rgba(11, 11, 11, 0.18);
+  text-underline-offset: 4px;
+  transition: color 0.2s, text-decoration-color 0.2s;
 }
 
-.product-modal__nutri-body {
-  overflow: hidden;
+.product-modal__info[hidden] {
+  display: none;
 }
 
-/* ------------------------------------------------
-   Animație doar la deschiderea valorilor nutriționale:
-   zona se lungește lin (JS), rândurile urcă pe rând.
-   ------------------------------------------------ */
-@keyframes modalUp {
-  from { opacity: 0; transform: translateY(18px); }
-  to   { opacity: 1; transform: none; }
-}
-
-/* Rândurile din tabel urcă pe rând când se deschid valorile */
-.product-modal__nutri[open]:not(.is-closing) .product-modal__table tr {
-  animation: modalUp 0.5s cubic-bezier(.2, .8, .2, 1) both;
-  animation-delay: calc(var(--i, 0) * 40ms + 60ms);
-}
-
-.product-modal__nutri[open]:not(.is-closing) .product-modal__nutri-link {
-  animation: modalUp 0.5s cubic-bezier(.2, .8, .2, 1) 0.4s both;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .product-modal__nutri[open] .product-modal__table tr,
-  .product-modal__nutri[open] .product-modal__nutri-link {
-    animation: none;
-  }
-
-  .product-modal__nutri-chev {
-    transition: none;
-  }
-}
-
-.product-modal__nutri .product-modal__nutri-link {
-  display: flex;
-  width: fit-content;
-  margin-left: auto;
-  margin-right: auto;
+.product-modal__info svg {
+  width: 14px;
+  height: 14px;
+  transition: transform 0.25s cubic-bezier(.2, .8, .2, 1);
 }
 
 @media (hover: hover) {
-  .product-modal__nutri-link:hover {
-    background: var(--acasa-red);
-    border-color: var(--acasa-red);
-    color: #fff;
+  .product-modal__info:hover {
+    color: var(--acasa-ink);
+    text-decoration-color: currentColor;
   }
+
+  .product-modal__info:hover svg {
+    transform: translateX(3px);
+  }
+}
+
+.product-modal__info:focus-visible {
+  outline: 2px solid var(--acasa-ink);
+  outline-offset: 3px;
+  border-radius: 4px;
 }
 
 .product-card:focus-visible {
@@ -1016,14 +950,21 @@
     display: block;
     width: 40px;
     height: 4px;
-    background: #D6CFC9;
+    background: #D9D9D9;
     border-radius: 999px;
     margin: 10px auto;
     flex-shrink: 0;
   }
 
+  /* Pe telefon poza e mai mică și depinde de înălțimea ecranului, ca pe
+     telefoanele mici să rămână loc de citit: ~170px pe un ecran de 667px,
+     ~220px pe unul de 844px. */
   .product-modal__img-wrap {
-    height: 280px;
+    height: clamp(150px, 26dvh, 230px);
+  }
+
+  .product-modal__img {
+    padding: 4% 12%;
   }
 
   .product-modal__body {
@@ -1039,18 +980,12 @@
     font-size: 24px;
   }
 
-  .product-modal__weight,
-  .product-modal__text,
-  .product-modal__table {
+  .product-modal__weight {
     font-size: 14px;
   }
 
-  .product-modal__section-title {
-    font-size: 17px;
-  }
-
-  .product-modal__nutri .product-modal__nutri-link {
-    width: auto;
+  .product-modal__desc {
+    font-size: 15px;
   }
 
   .product-modal__close {
@@ -1104,6 +1039,7 @@
 @media (max-width: 768px) {
   .product-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: clamp(28px, 3vw, 44px) var(--gap-4); /* pe ecran mic, spațiul de dinainte */
   }
 }
 

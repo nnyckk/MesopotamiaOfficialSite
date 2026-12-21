@@ -20,7 +20,7 @@
   --red-deep: #B81C20;
   --green: #053625;
   --ink: #0B0B0B;
-  --paper: #F4F1EE;
+  --paper: #F8F8F8;
   --tile: #E9E3DE;
   --white: #FFFFFF;
   --muted: #6B625D;
@@ -118,7 +118,8 @@ img { display: block; max-width: 100%; height: auto; }
 .grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(14px, 2vw, 28px); }
 @media (max-width: 980px) { .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 .card { text-decoration: none; display: flex; flex-direction: column; gap: 14px; }
-.card__img { aspect-ratio: 1 / 1; max-width: 100%; background: var(--tile); border-radius: 22px; display: grid; place-items: center; overflow: hidden; position: relative; transition: background .3s; }
+/* Ca în meniu: card alb cu umbră fină pe fundalul #F8F8F8 */
+.card__img { aspect-ratio: 1 / 1; max-width: 100%; background: #fff; box-shadow: 0 1px 2px rgba(11, 11, 11, 0.04), 0 4px 14px rgba(11, 11, 11, 0.05); border-radius: 22px; display: grid; place-items: center; overflow: hidden; position: relative; transition: background .3s; }
 .card__img img { width: 86%; height: 86% !important; object-fit: contain; transition: transform .45s cubic-bezier(.2,.8,.2,1); filter: drop-shadow(0 18px 22px rgba(0,0,0,.14)); }
 .card:hover .card__img { background: var(--red); }
 .card:hover .card__img img { transform: scale(1.08) rotate(-3deg); }
@@ -373,7 +374,7 @@ img { display: block; max-width: 100%; height: auto; }
             <div class="phone__body">
               <div class="phone__item"><img src="../images/products/kebab/DonerKebab_Curcan.png" alt="">Free Döner<small>at 1,500 points</small><b>260</b></div>
               <div class="phone__item"><img src="../images/products/cafea/Cappuccino_Coffee_NoShadow_600px600px.png" alt="">Cappuccino<small>morning offer</small><b>−20%</b></div>
-              <div class="phone__item"><img src="../images/products/cartofi-sosuri/cartofi_600x600.png" alt="">Fries<small>with any meal</small><b>+1</b></div>
+              <div class="phone__item"><img src="../images/products/cartofi-sosuri/cartofi-prajiti.png" alt="">Fries<small>with any meal</small><b>+1</b></div>
             </div>
           </div>
         </div>
@@ -400,7 +401,7 @@ img { display: block; max-width: 100%; height: auto; }
     <nav aria-label="Footer links">
       <h4>Information</h4>
       <ul>
-        <li><a href="https://www.mesopotamia.ro/wp-content/uploads/2026/02/2026-mesopotamia-valorinutritionale.pdf" target="_blank" rel="noopener">Nutritional values</a></li>
+        <li><a href="https://www.mesopotamia.ro/wp-content/uploads/2026/12/Valori-Nutritionale-Mesopotamia-16.12.2026.pdf" target="_blank" rel="noopener">Nutritional values</a></li>
         <li><a href="../contact.html?form=sesizari">Suggestions &amp; complaints</a></li>
         <li><a href="../privacy.html">Privacy policy</a></li>
         <li><a href="../cookies.html">Cookie policy</a></li>
@@ -453,9 +454,9 @@ img { display: block; max-width: 100%; height: auto; }
   var products = [
     { cat: 'Kebab',          id: 'kebab',          img: '../images/products/kebab/DonerKebab_Curcan.png',                  alt: 'Döner Kebab' },
     { cat: 'Pizza',          id: 'pizza',          img: '../images/home/pizza-meso.webp',                                      alt: 'Mesopotamia pizza' },
-    { cat: 'Salads',         id: 'salate',         img: '../images/products/salate/SalataKebab_600px600px.png',                alt: 'Kebab salad' },
-    { cat: 'Fries &amp; Sauces', id: 'cartofi-sosuri', img: '../images/products/cartofi-sosuri/cartofi_600x600.png',           alt: 'French fries' },
-    { cat: 'Crepes',         id: 'crepes',         img: '../images/products/crepes/Nutella_Crepes_NoShadow_600px600px.png',    alt: 'Nutella crepes' },
+    { cat: 'Salads',         id: 'salate',         img: '../images/products/salate/salata_kebab-curcan.png',                alt: 'Kebab salad' },
+    { cat: 'Fries &amp; Sauces', id: 'cartofi-sosuri', img: '../images/products/cartofi-sosuri/cartofi-prajiti.png',           alt: 'French fries' },
+    { cat: 'Crepes',         id: 'crepes',         img: '../images/products/crepes/Crepes_Nutella.png',    alt: 'Nutella crepes' },
     { cat: 'Coffee',         id: 'cafea',          img: '../images/products/cafea/Cappuccino_Coffee_NoShadow_600px600px.png',  alt: 'Cappuccino' },
     { cat: 'Lemonade',       id: 'limonada',       img: '../images/products/limonada/Mango_Limonade_NoShadow_600px600px.png',  alt: 'Mango lemonade' },
     { cat: 'Ice Cream',      id: 'inghetata',      img: '../images/products/inghetata/capsuniSundae_600x600.png',              alt: 'Strawberry sundae' }

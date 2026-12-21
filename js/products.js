@@ -4,6 +4,10 @@
 
   var _categories = [];
 
+  /* Produsele din categoria Noutăți primesc eticheta NOU oriunde apar în meniu
+     (după nume), ca să nu fie marcate de două ori în products.json. */
+  var _newNames = {};
+
   /* Săgeata din cerc de sub poză — aceeași ca pe cardurile de pe Acasă */
   var ARROW = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
 
@@ -21,7 +25,15 @@
   fetch('data/products.json')
     .then(function (r) { return r.json(); })
     .then(function (data) {
+      resolveRefs(data.categories);
       _categories = data.categories;
+      data.categories.forEach(function (cat) {
+        if (cat.id !== 'noutati') return;
+        cat.products.forEach(function (p) {
+          _newNames[p.name] = true;
+          if (p._refName) _newNames[p._refName] = true; /* trimitere redenumită */
+        });
+      });
       renderCategories(data.categories);
       document.dispatchEvent(new CustomEvent('products:rendered'));
       initModal();
@@ -30,6 +42,37 @@
       console.error('Nu s-a putut încărca products.json:', err);
     });
 
+  /* Un produs poate fi doar o trimitere la altul, ca să nu fie copiat:
+     { "cat": "pizza", "ref": "Kinder", "name": "Pizza Kinder" } ia produsul
+     "Kinder" din categoria "pizza" (cu tot cu poze, prețuri și valori
+     nutriționale); "name", dacă e dat, înlocuiește doar numele afișat, iar
+     alte câmpuri (ex. "promotie") se adaugă doar aici.
+     Așa e făcută categoria Best Sellers. */
+  function resolveRefs(categories) {
+    var byId = {};
+    categories.forEach(function (cat) { byId[cat.id] = cat; });
+    categories.forEach(function (cat) {
+      cat.products = cat.products.map(function (p) {
+        if (!p.ref) return p;
+        var src = byId[p.cat];
+        var found = src && src.products.filter(function (q) { return q.name === p.ref && !q.ref; })[0];
+        if (!found) {
+          console.warn('products.json: nu găsesc "' + p.ref + '" în categoria "' + p.cat + '"');
+          return null;
+        }
+        var copy = Object.assign({}, found);
+        Object.keys(p).forEach(function (k) {
+          if (k !== 'cat' && k !== 'ref' && k !== 'name') copy[k] = p[k];
+        });
+        if (p.name) {
+          copy.name = p.name;
+          copy._refName = found.name; /* ca eticheta NOU să ajungă și la original */
+        }
+        return copy;
+      }).filter(Boolean);
+    });
+  }
+
   function renderCategories(categories) {
     main.innerHTML = categories.map(function (cat, ci) {
       return renderSection(cat, ci);
@@ -37,6 +80,7 @@
   }
 
   function renderSection(cat, ci) {
+    /* Produsele apar în ordinea din products.json (și cele noi) */
     var products = cat.products.map(function (p, pi) {
       return renderCard(p, ci, pi);
     }).join('');
@@ -45,6 +89,13 @@
       '<h2 class="menu-section__title" id="title-' + esc(cat.id) + '">' + esc(cat.title) + '</h2>' +
       '<div class="product-grid">' + products + '</div>' +
       '</section>';
+  }
+
+  /* "imgScale" în products.json micșorează o poză care iese prea mare față de
+     celelalte (ex. cartofii, poză înaltă). Proprietatea CSS scale nu se bate
+     cu transform-ul de la hover și nici cu cel de la mărimea din modal. */
+  function imgScaleAttr(p) {
+    return p.imgScale ? ' style="scale:' + Number(p.imgScale) + '"' : '';
   }
 
   function renderCard(p, ci, pi) {
@@ -58,8 +109,9 @@
     }
     return '<div class="product-card reveal" data-cat="' + ci + '" data-prod="' + pi + '" role="button" tabindex="0" aria-label="' + esc(p.name) + '">' +
       '<div class="product-card__img-wrap">' +
-      '<img src="' + esc(p.img) + '" alt="' + esc(p.name) + '" class="product-card__img" loading="lazy">' +
+      '<img src="' + esc(p.img) + '" alt="' + esc(p.name) + '" class="product-card__img" loading="lazy"' + imgScaleAttr(p) + '>' +
       (p.promotie ? '<span class="product-card__promo-tag">PROMOȚIE</span>' : '') +
+      (_newNames[p.name] ? '<span class="product-card__new">Nou</span>' : '') +
       '</div>' +
       '<div class="product-card__info">' +
       '<div class="product-card__row">' +
@@ -84,64 +136,14 @@
   function cacheModalRefs() {
     [
       'productModal', 'modalImg', 'modalName', 'modalMeats', 'modalVariants', 'modalWeight',
-      'modalPrice', 'modalIngredientsSection', 'modalIngredients',
-      'modalAllergensSection', 'modalAllergens', 'modalNutritionalSection',
-      'modalNutriBody', 'modalClose'
+      'modalPrice', 'modalDesc', 'modalInfo', 'modalClose'
     ].forEach(function (id) { M[id] = document.getElementById(id); });
-  }
-
-  /* Valori nutriționale: deschidere animată (înălțime + rânduri care urcă),
-     în același ritm ca animațiile de pe Acasă — cubic-bezier(.2,.8,.2,1). */
-  var EASE = 'cubic-bezier(.2,.8,.2,1)';
-  var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-
-  function resetNutri() {
-    var det = M.modalNutritionalSection;
-    if (det._anim) { det._anim.cancel(); det._anim = null; }
-    det.classList.remove('is-closing');
-    det.open = false;
-  }
-
-  function initNutriToggle() {
-    var det = M.modalNutritionalSection;
-    var sum = det && det.querySelector('summary');
-    var body = det && det.querySelector('.product-modal__nutri-body');
-    if (!sum || !body) return;
-
-    sum.addEventListener('click', function (e) {
-      if (reduceMotion.matches || !body.animate) return; /* comportament nativ */
-      e.preventDefault();
-
-      var opening = !det.open || det.classList.contains('is-closing');
-      var from = det.open ? body.getBoundingClientRect().height : 0;
-      if (det._anim) det._anim.cancel();
-
-      det.open = true;
-      det.classList.toggle('is-closing', !opening);
-      var to = opening ? body.scrollHeight : 0;
-
-      var anim = body.animate(
-        { height: [from + 'px', to + 'px'] },
-        { duration: opening ? 560 : 380, easing: EASE }
-      );
-      det._anim = anim;
-      anim.onfinish = function () {
-        det._anim = null;
-        det.classList.remove('is-closing');
-        if (!opening) { det.open = false; return; }
-        /* Dacă tabelul a ieșit sub marginea modalului, îl aducem în vedere */
-        var scroller = det.closest('.product-modal__body');
-        var over = det.getBoundingClientRect().bottom - scroller.getBoundingClientRect().bottom;
-        if (over > 0) scroller.scrollBy({ top: over + 8, behavior: 'smooth' });
-      };
-    });
   }
 
   function initModal() {
     cacheModalRefs();
     var overlay = M.productModal;
     if (!overlay) return;
-    initNutriToggle();
 
     main.addEventListener('click', function (e) {
       var card = e.target.closest('.product-card');
@@ -316,15 +318,20 @@
 
     clearImgSwap();
     M.modalImg.src = p.imgModal || p.img;
+    M.modalImg.style.scale = p.imgScale ? String(Number(p.imgScale)) : '';
     M.modalImg.alt = p.name;
     M.modalName.textContent = p.name;
 
-    /* Curcan / Pui: schimbă doar poza (preîncărcată, ca să apară imediat) */
+    M.modalDesc.textContent = p.desc || '';
+    M.modalDesc.hidden = !p.desc;
+    setInfoLink(p, null);
+
+    /* Curcan / Pui la kebab, Clasic / Cacao la clătite: schimbă doar poza (preîncărcată, ca să apară imediat) */
     (p.meats || []).forEach(function (m) { new Image().src = m.img; });
     var meat = 0;
     renderSwitch(M.modalMeats, p.meats, function (m) {
       var i = p.meats.indexOf(m);
-      var alt = p.name + ' – ' + m.label;
+      var alt = p.name + ', ' + m.label;
       if (!opened) {
         M.modalImg.src = m.img;
         M.modalImg.alt = alt;
@@ -332,6 +339,7 @@
         swapImg(m.img, alt, i > meat ? 1 : -1);
       }
       meat = i;
+      setInfoLink(p, m.label);
     });
 
     /* Mărimea: schimbă prețul, gramajul și cât de mare e poza */
@@ -345,42 +353,6 @@
       setImgScale(last ? 0.84 + 0.16 * p.variants.indexOf(v) / last : 1, opened);
     });
     opened = true;
-
-    if (p.ingredients) {
-      M.modalIngredients.innerHTML = p.ingredients;
-      M.modalIngredientsSection.hidden = false;
-    } else {
-      M.modalIngredientsSection.hidden = true;
-    }
-
-    if (p.allergens && p.allergens.length) {
-      M.modalAllergens.textContent = p.allergens.join(', ');
-      M.modalAllergensSection.hidden = false;
-    } else {
-      M.modalAllergensSection.hidden = true;
-    }
-
-    var n = p.nutritional;
-    if (n) {
-      var rows = [
-        { label: 'Valoare energetică', value: buildEnergy(n), sub: false },
-        { label: 'Grăsimi', value: fmt(n.fat, 'g'), sub: false },
-        { label: 'din care acizi grași saturați', value: fmt(n.saturated_fat, 'g'), sub: true },
-        { label: 'Glucide', value: fmt(n.carbs, 'g'), sub: false },
-        { label: 'din care zaharuri', value: fmt(n.sugars, 'g'), sub: true },
-        { label: 'Fibre alimentare', value: fmt(n.fibre, 'g'), sub: false },
-        { label: 'Proteine', value: fmt(n.protein, 'g'), sub: false },
-        { label: 'Sare', value: fmt(n.salt, 'g'), sub: false }
-      ];
-      M.modalNutriBody.innerHTML = rows.map(function (r, i) {
-        return '<tr' + (r.sub ? ' class="nutri-subrow"' : '') + ' style="--i:' + i + '">' +
-          '<td>' + r.label + '</td><td>' + r.value + '</td></tr>';
-      }).join('');
-      M.modalNutritionalSection.hidden = false;
-      resetNutri();
-    } else {
-      M.modalNutritionalSection.hidden = true;
-    }
 
     overlay.classList.add('is-open');
     overlay.setAttribute('aria-hidden', 'false');
@@ -399,16 +371,15 @@
     setTimeout(function () { M.modalClose.focus(); }, 50);
   }
 
-  function buildEnergy(n) {
-    if (n.energy_kj == null && n.energy_kcal == null) return '—';
-    var parts = [];
-    if (n.energy_kj != null) parts.push(n.energy_kj + ' kJ');
-    if (n.energy_kcal != null) parts.push(n.energy_kcal + ' kcal');
-    return parts.join(' / ');
-  }
-
-  function fmt(val, unit) {
-    return val != null ? val + ' ' + unit : '—';
+  /* Butonul mic „Informații nutriționale” duce la pagina produsului, cu
+     varianta aleasă (Curcan / Pui, Clasic / Cacao). "info" din products.json:
+     true = există pentru toate variantele, listă = doar pentru acestea. */
+  function setInfoLink(p, label) {
+    var ok = p.info === true || (Array.isArray(p.info) && (label ? p.info.indexOf(label) > -1 : p.info.length > 0));
+    M.modalInfo.hidden = !ok || !p.id;
+    if (M.modalInfo.hidden) return;
+    var v = label || (Array.isArray(p.info) ? p.info[0] : '');
+    M.modalInfo.href = 'produs.html?id=' + encodeURIComponent(p.id) + (v ? '&v=' + encodeURIComponent(v) : '');
   }
 
   function closeModal() {

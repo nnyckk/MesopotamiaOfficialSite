@@ -1,0 +1,313 @@
+/* ================================================
+   PAGINA PRODUSULUI (produs.html)
+   Poza sus, apoi ingrediente, alergeni și valori nutriționale.
+   Comutatorul Curcan / Pui folosește .modal-switch din meniu.css.
+   ================================================ */
+
+.produs {
+  background: var(--color-bg);
+  padding: calc(var(--header-h) + 28px) 20px 80px;
+  min-height: 70vh;
+}
+
+.produs__wrap {
+  max-width: 760px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+/* Înapoi la meniu: cercul cu săgeată, ca pe carduri */
+.produs__back {
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--acasa-ink);
+  text-decoration: none;
+}
+
+.produs__back-circle {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 2px solid var(--acasa-ink);
+  display: grid;
+  place-items: center;
+  transition: background 0.2s, color 0.2s;
+}
+
+.produs__back-circle svg {
+  width: 18px;
+  height: 18px;
+}
+
+@media (hover: hover) {
+  .produs__back:hover .produs__back-circle {
+    background: var(--acasa-ink);
+    color: #fff;
+  }
+}
+
+.produs__back:focus-visible {
+  outline: 2px solid var(--acasa-ink);
+  outline-offset: 4px;
+  border-radius: 999px;
+}
+
+/* Poza: card alb cu umbra fină a cardurilor din meniu */
+.produs__img-wrap {
+  height: min(440px, 48vh);
+  border-radius: 28px;
+  background: #fff;
+  box-shadow: 0 1px 2px rgba(11, 11, 11, 0.04), 0 4px 14px rgba(11, 11, 11, 0.05);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.produs__img-wrap[hidden] {
+  display: none;
+}
+
+.produs__img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  padding: 6% 14%;
+  box-sizing: border-box;
+  filter: drop-shadow(0 18px 22px rgba(0, 0, 0, 0.16));
+}
+
+.produs__img:not([src]),
+.produs__img[src=""] {
+  visibility: hidden;
+}
+
+.produs__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  column-gap: 14px;
+  row-gap: 8px;
+}
+
+.produs__eyebrow {
+  flex-basis: 100%;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--acasa-muted);
+}
+
+.produs__name {
+  font-family: var(--font-heading);
+  font-size: clamp(30px, 4.4vw, 46px);
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: -0.025em;
+  line-height: 1;
+  color: var(--acasa-ink);
+}
+
+.produs__tag {
+  padding: 5px 12px;
+  border-radius: 999px;
+  border: 1.5px solid var(--acasa-red);
+  color: var(--acasa-red);
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1;
+}
+
+.produs__tag[hidden] {
+  display: none;
+}
+
+.produs__switch {
+  flex: none; /* în meniu.css are flex-basis pe orizontală; aici coloana e verticală */
+  align-self: flex-start;
+  width: calc(var(--n, 2) * 112px);
+  max-width: 100%;
+}
+
+.produs__section {
+  border-top: 1px solid rgba(11, 11, 11, 0.08);
+  padding-top: 26px;
+}
+
+.produs__section[hidden] {
+  display: none;
+}
+
+.produs__section-title {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  margin-bottom: 14px;
+  font-family: var(--font-heading);
+  font-size: 21px;
+  font-weight: 800;
+  letter-spacing: -0.015em;
+  line-height: 1.2;
+  color: var(--acasa-ink);
+}
+
+.produs__per {
+  font-family: var(--font-body, inherit);
+  font-size: 14px;
+  font-weight: 400;
+  letter-spacing: 0;
+  color: var(--acasa-muted);
+}
+
+.produs__text {
+  font-size: 15px;
+  line-height: 1.8;
+  color: var(--acasa-muted);
+}
+
+/* Alergenii din lista de ingrediente rămân evidențiați */
+.produs__text strong {
+  font-weight: 600;
+  color: var(--acasa-ink);
+}
+
+.produs__chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.produs__chip {
+  padding: 8px 14px;
+  border-radius: 999px;
+  background: #fff;
+  box-shadow: 0 1px 2px rgba(11, 11, 11, 0.04), 0 4px 14px rgba(11, 11, 11, 0.05);
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--acasa-ink);
+}
+
+.produs__chip--none {
+  color: var(--acasa-muted);
+}
+
+/* Tabelul: card alb, rânduri separate fin */
+.produs__table {
+  width: 100%;
+  border-collapse: collapse;
+  background: #fff;
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 1px 2px rgba(11, 11, 11, 0.04), 0 4px 14px rgba(11, 11, 11, 0.05);
+  font-size: 15px;
+}
+
+.produs__table td {
+  padding: 14px 22px;
+  color: var(--acasa-ink);
+  border-bottom: 1px solid #F0F0F0;
+}
+
+.produs__table tr:last-child td {
+  border-bottom: 0;
+}
+
+.produs__table td:last-child {
+  text-align: right;
+  white-space: nowrap;
+  font-weight: 600;
+}
+
+.produs__table tr.is-sub td {
+  padding-top: 10px;
+  font-size: 14px;
+  color: var(--acasa-muted);
+}
+
+.produs__table tr.is-sub td:first-child {
+  padding-left: 40px;
+}
+
+.produs__table tr.is-sub td:last-child {
+  font-weight: 500;
+}
+
+.produs__notes:empty {
+  display: none;
+}
+
+.produs__notes p {
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--acasa-muted);
+}
+
+.produs__pdf {
+  align-self: flex-start;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--acasa-muted);
+  text-decoration: underline;
+  text-decoration-color: rgba(11, 11, 11, 0.18);
+  text-underline-offset: 4px;
+}
+
+@media (hover: hover) {
+  .produs__pdf:hover {
+    color: var(--acasa-ink);
+    text-decoration-color: currentColor;
+  }
+}
+
+@media (max-width: 640px) {
+  .produs {
+    padding: calc(var(--header-h) + 18px) 16px calc(var(--nav-bottom-h, 64px) + 48px);
+  }
+
+  .produs__wrap {
+    gap: 22px;
+  }
+
+  .produs__img-wrap {
+    height: clamp(200px, 34dvh, 300px);
+    border-radius: 22px;
+  }
+
+  .produs__img {
+    padding: 5% 12%;
+  }
+
+  .produs__section {
+    padding-top: 22px;
+  }
+
+  .produs__section-title {
+    font-size: 19px;
+  }
+
+  .produs__text {
+    font-size: 14px;
+  }
+
+  .produs__table {
+    font-size: 14px;
+  }
+
+  .produs__table td {
+    padding: 12px 16px;
+  }
+
+  .produs__table tr.is-sub td:first-child {
+    padding-left: 30px;
+  }
+}

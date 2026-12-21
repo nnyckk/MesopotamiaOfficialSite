@@ -26,7 +26,7 @@ body {
 
 /* ------------------------------------------------
    2. CULORI
-   Paletă: hârtie #F4F1EE, negru #0B0B0B, roșu #E3282C,
+   Paletă: fundal #F8F8F8, negru #0B0B0B, roșu #E3282C,
    carduri albe, gri cald #6B625D. Se aplică în ambele
    teme (:root[data-theme] bate [data-theme="light"] din layout.css).
    ------------------------------------------------ */
@@ -36,7 +36,7 @@ body {
   --acasa-red-deep: #B81C20;
   --acasa-green:    #053625;
   --acasa-ink:      #0B0B0B;
-  --acasa-paper:    #F4F1EE;
+  --acasa-paper:    #F8F8F8;
   --acasa-tile:     #E9E3DE;
   --acasa-muted:    #6B625D;
 

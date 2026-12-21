@@ -1,0 +1,976 @@
+{
+  "_sursa": "Valori-Nutritionale-Mesopotamia-16.12.2026.pdf",
+  "_pdf": "https://www.mesopotamia.ro/wp-content/uploads/2026/12/Valori-Nutritionale-Mesopotamia-16.12.2026.pdf",
+  "doner-kebab": [
+    {
+      "label": "Curcan",
+      "ingredients": "Amestec carne kebab rotisată curcan și vițel (90 g MEDIU / 110 g MARE) provine din produs decongelat, curcan 80% / vițel 10%, <strong>lapte</strong>, condimente, sare alimentară, proteină din <strong>soia</strong>, proteină din carne de pasăre, amidon de porumb, stabilizatori: E262, E331, E450, E451, extract de drojdie, antioxidant E300, potențiator de gust E621 (glutamat de sodiu), dextroză, maltodextrină, aromă, făină de orez, făină de mazăre fracționată, amidon din cartofi, produs fracționat din mazăre. Panini (120 g la doner mare / 110 g la doner mediu) făină de <strong>grâu</strong> (82,3 g/94,9g) (<strong>gluten</strong>), apă (42,8ml/49,4ml), sare iodată (antiaglomerant E536), drojdie, ulei de măsline. Sos alb (25 g MEDIU / 30 g MARE), sos roz (25 g MEDIU / 35 g MARE); ingredientele și alergenii sosurilor sunt în categoria Cartofi & Sosuri. Salată verde (20 g MEDIU / 30 g MARE), roșii (20 g MEDIU / 30 g MARE), ceapă roșie (10 g MEDIU / 15 g MARE), pătrunjel.",
+      "allergens": ["Ouă și produse derivate", "Lapte și produse derivate (lactoză)", "Cereale care conțin gluten", "Soia", "Muștar", "Țelină", "Dioxid de sulf în mod natural"],
+      "nutrition": {
+        "energy_kj": "1106,82",
+        "energy_kcal": "264,36",
+        "fat": "7,44",
+        "saturated_fat": "3,21",
+        "carbs": "35,43",
+        "sugars": "3,09",
+        "fibre": "1,68",
+        "protein": "13,08",
+        "salt": "0,63"
+      }
+    },
+    {
+      "label": "Pui",
+      "spicy": true,
+      "ingredients": "Amestec carne kebab rotisată pui (90 g MEDIU / 110 g MARE) provine din produs decongelat, carne de pui 11% / piept de pui 80%, amestec condimente: <strong>muștar</strong>, <strong>țelină</strong>, sare de masă, potențiator de gust E621 (glutamat monosodic), stabilizator E331, E450, dextroză E1200, maltodextrină, făină de orez, făină de mazăre fracționată, amidon din cartofi, aromă, acidifiant E262, proteină din <strong>soia</strong>, produs fracționat din mazăre, amidon modificat. Panini (120 g la doner mare / 110 g la doner mediu) făină de <strong>grâu</strong> (82,3g/94,9g) (<strong>gluten</strong>), apă (42,8ml/49,4ml), sare iodată (antiaglomerant E536), drojdie, ulei de măsline. Sos alb (25 g MEDIU / 30 g MARE), sos roz (30 g MEDIU / 35 g MARE); ingredientele și alergenii sosurilor sunt în categoria Cartofi & Sosuri. Salată verde (25 g MEDIU / 30 g MARE), roșii (20 g MEDIU / 30 g MARE), ceapă roșie (10 g MEDIU / 15 g MARE), pătrunjel.",
+      "allergens": ["Ouă și produse derivate", "Lapte și produse derivate (lactoză)", "Cereale care conțin gluten", "Soia", "Muștar", "Țelină", "Conține dioxid de sulf în mod natural"],
+      "nutrition": {
+        "energy_kj": "693,4",
+        "energy_kcal": "165,3",
+        "fat": "6,1",
+        "saturated_fat": "0,8",
+        "carbs": "19,9",
+        "sugars": "2,8",
+        "fibre": "1,5",
+        "protein": "8,1",
+        "salt": "1,6"
+      }
+    }
+  ],
+  "piatto-kebab": [
+    {
+      "label": "Curcan",
+      "ingredients": "Amestec carne kebab rotisată curcan și vițel (120 g MEDIU / 160 g MARE) provine din produs decongelat, curcan 80% / vițel 10%, <strong>lapte</strong>, condimente, sare alimentară, proteină din <strong>soia</strong>, proteină din carne de pasăre, amidon de porumb, stabilizatori: E262, E331, E450, E451, extract de drojdie, antioxidant E300, potențiator de gust E621 (glutamat de sodiu), dextroză, maltodextrină, aromă, făină de orez, făină de mazăre fracționată, amidon din cartofi, produs fracționat din mazăre. Cartofi prăjiți (120 g MEDIU / 140 g MARE) provin din produs decongelat, cartofi, uleiuri vegetale (floarea-soarelui, rapiță în proporții variabile), sare, dextroză; ulei pentru prăjit (uleiuri vegetale nehidrogenate, cantități variabile de oleină de palmier și oleină de miez de palmier), antioxidant BHT, antispumant (dimetilpolisiloxan). Panini (110 g 1 panini la piatto mare / 55 g 1/2 panini la piatto mediu) făină de <strong>grâu</strong> (47,4g/82,3g) (<strong>gluten</strong>), apă (24,7ml/42,8ml) (antiaglomerant E536), sare iodată, drojdie, ulei de măsline. Sos alb (70 g MEDIU / 70 g MARE); ingredientele și alergenii sosurilor sunt în categoria Cartofi & Sosuri. Salată verde (20 g MEDIU / 30 g MARE) sare, antiaglomerant E536, sos cu aromă de lămâie (apă, aromă emulsionată de lămâie, aromă de lămâie, zahăr, acidifiant: acid citric, antioxidant: acid ascorbic, conservant: sorbat de potasiu). Roșii (10 g MEDIU / 20 g MARE), ceapă roșie (5 g MEDIU / 10 g MARE), pătrunjel. Salată de varză (90 g MEDIU / 110 g MARE) varză, sare (antiaglomerant E536), ulei, oțet.",
+      "allergens": ["Ouă și produse derivate", "Lapte și produse derivate (lactoză)", "Cereale care conțin gluten", "Soia", "Muștar", "Țelină", "Dioxid de sulf în mod natural"],
+      "nutrition": {
+        "energy_kj": "1142,83",
+        "energy_kcal": "272,96",
+        "fat": "8,62",
+        "saturated_fat": "3,54",
+        "carbs": "38,02",
+        "sugars": "2,2",
+        "fibre": "2,53",
+        "protein": "9,56",
+        "salt": "0,48"
+      }
+    },
+    {
+      "label": "Pui",
+      "spicy": true,
+      "ingredients": "Amestec carne kebab rotisată pui (120 g MEDIU / 160 g MARE): provine din produs decongelat, carne de pui 11% / piept de pui 80%, amestec condimente: <strong>muștar</strong>, <strong>țelină</strong>, sare de masă, potențiator de gust E621 (glutamat monosodic), stabilizator E331, E450, dextroză E1200, maltodextrină, făină de orez, făină de mazăre fracționată, amidon din cartofi, aromă, acidifiant E262, proteină din <strong>soia</strong>, produs fracționat din mazăre, amidon modificat. Cartofi prăjiți (120 g MEDIU / 140 g MARE): provin din produs decongelat, cartofi, uleiuri vegetale (floarea-soarelui, rapiță în proporții variabile), sare, dextroză; ulei pentru prăjit (uleiuri vegetale nehidrogenate, cantități variabile de oleină de palmier și oleină de miez de palmier), antioxidant BHT, antispumant (dimetilpolisiloxan). Panini (110 g 1 panini la piatto mare / 55 g 1/2 panini la piatto mediu) făină de <strong>grâu</strong> (47,4g/82,3g) (<strong>gluten</strong>), apă (24,7ml/42,8ml), sare iodată (antiaglomerant E536), drojdie, ulei de măsline. Sos alb (70 g MEDIU / 70 g MARE); ingredientele și alergenii sosurilor sunt în categoria Cartofi & Sosuri. Salată verde (20 g MEDIU / 30 g MARE) sare, antiaglomerant E536, sos cu aromă de lămâie (apă, aromă emulsionată de lămâie, aromă de lămâie, zahăr, acidifiant, acid citric, antioxidant: acid ascorbic, conservant: sorbat de potasiu). Roșii (10 g MEDIU / 20 g MARE), ceapă roșie (5 g MEDIU / 10 g MARE), pătrunjel. Salată de varză (90 g MEDIU / 110 g MARE) varză, sare (antiaglomerant E536), ulei, oțet.",
+      "allergens": ["Ouă și produse derivate", "Lapte și produse derivate (lactoză)", "Cereale care conțin gluten", "Soia", "Muștar", "Țelină", "Dioxid de sulf în mod natural"],
+      "nutrition": {
+        "energy_kj": "485,5",
+        "energy_kcal": "116,7",
+        "fat": "5,7",
+        "saturated_fat": "0,1",
+        "carbs": "9",
+        "sugars": "1,6",
+        "fibre": "2",
+        "protein": "6,5",
+        "salt": "0,4"
+      }
+    }
+  ],
+  "roll-kebab": [
+    {
+      "label": "Curcan",
+      "ingredients": "Amestec carne kebab rotisată curcan și vițel (90 g MEDIU / 110 g MARE) provine din produs decongelat, curcan 80% / vițel 10%, <strong>lapte</strong>, condimente, sare alimentară, proteină din <strong>soia</strong>, proteină din carne de pasăre, amidon de porumb, stabilizatori: E262, E331, E450, E451, extract de drojdie, antioxidant E300, potențiator de gust E621 (glutamat de sodiu), dextroză, maltodextrină, aromă, făină de orez, făină de mazăre fracționată, amidon din cartofi, produs fracționat din mazăre. Cartofi prăjiți (60 g MEDIU / 90 g MARE) provin din produs decongelat, cartofi, uleiuri vegetale (floarea-soarelui, rapiță în proporții variabile), sare, dextroză; ulei pentru prăjit (uleiuri vegetale nehidrogenate, cantități variabile de oleină de palmier și oleină de miez de palmier), antioxidant BHT, antispumant (dimetilpolisiloxan). Lipie (60 g MEDIU / 70 g MARE) făină de <strong>grâu</strong> tip 650 (<strong>gluten</strong>), drojdie, zahăr, sare iodată. Sos alb (30 g MEDIU / 30 g MARE), sos usturoi (30 g MEDIU / 30 g MARE); ingredientele și alergenii sosurilor sunt în categoria Cartofi & Sosuri. Salată verde (20 g MEDIU / 30 g MARE), roșii (20 g MEDIU / 30 g MARE), ceapă roșie (10 g MEDIU / 10 g MARE), pătrunjel.",
+      "allergens": ["Ouă și produse derivate", "Lapte și produse derivate (lactoză)", "Cereale care conțin gluten", "Soia", "Muștar", "Țelină", "Conține dioxid de sulf în mod natural"],
+      "nutrition": {
+        "energy_kj": "982,39",
+        "energy_kcal": "234,64",
+        "fat": "11,42",
+        "saturated_fat": "3,98",
+        "carbs": "20,11",
+        "sugars": "1,04",
+        "fibre": "3,39",
+        "protein": "11,16",
+        "salt": "0,52"
+      }
+    },
+    {
+      "label": "Pui",
+      "spicy": true,
+      "ingredients": "Amestec carne kebab rotisată pui (90 g MEDIU / 110 g MARE): provine din produs decongelat, carne de pui 11% / piept de pui 80%, amestec condimente: <strong>muștar</strong>, <strong>țelină</strong>, sare de masă, potențiator de gust E621 (glutamat monosodic), stabilizator E331, E450, dextroză E1200, maltodextrină, făină de orez, făină de mazăre fracționată, amidon din cartofi, aromă, acidifiant E262, proteină din <strong>soia</strong>, produs fracționat din mazăre, amidon modificat. Cartofi prăjiți (60 g MEDIU / 90 g MARE): provin din produs decongelat, cartofi, uleiuri vegetale (floarea-soarelui, rapiță în proporții variabile), sare, dextroză; ulei pentru prăjit (uleiuri vegetale nehidrogenate, cantități variabile de oleină de palmier și oleină de miez de palmier), antioxidant BHT, antispumant (dimetilpolisiloxan). Lipie (60 g MEDIU / 70 g MARE): făină de <strong>grâu</strong> tip 650 (<strong>gluten</strong>), drojdie, zahăr, sare iodată. Sos alb (30 g MEDIU / 35 g MARE), sos usturoi (30 g MEDIU / 35 g MARE): ingredientele și alergenii sosurilor sunt în categoria Cartofi & Sosuri. Salată varză (100 g MEDIU / 100 g MARE), roșii (20 g MEDIU / 30 g MARE), ceapă roșie (10 g MEDIU / 10 g MARE), pătrunjel.",
+      "allergens": ["Ouă și produse derivate", "Lapte și produse derivate (lactoză)", "Cereale care conțin gluten", "Soia", "Muștar", "Țelină", "Conține dioxid de sulf în mod natural"],
+      "nutrition": {
+        "energy_kj": "693,4",
+        "energy_kcal": "165,3",
+        "fat": "6,1",
+        "saturated_fat": "0,8",
+        "carbs": "19,9",
+        "sugars": "2,8",
+        "fibre": "1,5",
+        "protein": "8,1",
+        "salt": "1,6"
+      }
+    }
+  ],
+  "royal-cheesy": [
+    {
+      "label": "Curcan",
+      "ingredients": "Panini (70 g): făină de <strong>grâu</strong> (63,2 g) (<strong>gluten</strong>), apă (32,9ml), agent antiaglomerant (E536), sare iodată, drojdie, ulei de măsline. Sos cheddar (50 g): ingredientele și alergenii sosurilor sunt în categoria Cartofi & Sosuri. Amestec de carne kebab rotisată de curcan și vițel (45 g): provine din produs decongelat; curcan 80%, vițel 10%, <strong>lapte</strong>, condimente, sare alimentară, proteină din <strong>soia</strong>, proteină din carne de pasăre, amidon de porumb, stabilizatori (E262, E331, E450, E451), extract de drojdie, antioxidant (E300), potențiator de gust E621 (glutamat de sodiu), dextroză, maltodextrină, arome, făină de orez, făină de mazăre fracționată, amidon din cartofi, produs fracționat din mazăre. Cartofi prăjiți (30 g): provin din produs decongelat; cartofi, uleiuri vegetale (floarea-soarelui și rapiță, în proporții variabile), sare, dextroză; ulei pentru prăjit (uleiuri vegetale nehidrogenate (cantități variabile de oleină de palmier și oleină de miez de palmier), antioxidant BHT, antispumant (dimetilpolisiloxan)). Legume: roșii (20 g), salată verde (15 g), ceapă roșie.",
+      "allergens": ["Cereale care conțin gluten", "Lapte și produse derivate (inclusiv lactoză)", "Muștar", "Țelină", "Soia"],
+      "nutrition": {
+        "energy_kj": "998,69",
+        "energy_kcal": "237,36",
+        "fat": "7,68",
+        "saturated_fat": "3,32",
+        "carbs": "31,69",
+        "sugars": "2,3",
+        "fibre": "0,98",
+        "protein": "9,88",
+        "salt": "2,03"
+      }
+    },
+    {
+      "label": "Pui",
+      "spicy": true,
+      "ingredients": "Panini (70 g): făină de <strong>grâu</strong> (63,2 g) (<strong>gluten</strong>), apă (32,9ml) (antiaglomerant E536), sare iodată, drojdie, ulei de măsline. Sos cheddar (50 g): ingredientele și alergenii sosurilor sunt în categoria Cartofi & Sosuri. Amestec carne kebab rotisat de pui (45 g): provine din produs decongelat, carne de pui 11% / piept de pui 80%, amestec de condimente (<strong>muștar</strong>, <strong>țelină</strong>, sare de masă), potențiator de gust E621 (glutamat monosodic), stabilizatori E331 și E450, dextroză, maltodextrină, făină de orez, făină de mazăre fracționată, amidon din cartofi, aromă, acidifiant E262, proteină din <strong>soia</strong>, produs fracționat din mazăre, amidon modificat. Cartofi prăjiți (30 g): provin din produs decongelat, cartofi, uleiuri vegetale (floarea-soarelui, rapiță în proporții variabile), sare, dextroză. Ulei pentru prăjit: uleiuri vegetale nehidrogenate, cantități variabile de oleină de palmier și oleină din miez de palmier, antioxidant BHT, antispumant (dimetilpolisiloxan). Legume: roșii (20 g), salată verde (15 g), ceapă roșie.",
+      "allergens": ["Cereale care conțin gluten", "Lapte și produse derivate (inclusiv lactoză)", "Muștar", "Țelină", "Soia"],
+      "nutrition": {
+        "energy_kj": "997,42",
+        "energy_kcal": "235,26",
+        "fat": "6,36",
+        "saturated_fat": "2,75",
+        "carbs": "32,56",
+        "sugars": "2,3",
+        "fibre": "0,97",
+        "protein": "11,46",
+        "salt": "1,98"
+      }
+    }
+  ],
+  "smart-doner": [
+    {
+      "label": "Curcan",
+      "ingredients": "Panini (70 g): făină de <strong>grâu</strong> (63,2 g) (<strong>gluten</strong>), apă (32,9ml), agent antiaglomerant (E536), sare iodată, drojdie, ulei de măsline. Sos alb (50 g): ingredientele și alergenii sosurilor sunt în categoria Cartofi & Sosuri. Amestec de carne kebab rotisată de curcan și vițel (45 g): provine din produs decongelat; curcan 80%, vițel 10%, <strong>lapte</strong>, condimente, sare alimentară, proteină din <strong>soia</strong>, proteină din carne de pasăre, amidon de porumb, stabilizatori (E262, E331, E450, E451), extract de drojdie, antioxidant (E300), potențiator de gust E621 (glutamat de sodiu), dextroză, maltodextrină, arome, făină de orez, făină de mazăre fracționată, amidon din cartofi, produs fracționat din mazăre. Cartofi prăjiți (30 g): provin din produs decongelat; cartofi, uleiuri vegetale (floarea-soarelui și rapiță, în proporții variabile), sare, dextroză; ulei pentru prăjit (uleiuri vegetale nehidrogenate: cantități variabile de oleină de palmier și oleină de miez de palmier, antioxidant BHT, antispumant (dimetilpolisiloxan)). Legume: roșii (20 g), salată verde (15 g), ceapă roșie.",
+      "allergens": ["Cereale care conțin gluten", "Lapte și produse derivate (inclusiv lactoză)", "Muștar", "Țelină", "Soia", "Ouă și produse derivate"],
+      "nutrition": {
+        "energy_kj": "1028,56",
+        "energy_kcal": "244,47",
+        "fat": "7,91",
+        "saturated_fat": "3,42",
+        "carbs": "30,95",
+        "sugars": "2,7",
+        "fibre": "1,1",
+        "protein": "11,82",
+        "salt": "1,83"
+      }
+    },
+    {
+      "label": "Pui",
+      "spicy": true,
+      "ingredients": "Panini (70 g): făină de <strong>grâu</strong> (63,2 g) (<strong>gluten</strong>), apă (32,9ml) (antiaglomerant E536), sare iodată, drojdie, ulei de măsline. Sos alb (50 g): ingredientele și alergenii sosurilor sunt în categoria Cartofi & Sosuri. Amestec carne kebab rotisat de pui (45 g): Provine din produs decongelat. Conține carne de pui 11% / piept de pui 80%, amestec de condimente (<strong>muștar</strong>, <strong>țelină</strong>, sare de masă), potențiator de gust E621 (glutamat monosodic), stabilizatori E331 și E450, dextroză, maltodextrină, făină de orez, făină de mazăre fracționată, amidon din cartofi, aromă, acidifiant E262, proteină din <strong>soia</strong>, produs fracționat din mazăre, amidon modificat. Cartofi prăjiți (30 g): provin din produs decongelat. Cartofi, uleiuri vegetale (floarea-soarelui, rapiță: în proporții variabile), sare, dextroză. Ulei pentru prăjit: uleiuri vegetale nehidrogenate, cantități variabile de oleină de palmier și oleină din miez de palmier, antioxidant BHT, antispumant (dimetilpolisiloxan). Legume: Roșii 20 g, salată verde 15 g, ceapă roșie.",
+      "allergens": ["Cereale care conțin gluten", "Lapte și produse derivate (inclusiv lactoză)", "Muștar", "Țelină", "Soia", "Ouă și produse derivate"],
+      "nutrition": {
+        "energy_kj": "877,13",
+        "energy_kcal": "208,78",
+        "fat": "7,78",
+        "saturated_fat": "3,37",
+        "carbs": "25,26",
+        "sugars": "3,2",
+        "fibre": "0,92",
+        "protein": "8,97",
+        "salt": "2,05"
+      }
+    }
+  ],
+  "pizza-family": [
+    {
+      "spicy": true,
+      "ingredients": "Blat de pizza (600 g): făină de <strong>grâu</strong> (379,8g) (<strong>gluten</strong>), apă (197,6ml), sare iodată, drojdie, ulei de măsline. Mozzarella (150 g): <strong>lapte</strong> de vacă pasteurizat (<strong>lactoză</strong>), sare, culturi lactice, cheag. Sos roșu (150 g): pastă de roșii (roșii 98,5%, sare 1,5%), substanță uscată solubilă minim 8%, oregano, busuioc, zahăr, sare. Salam Milano (30 g): carne de porc, sare, dextroză, aromă, condimente, conservanți: E252, E250. Pentru obținerea a 100g de produs s-au folosit 136g de carne de porc. Salam picant (35g): carne de porc, sare, arome, arome naturale, dextroză, antioxidant: E300; conservant: E252, E250. Șuncă Praga (80g): pulpă de porc, carne de porc, amidon, șorici, agent de întărire E325, sare, zaharuri: dextroză, proteină vegetală din <strong>soia</strong>, stabilizatori E451, fibre vegetale, proteină animală din porc, agent de îngroșare E407, agent gelatinizant (caragenan), antioxidant E301, potențiator de aromă: proteină vegetală hidrolizată, extract de drojdie, arome, conservant E250. Produs într-o fabrică în care se utilizează: <strong>lapte</strong> (<strong>lactoză</strong>), <strong>muștar</strong>, <strong>grâu</strong> (<strong>gluten</strong>), <strong>țelină</strong>. Ciuperci champignon (40 g). Ardei (20 g). Măsline (20 g). Salată (10 g). Sos alb (30 g). Amestec carne kebab rotisată curcan și vițel (70g): provine din produs decongelat, curcan 80% / vițel 10%, <strong>lapte</strong>, condimente, sare alimentară, proteină din <strong>soia</strong>, proteină din carne de pasăre, amidon de porumb, stabilizatori: E262, E331, E450, E451, extract de drojdie, antioxidant: E300, potențiator de gust E621 (glutamat de sodiu), dextroză, maltodextrină, aromă, făină de orez, făină de mazăre fracționată, amidon din cartofi, produs fracționat din mazăre. Amestec carne kebab rotisată pui / produs picant (70g): provine din produs decongelat, carne de pui 11% / piept de pui 80%, amestec condimente: <strong>muștar</strong>, <strong>țelină</strong>, sare de masă, potențiator de gust: E621 glutamat monosodic, stabilizator E331, E450, dextroză E1200, maltodextrină, făină de orez, făină de mazăre fracționată, amidon din cartofi, aromă, acidifiant E262, proteină din <strong>soia</strong>, produs fracționat din mazăre, amidon modificat.",
+      "allergens": ["Cereale care conțin gluten", "Lapte și produse derivate (inclusiv lactoză)", "Soia", "Muștar", "Țelină"],
+      "nutrition": {
+        "energy_kj": "1057,15",
+        "energy_kcal": "252,3",
+        "fat": "9,54",
+        "saturated_fat": "3,56",
+        "carbs": "24,98",
+        "sugars": "1,14",
+        "fibre": "2,79",
+        "protein": "15,23",
+        "salt": "1,21"
+      }
+    }
+  ],
+  "pizza-kebab": [
+    {
+      "label": "Curcan",
+      "spicy": true,
+      "ingredients": "Blat de pizza (200 g Mică / 300 g Medie / 600 g Family): făină de <strong>grâu</strong> (126,4g /199g /379,8g) (<strong>gluten</strong>), apă (65,8ml/98,8ml/197,6ml), sare iodată, drojdie, ulei de măsline. Amestec de carne de curcan sau pui. Mozzarella (40 g Mică / 80 g Medie / 150 g Family): <strong>lapte</strong> de vacă pasteurizat (<strong>lactoză</strong>), sare, culturi lactice, cheag. Sos roșu (45 g Mică / 80 g Medie / 150 g Family): pastă de roșii (roșii 98,5%, sare 1,5%), oregano, busuioc, zahăr, sare. Amestec carne kebab rotisată curcan și vițel (70 g Mică / 130 g Medie / 260 g Family): provine din produs decongelat, curcan 80% / vițel 10%, <strong>lapte</strong> (<strong>lactoză</strong>), proteină din <strong>soia</strong>, extract de drojdie, amidon de porumb, proteină din carne de pasăre, sare iodată, condimente, stabilizatori E262, E331, antioxidant E300. Amestec carne kebab rotisată pui (70 g Mică / 130 g Medie / 260 g Family): provine din produs decongelat, carne de pui 11% / piept de pui 80%, amestec condimente: <strong>muștar</strong>, <strong>țelină</strong>, sare de masă, potențiator de gust E621 (glutamat monosodic), stabilizator E331, E450, dextroză E1200, maltodextrină, făină de orez, făină de mazăre fracționată, amidon din cartofi, aromă, acidifiant E262, proteină din <strong>soia</strong>, produs fracționat din mazăre, amidon modificat. Sos alb (30 g Mică / 40 g Medie / 85 g Family). Salată verde (10 g Mică / 20 g Medie / 40 g Family).",
+      "allergens": ["Lapte", "Ouă", "Cereale", "Soia", "Muștar", "Țelină", "Conține dioxid de sulf în mod natural"],
+      "nutrition": {
+        "energy_kj": "1189,18",
+        "energy_kcal": "284,03",
+        "fat": "12,43",
+        "saturated_fat": "4,87",
+        "carbs": "25,69",
+        "sugars": "0,88",
+        "fibre": "2,78",
+        "protein": "15,96",
+        "salt": "1,34"
+      }
+    },
+    {
+      "label": "Pui",
+      "spicy": true,
+      "ingredients": "Blat de pizza (200 g Mică / 300 g Medie / 600 g Family): făină de <strong>grâu</strong> (126,4g /199g /379,8g) (<strong>gluten</strong>), apă (65,8ml/98,8ml/197,6ml), sare iodată, drojdie, ulei de măsline. Amestec de carne de curcan sau pui. Mozzarella (40 g Mică / 80 g Medie / 150 g Family): <strong>lapte</strong> de vacă pasteurizat (<strong>lactoză</strong>), sare, culturi lactice, cheag. Sos roșu (45 g Mică / 80 g Medie / 150 g Family): pastă de roșii (roșii 98,5%, sare 1,5%), oregano, busuioc, zahăr, sare. Amestec carne kebab rotisată curcan și vițel (70 g Mică / 130 g Medie / 260 g Family): provine din produs decongelat, curcan 80% / vițel 10%, <strong>lapte</strong> (<strong>lactoză</strong>), proteină din <strong>soia</strong>, extract de drojdie, amidon de porumb, proteină din carne de pasăre, sare iodată, condimente, stabilizatori E262, E331, antioxidant E300. Amestec carne kebab rotisată pui (70 g Mică / 130 g Medie / 260 g Family): provine din produs decongelat, carne de pui 11% / piept de pui 80%, amestec condimente: <strong>muștar</strong>, <strong>țelină</strong>, sare de masă, potențiator de gust E621 (glutamat monosodic), stabilizator E331, E450, dextroză E1200, maltodextrină, făină de orez, făină de mazăre fracționată, amidon din cartofi, aromă, acidifiant E262, proteină din <strong>soia</strong>, produs fracționat din mazăre, amidon modificat. Sos alb (30 g Mică / 40 g Medie / 85 g Family). Salată verde (10 g Mică / 20 g Medie / 40 g Family).",
+      "allergens": ["Lapte", "Ouă", "Cereale", "Soia", "Muștar", "Țelină", "Conține dioxid de sulf în mod natural"],
+      "nutrition": {
+        "energy_kj": "924",
+        "energy_kcal": "219,2",
+        "fat": "7,9",
+        "saturated_fat": "2,3",
+        "carbs": "27,3",
+        "sugars": "3,7",
+        "fibre": "2,5",
+        "protein": "10,5",
+        "salt": "1"
+      }
+    }
+  ],
+  "pizza-pepperoni": [
+    {
+      "spicy": true,
+      "ingredients": "Blat de pizza (200 g Mică / 300 g Medie / 600 g Family): făină de <strong>grâu</strong> (126,4g /199g /379,8g) (<strong>gluten</strong>), apă (65,8ml/98,8ml/197,6ml), sare iodată, drojdie, ulei de măsline. Mozzarella (40 g Mică / 80 g Medie / 150 g Family): <strong>lapte</strong> de vacă pasteurizat (<strong>lactoză</strong>), sare, culturi lactice, cheag. Salam picant (35g Mică / 60g Medie / 120g Family): carne de porc, sare, arome, arome naturale, dextroză, antioxidant: E300; conservant: E252, E250. Sos roșu (45 g Mică / 80 g Medie / 150 g Family): pastă de roșii (roșii 98,5%, sare 1,5%), substanță uscată solubilă minim 8%, oregano, busuioc, zahăr, sare.",
+      "allergens": ["Cereale care conțin gluten", "Lapte și produse derivate (inclusiv lactoză)"],
+      "nutrition": {
+        "energy_kj": "1217,98",
+        "energy_kcal": "289,44",
+        "fat": "9",
+        "saturated_fat": "4,75",
+        "carbs": "39,38",
+        "sugars": "1,43",
+        "fibre": "1,78",
+        "protein": "11,84",
+        "salt": "1,63"
+      }
+    }
+  ],
+  "pizza-kinder": [
+    {
+      "ingredients": "Blat de pizza (200 g Mică / 300 g Medie / 600 g Family): făină de <strong>grâu</strong> (126,4g /199g /379,8g) (<strong>gluten</strong>), apă (65,8ml/98,8ml/197,6ml), sare iodată, drojdie, ulei de măsline. Mozzarella (40 g Mică / 80 g Medie / 150 g Family): <strong>lapte</strong> de vacă pasteurizat (<strong>lactoză</strong>), sare, culturi lactice, cheag. Sos roșu (45 g Mică / 80 g Medie / 150 g Family): pastă de roșii (roșii 98,5%, sare 1,5%), oregano, busuioc, zahăr, sare. Șuncă Praga (40 g Mică / 80 g Medie / 160 g Family): pulpă de porc, carne de porc, amidon, șorici, agent de întărire E325, sare, zaharuri: dextroză, proteină vegetală din <strong>soia</strong>, stabilizatori E451, fibre vegetale, proteină animală din porc, agent de îngroșare E407, antioxidant E301, potențiator de aromă: proteină vegetală hidrolizată, extract de drojdie, arome, conservant E250. Produs într-o fabrică în care se utilizează: <strong>lapte</strong> (<strong>lactoză</strong>), <strong>muștar</strong>, <strong>grâu</strong> (<strong>gluten</strong>), <strong>țelină</strong>. Porumb boabe (30 g Mică / 50 g Medie / 100 g Family).",
+      "allergens": ["Cereale care conțin gluten", "Lapte și produse derivate (inclusiv lactoză)", "Soia", "Muștar", "Țelină"],
+      "nutrition": {
+        "energy_kj": "1233,10",
+        "energy_kcal": "294,72",
+        "fat": "13,52",
+        "saturated_fat": "3,09",
+        "carbs": "24",
+        "sugars": "1,14",
+        "fibre": "2,4",
+        "protein": "13,52",
+        "salt": "1,17"
+      }
+    }
+  ],
+  "pizza-margherita": [
+    {
+      "ingredients": "Blat de pizza (200 g Mică / 300 g Medie / 600 g Family): făină de <strong>grâu</strong> (126,4g /199g /379,8g) (<strong>gluten</strong>), apă (65,8ml/98,8ml/197,6ml), sare iodată, drojdie, ulei de măsline. Mozzarella (60 g Mică / 125 g Medie / 250 g Family): <strong>lapte</strong> de vacă pasteurizat (<strong>lactoză</strong>), sare, culturi lactice, cheag. Sos roșu (45 g Mică / 80 g Medie / 150 g Family): pastă de roșii (roșii 98,5%, sare 1,5%), oregano, busuioc, zahăr, sare. Busuioc (5 g Mică / 10 g Medie / 15 g Family).",
+      "allergens": ["Cereale care conțin gluten", "Lapte și produse derivate (inclusiv lactoză)"],
+      "nutrition": {
+        "energy_kj": "1131,94",
+        "energy_kcal": "270,36",
+        "fat": "9",
+        "saturated_fat": "2,1",
+        "carbs": "30",
+        "sugars": "1,14",
+        "fibre": "1",
+        "protein": "16,84",
+        "salt": "0,9"
+      }
+    }
+  ],
+  "pizza-meso-capriciosa": [
+    {
+      "ingredients": "Blat de pizza (200 g Mică / 300 g Medie / 600 g Family): făină de <strong>grâu</strong> (126,4g /199g /379,8g)(<strong>gluten</strong>), apă (65,8ml/98,8ml/197,6ml), sare iodată, drojdie, ulei de măsline. Mozzarella (40 g Mică / 80 g Medie / 150 g Family): <strong>lapte</strong> de vacă pasteurizat (<strong>lactoză</strong>), sare, culturi lactice, cheag. Sos roșu (45 g Mică / 80 g Medie / 150 g Family): pastă de roșii (roșii 98,5%, sare 1,5%), oregano, busuioc, zahăr, sare. Ciuperci (20 g Mică / 30 g Medie / 60 g Family). Ardei (20 g Mică / 30 g Medie / 60 g Family). Măsline (20 g Mică / 30 g Medie / 60 g Family). Șuncă Praga (40 g Mică / 80 g Medie / 160 g Family): pulpă de porc, carne de porc, amidon, șorici, agent de întărire E325, sare, zaharuri: dextroză, proteină vegetală din <strong>soia</strong>, stabilizatori E451, fibre vegetale, proteină animală din porc, agent de îngroșare E407, antioxidant E301, potențiator de aromă: proteină vegetală hidrolizată, extract de drojdie, arome, conservant E250. Produs într-o fabrică în care se utilizează: <strong>lapte</strong> (<strong>lactoză</strong>), <strong>muștar</strong>, <strong>grâu</strong> (<strong>gluten</strong>), <strong>țelină</strong>.",
+      "allergens": ["Cereale care conțin gluten", "Lapte și produse derivate (inclusiv lactoză)", "Soia", "Muștar", "Țelină"],
+      "nutrition": {
+        "energy_kj": "995,87",
+        "energy_kcal": "237,86",
+        "fat": "7,18",
+        "saturated_fat": "3,1",
+        "carbs": "28,26",
+        "sugars": "0,96",
+        "fibre": "2,9",
+        "protein": "13,6",
+        "salt": "1,16"
+      }
+    }
+  ],
+  "pizza-mesopotamia": [
+    {
+      "ingredients": "Blat de pizza (200 g Mică / 300 g Medie / 600 g Family): făină de <strong>grâu</strong> (126,4g /199g /379,8g) (<strong>gluten</strong>), apă (65,8ml/98,8ml/197,6ml), sare iodată, drojdie, ulei de măsline/ulei de floarea-soarelui. Mozzarella (40 g Mică / 80 g Medie / 150 g Family): <strong>lapte</strong> de vacă pasteurizat (<strong>lactoză</strong>), sare, culturi lactice, cheag. Șuncă Praga (40 g Mică / 80 g Medie / 160 g Family): pulpă de porc, carne de porc, amidon, șorici, agent de întărire E325, sare, zaharuri: dextroză, proteină vegetală din <strong>soia</strong>, stabilizatori E451, fibre vegetale, proteină animală din porc, agent de îngroșare E407, agent gelatinizant (caragenan), antioxidant E301, potențiator de aromă: proteină vegetală hidrolizată, extract de drojdie, arome, conservant E250. Produs într-o fabrică în care se utilizează: <strong>lapte</strong> (<strong>lactoză</strong>), <strong>muștar</strong>, <strong>grâu</strong> (<strong>gluten</strong>), <strong>țelină</strong>. Salam Milano (30g Mică / 50g Medie / 100g Family): carne de porc, sare, dextroză, aromă, condimente, conservanți: E252, E250. Pentru obținerea a 100g de produs s-au folosit 136g de carne de porc. Sos roșu (45 g Mică / 80 g Medie / 150 g Family): pastă de roșii (roșii 98,5%, sare 1,5%), substanță uscată solubilă minim 8%, oregano, busuioc, zahăr, sare. Ciuperci (20 g Mică / 30 g Medie / 60 g Family).",
+      "allergens": ["Cereale care conțin gluten", "Lapte și produse derivate (inclusiv lactoză)", "Soia", "Muștar", "Țelină"],
+      "nutrition": {
+        "energy_kj": "1053,56",
+        "energy_kcal": "250,23",
+        "fat": "7,29",
+        "saturated_fat": "3,85",
+        "carbs": "33,36",
+        "sugars": "1,27",
+        "fibre": "1,61",
+        "protein": "11,99",
+        "salt": "1,35"
+      }
+    }
+  ],
+  "pizza-mexicana": [
+    {
+      "spicy": true,
+      "ingredients": "Blat de pizza (200 g Mică / 300 g Medie / 600 g Family): făină de <strong>grâu</strong> (126,4g /199g /379,8g) (<strong>gluten</strong>), apă (65,8ml/98,8ml/197,6ml), sare iodată, drojdie, ulei de măsline. Mozzarella (40 g Mică / 80 g Medie / 150 g Family): <strong>lapte</strong> de vacă pasteurizat (<strong>lactoză</strong>), sare, culturi lactice, cheag. Sos roșu (45 g Mică / 80 g Medie / 150 g Family): pastă de roșii (roșii 98,5%, sare 1,5%), substanță uscată solubilă minim 8%, oregano, busuioc, zahăr, sare. Ardei jalapeño (15 g Mică / 40 g Medie / 80 g Family): stabilizator E509 și colorant natural riboflavină, ardei iute jalapeño din Turcia, apă, oțet din alcool, sare. Măsline (20 g Mică / 30 g Medie / 60 g Family): apă, sare, agent de întărire (clorură de calciu), fixator de culoare (feroalactat/gluconat de fier). Salam picant (35g Mică / 60g Medie / 120g Family): carne de porc, sare, arome, arome naturale, dextroză, antioxidant: E300; conservant: E252, E250.",
+      "allergens": ["Cereale care conțin gluten", "Lapte și produse derivate (inclusiv lactoză)", "Muștar", "Țelină"],
+      "nutrition": {
+        "energy_kj": "1264,03",
+        "energy_kcal": "300,25",
+        "fat": "9,11",
+        "saturated_fat": "4,81",
+        "carbs": "41,02",
+        "sugars": "1,27",
+        "fibre": "1,29",
+        "protein": "12,9",
+        "salt": "1,15"
+      }
+    }
+  ],
+  "pizza-quattro-formaggi": [
+    {
+      "ingredients": "Blat de pizza (200 g Mică / 300 g Medie / 600 g Family): făină de <strong>grâu</strong> (126,4g /199g /379,8g) (<strong>gluten</strong>), apă (65,8ml/98,8ml/197,6ml), sare iodată, drojdie, ulei de măsline. Mozzarella (40 g Mică / 80 g Medie / 150 g Family): <strong>lapte</strong> de vacă pasteurizat (<strong>lactoză</strong>), sare, culturi lactice, cheag. Sos roșu (45 g Mică / 80 g Medie / 150 g Family): pastă de roșii (roșii 98,5%, sare 1,5%), oregano, busuioc, zahăr, sare. Emmentaler (15 g Mică / 25 g Medie / 50 g Family): <strong>lapte</strong> de vacă pasteurizat (<strong>lactoză</strong>), sare, culturi lactice, cheag. Danish Blue (10 g Mică / 20 g Medie / 40 g Family): <strong>lapte</strong> de vacă pasteurizat (<strong>lactoză</strong>), sare, culturi lactice, cheag, culturi de mucegai. Grana Padano (15g Mică / 25g Medie / 50g Family): <strong>lapte</strong> de vacă crud (<strong>lactoză</strong>), sare, cheag, conservant E1105 (lizozimă din albuș de <strong>ou</strong>). Sos roșu (20 g Mică / 40 g Medie / 80 g Family): pastă de roșii (roșii 98,5%, sare 1,5%), oregano, busuioc, zahăr, sare.",
+      "allergens": ["Cereale care conțin gluten", "Lapte și produse derivate (inclusiv lactoză)", "Ouă și produse derivate"],
+      "nutrition": {
+        "energy_kj": "1131,94",
+        "energy_kcal": "270,36",
+        "fat": "9",
+        "saturated_fat": "2,1",
+        "carbs": "30",
+        "sugars": "1,14",
+        "fibre": "1",
+        "protein": "16,84",
+        "salt": "0,9"
+      }
+    }
+  ],
+  "pizza-sunca-si-salam": [
+    {
+      "ingredients": "Blat de pizza (200 g Mică / 300 g Medie / 600 g Family): făină de <strong>grâu</strong> (126,4g /199g /379,8g) (<strong>gluten</strong>), apă (65,8ml/98,8ml/197,6ml), sare iodată, drojdie, ulei de măsline. Mozzarella (40 g Mică / 80 g Medie / 150 g Family): <strong>lapte</strong> de vacă pasteurizat (<strong>lactoză</strong>), sare, culturi lactice, cheag. Sos roșu (45 g Mică / 80 g Medie / 150 g Family): pastă de roșii (roșii 98,5%, sare 1,5%), substanță uscată solubilă minim 8%, oregano, busuioc, zahăr, sare. Salam Milano (30 g Mică / 50 g Medie / 100 g Family): carne de porc, sare, dextroză, aromă, condimente, conservanți: E252, E250. Pentru obținerea a 100g de produs s-au folosit 136g de carne de porc. Șuncă Praga (40 g Mică / 80 g Medie / 160 g Family): pulpă de porc, carne de porc, amidon, șorici, agent de întărire E325, sare, zaharuri: dextroză, proteină vegetală din <strong>soia</strong>, stabilizatori E451, fibre vegetale, proteină animală din porc, agent de îngroșare E407, agent gelatinizant (caragenan), antioxidant E301, potențiator de aromă: proteină vegetală hidrolizată, extract de drojdie, arome, conservant E250. Produs într-o fabrică în care se utilizează: <strong>lapte</strong> (<strong>lactoză</strong>), <strong>muștar</strong>, <strong>grâu</strong> (<strong>gluten</strong>), <strong>țelină</strong>.",
+      "allergens": ["Cereale care conțin gluten", "Lapte și produse derivate (inclusiv lactoză)", "Soia", "Muștar", "Țelină"],
+      "nutrition": {
+        "energy_kj": "1071,11",
+        "energy_kcal": "255,83",
+        "fat": "11,27",
+        "saturated_fat": "3,12",
+        "carbs": "21,93",
+        "sugars": "1,14",
+        "fibre": "2,6",
+        "protein": "15,37",
+        "salt": "1,28"
+      }
+    }
+  ],
+  "pizza-tonno-e-cipolla": [
+    {
+      "ingredients": "Blat de pizza (200 g Mică / 300 g Medie / 600 g Family): făină de <strong>grâu</strong> (126,4g /199g /379,8g) (<strong>gluten</strong>), apă (65,8ml/98,8ml/197,6ml), sare iodată, drojdie, ulei de măsline. Mozzarella (40 g Mică / 80 g Medie / 150 g Family): <strong>lapte</strong> de vacă pasteurizat (<strong>lactoză</strong>), sare, culturi lactice, cheag. Sos roșu (45 g Mică / 80 g Medie / 150 g Family): pastă de roșii (roșii 98,5%, sare 1,5%), oregano, busuioc, zahăr, sare. Ton (30 g Mică / 50 g Medie / 100 g Family): ton, ulei vegetal de floarea-soarelui și rapiță, sare. Ceapă roșie (10 g Mică / 20 g Medie / 40 g Family). Lămâie (20 g Mică / 30 g Medie / 30 g Family).",
+      "allergens": ["Cereale care conțin gluten", "Pește", "Lapte și produse derivate (inclusiv lactoză)"],
+      "nutrition": {
+        "energy_kj": "982,35",
+        "energy_kcal": "234,63",
+        "fat": "6,27",
+        "saturated_fat": "2,12",
+        "carbs": "26,18",
+        "sugars": "1",
+        "fibre": "3,5",
+        "protein": "16,62",
+        "salt": "1,12"
+      }
+    }
+  ],
+  "salata-kebab": [
+    {
+      "label": "Curcan",
+      "ingredients": "Salată verde (100 g), roșii (80 g), măsline (30 g), ceapă (10 g), ardei gras (25 g). Brânză feta (25 g): brânză maturată grecească obținută din amestec de <strong>lapte</strong> pasteurizat de oaie și capră (<strong>lactoză</strong>) (max. 30%), <strong>lapte</strong> pasteurizat, sare, cheag, culturi lactice, clorură de calciu. Conținut de grăsime în substanță uscată min. 48%. Ulei de floarea-soarelui, sare (antiaglomerant E536), oțet balsamic (must de struguri, oțet din vin, colorant: caramel E150d, conține sulfiți). ½ Panini (55g): făină de <strong>grâu</strong> (47,4 g) (<strong>gluten</strong>), apă (24,7ml), sare iodată (antiaglomerant E536), drojdie, ulei de măsline. Amestec carne kebab rotisată curcan și vițel (70 g): provine din produs decongelat, curcan 80% / vițel 10%, <strong>lapte</strong>, condimente, sare alimentară, proteină din <strong>soia</strong>, proteină din carne de pasăre, amidon de porumb, stabilizatori: E262, E331, E450, E451, extract de drojdie, antioxidant E300, potențiator de gust E621 (glutamat de sodiu), dextroză, maltodextrină, aromă, făină de orez, făină de mazăre fracționată, amidon din cartofi, produs fracționat din mazăre. Sos alb (70 g): ingredientele și alergenii sosurilor sunt în categoria Cartofi & Sosuri.",
+      "allergens": ["Cereale care conțin gluten", "Lapte și produse derivate (inclusiv lactoză)", "Muștar", "Țelină", "Soia", "Ouă și produse derivate", "Conține dioxid de sulf în mod natural"],
+      "nutrition": {
+        "energy_kj": "953,79",
+        "energy_kcal": "227,81",
+        "fat": "6,83",
+        "saturated_fat": "2,14",
+        "carbs": "27,6",
+        "sugars": "1,87",
+        "fibre": "3,43",
+        "protein": "12,27",
+        "salt": "0,57"
+      }
+    },
+    {
+      "label": "Pui",
+      "spicy": true,
+      "ingredients": "Salată verde (100 g), roșii (80 g), măsline (30 g), ceapă (10 g), ardei gras (25 g). Brânză feta (25 g): brânză maturată grecească obținută din amestec de <strong>lapte</strong> pasteurizat de oaie și capră (<strong>lactoză</strong>) (max. 30%), <strong>lapte</strong> pasteurizat, sare, cheag, culturi lactice, clorură de calciu. Conținut de grăsime în substanță uscată min. 48%. Ulei de floarea-soarelui, sare (antiaglomerant E536), oțet balsamic (must de struguri, oțet din vin, colorant: caramel E150d, conține sulfiți). ½ Panini (55g): făină de <strong>grâu</strong> (47,4 g) (<strong>gluten</strong>), apă (24,7ml), sare iodată (antiaglomerant E536), drojdie, ulei de măsline. Amestec carne kebab rotisată pui (70 g): produs picant, provine din produs decongelat, carne de pui 11% / piept de pui 80%, amestec condimente: <strong>muștar</strong>, <strong>țelină</strong>, sare de masă, potențiator de gust E621 (glutamat monosodic), stabilizator E331, E450, dextroză E1200, maltodextrină, făină de orez, făină de mazăre fracționată, amidon din cartofi, aromă, acidifiant E262, proteină din <strong>soia</strong>, produs fracționat din mazăre, amidon modificat. Sos alb (70 g): ingredientele și alergenii sosurilor sunt în categoria Cartofi & Sosuri.",
+      "allergens": ["Cereale care conțin gluten", "Lapte și produse derivate (inclusiv lactoză)", "Muștar", "Țelină", "Soia", "Ouă și produse derivate", "Conține dioxid de sulf în mod natural"],
+      "nutrition": {
+        "energy_kj": "953,79",
+        "energy_kcal": "227,81",
+        "fat": "6,83",
+        "saturated_fat": "2,14",
+        "carbs": "27,6",
+        "sugars": "1,87",
+        "fibre": "3,43",
+        "protein": "12,27",
+        "salt": "0,57"
+      }
+    }
+  ],
+  "salata-sunca": [
+    {
+      "ingredients": "Salată verde (100 g), roșii (80 g), măsline (30 g), ceapă (10 g), ardei gras (25 g). Brânză feta (25 g): brânză maturată grecească obținută din amestec de <strong>lapte</strong> pasteurizat de oaie și capră (<strong>lactoză</strong>) (max. 30%), <strong>lapte</strong> pasteurizat, sare, cheag, culturi lactice, clorură de calciu. Conținut de grăsime în substanță uscată min. 48%. Ulei de floarea-soarelui, sare (antiaglomerant E536), oțet balsamic (must de struguri, oțet din vin, colorant: caramel E150d, conține sulfiți). ½ Panini (55g): făină de <strong>grâu</strong> (47,4 g) (<strong>gluten</strong>), apă (24,7ml), sare iodată (antiaglomerant E536), drojdie, ulei de măsline. Șuncă (70 g): pulpă de porc din UE, apă, carne de porc, amidon, șorici, agent de întărire (lactat de sodiu), sare, dextroză, proteină vegetală din <strong>soia</strong>, stabilizatori (trifosfați), fibre vegetale, proteină animală din porc, agent gelatinizant (caragenan), antioxidant (ascorbat de sodiu), proteină vegetală hidrolizată, extract de drojdie, aromă, aromă naturală, conservant (nitrit de sodiu). Sos alb (70 g): ingredientele și alergenii sosurilor sunt în categoria Cartofi & Sosuri.",
+      "allergens": ["Cereale care conțin gluten", "Lapte și produse derivate (inclusiv lactoză)", "Muștar", "Țelină", "Soia", "Ouă și produse derivate", "Conține dioxid de sulf în mod natural"],
+      "nutrition": {
+        "energy_kj": "786,07",
+        "energy_kcal": "187,6",
+        "fat": "3,85",
+        "saturated_fat": "0,82",
+        "carbs": "31,21",
+        "sugars": "2,07",
+        "fibre": "4,64",
+        "protein": "4,7",
+        "salt": "0,97"
+      }
+    }
+  ],
+  "salata-ton": [
+    {
+      "ingredients": "Salată verde (100 g), roșii (80 g), măsline (30 g), ceapă (10 g), ardei gras (25 g). Brânză feta (25 g): brânză maturată grecească obținută din amestec de <strong>lapte</strong> pasteurizat de oaie și capră (<strong>lactoză</strong>) (max. 30%), <strong>lapte</strong> pasteurizat, sare, cheag, culturi lactice, clorură de calciu. Conținut de grăsime în substanță uscată min. 48%. Ulei de floarea-soarelui, sare (antiaglomerant E536), oțet balsamic (must de struguri, oțet din vin, colorant: caramel E150d, conține sulfiți). ½ Panini (55g): făină de <strong>grâu</strong> (47,4 g) (<strong>gluten</strong>), apă (24,7ml), sare iodată (antiaglomerant E536), drojdie, ulei de măsline. Ton (70 g): Katsuwonus pelamis (din UE), ulei de floarea-soarelui, sare.",
+      "allergens": ["Pește și produse derivate", "Lapte și produse derivate (inclusiv lactoză)", "Cereale care conțin gluten"],
+      "nutrition": {
+        "energy_kj": "856",
+        "energy_kcal": "204,59",
+        "fat": "5,04",
+        "saturated_fat": "0,89",
+        "carbs": "30,7",
+        "sugars": "1,9",
+        "fibre": "4,64",
+        "protein": "6,3",
+        "salt": "0,76"
+      }
+    }
+  ],
+  "cartofi-prajiti": [
+    {
+      "ingredients": "Cartofi prăjiți (130 g): provin din produs decongelat, cartofi, uleiuri vegetale (floarea-soarelui, rapiță în proporții variabile), sare, dextroză; ulei pentru prăjit (uleiuri vegetale nehidrogenate, cantități variabile de oleină de palmier și oleină de miez de palmier), antioxidant BHT, antispumant (dimetilpolisiloxan)",
+      "allergens": [],
+      "nutrition": {
+        "energy_kj": "877,13",
+        "energy_kcal": "208,78",
+        "fat": "7,78",
+        "saturated_fat": "3,37",
+        "carbs": "25,26",
+        "sugars": "3,2",
+        "fibre": "0,92",
+        "protein": "8,97",
+        "salt": "2,05"
+      }
+    }
+  ],
+  "twister": [
+    {
+      "ingredients": "Cartofi Twister (110 g): provin din produs decongelat din cartofi pane, prăjiți în prealabil, cartofi (80%), înveliș (12%) [făină de <strong>grâu</strong>, sare, amidon modificat, condimente (piper negru, ardei iute, piper roșu, praf de usturoi), praf de ceapă, agenți de creștere (E450i, E500ii), extract de drojdie, extracte de condimente (piper negru), dextroză], uleiuri vegetale (rapiță, floarea-soarelui, în proporții variabile) (8%); ulei pentru prăjit (uleiuri vegetale nehidrogenate, cantități variabile de oleină de palmier și oleină de miez de palmier), antioxidant BHT, antispumant (dimetilpolisiloxan).",
+      "allergens": ["Cereale care conțin gluten"],
+      "nutrition": {
+        "energy_kj": "1390,41",
+        "energy_kcal": "331,05",
+        "fat": "16,59",
+        "saturated_fat": "11,56",
+        "carbs": "37,69",
+        "sugars": "1,22",
+        "fibre": "2,95",
+        "protein": "6,27",
+        "salt": "1,36"
+      }
+    }
+  ],
+  "cheesy-dip": [
+    {
+      "ingredients": "Apă, cheddar 39%, unt, amidon modificat, săruri de topire (citrat de sodiu și polifosfați), sare, oțet din vin, proteine din <strong>lapte</strong>, agent de îngroșare (gumă de xantan), conservant (acid sorbic), coloranți (extract de ardei roșu și caroteni).",
+      "allergens": ["Lapte și produse derivate (inclusiv lactoză)"],
+      "nutrition": {
+        "energy_kj": "807",
+        "energy_kcal": "195",
+        "fat": "16",
+        "saturated_fat": "10",
+        "carbs": "1,5",
+        "sugars": "<0,5",
+        "fibre": null,
+        "protein": "11",
+        "salt": "2,5"
+      }
+    }
+  ],
+  "sos-alb": [
+    {
+      "ingredients": "Iaurt natural (3% grăsime) (33,3g), <strong>lapte</strong> de vacă UHT 1,5% (<strong>lactoză</strong>), sos de maioneză (33,3g) (ulei rafinat de rapiță, apă, <strong>muștar</strong>: apă, boabe de <strong>muștar</strong>, oțet, zahăr, sare iodată; zahăr; oțet; amidonuri modificate; sare; acidifiant E270; E415; praf de <strong>ou</strong> integral; conservanți E211 și E202; colorant beta caroten; antioxidant E385), Delikat (sare; zahăr; potențiatori de aromă E621 și E627; legume: morcov, ardei gras roșu, păstârnac, pudră de <strong>țelină</strong>, ceapă; arome: conțin <strong>orz</strong> (<strong>gluten</strong>), <strong>ou</strong>; extract de drojdie; verdețuri: pătrunjel, leuștean; condiment: piper, curcumă, usturoi; carne deshidratată de găină; colorant E101; antioxidant: extract de rozmarin), usturoi (conține dioxid de sulf în mod natural), mărar.",
+      "allergens": ["Lapte (lactoză)", "Muștar", "Ou", "Țelină", "Orz (gluten)", "Dioxid de sulf"],
+      "nutrition": {
+        "energy_kj": "1236,86",
+        "energy_kcal": "295,42",
+        "fat": "7,7",
+        "saturated_fat": "3,4",
+        "carbs": "53,13",
+        "sugars": "3,4",
+        "fibre": "0,5",
+        "protein": "3,15",
+        "salt": "0,32"
+      }
+    }
+  ],
+  "sos-chilli-harissa": [
+    {
+      "ingredients": "Iaurt natural (3% grăsime) (33,3g), <strong>lapte</strong> de vacă UHT 1,5% (<strong>lactoză</strong>), sos de maioneză (33,3g) (ulei rafinat de rapiță, apă, <strong>muștar</strong>: apă, boabe de <strong>muștar</strong>, oțet, zahăr, sare iodată; zahăr; oțet; amidonuri modificate; sare; acidifiant E270; E415; praf de <strong>ou</strong> integral; conservanți E211 și E202; colorant beta caroten; antioxidant E385), Delikat (sare; zahăr; potențiatori de aromă E621 și E627; legume: morcov, ardei gras roșu, păstârnac, pudră de <strong>țelină</strong>, ceapă; arome: conțin <strong>orz</strong> (<strong>gluten</strong>), <strong>ou</strong>; extract de drojdie; verdețuri: pătrunjel, leuștean; condiment: piper, curcumă, usturoi; carne deshidratată de găină; colorant E101; antioxidant: extract de rozmarin), usturoi (conține dioxid de sulf în mod natural), mărar, harissa (conservant: acid citric), sos sriracha.",
+      "allergens": ["Lapte (lactoză)", "Muștar", "Ouă", "Țelină", "Gluten (orz)", "Dioxid de sulf"],
+      "nutrition": {
+        "energy_kj": "1186,2",
+        "energy_kcal": "283,1",
+        "fat": "7,6",
+        "saturated_fat": "3,3",
+        "carbs": "51,2",
+        "sugars": "3,2",
+        "fibre": "0,5",
+        "protein": "3,2",
+        "salt": "0,33"
+      },
+      "notes": ["Nu este recomandat copiilor sub 3 ani."]
+    }
+  ],
+  "sos-rosu-dulce": [
+    {
+      "ingredients": "Pastă de roșii (roșii 98,5%, sare 1,5%)(70g), oregano, busuioc, zahăr, sare.",
+      "allergens": ["Poate conține urme de gluten, lapte"],
+      "nutrition": {
+        "energy_kj": "207,5",
+        "energy_kcal": "49,56",
+        "fat": "<0,7",
+        "saturated_fat": "0,1",
+        "carbs": "9,09",
+        "sugars": "4,4",
+        "fibre": "1,8",
+        "protein": "1,5",
+        "salt": "0,72"
+      }
+    }
+  ],
+  "sos-rosu-picant": [
+    {
+      "spicy": true,
+      "ingredients": "Pastă de roșii (roșii 98,5%, sare 1,5%), harissa (conservant: acid citric), oregano, busuioc, zahăr, sare.",
+      "allergens": ["Poate conține urme de lapte (lactoză), gluten, dioxid de sulf"],
+      "nutrition": {
+        "energy_kj": "244,19",
+        "energy_kcal": "58,28",
+        "fat": "<0,7",
+        "saturated_fat": "0,1",
+        "carbs": "9,34",
+        "sugars": "5,3",
+        "fibre": "2,8",
+        "protein": "2,7",
+        "salt": "1,45"
+      },
+      "notes": ["Nu este recomandat copiilor sub 3 ani."]
+    }
+  ],
+  "sos-roz": [
+    {
+      "ingredients": "Iaurt natural (3% grăsime) (33,3g), <strong>lapte</strong> de vacă UHT 1,5% (<strong>lactoză</strong>), sos de maioneză (33,3g) (ulei rafinat de rapiță, apă, <strong>muștar</strong>: apă, boabe de <strong>muștar</strong>, oțet, zahăr, sare iodată; zahăr; oțet; amidonuri modificate; sare; acidifiant E270; E415; praf de <strong>ou</strong> integral; conservanți E211 și E202; colorant beta caroten; antioxidant E385), Delikat (sare; zahăr; potențiatori de aromă E621 și E627; legume: morcov, ardei gras roșu, păstârnac, pudră de <strong>țelină</strong>, ceapă; arome: conțin <strong>orz</strong> (<strong>gluten</strong>), <strong>ou</strong>; extract de drojdie; verdețuri: pătrunjel, leuștean; condiment: piper, curcumă, usturoi; carne deshidratată de găină; colorant E101; antioxidant: extract de rozmarin), usturoi (conține dioxid de sulf în mod natural), mărar, harissa (conservant: acid citric)",
+      "allergens": ["Lapte (lactoză)", "Muștar", "Ou", "Țelină", "Orz (gluten)", "Dioxid de sulf"],
+      "nutrition": {
+        "energy_kj": "1186,2",
+        "energy_kcal": "283,1",
+        "fat": "7,6",
+        "saturated_fat": "3,3",
+        "carbs": "51,2",
+        "sugars": "3,2",
+        "fibre": "0,5",
+        "protein": "3,2",
+        "salt": "0,33"
+      },
+      "notes": ["Nu este recomandat copiilor sub 3 ani."]
+    }
+  ],
+  "sos-usturoi": [
+    {
+      "ingredients": "Iaurt natural (3% grăsime) (33,3g): conține <strong>lapte</strong> de vacă UHT 1,5% (<strong>lactoză</strong>), sos de maioneză (33,3g) (ulei rafinat de rapiță, apă, <strong>muștar</strong>: apă, boabe de <strong>muștar</strong>, oțet, zahăr, sare iodată; zahăr; oțet; amidonuri modificate; sare; acidifiant E270; E415; praf de <strong>ou</strong> integral; conservanți E211 și E202; colorant beta caroten; antioxidant E385), Delikat (sare; zahăr; potențiatori de aromă E621 și E627; legume: morcov, ardei gras roșu, păstârnac, pudră de <strong>țelină</strong>, ceapă; arome: conțin <strong>orz</strong> (<strong>gluten</strong>), <strong>ou</strong>; extract de drojdie; verdețuri: pătrunjel, leuștean; condiment: piper, curcumă, usturoi; carne deshidratată de găină; colorant E101; antioxidant: extract de rozmarin), usturoi (conține dioxid de sulf în mod natural), mărar, busuioc, boia dulce.",
+      "allergens": ["Lapte (lactoză)", "Muștar", "Ou", "Țelină", "Orz (gluten)", "Dioxid de sulf"],
+      "nutrition": {
+        "energy_kj": "1236,86",
+        "energy_kcal": "295,42",
+        "fat": "7,7",
+        "saturated_fat": "3,4",
+        "carbs": "53,13",
+        "sugars": "3,4",
+        "fibre": "0,5",
+        "protein": "3,15",
+        "salt": "0,32"
+      }
+    }
+  ],
+  "crepes-ciocolata-alba-fistic-cacao": [
+    {
+      "ingredients": "Aluat (110g): făină de <strong>grâu</strong> (66g) (<strong>gluten</strong>), pudră de cacao cu conținut redus de grăsime, alcalinizată (corectori de aciditate: E524, E501i), <strong>lapte</strong> de vacă semidegresat 1,5% grăsime, standardizat, omogenizat UHT (71 ml) (<strong>lactoză</strong>), <strong>ou</strong> (47g), unt 82% grăsime: obținut din <strong>smântână</strong> pasteurizată și standardizată, provenită din <strong>lapte</strong> de vacă (<strong>lactoză</strong>), apă minerală (70ml), ulei, zahăr, sare (antiaglomerant E536), esență de vanilie (apă, substanță suport: propilenglicol), colorant (caramel simplu), aromă, etalon (alc. 0,2% vol). Preparat cu ciocolată albă și pastă de <strong>fistic</strong> (70g): Zahăr, ulei de floarea-soarelui, <strong>zer</strong> pudră (<strong>lapte</strong>), ciocolată albă (10%) [zahăr, unt de cacao, <strong>lapte</strong> praf, emulgator (lecitină), aromă naturală de vanilie], pastă de <strong>fistic</strong> (4%), sare, emulsifiant (lecitină), aromă naturală de <strong>fistic</strong>, colorant (E141). Poate conține și alte fructe cu coajă lemnoasă.",
+      "allergens": ["Cereale care conțin gluten", "Lapte și produse derivate (inclusiv lactoză)", "Ouă și produse derivate", "Fistic", "Poate conține alte fructe cu coajă lemnoasă"],
+      "nutrition": {
+        "energy_kj": "1595,36",
+        "energy_kcal": "382,16",
+        "fat": "22,62",
+        "saturated_fat": "8,89",
+        "carbs": "31,99",
+        "sugars": "28,98",
+        "fibre": "1,09",
+        "protein": "12,11",
+        "salt": "0,45"
+      }
+    }
+  ],
+  "crepes-nutella-cacao": [
+    {
+      "ingredients": "Aluat (110g): făină de <strong>grâu</strong> (66g) (<strong>gluten</strong>), pudră de cacao cu conținut redus de grăsime, alcalinizată (corectori de aciditate: E524, E501i), <strong>lapte</strong> de vacă semidegresat 1,5% grăsime, standardizat, omogenizat UHT (71 ml) (<strong>lactoză</strong>), <strong>ou</strong> (47g), unt 82% grăsime: obținut din <strong>smântână</strong> pasteurizată și standardizată, provenită din <strong>lapte</strong> de vacă (<strong>lactoză</strong>), apă minerală (70ml), ulei, zahăr, sare (antiaglomerant E536), esență de vanilie (apă, substanță suport: propilenglicol), colorant (caramel simplu), aromă, etalon (alc. 0,2% vol). Nutella (50g), cremă de <strong>alune de pădure</strong> cu cacao: Zahăr, ulei de palmier, <strong>alune de pădure</strong> (13%), <strong>lapte</strong> praf degresat (8,7%), cacao degresată pudră (7,4%), emulgator: lecitină (<strong>soia</strong>), vanilină.",
+      "allergens": ["Cereale care conțin gluten", "Lapte și produse derivate (inclusiv lactoză)", "Ouă și produse derivate", "Soia", "Alune de pădure (fructe cu coajă lemnoasă)"],
+      "nutrition": {
+        "energy_kj": "1616,13",
+        "energy_kcal": "386,06",
+        "fat": "19,2",
+        "saturated_fat": "7,56",
+        "carbs": "39,78",
+        "sugars": "31,64",
+        "fibre": "1,15",
+        "protein": "12,8",
+        "salt": "0,32"
+      }
+    }
+  ],
+  "crepes-ciocolata-alba-fistic": [
+    {
+      "label": "Clasic",
+      "ingredients": "Aluat (110g): făină de <strong>grâu</strong> (66g) (<strong>gluten</strong>), <strong>lapte</strong> de vacă semidegresat 1,5% grăsime, standardizat, omogenizat UHT (71 ml) (<strong>lactoză</strong>), <strong>ou</strong> (47g), unt 82% grăsime: obținut din <strong>smântână</strong> pasteurizată și standardizată, provenită din <strong>lapte</strong> de vacă (<strong>lactoză</strong>), apă minerală (70ml), ulei, zahăr, sare (antiaglomerant E536), esență de vanilie (apă, substanță suport: propilenglicol), colorant (caramel simplu), aromă, etalon (alc. 0,2% vol). Preparat cu ciocolată albă și pastă de <strong>fistic</strong> (70g): Zahăr, ulei de floarea-soarelui, <strong>zer</strong> pudră (<strong>lapte</strong>), ciocolată albă (10%) [zahăr, unt de cacao, <strong>lapte</strong> praf, emulgator (lecitină), aromă naturală de vanilie], pastă de <strong>fistic</strong> (4%), sare, emulsifiant (lecitină), aromă naturală de <strong>fistic</strong>, colorant (E141). Poate conține și alte fructe cu coajă lemnoasă.",
+      "allergens": ["Cereale care conțin gluten", "Lapte și produse derivate (inclusiv lactoză)", "Ouă și produse derivate", "Fistic", "Poate conține alte fructe cu coajă lemnoasă"],
+      "nutrition": {
+        "energy_kj": "2366",
+        "energy_kcal": "567",
+        "fat": "35",
+        "saturated_fat": "5,3",
+        "carbs": "60",
+        "sugars": "59",
+        "fibre": "0,4",
+        "protein": "2,8",
+        "salt": "0,67"
+      }
+    },
+    {
+      "label": "Cacao",
+      "ingredients": "Aluat (110g): făină de <strong>grâu</strong> (66g) (<strong>gluten</strong>), pudră de cacao cu conținut redus de grăsime, alcalinizată (corectori de aciditate: E524, E501i), <strong>lapte</strong> de vacă semidegresat 1,5% grăsime, standardizat, omogenizat UHT (71 ml) (<strong>lactoză</strong>), <strong>ou</strong> (47g), unt 82% grăsime: obținut din <strong>smântână</strong> pasteurizată și standardizată, provenită din <strong>lapte</strong> de vacă (<strong>lactoză</strong>), apă minerală (70ml), ulei, zahăr, sare (antiaglomerant E536), esență de vanilie (apă, substanță suport: propilenglicol), colorant (caramel simplu), aromă, etalon (alc. 0,2% vol). Preparat cu ciocolată albă și pastă de <strong>fistic</strong> (70g): Zahăr, ulei de floarea-soarelui, <strong>zer</strong> pudră (<strong>lapte</strong>), ciocolată albă (10%) [zahăr, unt de cacao, <strong>lapte</strong> praf, emulgator (lecitină), aromă naturală de vanilie], pastă de <strong>fistic</strong> (4%), sare, emulsifiant (lecitină), aromă naturală de <strong>fistic</strong>, colorant (E141). Poate conține și alte fructe cu coajă lemnoasă.",
+      "allergens": ["Cereale care conțin gluten", "Lapte și produse derivate (inclusiv lactoză)", "Ouă și produse derivate", "Fistic", "Poate conține alte fructe cu coajă lemnoasă"],
+      "nutrition": {
+        "energy_kj": "1595,36",
+        "energy_kcal": "382,16",
+        "fat": "22,62",
+        "saturated_fat": "8,89",
+        "carbs": "31,99",
+        "sugars": "28,98",
+        "fibre": "1,09",
+        "protein": "12,11",
+        "salt": "0,45"
+      }
+    }
+  ],
+  "crepes-dulceata": [
+    {
+      "label": "Clasic",
+      "ingredients": "Aluat (110g): făină de <strong>grâu</strong> (66g) (<strong>gluten</strong>), <strong>lapte</strong> de vacă semidegresat 1,5% grăsime, standardizat, omogenizat UHT (71 ml) (<strong>lactoză</strong>), <strong>ou</strong> (47g), unt 82% grăsime: obținut din <strong>smântână</strong> pasteurizată și standardizată, provenită din <strong>lapte</strong> de vacă (<strong>lactoză</strong>), apă minerală (70ml), ulei, zahăr, sare (antiaglomerant E536), esență de vanilie (apă, substanță suport: propilenglicol), colorant (caramel simplu), aromă, etalon (alc. 0,2% vol). Dulceață de căpșuni (50g): căpșuni 49% (origine România), zahăr, lămâie cuburi.",
+      "allergens": ["Cereale care conțin gluten", "Lapte și produse derivate (inclusiv lactoză)", "Ouă și produse derivate", "Poate conține urme de arahide"],
+      "nutrition": {
+        "energy_kj": "1579,5",
+        "energy_kcal": "377,5",
+        "fat": "9,8",
+        "saturated_fat": "5,4",
+        "carbs": "61,01",
+        "sugars": "44,8",
+        "fibre": "20,50",
+        "protein": "10,68",
+        "salt": "0,55"
+      }
+    }
+  ],
+  "crepes-nutella": [
+    {
+      "label": "Clasic",
+      "ingredients": "Aluat (110g): făină de <strong>grâu</strong> (66g) (<strong>gluten</strong>), <strong>lapte</strong> de vacă semidegresat 1,5% grăsime, standardizat, omogenizat UHT (71 ml) (<strong>lactoză</strong>), <strong>ou</strong> (47g), unt 82% grăsime: obținut din <strong>smântână</strong> pasteurizată și standardizată, provenită din <strong>lapte</strong> de vacă (<strong>lactoză</strong>), apă minerală (70ml), ulei, zahăr, sare (antiaglomerant E536), esență de vanilie (apă, substanță suport: propilenglicol), colorant (caramel simplu), aromă, etalon (alc. 0,2% vol). Nutella (50g), cremă de <strong>alune de pădure</strong> cu cacao: Zahăr, ulei de palmier, <strong>alune de pădure</strong> (13%), <strong>lapte</strong> praf degresat (8,7%), cacao degresată pudră (7,4%), emulgator: lecitină (<strong>soia</strong>), vanilină.",
+      "allergens": ["Cereale care conțin gluten", "Lapte și produse derivate (inclusiv lactoză)", "Ouă și produse derivate", "Soia", "Alune de pădure (fructe cu coajă lemnoasă)"],
+      "nutrition": {
+        "energy_kj": "1894,8",
+        "energy_kcal": "454,33",
+        "fat": "20,6",
+        "saturated_fat": "9,11",
+        "carbs": "53,99",
+        "sugars": "45,7",
+        "fibre": "20,5",
+        "protein": "12,7",
+        "salt": "0,55"
+      }
+    },
+    {
+      "label": "Cacao",
+      "ingredients": "Aluat (110g): făină de <strong>grâu</strong> (66g) (<strong>gluten</strong>), pudră de cacao cu conținut redus de grăsime, alcalinizată (corectori de aciditate: E524, E501i), <strong>lapte</strong> de vacă semidegresat 1,5% grăsime, standardizat, omogenizat UHT (71 ml) (<strong>lactoză</strong>), <strong>ou</strong> (47g), unt 82% grăsime: obținut din <strong>smântână</strong> pasteurizată și standardizată, provenită din <strong>lapte</strong> de vacă (<strong>lactoză</strong>), apă minerală (70ml), ulei, zahăr, sare (antiaglomerant E536), esență de vanilie (apă, substanță suport: propilenglicol), colorant (caramel simplu), aromă, etalon (alc. 0,2% vol). Nutella (50g), cremă de <strong>alune de pădure</strong> cu cacao: Zahăr, ulei de palmier, <strong>alune de pădure</strong> (13%), <strong>lapte</strong> praf degresat (8,7%), cacao degresată pudră (7,4%), emulgator: lecitină (<strong>soia</strong>), vanilină.",
+      "allergens": ["Cereale care conțin gluten", "Lapte și produse derivate (inclusiv lactoză)", "Ouă și produse derivate", "Soia", "Alune de pădure (fructe cu coajă lemnoasă)"],
+      "nutrition": {
+        "energy_kj": "1616,13",
+        "energy_kcal": "386,06",
+        "fat": "19,2",
+        "saturated_fat": "7,56",
+        "carbs": "39,78",
+        "sugars": "31,64",
+        "fibre": "1,15",
+        "protein": "12,8",
+        "salt": "0,32"
+      }
+    }
+  ],
+  "caffee-latte": [
+    {
+      "ingredients": "<strong>Lapte</strong> de vacă integral (3,5% grăsime, standardizat, omogenizat și ultrapasteurizat UHT)(120ml), apă, cafea.",
+      "allergens": ["Lapte și produse derivate (inclusiv lactoză)"],
+      "nutrition": {
+        "energy_kj": "206,07",
+        "energy_kcal": "49,22",
+        "fat": "1,7",
+        "saturated_fat": "1,1",
+        "carbs": "5,68",
+        "sugars": "4,5",
+        "fibre": "20,5",
+        "protein": "2,8",
+        "salt": "<0,2"
+      },
+      "per": "100 ml",
+      "notes": ["Cafea Kimbo Il Caffè di Napoli. Lapte Bardezzi, 3,5% grăsime, UHT."]
+    }
+  ],
+  "cappuccino-flavour": [
+    {
+      "label": "Caramel",
+      "ingredients": "<strong>Lapte</strong> de vacă integral (3,5% grăsime, standardizat, omogenizat și ultrapasteurizat UHT)(240ml), apă, cafea, sirop de caramel (zahăr, apă, aromă naturală, acidifiant: acid citric, colorant E150a). (25ml)",
+      "allergens": ["Lapte și produse derivate (inclusiv lactoză)"],
+      "nutrition": {
+        "energy_kj": "454,3",
+        "energy_kcal": "108,07",
+        "fat": "1,3",
+        "saturated_fat": "0,846",
+        "carbs": "21,9",
+        "sugars": "21",
+        "fibre": "20,5",
+        "protein": "2,15",
+        "salt": "<0,2"
+      },
+      "per": "100 ml",
+      "notes": ["Cafea Kimbo Il Caffè di Napoli. Lapte Bardezzi, 3,5% grăsime, UHT."]
+    },
+    {
+      "label": "Scorțișoară",
+      "ingredients": "<strong>Lapte</strong> de vacă integral (3,5% grăsime, standardizat, omogenizat și ultrapasteurizat UHT), apă, cafea, sirop de scorțișoară (zahăr, apă, acidifiant: acid citric, aromă naturală de scorțișoară cu alte arome naturale, colorant: E150a, E163, conservant E202). (25ml)",
+      "allergens": ["Lapte și produse derivate (inclusiv lactoză)"],
+      "nutrition": {
+        "energy_kj": "453,3",
+        "energy_kcal": "108,07",
+        "fat": "1,3",
+        "saturated_fat": "0,846",
+        "carbs": "21,9",
+        "sugars": "21",
+        "fibre": "20,5",
+        "protein": "2,15",
+        "salt": "<0,2"
+      },
+      "per": "100 ml"
+    },
+    {
+      "label": "Alune",
+      "ingredients": "<strong>Lapte</strong> de vacă integral (3,5% grăsime, standardizat, omogenizat și ultrapasteurizat UHT), apă, cafea, sirop de <strong>alune</strong> (zahăr, apă, aromă naturală, suc concentrat de lămâie, colorant (E150a), conservant (E202)(25ml). Conține extract de <strong>alune</strong>).",
+      "allergens": ["Lapte și produse derivate (inclusiv lactoză)", "Alune (fructe cu coajă lemnoasă)"],
+      "nutrition": {
+        "energy_kj": "453,3",
+        "energy_kcal": "108,07",
+        "fat": "1,3",
+        "saturated_fat": "0,846",
+        "carbs": "21,9",
+        "sugars": "21",
+        "fibre": "20,5",
+        "protein": "2,15",
+        "salt": "<0,2"
+      },
+      "per": "100 ml",
+      "notes": ["Cafea Kimbo Il Caffè di Napoli. Lapte Bardezzi, 3,5% grăsime, UHT."]
+    }
+  ],
+  "cappuccino": [
+    {
+      "ingredients": "<strong>Lapte</strong> de vacă integral (3,5% grăsime, standardizat, omogenizat și ultrapasteurizat UHT)(215ml), apă, cafea.",
+      "allergens": ["Lapte și produse derivate (inclusiv lactoză)"],
+      "nutrition": {
+        "energy_kj": "206,07",
+        "energy_kcal": "49,22",
+        "fat": "1,7",
+        "saturated_fat": "1,1",
+        "carbs": "5,68",
+        "sugars": "4,5",
+        "fibre": "<0,5",
+        "protein": "2,8",
+        "salt": "<0,2"
+      },
+      "per": "100 ml",
+      "notes": ["Cafea Kimbo Il Caffè di Napoli. Lapte Bardezzi, 3,5% grăsime, UHT."]
+    }
+  ],
+  "coffee-ice": [
+    {
+      "ingredients": "<strong>Lapte</strong> de vacă integral (3,5% grăsime, standardizat, omogenizat și ultrapasteurizat UHT)(115ml), sos cu gust de ciocolată (zahăr, apă, pudră de cacao cu conținut scăzut de grăsime (11%), masă de cacao, acid: E334, aromă naturală, emulsificator: E471, conservant: sorbat de potasiu, sare. Conținut de ciocolată: 20%)(25ml), apă, cafea, gheață, sirop de zahăr (zahăr din trestie de zahăr).(25ml)",
+      "allergens": ["Lapte și produse derivate (inclusiv lactoză)"],
+      "nutrition": {
+        "energy_kj": "403,8",
+        "energy_kcal": "96,38",
+        "fat": "3,08",
+        "saturated_fat": "1,76",
+        "carbs": "14,04",
+        "sugars": "14,04",
+        "fibre": "0",
+        "protein": "2,9",
+        "salt": "<0,1"
+      },
+      "per": "100 ml",
+      "notes": ["Cafea Kimbo Il Caffè di Napoli. Lapte Bardezzi, 3,5% grăsime, UHT."]
+    }
+  ],
+  "coffee-tonic": [
+    {
+      "ingredients": "Schweppes Kinley (apă, zahăr, dioxid de carbon, acidifiant acid citric (E330), arome naturale, arome inclusiv chinină, îndulcitor (zaharinat de sodiu)) (215ml), apă, cafea, gheață. Conține chinină.",
+      "allergens": [],
+      "nutrition": {
+        "energy_kj": "139,31",
+        "energy_kcal": "33,25",
+        "fat": "<0,2",
+        "saturated_fat": "<0,2",
+        "carbs": "7,9",
+        "sugars": "7,9",
+        "fibre": "0",
+        "protein": "<0,1",
+        "salt": "0"
+      },
+      "per": "100 ml",
+      "notes": ["Cafea Kimbo Il Caffè di Napoli. Lapte Bardezzi, 3,5% grăsime, UHT."]
+    }
+  ],
+  "iced-latte": [
+    {
+      "ingredients": "<strong>Lapte</strong> de vacă integral (3,5% grăsime, standardizat, omogenizat și ultrapasteurizat UHT)(190ml), apă, cafea, gheață, sirop de zahăr (zahăr din trestie de zahăr).(25ml) Opțional: sirop de caramel (zahăr, apă, aromă naturală, acidifiant: acid citric, colorant E150a). Opțional: sirop de scorțișoară (zahăr, apă, acidifiant: acid citric, aromă naturală de scorțișoară cu alte arome naturale, colorant: E150a, E163, conservant E202).(25ml) Opțional: sirop de <strong>alune</strong> (zahăr, aromă naturală de <strong>alune</strong> cu alte arome naturale, suc concentrat de lămâie, conservant (E202), colorant (E150a). Conține extract de <strong>alune</strong>).(25ml)",
+      "allergens": ["Lapte și produse derivate (inclusiv lactoză)", "Alune (fructe cu coajă lemnoasă)"],
+      "nutrition": {
+        "energy_kj": "203,14",
+        "energy_kcal": "48,52",
+        "fat": "1,6",
+        "saturated_fat": "1",
+        "carbs": "5,93",
+        "sugars": "4,1",
+        "fibre": "<0,5",
+        "protein": "2,6",
+        "salt": "<0,2"
+      },
+      "per": "100 ml",
+      "notes": ["Cafea Kimbo Il Caffè di Napoli. Lapte Bardezzi, 3,5% grăsime, UHT."]
+    }
+  ],
+  "latte-macchiato": [
+    {
+      "ingredients": "<strong>Lapte</strong> de vacă integral (3,5% grăsime, standardizat, omogenizat și ultrapasteurizat UHT)(250ml), apă, cafea.",
+      "allergens": ["Lapte și produse derivate (inclusiv lactoză)"],
+      "nutrition": {
+        "energy_kj": "206,07",
+        "energy_kcal": "49,22",
+        "fat": "1,7",
+        "saturated_fat": "1,1",
+        "carbs": "5,68",
+        "sugars": "4,5",
+        "fibre": "20,5",
+        "protein": "2,8",
+        "salt": "<0,2"
+      },
+      "per": "100 ml",
+      "notes": ["Cafea Kimbo Il Caffè di Napoli. Lapte Bardezzi, 3,5% grăsime, UHT."]
+    }
+  ],
+  "viennese-cappuccino": [
+    {
+      "ingredients": "<strong>Lapte</strong> de vacă integral (3,5% grăsime, standardizat, omogenizat și ultrapasteurizat UHT)(215ml), apă, cafea, frișcă SPRAY îndulcită cu 27% grăsime, UHT (<strong>smântână</strong> din <strong>lapte</strong> (<strong>lactoză</strong>) de vacă 91,5%, zahăr 8%, emulsifiant (mono și digliceridele acizilor grași)(30g), stabilizatori: caragenan, gaz de propulsie N2O).",
+      "allergens": ["Lapte și produse derivate (inclusiv lactoză)"],
+      "nutrition": {
+        "energy_kj": "297,6",
+        "energy_kcal": "71,01",
+        "fat": "4",
+        "saturated_fat": "2,73",
+        "carbs": "4,95",
+        "sugars": "4",
+        "fibre": "<0,5",
+        "protein": "2,73",
+        "salt": "<0,2"
+      },
+      "per": "100 ml",
+      "notes": ["Cafea Kimbo Il Caffè di Napoli. Lapte Bardezzi, 3,5% grăsime, UHT."]
+    }
+  ],
+  "limonada-cherry": [
+    {
+      "ingredients": "Apă, lămâie, gheață, mentă, piure cireșe (zahăr, piure cireșe, acidifiant (acid citric), alimente colorante: extracte de morcov negru și hibiscus, aromă naturală, agent de îngroșare: pectină, conservant: sorbat de potasiu. Conține 50,1% piure de cireșe) (60ml)",
+      "allergens": [],
+      "nutrition": {
+        "energy_kj": "458,3",
+        "energy_kcal": "114,4",
+        "fat": "0,1",
+        "saturated_fat": "0",
+        "carbs": "26,8",
+        "sugars": "27,3",
+        "fibre": null,
+        "protein": "0,3",
+        "salt": "0,6"
+      },
+      "per": "100 ml"
+    }
+  ],
+  "limonada-mango": [
+    {
+      "ingredients": "Apă, lămâie, gheață, mentă, piure mango (zahăr, piure concentrat de mango, apă, aromă naturală, agent de îngroșare: pectină, acidifiant: acid citric, conservant: sorbat de potasiu, extract de șofrănaș. Conține echivalentul a 50,1% piure de mango) (60ml)",
+      "allergens": [],
+      "nutrition": {
+        "energy_kj": "488,3",
+        "energy_kcal": "116,6",
+        "fat": "0,1",
+        "saturated_fat": "0",
+        "carbs": "27,9",
+        "sugars": "28,3",
+        "fibre": "0",
+        "protein": "0,2",
+        "salt": "0"
+      },
+      "per": "100 ml"
+    }
+  ],
+  "limonada-orange-fresh": [
+    {
+      "ingredients": "Suc de portocale 100%. Opțional: gheață.",
+      "allergens": [],
+      "nutrition": {
+        "energy_kj": "186,94",
+        "energy_kcal": "44,68",
+        "fat": "<0,7",
+        "saturated_fat": "<0,1",
+        "carbs": "10,12",
+        "sugars": "8",
+        "fibre": "2,1",
+        "protein": "<1",
+        "salt": "<0,2"
+      },
+      "per": "100 ml"
+    }
+  ]
+}
