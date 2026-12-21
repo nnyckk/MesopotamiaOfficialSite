@@ -543,21 +543,24 @@ strong {
   text-decoration: none;
   color: var(--color-white);
   -webkit-font-smoothing: subpixel-antialiased;
-  background: none;
-  border-bottom: 2px solid transparent;
-  transition: border-color .2s, color .2s;
+  /* Linia roșie de dedesubt crește de la stânga la hover (ca în footer);
+     pe pagina curentă e plină. */
+  padding-bottom: 8px;
+  background: linear-gradient(var(--acasa-red), var(--acasa-red)) no-repeat 0 100% / 0 2px;
+  transition: background-size .35s cubic-bezier(.2, .8, .2, 1), color .2s;
   white-space: nowrap;
 }
 
-/* Fara linia galbena veche — efectul e border-bottom rosu */
+/* Fara linia galbena veche — efectul e linia rosie de mai sus */
 .nav__link::after {
   content: none;
 }
 
 .nav__link:hover,
+.nav__link:focus-visible,
 .nav__link--active {
   color: var(--color-white);
-  border-color: var(--acasa-red);
+  background-size: 100% 2px;
 }
 
 /* Actiuni dreapta — block (nu flex), ca EN sa ramana inline ca pe Acasă.
@@ -825,7 +828,9 @@ strong {
 
 .footer__top {
   display: grid;
-  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr) minmax(0, .8fr);
+  /* Ajutor + Legal în stânga (cât le trebuie), Urmărește-ne la mijloc,
+     datele firmei și ANPC în dreapta de tot (vezi .footer__legal) */
+  grid-template-columns: minmax(max-content, 1fr) auto minmax(0, 1fr);
   gap: 40px;
   padding-block: 72px 40px;
   border-bottom: 1px solid #262220;
@@ -841,6 +846,14 @@ strong {
   align-content: start;
   font-size: 14px;
   line-height: 1.5;
+  order: 3;   /* ultimul: în dreapta pe calculator, jos pe telefon */
+}
+
+/* Blocul stă lipit de marginea din dreapta, dar textul din el e aliniat la stânga */
+@media (min-width: 861px) {
+  .footer__legal {
+    justify-self: end;
+  }
 }
 
 .footer__legal p {
@@ -874,6 +887,37 @@ strong {
 }
 
 .footer a:hover { color: #FFFFFF; }
+
+/* Linkurile în două grupe (Ajutor, Legal), text mai mare; la hover doar
+   se luminează puțin, fără linie. */
+.footer__groups {
+  display: grid;
+  grid-template-columns: repeat(2, max-content);
+  column-gap: clamp(40px, 5vw, 80px);
+  row-gap: 24px;
+}
+
+.footer__groups ul {
+  gap: 12px;
+  font-size: 16px;
+}
+
+.footer__groups a {
+  color: #D2CCC8;
+  transition: color .2s;
+}
+
+.footer__groups a:hover,
+.footer__groups a:focus-visible {
+  color: #FFFFFF;
+}
+
+@media (max-width: 860px) {
+  .footer__groups {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 24px;
+  }
+}
 
 /* Rețele sociale: cercuri cu contur, roșii la hover */
 .footer .social {
@@ -914,6 +958,7 @@ strong {
   height: 40px;
   width: auto;
 }
+
 
 /* Wordmark-ul mare „Meso.” */
 .footer .wordmark {

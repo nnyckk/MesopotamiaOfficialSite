@@ -57,7 +57,7 @@
   border: 2px solid var(--acasa-ink);
   display: grid;
   place-items: center;
-  transition: background 0.2s, color 0.2s;
+  transition: background 0.2s, color 0.2s, transform 0.18s cubic-bezier(.2, .8, .2, 1);
 }
 
 .produs__back-circle svg {

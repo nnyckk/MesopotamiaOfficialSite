@@ -1223,3 +1223,29 @@
     opacity: 0.85;
   }
 }
+
+
+/* Feedback la apăsare pe butoanele rotunde: săgețile barei de categorii,
+   X-ul ferestrei de produs și „Înapoi” de pe pagina produsului. Fiind mici,
+   se strâng puțin mai mult decât cardurile. */
+.meniu-sidebar__arrow-circle,
+.product-modal__close,
+.produs__back-circle {
+  transition: background 0.2s, color 0.2s, border-color 0.2s, transform 0.18s cubic-bezier(.2, .8, .2, 1);
+}
+
+.meniu-sidebar__arrow:not(:disabled):active .meniu-sidebar__arrow-circle,
+.product-modal__close:active,
+.produs__back:active .produs__back-circle {
+  transform: scale(0.9);
+  transition: background 0.2s, color 0.2s, border-color 0.2s, transform 0.06s ease-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .meniu-sidebar__arrow:not(:disabled):active .meniu-sidebar__arrow-circle,
+  .product-modal__close:active,
+  .produs__back:active .produs__back-circle {
+    transform: none;
+    opacity: 0.8;
+  }
+}
