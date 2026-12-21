@@ -164,10 +164,15 @@ img { display: block; max-width: 100%; height: auto; }
 .manifest__img img { width: 100%; max-width: none; transform-origin: 45% 50%; transform: rotate(130deg) scale(.92); transition: transform 1.6s cubic-bezier(.2,.8,.2,1); }
 .manifest__img.is-in img { transform: rotate(180deg) scale(1); }
 .manifest__img.is-in:hover img { transform: rotate(196deg) scale(1.02); }
+/* Farfuria se învârte încet și continuu (o tură pe minut și jumătate). Folosește proprietatea rotate, separată de transform, ca să nu încurce intrarea și hover-ul de mai sus */
+.manifest__img img { animation: manifest-spin 90s linear infinite; }
+@keyframes manifest-spin { from { rotate: 0turn; } to { rotate: 1turn; } }
+@media (prefers-reduced-motion: reduce) { .manifest__img img { animation: none; } }
 @media (max-width: 860px) {
   .manifest__text { max-width: none; }
-  .manifest__img { position: relative; top: auto; right: auto; width: auto; height: 62vw; transform: none; margin-top: 24px; margin-bottom: calc(-1 * clamp(80px, 10vw, 150px)); }
-  .manifest__img img { position: absolute; top: 0; width: 135vw; right: calc(-1 * (60vw + max(16px, env(safe-area-inset-right, 0px)))); }
+  .manifest__img { position: relative; top: auto; right: auto; width: auto; height: 62vw; transform: none; margin-top: 24px; margin-bottom: calc(-1 * clamp(80px, 10vw, 150px)); height: 70vw; }
+  /* Pe telefon farfuria stă pe mijloc și răsare de jos (jumătatea de sus se vede) */
+  .manifest__img img { position: absolute; top: 0; width: 130vw; left: calc(50% - 59vw); } /* mai mare decât ecranul, iese puțin pe margini; -59vw, nu -65vw: farfuria nu e chiar în centrul pozei rotite */
 }
 
 /* ---------- CTA CARDS ---------- */
@@ -183,13 +188,17 @@ img { display: block; max-width: 100%; height: auto; }
 .cta__arrow { display: inline-grid; place-items: center; width: 52px; height: 52px; border-radius: 50%; border: 2px solid currentColor; margin-top: 18px; transition: background .2s, color .2s; }
 .cta:hover .cta__arrow { background: var(--paper); color: var(--ink); }
 .cta__arrow svg { width: 22px; height: 22px; }
-.cta__doner { position: absolute; z-index: 1; right: -6%; bottom: -2%; width: 74%; max-width: 620px; filter: drop-shadow(0 26px 30px rgba(0,0,0,.28)); transition: transform 1s cubic-bezier(.2,.8,.2,1), opacity .8s; }
+/* Lățimea pozei lasă liber textul din stânga jos (padding + 7em, cât e lat .cta--red .cta__sub), ca produsul să nu stea peste el */
+.cta__doner { position: absolute; z-index: 1; right: -6%; bottom: -2%; font-size: clamp(16px, 1.6vw, 22px); width: min(74%, calc(106% - clamp(28px, 4vw, 56px) - 7em - 16px)); max-width: 620px; filter: drop-shadow(0 26px 30px rgba(0,0,0,.28)); transition: transform 1s cubic-bezier(.2,.8,.2,1), opacity .8s; }
 .cta__team { position: absolute; z-index: 1; right: 4%; bottom: 0; height: 60% !important; width: auto; max-width: 60%; object-fit: contain; object-position: right bottom; transition: transform 1s cubic-bezier(.2,.8,.2,1), opacity .8s; }
 .cta:hover .cta__doner { transform: translate(-3%, -4%) rotate(-3deg) scale(1.03); }
 .cta:hover .cta__team { transform: scale(1.03); transform-origin: bottom right; }
 .js .cta:not(.is-in) .cta__doner { transform: translate(30%, 12%) rotate(10deg); opacity: 0; }
 .js .cta:not(.is-in) .cta__team { transform: translateY(14%); opacity: 0; }
-@media (max-width: 520px) { .cta__doner { width: 80%; right: -12%; } .cta__team { max-width: 56%; } }
+/* Pe cardul roșu textul mic e mai îngust (3 rânduri), ca poza să rămână mare */
+.cta--red .cta__sub { max-width: 7em; text-wrap: balance; }
+/* Telefon: textul stă sus, sub titlu, iar poza are tot spațiul de jos, fără să intre peste text */
+@media (max-width: 520px) { .cta { justify-content: flex-start; gap: 22px; min-height: 580px; } .cta__doner { width: 86%; right: -12%; bottom: -3%; } .cta__team { max-width: 62%; height: 56% !important; } }
 
 /* ---------- LOIALITATE ---------- */
 .loyal { padding-block: 0 clamp(80px, 10vw, 140px); }
