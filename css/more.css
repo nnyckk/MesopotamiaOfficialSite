@@ -227,15 +227,13 @@
 
 /* ================================================
    FÂȘIA NEAGRĂ DE SUB BARA DE STARE (telefon și tabletă)
-   Pe iPhone, Safari 26 nu mai folosește theme-color: colorează zona de
-   sub ceas după elementul fix pe care îl găsește la marginea de sus.
-   Regulile lui: un element real (nu ::before/::after), fix, opac și mai
-   gros de 10px; altfel arată conținutul estompat. Header-ul se ascunde
-   la derulare, așa că fâșia asta rămâne mereu acolo, deasupra a tot,
-   și ține bara neagră (și peste meniul lateral).
-   În aplicația instalată bara de stare e opacă și neagră (theme-color),
-   deci acolo fâșia nu mai trebuie: are doar înălțimea zonei de sub ceas
-   (0, sau cât e ea la instalările vechi, făcute cu bara transparentă).
+   Are doar înălțimea zonei de sub ceas, deci în browserele obișnuite
+   și în aplicația instalată nu se vede (0px).
+   Excepția e Safari pe iPhone/iPad (clasa .ios-browser, din js/drawer.js):
+   Safari 26 nu mai folosește theme-color și colorează zona de sub ceas
+   după elementul fix pe care îl găsește la marginea de sus. Îl ia în
+   seamă doar dacă e un element real, opac și mai gros de 10px. Header-ul
+   se ascunde la derulare, așa că acolo fâșia are 12px și ține bara neagră.
    ================================================ */
 :root {
   --statusbar-h: 0px;
@@ -247,6 +245,10 @@
 
 @media (max-width: 899px) {
   :root {
+    --statusbar-h: env(safe-area-inset-top, 0px);
+  }
+
+  :root.ios-browser {
     --statusbar-h: max(env(safe-area-inset-top, 0px), 12px);
   }
 
@@ -262,12 +264,6 @@
     pointer-events: none;
     /* Rămâne pe loc la trecerea dintre pagini, nu se stinge cu restul */
     view-transition-name: meso-statusbar;
-  }
-}
-
-@media (max-width: 899px) and (display-mode: standalone) {
-  :root {
-    --statusbar-h: env(safe-area-inset-top, 0px);
   }
 }
 
@@ -324,6 +320,30 @@
   }
 }
 
+/* Lățimea panoului: tot cu atât se mută pagina spre dreapta */
+:root {
+  --drawer-w: min(86vw, 380px);
+}
+
+/* Pagina nu stă sub panou: alunecă spre dreapta odată cu el (și revine
+   la închidere). Se mută fiecare bloc de pe primul nivel al paginii
+   (header, conținut, footer, bara de jos), cu proprietatea translate,
+   ca să nu strice transform-urile lor (ex. header-ul ascuns la derulare).
+   --drawer-dx: cât a tras degetul panoul înapoi spre stânga. */
+@media (max-width: 899px) {
+  html.drawer-anim body > :not(.drawer):not(.statusbar) {
+    transition: translate 0.34s cubic-bezier(.2, .8, .2, 1);
+  }
+
+  html.drawer-is-open body > :not(.drawer):not(.statusbar) {
+    translate: calc(var(--drawer-w) + var(--drawer-dx, 0px)) 0;
+  }
+
+  html.drawer-drag body > :not(.drawer):not(.statusbar) {
+    transition: none;
+  }
+}
+
 .drawer {
   position: fixed;
   inset: 0;
@@ -337,7 +357,7 @@
 .drawer__backdrop {
   position: absolute;
   inset: 0;
-  background: rgba(11, 11, 11, 0.5);
+  background: rgba(11, 11, 11, 0.4);
   opacity: 0;
   transition: opacity 0.32s ease;
 }
@@ -349,7 +369,7 @@
   top: var(--statusbar-h);
   bottom: 0;
   left: 0;
-  width: min(86vw, 380px);
+  width: var(--drawer-w);
   display: flex;
   flex-direction: column;
   gap: 24px;
@@ -364,6 +384,13 @@
   box-shadow: 8px 0 40px rgba(11, 11, 11, 0.18);
   transform: translate3d(-102%, 0, 0);
   transition: transform 0.34s cubic-bezier(.2, .8, .2, 1);
+  outline: none;
+}
+
+/* Panoul primește focusul la deschidere (pentru tastatură și cititoare
+   de ecran); fără conturul roșu de focus de pe Acasă în jurul lui. */
+.drawer__panel:focus,
+.drawer__panel:focus-visible {
   outline: none;
 }
 
@@ -424,15 +451,26 @@
   margin-top: auto;
 }
 
-/* Cu panoul deschis pagina din spate nu se mai derulează */
-html.drawer-is-open,
-html.drawer-is-open body {
+/* Cu panoul deschis pagina din spate nu se mai derulează. Doar pe <html>:
+   cu overflow și pe <body>, body-ul devine el containerul de derulare și
+   bara de categorii din Meniu (lipită sus, sticky) sare înapoi la locul
+   ei din pagină, adică dispare din ecran. Pe telefon, atingerile de pe
+   zona întunecată sunt oprite din js/drawer.js. */
+html.drawer-is-open {
   overflow: hidden;
+}
+
+/* Body-ul are overflow-x: hidden (css/layout.css). Cât timp <html> are
+   overflow: hidden, asta l-ar face pe body container de derulare separat
+   și tot ar strica bara lipită. Pe durata panoului body-ul rămâne simplu. */
+html.drawer-is-open body {
+  overflow: visible;
 }
 
 @media (prefers-reduced-motion: reduce) {
   .drawer__panel,
-  .drawer__backdrop {
+  .drawer__backdrop,
+  html.drawer-anim body > :not(.drawer):not(.statusbar) {
     transition: none;
   }
 }

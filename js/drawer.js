@@ -1,12 +1,25 @@
 /* ================================================
    MENIUL LATERAL (doar pe telefon și tabletă)
    Butonul din stânga header-ului deschide un panou care intră din
-   stânga, cu tot ce era pe pagina „Mai mult”. Se închide cu X, cu o
+   stânga și împinge pagina spre dreapta, cu tot ce era pe pagina „Mai mult”. Se închide cu X, cu o
    atingere pe zona întunecată, cu Escape sau trăgând panoul spre stânga.
    Pe desktop nu apare: acolo linkurile sunt în header și în footer.
    ================================================ */
 (function () {
   'use strict';
+
+  /* Safari pe iPhone/iPad, deschis ca site (nu ca aplicație instalată):
+     doar acolo fâșia neagră de sus are nevoie de 12px (vezi css/more.css). */
+  (function () {
+    var ua = navigator.userAgent || '';
+    var ios = /iP(hone|od|ad)/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
+    /* GestureEvent există doar în WebKit-ul de pe iPhone/iPad, nu și când
+       Chrome pe calculator imită un iPhone (acolo fâșia nu are rost) */
+    ios = ios && typeof window.GestureEvent !== 'undefined';
+    var app = navigator.standalone === true ||
+      (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches);
+    if (ios && !app) document.documentElement.classList.add('ios-browser');
+  })();
 
   var mq = window.matchMedia('(max-width: 899px)');
   var EN = (document.documentElement.lang || '').indexOf('en') === 0;
@@ -150,6 +163,7 @@
       clearTimeout(closeTimer);
       isOpen = true;
       drawer.hidden = false;
+      root.classList.add('drawer-anim');  /* pagina alunecă spre dreapta odată cu panoul */
       void drawer.offsetWidth;            /* pornește tranziția de la poziția închisă */
       drawer.classList.add('is-open');
       root.classList.add('drawer-is-open');
@@ -164,12 +178,18 @@
       panel.style.transition = '';
       backdrop.style.opacity = '';
       backdrop.style.transition = '';
+      root.classList.remove('drawer-drag');
+      root.style.removeProperty('--drawer-dx');
       drawer.classList.remove('is-open');
       root.classList.remove('drawer-is-open');
       btn.setAttribute('aria-expanded', 'false');
-      if (instant) { drawer.hidden = true; return; }
+      if (instant) { drawer.hidden = true; root.classList.remove('drawer-anim'); return; }
       if (drawer.contains(document.activeElement)) btn.focus({ preventScroll: true });
-      closeTimer = setTimeout(function () { if (!isOpen) drawer.hidden = true; }, 380);
+      closeTimer = setTimeout(function () {
+        if (isOpen) return;
+        drawer.hidden = true;
+        root.classList.remove('drawer-anim');
+      }, 380);
     }
 
     function trapFocus(e) {
@@ -201,12 +221,14 @@
           if (axis === 'x') {
             panel.style.transition = 'none';
             backdrop.style.transition = 'none';
+            root.classList.add('drawer-drag');
           }
         }
         if (axis !== 'x') return;
         e.preventDefault();
         dx = Math.min(0, mx);
         panel.style.transform = 'translate3d(' + dx + 'px,0,0)';
+        root.style.setProperty('--drawer-dx', dx + 'px');   /* pagina vine după panou */
         backdrop.style.opacity = String(Math.max(0, 1 + dx / w));
       }
 
@@ -218,6 +240,8 @@
         if (dx < -w * 0.25 || (fast && dx < -30)) {
           close();
         } else {
+          root.classList.remove('drawer-drag');
+          root.style.removeProperty('--drawer-dx');
           panel.style.transition = '';
           backdrop.style.transition = '';
           panel.style.transform = '';
@@ -234,6 +258,7 @@
 
       /* Pe zona întunecată pagina din spate nu se derulează */
       backdrop.addEventListener('touchmove', function (e) { e.preventDefault(); }, { passive: false });
+      backdrop.addEventListener('wheel', function (e) { e.preventDefault(); }, { passive: false });
     }
 
     btn.addEventListener('click', open);
