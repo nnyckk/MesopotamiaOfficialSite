@@ -16,6 +16,7 @@
 <link rel="alternate" hreflang="ro" href="../index.html">
 <link rel="alternate" hreflang="en" href="index.html">
 <link rel="stylesheet" href="../css/fonts.css?v=2">
+<link rel="stylesheet" href="../css/more.css?v=1">
 <link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/bold/style.css" media="print" onload="this.media='all'">
 <link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/regular/style.css" media="print" onload="this.media='all'">
 <style>
@@ -50,7 +51,7 @@ body {
   line-height: 1.5;
   -webkit-font-smoothing: antialiased;
 }
-body::before { content: ""; position: fixed; inset: 0 0 auto; height: max(env(safe-area-inset-top, 0px), 2px); z-index: 60; background: var(--ink); }
+body::before { content: ""; position: fixed; top: -120px; left: 0; right: 0; height: calc(120px + max(env(safe-area-inset-top, 0px), 2px)); z-index: 1400; background: var(--ink); }
 a { color: inherit; }
 img { display: block; max-width: 100%; height: auto; }
 .wrap { max-width: var(--max); margin-inline: auto; padding-left: var(--gutter-l); padding-right: var(--gutter-r); }
@@ -314,6 +315,17 @@ img { display: block; max-width: 100%; height: auto; }
   .js .wordmark:not(.is-in) .l, .js .wordmark:not(.is-in) .sq,
   .js .cta:not(.is-in) .cta__doner, .js .cta:not(.is-in) .cta__team { opacity: 1; transform: none; }
 }
+
+/* Trecerea între pagini, ca pe restul site-ului (css/layout.css) */
+@view-transition { navigation: auto; }
+.nav { view-transition-name: meso-header; }
+.nav-bottom { view-transition-name: meso-nav-bottom; }
+::view-transition-old(root) { animation: meso-page-out .18s cubic-bezier(.4,0,1,1) both; }
+::view-transition-new(root) { animation: meso-page-in .32s cubic-bezier(.2,.8,.2,1) .06s both; }
+::view-transition-group(meso-header), ::view-transition-group(meso-nav-bottom) { animation-duration: .3s; animation-timing-function: cubic-bezier(.2,.8,.2,1); }
+@keyframes meso-page-out { to { opacity: 0; } }
+@keyframes meso-page-in { from { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { @view-transition { navigation: none; } }
 </style>
 </head>
 <body>
@@ -368,7 +380,7 @@ img { display: block; max-width: 100%; height: auto; }
 </section>
 
 <!-- ============ RED MANIFESTO ============ -->
-<section class="manifest" aria-labelledby="manTitle">
+<section class="manifest" id="despre" aria-labelledby="manTitle">
   <div class="wrap manifest__in">
     <div class="manifest__text">
       <h2 class="display" id="manTitle">Because you know what you eat.</h2>
@@ -638,8 +650,8 @@ if ('serviceWorker' in navigator && location.protocol.indexOf('http') === 0 &&
   <a href="../meniu.html" class="nav-bottom__item"><i class="ph-bold ph-fork-knife" aria-hidden="true"></i><span>Menu</span></a>
   <a href="../locatii.html" class="nav-bottom__item"><i class="ph-bold ph-map-pin" aria-hidden="true"></i><span>Locations</span></a>
   <a href="../contact.html" class="nav-bottom__item"><i class="ph ph-envelope" aria-hidden="true"></i><span>Contact</span></a>
-  <a href="../more.html" class="nav-bottom__item"><i class="ph-bold ph-dots-three" aria-hidden="true"></i><span>More</span></a>
 </nav>
 
+<script src="../js/drawer.js?v=1" defer></script>
 </body>
 </html>

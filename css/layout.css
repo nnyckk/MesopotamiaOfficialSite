@@ -495,13 +495,18 @@ strong {
     min-height: 100vh;
   }
 
+  /* Pornește cu 120px deasupra ecranului: iOS 26 desenează sub bara de
+     stare și ce e deasupra paginii (acolo stă header-ul ascuns), așa că
+     negrul trebuie să acopere și zona aceea, nu doar fâșia vizibilă. */
   body::after {
     content: "";
     position: fixed;
-    inset: 0 0 auto;
-    height: max(env(safe-area-inset-top, 0px), 2px);
+    top: -120px;
+    left: 0;
+    right: 0;
+    height: calc(120px + max(env(safe-area-inset-top, 0px), 2px));
     background: #0B0B0B;
-    z-index: 1001;
+    z-index: 1400; /* peste meniul lateral (1300), ca bara de stare să rămână neagră */
     pointer-events: none;
   }
 }
@@ -1628,177 +1633,6 @@ strong {
 
 
 /* ================================================
-   MORE PAGE
-   ================================================ */
-.more-page {
-  max-width: 480px;
-  margin: 0 auto;
-  min-height: calc(100vh - var(--nav-bottom-h));
-  padding: calc(var(--header-h) + var(--space-md)) var(--space-lg) var(--space-md);
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-sm);
-}
-
-.more-page__section {
-  background: var(--color-surface);
-  border-radius: 14px;
-  overflow: hidden;
-  border: 1px solid var(--color-border);
-}
-
-.more-page__item {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  padding: 14px 16px;
-  color: var(--color-text);
-  text-decoration: none;
-  font-size: 0.95rem;
-  font-weight: 500;
-  background: none;
-  border: none;
-  width: 100%;
-  text-align: left;
-  cursor: pointer;
-  transition: background var(--transition-fast);
-  border-bottom: 1px solid var(--color-border);
-}
-
-.more-page__item:last-child {
-  border-bottom: none;
-}
-
-.more-page__item:active {
-  background: var(--color-surface-2);
-}
-
-.more-page__item-icon {
-  width: 32px;
-  height: 32px;
-  border-radius: 8px;
-  background: var(--color-surface-2);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 0.9rem;
-  color: var(--color-primary);
-  flex-shrink: 0;
-}
-
-.more-page__chevron {
-  margin-left: auto;
-  font-size: 0.7rem;
-  color: var(--color-text-dim);
-}
-
-.more-page__pills {
-  display: flex;
-  flex-direction: row;
-  gap: 8px;
-}
-
-.more-page__pill {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  padding: 8px 16px;
-  border-radius: 999px;
-  background: var(--color-surface);
-  border: 1px solid var(--color-border);
-  color: var(--color-text-muted);
-  text-decoration: none;
-  font-size: 0.82rem;
-  font-weight: 500;
-  font-family: var(--font-body);
-  cursor: pointer;
-  transition: background var(--transition-fast), color var(--transition-fast);
-  white-space: nowrap;
-}
-
-.more-page__pill:active {
-  background: var(--color-surface-2);
-  color: var(--color-text);
-}
-
-.more-page__pill i {
-  font-size: 0.85rem;
-}
-
-
-.more-page__item--sm {
-  font-size: 0.85rem;
-  font-weight: 400;
-  color: var(--color-text-muted);
-  padding: 11px 16px;
-}
-
-.more-page__item--legal {
-  font-size: 0.88rem;
-  font-weight: 400;
-  color: var(--color-text-muted);
-}
-
-.more-page__social-wrap {
-  align-items: flex-start;
-  padding: var(--space-md) 0;
-}
-
-.more-page__social-wrap .footer__social-links {
-  justify-content: flex-start;
-}
-
-.more-page__social-wrap .footer__social-link {
-  width: 64px;
-  height: 44px;
-  border-radius: 999px;
-  background: var(--color-surface);
-}
-
-.more-page__social-wrap .footer__social-link:active {
-  background-color: var(--color-primary);
-  border-color: var(--color-primary);
-  color: var(--color-white);
-}
-
-.more-page__bottom {
-  margin-top: auto;
-  padding-top: var(--space-lg);
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 10px;
-  padding-bottom: var(--space-sm);
-}
-
-.more-page__anpc {
-  display: flex;
-  gap: 12px;
-  align-items: stretch;
-  width: 100%;
-}
-
-.more-page__anpc a {
-  flex: 1 1 0;
-}
-
-.more-page__anpc-img {
-  width: 100%;
-  height: auto;
-  display: block;
-}
-
-.more-page__copy,
-.more-page__copy * {
-  font-size: 0.72rem;
-  color: var(--color-text-dim);
-  text-align: center;
-  line-height: 1.5;
-  text-decoration: none;
-}
-
-
-/* ================================================
    LEGAL PAGE (Termeni, Privacy, Cookies)
    ================================================ */
 .legal-page {
@@ -1899,5 +1733,49 @@ strong {
   .btn-meso:active {
     transform: none;
     opacity: 0.85;
+  }
+}
+
+
+/* ================================================
+   TRECEREA ÎNTRE PAGINI (pe tot site-ul)
+   View Transitions între documente, doar din CSS: pagina veche se stinge
+   repede, cea nouă apare lin. Header-ul și bara de jos au nume proprii,
+   deci rămân pe loc în loc să clipească. Merge doar dacă ambele pagini
+   au regula asta (Acasă o are în CSS-ul ei). Browserele care nu știu
+   (ex. Firefox) schimbă pagina normal, fără efect.
+   ================================================ */
+@view-transition {
+  navigation: auto;
+}
+
+.header     { view-transition-name: meso-header; }
+.nav-bottom { view-transition-name: meso-nav-bottom; }
+
+::view-transition-old(root) {
+  animation: meso-page-out 0.18s cubic-bezier(.4, 0, 1, 1) both;
+}
+
+::view-transition-new(root) {
+  animation: meso-page-in 0.32s cubic-bezier(.2, .8, .2, 1) 0.06s both;
+}
+
+::view-transition-group(meso-header),
+::view-transition-group(meso-nav-bottom) {
+  animation-duration: 0.3s;
+  animation-timing-function: cubic-bezier(.2, .8, .2, 1);
+}
+
+@keyframes meso-page-out {
+  to { opacity: 0; }
+}
+
+@keyframes meso-page-in {
+  from { opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  @view-transition {
+    navigation: none;
   }
 }

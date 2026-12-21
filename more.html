@@ -11,7 +11,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="Mesopotamia">
-  <title>Mai mult – Mesopotamia®</title>
+  <title>Mai mult · Mesopotamia®</title>
 
 
   <link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/regular/style.css">
@@ -19,7 +19,9 @@
   <link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/fill/style.css">
   <link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/duotone/style.css">
   <link rel="stylesheet" href="css/fonts.css?v=2">
-  <link rel="stylesheet" href="css/layout.css?v=22">
+  <link rel="stylesheet" href="css/layout.css?v=23">
+  <link rel="stylesheet" href="css/acasa-theme.css?v=3">
+  <link rel="stylesheet" href="css/more.css?v=1">
   <script>(function(){if(localStorage.getItem('theme')!=='dark')document.documentElement.dataset.theme='light';})()</script>
 </head>
 <body class="page-more">
@@ -39,14 +41,14 @@
           <li class="nav__item--desktop"><a href="cariera.html" class="nav__link">Carieră</a></li>
           <li><a href="contact.html"     class="nav__link">Contact</a></li>
           <li class="nav__actions-mobile">
-            <a href="index-en.html" class="nav__lang" aria-label="Switch to English">
+            <a href="en/index.html" class="nav__lang" aria-label="Switch to English">
               <i class="ph-bold ph-globe" aria-hidden="true"></i>
               <span>EN</span>
             </a>
           </li>
         </ul>
         <div class="nav__actions">
-          <a href="index-en.html" class="nav__lang" aria-label="Switch to English">
+          <a href="en/index.html" class="nav__lang" aria-label="Switch to English">
             <i class="ph-bold ph-globe" aria-hidden="true"></i>
             <span>EN</span>
           </a>
@@ -61,80 +63,91 @@
   </header>
 
   <!-- CONȚINUT -->
-  <main class="more-page" aria-label="Mai mult">
+  <main class="more" aria-labelledby="moreTitle">
 
-    <!-- Tema + Limbă -->
-    <div class="more-page__pills">
-      <a href="index-en.html" class="more-page__pill">
-        <i class="ph-bold ph-globe"></i>
+    <div class="more__head">
+      <h1 class="more__title" id="moreTitle">Mai mult</h1>
+      <a href="en/index.html" class="more__lang" lang="en">
+        <i class="ph-bold ph-globe" aria-hidden="true"></i>
         <span>English</span>
       </a>
     </div>
 
-    <!-- Linkuri principale -->
-    <div class="more-page__section">
-      <a href="despre-noi.html" class="more-page__item">
-        <span>Despre noi</span>
-        <i class="ph-bold ph-caret-right more-page__chevron"></i>
-      </a>
-      <a href="cariera.html" class="more-page__item">
-        <span>Carieră</span>
-        <i class="ph-bold ph-caret-right more-page__chevron"></i>
-      </a>
-    </div>
-
-    <!-- Social -->
-    <div class="footer__social more-page__social-wrap">
-      <p class="footer__social-title">Urmărește-ne</p>
-      <div class="footer__social-links">
-        <a href="https://www.facebook.com/mesopotamia.ro" class="footer__social-link" target="_blank" rel="noopener" aria-label="Facebook"><i class="ph-fill ph-facebook-logo"></i></a>
-        <a href="https://www.instagram.com/mesopotamia.ro/" class="footer__social-link" target="_blank" rel="noopener" aria-label="Instagram"><i class="ph-fill ph-instagram-logo"></i></a>
-        <a href="https://www.tiktok.com/@mesopotamia.ro" class="footer__social-link" target="_blank" rel="noopener" aria-label="TikTok"><i class="ph-fill ph-tiktok-logo"></i></a>
-        <a href="https://www.linkedin.com/company/mesopotamia-romania" class="footer__social-link" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="ph-fill ph-linkedin-logo"></i></a>
-      </div>
-    </div>
-
-    <!-- Legal -->
-    <div class="more-page__section">
-      <a href="https://www.mesopotamia.ro/wp-content/uploads/2026/12/Valori-Nutritionale-Mesopotamia-16.12.2026.pdf" target="_blank" rel="noopener" class="more-page__item more-page__item--legal">
-        <span>Valori nutriționale</span>
-        <i class="ph-bold ph-caret-right more-page__chevron"></i>
-      </a>
-      <a href="contact.html?form=sesizari" class="more-page__item more-page__item--legal">
-        <span>Sugestii și reclamații</span>
-        <i class="ph-bold ph-caret-right more-page__chevron"></i>
-      </a>
-      <a href="privacy.html" class="more-page__item more-page__item--legal">
-        <span>Politica de confidențialitate</span>
-        <i class="ph-bold ph-caret-right more-page__chevron"></i>
-      </a>
-      <a href="cookies.html" class="more-page__item more-page__item--legal">
-        <span>Politica Cookies</span>
-        <i class="ph-bold ph-caret-right more-page__chevron"></i>
-      </a>
-      <a href="termeni.html" class="more-page__item more-page__item--legal">
-        <span>Termeni și condiții</span>
-        <i class="ph-bold ph-caret-right more-page__chevron"></i>
-      </a>
-      <a href="https://anpc.ro/" target="_blank" rel="noopener nofollow" class="more-page__item more-page__item--legal">
-        <span>Autoritatea Națională pentru Protecția Consumatorilor</span>
-        <i class="ph-bold ph-caret-right more-page__chevron"></i>
-      </a>
-    </div>
-
-    <!-- Bottom -->
-    <div class="more-page__bottom">
-      <div class="more-page__anpc">
-        <a href="https://anpc.ro/ce-este-sal/" target="_blank" rel="nofollow">
-          <img src="icons/anpc-sal.webp" width="600" height="149" alt="Solutionarea Alternativa a Litigiilor" class="more-page__anpc-img">
+    <section class="more__group" aria-labelledby="moreMeso">
+      <h2 class="more__label" id="moreMeso">Mesopotamia</h2>
+      <div class="more__list">
+        <a href="index.html#despre" class="more__row">
+          <span class="more__ico"><i class="ph-bold ph-info" aria-hidden="true"></i></span>
+          <span class="more__txt">Despre noi</span>
+          <i class="ph-bold ph-caret-right more__go" aria-hidden="true"></i>
         </a>
-        <a href="https://ec.europa.eu/consumers/odr" target="_blank" rel="nofollow">
-          <img src="icons/anpc-sol.svg" alt="Solutionarea Online a Litigiilor" class="more-page__anpc-img">
+        <a href="cariera.html" class="more__row">
+          <span class="more__ico"><i class="ph-bold ph-briefcase" aria-hidden="true"></i></span>
+          <span class="more__txt">Carieră</span>
+          <i class="ph-bold ph-caret-right more__go" aria-hidden="true"></i>
         </a>
       </div>
-      <p class="more-page__copy">© 2026 Mesopotamia.ro – Toate drepturile rezervate.</p>
-      <p class="more-page__copy">SC SET-CORPORATION SRL J33/838/2011 RO 29084042</p>
-    </div>
+    </section>
+
+    <section class="more__group" aria-labelledby="moreHelp">
+      <h2 class="more__label" id="moreHelp">Ajutor</h2>
+      <div class="more__list">
+        <a href="https://www.mesopotamia.ro/wp-content/uploads/2026/12/Valori-Nutritionale-Mesopotamia-16.12.2026.pdf" class="more__row" target="_blank" rel="noopener">
+          <span class="more__ico"><i class="ph-bold ph-file-text" aria-hidden="true"></i></span>
+          <span class="more__txt">Valori nutriționale</span>
+          <i class="ph-bold ph-arrow-up-right more__go" aria-hidden="true"></i>
+        </a>
+        <a href="contact.html?form=sesizari" class="more__row">
+          <span class="more__ico"><i class="ph-bold ph-chat-circle-dots" aria-hidden="true"></i></span>
+          <span class="more__txt">Sugestii și reclamații</span>
+          <i class="ph-bold ph-caret-right more__go" aria-hidden="true"></i>
+        </a>
+      </div>
+    </section>
+
+    <section class="more__group" aria-labelledby="moreLegal">
+      <h2 class="more__label" id="moreLegal">Legal</h2>
+      <div class="more__list">
+        <a href="privacy.html" class="more__row">
+          <span class="more__ico"><i class="ph-bold ph-shield-check" aria-hidden="true"></i></span>
+          <span class="more__txt">Politica de confidențialitate</span>
+          <i class="ph-bold ph-caret-right more__go" aria-hidden="true"></i>
+        </a>
+        <a href="cookies.html" class="more__row">
+          <span class="more__ico"><i class="ph-bold ph-cookie" aria-hidden="true"></i></span>
+          <span class="more__txt">Politica Cookies</span>
+          <i class="ph-bold ph-caret-right more__go" aria-hidden="true"></i>
+        </a>
+        <a href="termeni.html" class="more__row">
+          <span class="more__ico"><i class="ph-bold ph-scroll" aria-hidden="true"></i></span>
+          <span class="more__txt">Termeni și condiții</span>
+          <i class="ph-bold ph-caret-right more__go" aria-hidden="true"></i>
+        </a>
+        <a href="https://anpc.ro/" class="more__row" target="_blank" rel="noopener">
+          <span class="more__ico"><i class="ph-bold ph-scales" aria-hidden="true"></i></span>
+          <span class="more__txt">ANPC</span>
+          <i class="ph-bold ph-arrow-up-right more__go" aria-hidden="true"></i>
+        </a>
+      </div>
+    </section>
+
+    <section class="more__group" aria-labelledby="moreSocial">
+      <h2 class="more__label" id="moreSocial">Urmărește-ne</h2>
+      <div class="more__social">
+          <a href="https://www.facebook.com/mesopotamia.ro" target="_blank" rel="noopener" aria-label="Facebook"><svg fill="currentColor" viewBox="0 0 256 256"><path d="M232,128a104.16,104.16,0,0,1-91.55,103.26,4,4,0,0,1-4.45-4V152h24a8,8,0,0,0,8-8.53,8.17,8.17,0,0,0-8.25-7.47H136V112a16,16,0,0,1,16-16h16a8,8,0,0,0,8-8.53A8.17,8.17,0,0,0,167.73,80H152a32,32,0,0,0-32,32v24H96a8,8,0,0,0-8,8.53A8.17,8.17,0,0,0,96.27,152H120v75.28a4,4,0,0,1-4.44,4A104.15,104.15,0,0,1,24.07,124.09c2-54,45.74-97.9,99.78-100A104.12,104.12,0,0,1,232,128Z"/></svg></a>
+          <a href="https://www.instagram.com/mesopotamia.ro/" target="_blank" rel="noopener" aria-label="Instagram"><svg fill="currentColor" viewBox="0 0 256 256"><path d="M176,24H80A56.06,56.06,0,0,0,24,80v96a56.06,56.06,0,0,0,56,56h96a56.06,56.06,0,0,0,56-56V80A56.06,56.06,0,0,0,176,24ZM128,176a48,48,0,1,1,48-48A48.05,48.05,0,0,1,128,176Zm60-96a12,12,0,1,1,12-12A12,12,0,0,1,188,80Zm-28,48a32,32,0,1,1-32-32A32,32,0,0,1,160,128Z"/></svg></a>
+          <a href="https://www.tiktok.com/@mesopotamia.ro" target="_blank" rel="noopener" aria-label="TikTok"><svg fill="currentColor" viewBox="0 0 256 256"><path d="M232,80v40a8,8,0,0,1-8,8,103.25,103.25,0,0,1-48-11.71V156a76,76,0,0,1-152,0c0-36.9,26.91-69.52,62.6-75.88A8,8,0,0,1,96,88v42.69a8,8,0,0,1-4.57,7.23A20,20,0,1,0,120,156V24a8,8,0,0,1,8-8h40a8,8,0,0,1,8,8,48.05,48.05,0,0,0,48,48A8,8,0,0,1,232,80Z"/></svg></a>
+          <a href="https://www.linkedin.com/company/mesopotamia-romania" target="_blank" rel="noopener" aria-label="LinkedIn"><svg fill="currentColor" viewBox="0 0 256 256"><path d="M216,24H40A16,16,0,0,0,24,40V216a16,16,0,0,0,16,16H216a16,16,0,0,0,16-16V40A16,16,0,0,0,216,24ZM96,176a8,8,0,0,1-16,0V112a8,8,0,0,1,16,0ZM88,96a12,12,0,1,1,12-12A12,12,0,0,1,88,96Zm96,80a8,8,0,0,1-16,0V140a20,20,0,0,0-40,0v36a8,8,0,0,1-16,0V112a8,8,0,0,1,15.79-1.78A36,36,0,0,1,184,140Z"/></svg></a>
+        </div>
+    </section>
+
+    <footer class="more__foot">
+      <div class="more__anpc">
+        <a href="https://anpc.ro/ce-este-sal/" target="_blank" rel="nofollow"><img src="icons/anpc-sal.webp" width="600" height="149" alt="Soluționarea Alternativă a Litigiilor"></a>
+        <a href="https://ec.europa.eu/consumers/odr" target="_blank" rel="nofollow"><img src="icons/anpc-sol.svg" alt="Soluționarea Online a Litigiilor"></a>
+      </div>
+      <p>© 2026 Mesopotamia.ro. Toate drepturile rezervate.<br>SC SET-CORPORATION SRL · J33/838/2011 · RO 29084042</p>
+    </footer>
 
   </main>
 
@@ -146,8 +159,8 @@
     <a href="meniu.html"       class="nav-bottom__item"><i class="ph-bold ph-fork-knife"></i><span>Meniu</span></a>
     <a href="locatii.html" class="nav-bottom__item"><i class="ph-bold ph-map-pin"></i><span>Locații</span></a>
     <a href="contact.html"     class="nav-bottom__item"><i class="ph ph-envelope"></i><span>Contact</span></a>
-    <a href="more.html"        class="nav-bottom__item is-active"><i class="ph-bold ph-dots-three"></i><span>Mai mult</span></a>
   </nav>
 
+<script src="js/drawer.js?v=1" defer></script>
 </body>
 </html>

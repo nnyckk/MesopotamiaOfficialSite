@@ -1130,47 +1130,6 @@
 }
 
 
-/* ================================================
-   TRECEREA ÎNTRE PAGINI (Meniu ↔ Informații nutriționale)
-   View Transitions între documente, doar din CSS: pagina veche se stinge
-   repede, cea nouă apare lin. Header-ul și bara de jos au nume proprii,
-   deci rămân pe loc în loc să clipească. Browserele care nu știu asta
-   (ex. Firefox) schimbă pagina normal, fără efect.
-   ================================================ */
-@view-transition {
-  navigation: auto;
-}
-
-.header     { view-transition-name: meso-header; }
-.nav-bottom { view-transition-name: meso-nav-bottom; }
-
-::view-transition-old(root) {
-  animation: meso-page-out 0.18s cubic-bezier(.4, 0, 1, 1) both;
-}
-
-::view-transition-new(root) {
-  animation: meso-page-in 0.32s cubic-bezier(.2, .8, .2, 1) 0.06s both;
-}
-
-::view-transition-group(meso-header),
-::view-transition-group(meso-nav-bottom) {
-  animation-duration: 0.3s;
-  animation-timing-function: cubic-bezier(.2, .8, .2, 1);
-}
-
-@keyframes meso-page-out {
-  to { opacity: 0; }
-}
-
-@keyframes meso-page-in {
-  from { opacity: 0; }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  @view-transition {
-    navigation: none;
-  }
-}
 
 
 /* Înapoi din pagina unui produs: conținutul stă ascuns o clipă, cât
