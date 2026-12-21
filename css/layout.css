@@ -153,8 +153,14 @@
   /* --- Layout --- */
   --container-max: 1400px;
   --container-pad: clamp(1rem, 4vw, 2rem);
-  --header-h:      84px;   /* la fel ca nav-ul de pe Acasă (index.html) */
+  --nav-h:         84px;   /* la fel ca nav-ul de pe Acasă (index.html) */
+  /* În aplicația instalată (PWA) header-ul coboară sub bara de stare a
+     telefonului; în browser zona e 0 și header-ul rămâne de 84px. */
+  --header-h:      calc(var(--nav-h) + env(safe-area-inset-top, 0px));
   --nav-bottom-h:  60px;
+  /* Spațiul de sub bara de jos: deasupra barei de „acasă” a telefonului,
+     dar niciodată lipită de marginea ecranului */
+  --nav-bottom-safe: max(env(safe-area-inset-bottom, 0px), 14px);
 
   /* --- Raze de colt --- */
   --radius-sm:   4px;
@@ -443,6 +449,7 @@ strong {
   right: 0;
   z-index: 1000;
   height: var(--header-h);
+  padding-top: env(safe-area-inset-top, 0px);
   background: var(--acasa-ink);
   color: var(--color-white);
   border-bottom: 0;
@@ -474,7 +481,7 @@ strong {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  height: var(--header-h);
+  height: var(--nav-h);
   gap: 30px;
 }
 
@@ -1453,11 +1460,11 @@ strong {
     left: 0;
     right: 0;
     z-index: 1100;
-    height: calc(var(--nav-bottom-h) + env(safe-area-inset-bottom, 0px));
+    height: calc(var(--nav-bottom-h) + var(--nav-bottom-safe));
     /* itemii au flex: 1 1 0, deci fara padding aici primul si ultimul
        label ating marginea ecranului */
     padding-inline: var(--space-sm);
-    padding-bottom: env(safe-area-inset-bottom, 0px);
+    padding-bottom: var(--nav-bottom-safe);
     /* Same dark green as the header and footer, in both themes */
     background: var(--brand-green-night);
     border-top: 1px solid rgba(255, 255, 255, 0.1);
@@ -1517,7 +1524,7 @@ strong {
 
   /* Padding de jos pe pagini ca conținutul să nu fie acoperit */
   body:not(.page-locatii) {
-    padding-bottom: calc(var(--nav-bottom-h) + env(safe-area-inset-bottom, 0px));
+    padding-bottom: calc(var(--nav-bottom-h) + var(--nav-bottom-safe));
   }
 
 }

@@ -644,11 +644,11 @@
 /* Tabletă cu nav-bottom (641–899px): modalul centrat ține cont de bara de jos */
 @media (min-width: 641px) and (max-width: 899px) {
   .product-modal-overlay {
-    padding-bottom: calc(var(--nav-bottom-h) + var(--space-lg) + env(safe-area-inset-bottom, 0px));
+    padding-bottom: calc(var(--nav-bottom-h) + var(--space-lg) + var(--nav-bottom-safe));
   }
 
   .product-modal {
-    max-height: calc(100vh - var(--header-h) - var(--space-2xl) - var(--nav-bottom-h) - env(safe-area-inset-bottom, 0px));
+    max-height: calc(100vh - var(--header-h) - var(--space-2xl) - var(--nav-bottom-h) - var(--nav-bottom-safe));
   }
 }
 
@@ -930,12 +930,12 @@
 @media (max-width: 640px) {
   .product-modal-overlay {
     padding: 0;
-    padding-bottom: calc(var(--nav-bottom-h) + env(safe-area-inset-bottom, 0px));
+    padding-bottom: calc(var(--nav-bottom-h) + var(--nav-bottom-safe));
     align-items: flex-end;
   }
 
   .product-modal {
-    max-height: calc(100dvh - var(--header-h) - 1rem - var(--nav-bottom-h) - env(safe-area-inset-bottom, 0px));
+    max-height: calc(100dvh - var(--header-h) - 1rem - var(--nav-bottom-h) - var(--nav-bottom-safe));
     border-radius: 24px 24px 0 0;
     max-width: 100%;
     transform: translateY(100%);
