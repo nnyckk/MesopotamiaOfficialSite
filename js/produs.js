@@ -107,9 +107,14 @@
     select(start, false);
   }
 
+  /* Varianta WebP de 960px a pozei (generată din PNG-ul original, mult mai mic ca fișier) */
+  function webp(src) {
+    return /^images\/products\/.+\.(png|jpe?g)$/i.test(src || '') ? src.replace(/\.(png|jpe?g)$/i, '-960.webp') : src;
+  }
+
   function imageFor(p, o) {
     var m = (p.meats || []).filter(function (x) { return o.label && x.label === o.label; })[0];
-    return m ? m.img : (p.imgModal || p.img);
+    return webp(m ? m.img : (p.imgModal || p.img));
   }
 
   function showImage(p, o, animate) {

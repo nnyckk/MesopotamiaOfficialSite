@@ -107,6 +107,9 @@ img { display: block; max-width: 100%; height: auto; }
   .nav__in { justify-content: center; }
   /* La derulare în jos header-ul pleacă, la urcare revine (js/header.js) */
   .header-hidden .nav { transform: translateY(-100%); }
+  /* Ascuns: logo-ul se stinge, sub bara de stare a iPhone-ului rămâne doar negru */
+  .nav__in { transition: opacity .2s ease; }
+  .header-hidden .nav__in { opacity: 0; }
   body { padding-bottom: calc(60px + max(env(safe-area-inset-bottom, 0px), 14px)); }
   .nav-bottom { display: flex; position: fixed; left: 0; right: 0; bottom: 0; z-index: 1100;
     height: calc(60px + max(env(safe-area-inset-bottom, 0px), 14px)); padding-inline: 8px;
@@ -446,9 +449,9 @@ img { display: block; max-width: 100%; height: auto; }
               <div class="phone__bar"><i></i></div>
             </div>
             <div class="phone__body">
-              <div class="phone__item"><img src="../images/products/kebab/DonerKebab_Curcan.png" alt="">Free Döner<small>at 1,500 points</small><b>260</b></div>
-              <div class="phone__item"><img src="../images/products/cafea/Cappuccino_Coffee_NoShadow_600px600px.png" alt="">Cappuccino<small>morning offer</small><b>−20%</b></div>
-              <div class="phone__item"><img src="../images/products/cartofi-sosuri/cartofi-prajiti.png" alt="">Fries<small>with any meal</small><b>+1</b></div>
+              <div class="phone__item"><img src="../images/products/kebab/DonerKebab_Curcan-480.webp" alt="">Free Döner<small>at 1,500 points</small><b>260</b></div>
+              <div class="phone__item"><img src="../images/products/cafea/Cappuccino_Coffee_NoShadow_600px600px-480.webp" alt="">Cappuccino<small>morning offer</small><b>−20%</b></div>
+              <div class="phone__item"><img src="../images/products/cartofi-sosuri/cartofi-prajiti-480.webp" alt="">Fries<small>with any meal</small><b>+1</b></div>
             </div>
           </div>
         </div>
@@ -468,7 +471,7 @@ img { display: block; max-width: 100%; height: auto; }
       <p>© 2026 Mesopotamia.ro<br>All rights reserved.</p>
       <p>SC SET-CORPORATION SRL<br>J33/838/2011 · RO 29084042</p>
       <div class="anpc">
-        <a href="https://anpc.ro/ce-este-sal/" target="_blank" rel="nofollow"><img src="../icons/anpc-sal.svg" alt="Alternative Dispute Resolution"></a>
+        <a href="https://anpc.ro/ce-este-sal/" target="_blank" rel="nofollow"><img src="../icons/anpc-sal.webp" width="600" height="149" alt="Alternative Dispute Resolution"></a>
         <a href="https://ec.europa.eu/consumers/odr" target="_blank" rel="nofollow"><img src="../icons/anpc-sol.svg" alt="Online Dispute Resolution"></a>
       </div>
     </div>
@@ -527,14 +530,14 @@ img { display: block; max-width: 100%; height: auto; }
 
   /* The 8 categories (ids match the sections in meniu.html) */
   var products = [
-    { cat: 'Kebab',          id: 'kebab',          img: '../images/products/kebab/DonerKebab_Curcan.png',                  alt: 'Döner Kebab' },
-    { cat: 'Pizza',          id: 'pizza',          img: '../images/products/pizza/pizza_family.png',                       alt: 'Family pizza' },
-    { cat: 'Salads',         id: 'salate',         img: '../images/products/salate/salata_kebab-curcan.png',                alt: 'Kebab salad' },
-    { cat: 'Fries &amp; Sauces', id: 'cartofi-sosuri', img: '../images/products/cartofi-sosuri/cartofi-prajiti.png',           alt: 'French fries' },
-    { cat: 'Crepes',         id: 'crepes',         img: '../images/products/crepes/Crepes_Nutella.png',    alt: 'Nutella crepes' },
-    { cat: 'Coffee',         id: 'cafea',          img: '../images/products/cafea/Cappuccino_Coffee_NoShadow_600px600px.png',  alt: 'Cappuccino' },
-    { cat: 'Lemonade',       id: 'limonada',       img: '../images/products/limonada/Mango_Limonade_NoShadow_600px600px.png',  alt: 'Mango lemonade' },
-    { cat: 'Ice Cream',      id: 'inghetata',      img: '../images/products/inghetata/capsuniSundae_600x600.png',              alt: 'Strawberry sundae' }
+    { cat: 'Kebab',          id: 'kebab',          img: '../images/products/kebab/DonerKebab_Curcan-960.webp',                  alt: 'Döner Kebab' },
+    { cat: 'Pizza',          id: 'pizza',          img: '../images/products/pizza/pizza_family-960.webp',                       alt: 'Family pizza' },
+    { cat: 'Salads',         id: 'salate',         img: '../images/products/salate/salata_kebab-curcan-960.webp',                alt: 'Kebab salad' },
+    { cat: 'Fries &amp; Sauces', id: 'cartofi-sosuri', img: '../images/products/cartofi-sosuri/cartofi-prajiti-960.webp',           alt: 'French fries' },
+    { cat: 'Crepes',         id: 'crepes',         img: '../images/products/crepes/Crepes_Nutella-960.webp',    alt: 'Nutella crepes' },
+    { cat: 'Coffee',         id: 'cafea',          img: '../images/products/cafea/Cappuccino_Coffee_NoShadow_600px600px-960.webp',  alt: 'Cappuccino' },
+    { cat: 'Lemonade',       id: 'limonada',       img: '../images/products/limonada/Mango_Limonade_NoShadow_600px600px-960.webp',  alt: 'Mango lemonade' },
+    { cat: 'Ice Cream',      id: 'inghetata',      img: '../images/products/inghetata/capsuniSundae_600x600-960.webp',              alt: 'Strawberry sundae' }
   ];
   var arrow = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
   document.getElementById('productGrid').innerHTML = products.map(function (p) {

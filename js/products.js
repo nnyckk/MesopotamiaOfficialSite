@@ -94,6 +94,21 @@
   /* "imgScale" în products.json micșorează o poză care iese prea mare față de
      celelalte (ex. cartofii, poză înaltă). Proprietatea CSS scale nu se bate
      cu transform-ul de la hover și nici cu cel de la mărimea din modal. */
+  /* Pozele produselor au variante WebP micșorate, generate din PNG-urile
+     originale (mult mai mari): nume-480.webp pentru carduri pe telefon,
+     nume-960.webp pentru ecrane mari și modal. Vezi images/products/. */
+  function webp(src, w) {
+    return /^images\/products\/.+\.(png|jpe?g)$/i.test(src || '')
+      ? src.replace(/\.(png|jpe?g)$/i, '-' + w + '.webp') : src;
+  }
+
+  function cardImg(p, eager) {
+    var s480 = webp(p.img, 480), s960 = webp(p.img, 960);
+    var set = s480 !== p.img ? ' srcset="' + esc(s480) + ' 480w, ' + esc(s960) + ' 960w" sizes="(max-width: 768px) 46vw, 400px"' : '';
+    return '<img src="' + esc(s480) + '"' + set + ' alt="' + esc(p.name) + '" class="product-card__img"' +
+      (eager ? ' loading="eager" fetchpriority="high"' : ' loading="lazy"') + ' decoding="async"' + imgScaleAttr(p) + '>';
+  }
+
   function imgScaleAttr(p) {
     return p.imgScale ? ' style="scale:' + Number(p.imgScale) + '"' : '';
   }
@@ -109,7 +124,7 @@
     }
     return '<div class="product-card reveal" data-cat="' + ci + '" data-prod="' + pi + '" role="button" tabindex="0" aria-label="' + esc(p.name) + '">' +
       '<div class="product-card__img-wrap">' +
-      '<img src="' + esc(p.img) + '" alt="' + esc(p.name) + '" class="product-card__img" loading="lazy"' + imgScaleAttr(p) + '>' +
+      cardImg(p, ci === 0 && pi < 4) + /* primele carduri de pe ecran se încarcă imediat */
       (p.promotie ? '<span class="product-card__promo-tag">PROMOȚIE</span>' : '') +
       (_newNames[p.name] ? '<span class="product-card__new">Nou</span>' : '') +
       '</div>' +
@@ -317,7 +332,7 @@
     var opened = false; /* la deschidere, comutatoarele nu animă nimic */
 
     clearImgSwap();
-    M.modalImg.src = p.imgModal || p.img;
+    M.modalImg.src = webp(p.imgModal || p.img, 960);
     M.modalImg.style.scale = p.imgScale ? String(Number(p.imgScale)) : '';
     M.modalImg.alt = p.name;
     M.modalName.textContent = p.name;
@@ -327,16 +342,16 @@
     setInfoLink(p, null);
 
     /* Curcan / Pui la kebab, Clasic / Cacao la clătite: schimbă doar poza (preîncărcată, ca să apară imediat) */
-    (p.meats || []).forEach(function (m) { new Image().src = m.img; });
+    (p.meats || []).forEach(function (m) { new Image().src = webp(m.img, 960); });
     var meat = 0;
     renderSwitch(M.modalMeats, p.meats, function (m) {
       var i = p.meats.indexOf(m);
       var alt = p.name + ', ' + m.label;
       if (!opened) {
-        M.modalImg.src = m.img;
+        M.modalImg.src = webp(m.img, 960);
         M.modalImg.alt = alt;
       } else if (i !== meat) {
-        swapImg(m.img, alt, i > meat ? 1 : -1);
+        swapImg(webp(m.img, 960), alt, i > meat ? 1 : -1);
       }
       meat = i;
       setInfoLink(p, m.label);

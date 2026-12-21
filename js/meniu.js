@@ -66,9 +66,17 @@
     if (!bar || !links.length) return;
     const min = parseFloat(getComputedStyle(bar).getPropertyValue('--cat-min')) || 150;
     const w = bar.clientWidth;
-    perView = Math.max(1, Math.min(links.length, Math.floor(w / min)));
+    /* Pe telefon și tabletă (fără săgeți) se vede mereu și o bucată din
+       următoarea categorie (jumătate din ea, PEEK), ca să se înțeleagă că bara
+       continuă spre dreapta. */
+    const PEEK = window.innerWidth < 900 ? 0.5 : 0;
+    if (links.length * min <= w) {
+      perView = links.length;
+    } else {
+      perView = Math.max(1, Math.min(links.length - 1, Math.floor(w / min - PEEK)));
+    }
     /* Dacă încap toate, nu le întinde peste 200px — stau centrate */
-    catW = perView >= links.length ? Math.min(w / links.length, 200) : w / perView;
+    catW = perView >= links.length ? Math.min(w / links.length, 200) : w / (perView + PEEK);
     bar.style.setProperty('--cat-w', catW + 'px');
   }
 

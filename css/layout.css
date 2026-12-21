@@ -470,6 +470,28 @@ strong {
   .header-hidden .header {
     transform: translateY(calc(-1 * var(--nav-h)));
   }
+
+  /* Când header-ul e ascuns, logo-ul se stinge: sub bara de stare a
+     iPhone-ului (pe care Safari o face translucidă) rămâne doar negru,
+     nu bucăți din logo. */
+  .header .nav {
+    transition: opacity 0.2s ease;
+  }
+
+  .header-hidden .header .nav {
+    opacity: 0;
+  }
+
+  /* În aplicația instalată: fâșia de sub bara de stare e mereu neagră */
+  body::after {
+    content: "";
+    position: fixed;
+    inset: 0 0 auto;
+    height: env(safe-area-inset-top, 0px);
+    background: #0B0B0B;
+    z-index: 1001;
+    pointer-events: none;
+  }
 }
 
 

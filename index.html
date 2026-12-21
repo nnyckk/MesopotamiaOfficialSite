@@ -105,6 +105,9 @@ img { display: block; max-width: 100%; height: auto; }
   .nav__in { justify-content: center; }
   /* La derulare în jos header-ul pleacă, la urcare revine (js/header.js) */
   .header-hidden .nav { transform: translateY(-100%); }
+  /* Ascuns: logo-ul se stinge, sub bara de stare a iPhone-ului rămâne doar negru */
+  .nav__in { transition: opacity .2s ease; }
+  .header-hidden .nav__in { opacity: 0; }
   body { padding-bottom: calc(60px + max(env(safe-area-inset-bottom, 0px), 14px)); }
   .nav-bottom { display: flex; position: fixed; left: 0; right: 0; bottom: 0; z-index: 1100;
     height: calc(60px + max(env(safe-area-inset-bottom, 0px), 14px)); padding-inline: 8px;
@@ -450,9 +453,9 @@ img { display: block; max-width: 100%; height: auto; }
               <div class="phone__bar"><i></i></div>
             </div>
             <div class="phone__body">
-              <div class="phone__item"><img src="images/products/kebab/DonerKebab_Curcan.png" alt="">Döner gratuit<small>la 1.500 puncte</small><b>260</b></div>
-              <div class="phone__item"><img src="images/products/cafea/Cappuccino_Coffee_NoShadow_600px600px.png" alt="">Cappuccino<small>ofertă de dimineață</small><b>−20%</b></div>
-              <div class="phone__item"><img src="images/products/cartofi-sosuri/cartofi-prajiti.png" alt="">Cartofi<small>la orice meniu</small><b>+1</b></div>
+              <div class="phone__item"><img src="images/products/kebab/DonerKebab_Curcan-480.webp" alt="">Döner gratuit<small>la 1.500 puncte</small><b>260</b></div>
+              <div class="phone__item"><img src="images/products/cafea/Cappuccino_Coffee_NoShadow_600px600px-480.webp" alt="">Cappuccino<small>ofertă de dimineață</small><b>−20%</b></div>
+              <div class="phone__item"><img src="images/products/cartofi-sosuri/cartofi-prajiti-480.webp" alt="">Cartofi<small>la orice meniu</small><b>+1</b></div>
             </div>
           </div>
         </div>
@@ -472,7 +475,7 @@ img { display: block; max-width: 100%; height: auto; }
       <p>© 2026 Mesopotamia.ro<br>Toate drepturile rezervate.</p>
       <p>SC SET-CORPORATION SRL<br>J33/838/2011 · RO 29084042</p>
       <div class="anpc">
-        <a href="https://anpc.ro/ce-este-sal/" target="_blank" rel="nofollow"><img src="icons/anpc-sal.svg" alt="Soluționarea Alternativă a Litigiilor"></a>
+        <a href="https://anpc.ro/ce-este-sal/" target="_blank" rel="nofollow"><img src="icons/anpc-sal.webp" width="600" height="149" alt="Soluționarea Alternativă a Litigiilor"></a>
         <a href="https://ec.europa.eu/consumers/odr" target="_blank" rel="nofollow"><img src="icons/anpc-sol.svg" alt="Soluționarea Online a Litigiilor"></a>
       </div>
     </div>
@@ -531,10 +534,10 @@ img { display: block; max-width: 100%; height: auto; }
 
   /* Cele 4 categorii de pe prima pagină (din meniu.html / data/products.json) */
   var products = [
-    { cat: 'Kebab',     id: 'kebab',  imgs: [{ src: 'images/products/kebab/DonerKebab_Curcan.png', alt: 'Doner Kebab' }] },
-    { cat: 'Pizza',     id: 'pizza',  imgs: [{ src: 'images/products/pizza/pizza_family.png', alt: 'Pizza Family' }] },
-    { cat: 'Salate',    id: 'salate', imgs: [{ src: 'images/products/salate/salata_kebab-curcan.png', alt: 'Salată Kebab' }] },
-    { cat: 'Meso Cafe', id: 'cafea',  imgs: [{ src: 'images/products/crepes/Crepes_Nutella.png', alt: 'Crepes Nutella' }] }
+    { cat: 'Kebab',     id: 'kebab',  imgs: [{ src: 'images/products/kebab/DonerKebab_Curcan-960.webp', alt: 'Doner Kebab' }] },
+    { cat: 'Pizza',     id: 'pizza',  imgs: [{ src: 'images/products/pizza/pizza_family-960.webp', alt: 'Pizza Family' }] },
+    { cat: 'Salate',    id: 'salate', imgs: [{ src: 'images/products/salate/salata_kebab-curcan-960.webp', alt: 'Salată Kebab' }] },
+    { cat: 'Meso Cafe', id: 'cafea',  imgs: [{ src: 'images/products/crepes/Crepes_Nutella-960.webp', alt: 'Crepes Nutella' }] }
   ];
   var arrow = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
   document.getElementById('productGrid').innerHTML = products.map(function (p) {
