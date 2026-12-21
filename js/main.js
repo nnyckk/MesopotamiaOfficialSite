@@ -641,3 +641,7 @@ function initHeroSlider() {
 }
 
 
+
+/* Pe iPhone, :active (efectul de apăsare de pe carduri) pornește doar dacă
+   pagina ascultă atingerile. Ascultătorul gol e suficient. */
+document.addEventListener('touchstart', function () {}, { passive: true });

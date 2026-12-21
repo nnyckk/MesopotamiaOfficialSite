@@ -23,6 +23,14 @@
   z-index: 100;
   background: var(--color-surface);
   border-bottom: 1px solid var(--color-border);
+  transition: transform 0.3s cubic-bezier(.2, .8, .2, 1);
+}
+
+/* Când header-ul pleacă la derulare (telefon), bara urcă în locul lui */
+@media (max-width: 899px) {
+  .header-hidden .meniu-sidebar-track {
+    transform: translateY(calc(-1 * var(--nav-h)));
+  }
 }
 
 /* Rândul: [săgeată] [categorii] [săgeată], aliniat cu header-ul (max 1360px) */
@@ -425,8 +433,7 @@
    (index.html → .card): fără cutie albă, poza pe
    fundal gri-cald cu colțuri de 22px, numele mare
    lângă săgeata din cerc, apoi descriere și preț.
-   Doar în .product-grid — caruselul de pe
-   alege-ti-favoritele.html își păstrează cutia.
+   Doar în .product-grid.
    ------------------------------------------------ */
 .product-grid .product-card {
   background: none;
@@ -934,8 +941,13 @@
     align-items: flex-end;
   }
 
+  /* Aceeași înălțime la toate produsele (600px sau cât încape pe ecran),
+     ca fereastra să nu sară când treci de la un produs la altul. Dacă
+     textul e mai lung, se derulează doar partea de jos. */
   .product-modal {
-    max-height: calc(100dvh - var(--header-h) - 1rem - var(--nav-bottom-h) - var(--nav-bottom-safe));
+    --sheet-max: calc(100dvh - var(--header-h) - 1rem - var(--nav-bottom-h) - var(--nav-bottom-safe));
+    height: min(600px, var(--sheet-max));
+    max-height: var(--sheet-max);
     border-radius: 24px 24px 0 0;
     max-width: 100%;
     transform: translateY(100%);
@@ -1046,26 +1058,31 @@
 /* Telefoane — bara de categorii cu item-uri mici */
 @media (max-width: 640px) {
   .meniu-sidebar > nav {
-    --cat-min: 84px;
+    --cat-min: 100px;   /* loc pentru „Cartofi & Sosuri” */
   }
 
+  /* Poză și text mai mari, cu puțin aer deasupra și dedesubt */
   .sidebar-cat {
-    padding: var(--space-sm) var(--space-xs);
+    gap: 4px;
+    padding: 9px 4px 7px;
   }
 
   .sidebar-cat__img-wrap {
-    width: 38px;
-    height: 38px;
+    width: 46px;
+    height: 46px;
   }
 
   .sidebar-cat__icon-wrap {
-    width: 38px;
-    height: 38px;
-    font-size: 1rem;
+    width: 46px;
+    height: 46px;
+    font-size: 1.35rem;
   }
 
   .sidebar-cat__name {
-    font-size: 0.8rem;
+    font-size: 0.875rem;
+    white-space: normal;
+    text-wrap: balance;   /* un nume lung se rupe frumos, doar dacă nu încape */
+    max-width: 100%;      /* scrisul nu iese niciodată din categoria lui */
     text-align: center;
   }
 
@@ -1109,5 +1126,100 @@
 
   .product-card__price {
     font-size: 0.85rem;
+  }
+}
+
+
+/* ================================================
+   TRECEREA ÎNTRE PAGINI (Meniu ↔ Informații nutriționale)
+   View Transitions între documente, doar din CSS: pagina veche se stinge
+   repede, cea nouă apare lin. Header-ul și bara de jos au nume proprii,
+   deci rămân pe loc în loc să clipească. Browserele care nu știu asta
+   (ex. Firefox) schimbă pagina normal, fără efect.
+   ================================================ */
+@view-transition {
+  navigation: auto;
+}
+
+.header     { view-transition-name: meso-header; }
+.nav-bottom { view-transition-name: meso-nav-bottom; }
+
+::view-transition-old(root) {
+  animation: meso-page-out 0.18s cubic-bezier(.4, 0, 1, 1) both;
+}
+
+::view-transition-new(root) {
+  animation: meso-page-in 0.32s cubic-bezier(.2, .8, .2, 1) 0.06s both;
+}
+
+::view-transition-group(meso-header),
+::view-transition-group(meso-nav-bottom) {
+  animation-duration: 0.3s;
+  animation-timing-function: cubic-bezier(.2, .8, .2, 1);
+}
+
+@keyframes meso-page-out {
+  to { opacity: 0; }
+}
+
+@keyframes meso-page-in {
+  from { opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  @view-transition {
+    navigation: none;
+  }
+}
+
+
+/* Înapoi din pagina unui produs: conținutul stă ascuns o clipă, cât
+   js/meniu.js pune pagina la loc, apoi apare lin, fără derulare vizibilă. */
+.meniu-content {
+  transition: opacity 0.25s ease;
+}
+
+.meniu-restoring .meniu-content {
+  opacity: 0;
+  transition: none;
+}
+
+
+/* Pe ecranele tactile, apăsarea lungă pe un card sau pe o categorie nu mai
+   selectează textul (pata albastră peste preț), ca într-o aplicație. */
+@media (hover: none) {
+  .product-card,
+  .sidebar-cat,
+  .modal-switch {
+    -webkit-user-select: none;
+    user-select: none;
+    -webkit-touch-callout: none;
+  }
+}
+
+
+/* Feedback la apăsare (telefon și desktop): cardul se strânge foarte puțin
+   cât ții apăsat și revine elastic când ridici degetul / dai drumul. */
+/* Revenirea după apăsare: scurtă (înainte era 0.4s, prea lent) */
+.product-card,
+.product-grid .product-card {
+  transition: transform 0.18s cubic-bezier(.2, .8, .2, 1), box-shadow 0.4s ease, border-color 0.3s ease;
+}
+
+.product-card:active,
+.product-grid .product-card:active {
+  transform: scale(0.97);
+  transition: transform 0.06s ease-out;
+}
+
+.product-grid .product-card:active .product-card__img-wrap {
+  box-shadow: 0 1px 2px rgba(11, 11, 11, 0.05), 0 2px 8px rgba(11, 11, 11, 0.05);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .product-card:active,
+  .product-grid .product-card:active {
+    transform: none;
+    opacity: 0.85;
   }
 }

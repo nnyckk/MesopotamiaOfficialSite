@@ -261,6 +261,8 @@ html {
   scroll-behavior: smooth;
   font-size: 16px;
   -webkit-text-size-adjust: 100%;
+  /* Fără pata albastră la atingere pe telefon (butoane, carduri, linkuri) */
+  -webkit-tap-highlight-color: transparent;
 }
 
 body {
@@ -458,7 +460,16 @@ strong {
      nav-ul parea ca sare cativa px. Fara `transform` in transition:
      nimic nu mai miscă header-ul (clasa .is-scrolled a fost eliminata). */
   transition: background var(--transition-normal),
-              box-shadow var(--transition-normal);
+              box-shadow var(--transition-normal),
+              transform 0.3s cubic-bezier(.2, .8, .2, 1);
+}
+
+/* Telefon și tabletă: la derulare în jos header-ul pleacă (js/header.js).
+   Rămâne doar fâșia de sub bara de stare a telefonului, în aplicația instalată. */
+@media (max-width: 899px) {
+  .header-hidden .header {
+    transform: translateY(calc(-1 * var(--nav-h)));
+  }
 }
 
 
@@ -1299,9 +1310,16 @@ strong {
 }
 
 @media (max-width: 899px) {
-  /* Logo in stanga, 34px — la fel ca pe Acasă */
+  /* Logo în mijlocul barei, 34px, la fel ca pe Acasă */
   .nav {
     position: relative;
+  }
+
+  .nav__logo {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
   }
 
   .nav__logo-img {
@@ -1773,4 +1791,34 @@ strong {
 .legal-page a {
   color: var(--color-primary);
   text-decoration: underline;
+}
+
+
+/* Feedback la apăsare pe butoane (telefon și desktop): se strâng puțin cât
+   le ții apăsate și revin repede. .btn-meso are deja efectul pe desktop
+   (vezi mai sus, în @media (hover: hover)); aici îl primește și pe telefon. */
+.btn {
+  transition: all var(--transition-normal), transform 0.18s cubic-bezier(.2, .8, .2, 1);
+}
+
+.btn:active {
+  transform: scale(0.96);
+  transition: all var(--transition-normal), transform 0.06s ease-out;
+}
+
+@media (hover: none) {
+  .btn-meso:active {
+    --sc: 0.96;
+    transform: translate3d(var(--tx), calc(var(--ty) + 2px), 0) scale(var(--sc));
+    box-shadow: 0 1px 0 0 var(--color-cta);
+    transition: transform 0.06s ease-out, box-shadow 0.06s ease-out;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .btn:active,
+  .btn-meso:active {
+    transform: none;
+    opacity: 0.85;
+  }
 }

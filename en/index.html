@@ -16,6 +16,8 @@
 <link rel="alternate" hreflang="ro" href="../index.html">
 <link rel="alternate" hreflang="en" href="index.html">
 <link rel="stylesheet" href="../css/fonts.css?v=1">
+<link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/bold/style.css" media="print" onload="this.media='all'">
+<link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/regular/style.css" media="print" onload="this.media='all'">
 <style>
 /* Layout: black top bar → full-bleed video hero → 4×2 product grid → full red manifesto band → two CTA cards → loyalty split → black footer with giant "meso" wordmark */
 :root {
@@ -35,7 +37,7 @@
   color-scheme: light;
 }
 * { box-sizing: border-box; }
-html { scroll-behavior: smooth; background: var(--ink); overflow-x: clip; }
+html { scroll-behavior: smooth; background: var(--ink); overflow-x: clip; -webkit-tap-highlight-color: transparent; }
 :root { padding-left: 0 !important; padding-right: 0 !important; }
 html, body { margin: 0; padding-left: 0; padding-right: 0; width: 100%; max-width: 100%; }
 body { overflow-x: clip; }
@@ -47,7 +49,6 @@ body {
   font-size: 17px;
   line-height: 1.5;
   -webkit-font-smoothing: antialiased;
-  overflow-x: hidden;
 }
 body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 60; background: var(--ink); }
 a { color: inherit; }
@@ -77,27 +78,43 @@ img { display: block; max-width: 100%; height: auto; }
 .btn--light:hover { background: var(--ink); color: var(--white); border-color: var(--ink); }
 .btn--ghost-light { color: var(--white); }
 .btn--ghost-light:hover { background: var(--white); color: var(--red); border-color: var(--white); }
+/* Feedback la apăsare (telefon și desktop): butoanele și cardurile se strâng
+   puțin cât le ții apăsate și revin repede când dai drumul. */
+.btn { transition: background .2s, color .2s, border-color .2s, transform .18s cubic-bezier(.2,.8,.2,1); }
+.card, .cta { transition: transform .18s cubic-bezier(.2,.8,.2,1); }
+.btn:active { transform: scale(.96); transition: background .2s, color .2s, border-color .2s, transform .06s ease-out; }
+.card:active { transform: scale(.97); transition: transform .06s ease-out; }
+.cta:active { transform: scale(.985); transition: transform .06s ease-out; }
+@media (prefers-reduced-motion: reduce) { .btn:active, .card:active, .cta:active { transform: none; opacity: .85; } }
 :focus-visible { outline: 3px solid var(--red); outline-offset: 3px; }
 
 /* ---------- NAV ---------- */
-.nav { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 50; background: var(--ink); color: var(--white); }
+.nav { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 50; background: var(--ink); color: var(--white); transition: transform .3s cubic-bezier(.2,.8,.2,1); }
 .nav__in { height: var(--nav-h); display: flex; align-items: center; justify-content: space-between; gap: 24px; }
 .nav__logo img { height: 34px; width: auto; }
 .nav__links { display: flex; align-items: center; gap: 30px; list-style: none; margin: 0; padding: 0; }
 .nav__links a { color: #FFFFFF; -webkit-font-smoothing: subpixel-antialiased; text-decoration: none; font-weight: 800; font-size: 14px; letter-spacing: 0.06em; text-transform: uppercase; padding: 6px 0; border-bottom: 2px solid transparent; transition: border-color .2s, color .2s; }
 .nav__links a:hover, .nav__links a[aria-current="page"] { border-color: var(--red); }
 .nav__lang { border: 1.5px solid rgba(255,255,255,.4) !important; border-radius: 999px; padding: 5px 12px !important; }
-.nav__toggle { display: none; background: none; border: 0; color: var(--white); width: 44px; height: 44px; padding: 10px; cursor: pointer; }
-.nav__toggle span { display: block; height: 2px; background: currentColor; margin: 6px 0; transition: transform .25s, opacity .25s; }
-@media (max-width: 860px) {
-  .nav__toggle { display: block; }
-  .nav__links { position: absolute; left: 0; right: 0; top: var(--nav-h); flex-direction: column; align-items: flex-start; gap: 4px;
-    background: var(--ink); padding: 12px var(--gutter-r) 28px var(--gutter-l); border-top: 1px solid #222; }
-  .nav__links a { font-size: 22px; }
-  .nav:not(.is-open) .nav__links { display: none; }
-  .nav.is-open .nav__toggle span:nth-child(1) { transform: translateY(8px) rotate(45deg); }
-  .nav.is-open .nav__toggle span:nth-child(2) { opacity: 0; }
-  .nav.is-open .nav__toggle span:nth-child(3) { transform: translateY(-8px) rotate(-45deg); }
+/* Telefon și tabletă: fără meniu în header; navigarea e în bara de jos,
+   ca pe celelalte pagini (aceleași valori ca .nav-bottom din css/layout.css) */
+.nav-bottom { display: none; }
+@media (max-width: 899px) {
+  .nav__links { display: none; }
+  /* Pe telefon și tabletă logo-ul stă în mijlocul barei */
+  .nav__in { justify-content: center; }
+  /* La derulare în jos header-ul pleacă, la urcare revine (js/header.js) */
+  .header-hidden .nav { transform: translateY(-100%); }
+  body { padding-bottom: calc(60px + max(env(safe-area-inset-bottom, 0px), 14px)); }
+  .nav-bottom { display: flex; position: fixed; left: 0; right: 0; bottom: 0; z-index: 1100;
+    height: calc(60px + max(env(safe-area-inset-bottom, 0px), 14px)); padding-inline: 8px;
+    padding-bottom: max(env(safe-area-inset-bottom, 0px), 14px);
+    background: var(--ink); border-top: 1px solid rgba(255, 255, 255, 0.1); }
+  .nav-bottom__item { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px;
+    color: rgba(247, 243, 232, 0.65); text-decoration: none; font-family: var(--font); font-size: 0.6rem; font-weight: 700;
+    letter-spacing: 0.04em; text-transform: uppercase; transition: color .2s; }
+  .nav-bottom__item i { font-size: 1.25rem; }
+  .nav-bottom__item.is-active { color: var(--white); }
 }
 
 /* ---------- HERO ---------- */
@@ -253,7 +270,6 @@ img { display: block; max-width: 100%; height: auto; }
     <a class="nav__logo" href="index.html" aria-label="Mesopotamia – Home">
       <img src="../icons/LogoMesopotamia_darkmode.svg" alt="Mesopotamia" width="200" height="27">
     </a>
-    <button class="nav__toggle" id="navToggle" aria-label="Open menu" aria-expanded="false" aria-controls="navLinks"><span></span><span></span><span></span></button>
     <ul class="nav__links" id="navLinks">
       <li><a href="index.html" aria-current="page">Home</a></li>
       <li><a href="../meniu.html">Menu</a></li>
@@ -438,13 +454,6 @@ img { display: block; max-width: 100%; height: auto; }
 (function () {
   document.documentElement.classList.add('js');
 
-  /* Mobile menu */
-  var nav = document.getElementById('nav'), tg = document.getElementById('navToggle');
-  tg.addEventListener('click', function () {
-    var open = nav.classList.toggle('is-open');
-    tg.setAttribute('aria-expanded', open ? 'true' : 'false');
-  });
-
   /* Hero title: letters rise one by one */
   var h = document.getElementById('heroTitle'), n = 0;
   h.innerHTML = h.textContent.trim().split(' ').map(function (word) {
@@ -472,6 +481,9 @@ img { display: block; max-width: 100%; height: auto; }
   }).join('');
 
   /* Scroll animations */
+  /* Pe iPhone, efectul de apăsare (:active) pornește doar dacă pagina ascultă atingerile */
+  document.addEventListener('touchstart', function () {}, { passive: true });
+
   var els = document.querySelectorAll('[data-reveal]');
   if ('IntersectionObserver' in window) {
     var io = new IntersectionObserver(function (entries) {
@@ -500,5 +512,14 @@ if ('serviceWorker' in navigator && location.protocol.indexOf('http') === 0 &&
   window.addEventListener('load', function () { navigator.serviceWorker.register('../sw.js').catch(function () {}); });
 }
 </script>
+<script src="../js/header.js?v=1"></script>
+<nav class="nav-bottom" id="navBottom" aria-label="Main navigation">
+  <a href="index.html" class="nav-bottom__item is-active" aria-current="page"><i class="ph-bold ph-house" aria-hidden="true"></i><span>Home</span></a>
+  <a href="../meniu.html" class="nav-bottom__item"><i class="ph-bold ph-fork-knife" aria-hidden="true"></i><span>Menu</span></a>
+  <a href="../locatii.html" class="nav-bottom__item"><i class="ph-bold ph-map-pin" aria-hidden="true"></i><span>Locations</span></a>
+  <a href="../contact.html" class="nav-bottom__item"><i class="ph ph-envelope" aria-hidden="true"></i><span>Contact</span></a>
+  <a href="../more.html" class="nav-bottom__item"><i class="ph-bold ph-dots-three" aria-hidden="true"></i><span>More</span></a>
+</nav>
+
 </body>
 </html>

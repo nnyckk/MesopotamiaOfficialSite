@@ -26,6 +26,9 @@
     }
   });
 
+  /* Plasă de siguranță: pagina nu rămâne niciodată goală */
+  setTimeout(function () { document.body.classList.add('is-ready'); }, 1500);
+
   Promise.all([
     fetch('data/products.json').then(function (r) { return r.json(); }),
     fetch('data/nutritional.json').then(function (r) { return r.json(); })
@@ -37,6 +40,9 @@
   }).catch(function (err) {
     console.error('Nu s-au putut încărca datele produsului:', err);
     notFound();
+  }).then(function () {
+    /* Conținutul apare lin abia când e gata (vezi .is-ready în produs.css) */
+    document.body.classList.add('is-ready');
   });
 
   function findProduct(categories, pid) {

@@ -6,6 +6,52 @@
   let scrollingFromClick = false;
   let scrollTimer = null;
 
+  /* ---- Înapoi din pagina unui produs (sau reîncărcare): direct unde erai ----
+     Browserul ar reveni singur la poziție, dar produsele apar abia după ce se
+     încarcă products.json, iar cu scroll-behavior: smooth se vedea cum pagina
+     derulează până acolo. Așa: poziția se salvează la plecare și se pune la
+     loc dintr-odată, cu conținutul ascuns o clipă, apoi arătat lin. */
+  const SCROLL_KEY = 'meniu:scrollY';
+  const navEntry = performance.getEntriesByType ? performance.getEntriesByType('navigation')[0] : null;
+  const navType = navEntry ? navEntry.type : '';
+  let savedY = NaN;
+  try { savedY = parseFloat(sessionStorage.getItem(SCROLL_KEY)); } catch (e) {}
+  let restoreY = (navType === 'back_forward' || navType === 'reload') && savedY > 0 ? savedY : null;
+
+  if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+  if (restoreY !== null) {
+    document.documentElement.classList.add('meniu-restoring');
+    /* Plasă de siguranță: conținutul nu rămâne ascuns dacă ceva nu merge */
+    setTimeout(function () { document.documentElement.classList.remove('meniu-restoring'); }, 2000);
+  }
+
+  window.addEventListener('pagehide', function () {
+    try { sessionStorage.setItem(SCROLL_KEY, String(window.scrollY)); } catch (e) {}
+  });
+
+  function restoreScroll() {
+    const root = document.documentElement;
+    const y = Math.min(restoreY, root.scrollHeight - window.innerHeight);
+    restoreY = null;
+    if (window.MesoHeader && window.MesoHeader.enabled()) {
+      const header = document.querySelector('.header');
+      window.MesoHeader.set(y > (header ? header.offsetHeight : 0), 400);
+    }
+    root.style.scrollBehavior = 'auto';   /* fără animație de derulare */
+    window.scrollTo(0, y);
+    root.style.scrollBehavior = '';
+    /* Produsele de deasupra și cele de pe ecran le-ai văzut deja: apar direct,
+       fără efectul de intrare. „is-observed” le scoate din initScrollReveal
+       (main.js), care rulează imediat după, pe același eveniment. */
+    const limit = window.innerHeight;
+    document.querySelectorAll('.reveal:not(.is-visible)').forEach(function (el) {
+      if (el.getBoundingClientRect().top < limit) {
+        el.classList.add('is-observed', 'is-visible', 'reveal-done');
+      }
+    });
+    requestAnimationFrame(function () { root.classList.remove('meniu-restoring'); });
+  }
+
 
   /* ---- Bara de categorii: mereu categorii întregi, niciuna tăiată ----
      Lățimea vizibilă se împarte exact la câte categorii încap (cel puțin
@@ -56,11 +102,27 @@
 
   /* ---- Legătura dintre bară și secțiunile din pagină ---- */
 
-  /* Header fix + bara de categorii lipită sub el */
-  function getScrollOffset() {
-    const headerH = (document.querySelector('.header') || { offsetHeight: 0 }).offsetHeight;
-    const trackH  = (document.querySelector('.meniu-sidebar-track') || { offsetHeight: 0 }).offsetHeight;
+  /* Header fix + bara de categorii lipită sub el. Pe telefon header-ul pleacă
+     la derulare în jos (js/header.js): atunci rămâne vizibilă doar fâșia lui
+     de sus (bara de stare, în aplicația instalată), adică padding-top. */
+  function getScrollOffset(headerHidden) {
+    const header = document.querySelector('.header');
+    const trackH = (document.querySelector('.meniu-sidebar-track') || { offsetHeight: 0 }).offsetHeight;
+    if (!header) return trackH;
+    const headerH = headerHidden ? parseFloat(getComputedStyle(header).paddingTop) || 0 : header.offsetHeight;
     return headerH + trackH;
+  }
+
+  /* Derulează la o secțiune. În jos header-ul pleacă, în sus revine: se
+     hotărăște dinainte, ca titlul să ajungă exact sub bara de categorii. */
+  function scrollToSection(target) {
+    const top = target.getBoundingClientRect().top + window.scrollY;
+    let hidden = false;
+    if (window.MesoHeader && window.MesoHeader.enabled()) {
+      hidden = top - getScrollOffset(false) > window.scrollY;
+      window.MesoHeader.set(hidden, 1000);
+    }
+    window.scrollTo({ top: top - getScrollOffset(hidden), behavior: 'smooth' });
   }
 
   const observer = new IntersectionObserver(entries => {
@@ -73,13 +135,14 @@
   document.addEventListener('products:rendered', function () {
     document.querySelectorAll('.menu-section').forEach(s => observer.observe(s));
 
-    if (window.location.hash) {
+    if (restoreY !== null) {
+      restoreScroll();
+    } else if (window.location.hash) {
       const target = document.querySelector(window.location.hash);
       if (target) {
         setActive(target.id, true);
         requestAnimationFrame(function () {
-          const offset = target.getBoundingClientRect().top + window.scrollY - getScrollOffset();
-          window.scrollTo({ top: offset, behavior: 'smooth' });
+          scrollToSection(target);
         });
       }
     }
@@ -94,8 +157,7 @@
       scrollingFromClick = true;
       clearTimeout(scrollTimer);
       scrollTimer = setTimeout(() => { scrollingFromClick = false; }, 800);
-      const offset = target.getBoundingClientRect().top + window.scrollY - getScrollOffset();
-      window.scrollTo({ top: offset, behavior: 'smooth' });
+      scrollToSection(target);
     });
   });
 
