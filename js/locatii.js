@@ -379,7 +379,7 @@
     el.detail.scrollTop = 0;
     root.dataset.view = 'detail';
 
-    if (isSheet()) setSheet(sheet.state === 'closed' || sheet.state === 'peek' || opts.half ? 'half' : sheet.state);
+    if (isSheet()) setSheet(sheet.state === 'closed' || opts.half ? 'half' : sheet.state);
 
     if (!opts.noPan) focusOn(r);
     try { history.replaceState(null, '', '#r' + r.id); } catch (e) {}
@@ -519,33 +519,92 @@
      e puțin mai închis: un strat cu câte o gaură în forma fiecărei țări.
      Contururile vin din data/countries.json (o listă de inele, fiecare cu
      lat, lng la rând; granița comună e identică în ambele, deci nu rămân
-     fâșii). Se stinge de la zoom 11, unde contează orașul, nu granița. */
+     fâșii). Se stinge de la zoom 11, unde contează orașul, nu granița.
+     Pe harta vectorială stratul e desenat chiar în ea, ca să se miște
+     odată cu harta când o tragi (un strat Leaflet separat se redesenează
+     abia când harta se oprește și pe drum i se vedea marginea). */
   var MASK_OFF_ZOOM = 11;
+  var MASK_FILL = 0.12;
+  var MASK_LINE = 0.26;
+  var maskRings = null;     /* [[lat, lng], ...] pentru fiecare țară */
+  var baseGL = null;        /* harta MapLibre, după ce s-a încărcat */
+  var maskDone = false;
 
   function addCountryMask() {
     fetch('data/countries.json').then(function (res) {
       if (!res.ok) throw new Error(res.status);
       return res.json();
     }).then(function (list) {
-      var rings = list.map(function (flat) {
+      maskRings = list.map(function (flat) {
         var ring = [];
         for (var i = 0; i + 1 < flat.length; i += 2) ring.push([flat[i], flat[i + 1]]);
         return ring;
       }).filter(function (ring) { return ring.length > 2; });
-      if (!rings.length) return;
-      var pane = map.createPane('locMask');
-      pane.style.zIndex = 350;
-      pane.style.pointerEvents = 'none';
-      var world = [[85, -180], [85, 180], [-85, 180], [-85, -180]];
-      L.polygon([world].concat(rings), {
-        pane: 'locMask', interactive: false, stroke: false,
-        fillColor: '#0B0B0B', fillOpacity: 0.12
-      }).addTo(map);
-      L.polygon(rings, {
-        pane: 'locMask', interactive: false, fill: false,
-        color: '#0B0B0B', opacity: 0.26, weight: 1.25
-      }).addTo(map);
+      paintMask();
     }).catch(function () { /* fără contur, harta rămâne la fel */ });
+  }
+
+  /* Rulează când au venit și contururile, și harta de bază */
+  function paintMask() {
+    if (maskDone || !maskRings || !maskRings.length) return;
+    if (baseGL) maskInGL(baseGL);
+    else if (rasterBase) maskInLeaflet();
+    else return;
+    maskDone = true;
+  }
+
+  function ringArea(ring) {
+    var a = 0;
+    for (var i = 0, j = ring.length - 1; i < ring.length; j = i++) {
+      a += (ring[j][0] - ring[i][0]) * (ring[j][1] + ring[i][1]);
+    }
+    return a;
+  }
+
+  function maskInGL(gl) {
+    var world = [[-180, -85], [180, -85], [180, 85], [-180, 85], [-180, -85]];
+    var worldSign = ringArea(world) > 0;
+    /* GeoJSON: lng, lat, inel închis; găurile în sens opus conturului */
+    var holes = maskRings.map(function (ring) {
+      var r = ring.map(function (p) { return [p[1], p[0]]; });
+      var a = r[0], b = r[r.length - 1];
+      if (a[0] !== b[0] || a[1] !== b[1]) r.push([a[0], a[1]]);
+      if ((ringArea(r) > 0) === worldSign) r.reverse();
+      return r;
+    });
+    /* Sub numele locurilor, ca ele să rămână clare */
+    var labels = (gl.getStyle().layers || []).filter(function (l) { return l.type === 'symbol'; })[0];
+    var before = labels ? labels.id : undefined;
+    /* Zoomul MapLibre e cu 1 mai mic decât al hărții Leaflet */
+    var off = MASK_OFF_ZOOM - 1;
+    gl.addSource('meso-mask', { type: 'geojson', data: { type: 'Feature', properties: {}, geometry: { type: 'Polygon', coordinates: [world].concat(holes) } } });
+    gl.addSource('meso-borders', { type: 'geojson', data: { type: 'Feature', properties: {}, geometry: { type: 'MultiLineString', coordinates: holes } } });
+    gl.addLayer({
+      id: 'meso-mask', type: 'fill', source: 'meso-mask',
+      paint: { 'fill-color': '#0B0B0B', 'fill-opacity': ['interpolate', ['linear'], ['zoom'], off - 0.6, MASK_FILL, off, 0] }
+    }, before);
+    gl.addLayer({
+      id: 'meso-borders', type: 'line', source: 'meso-borders',
+      paint: { 'line-color': '#0B0B0B', 'line-width': 1.25, 'line-opacity': ['interpolate', ['linear'], ['zoom'], off - 0.6, MASK_LINE, off, 0] }
+    }, before);
+  }
+
+  /* Pe harta de rezervă (OpenStreetMap): strat Leaflet, cu margine mare
+     în jurul ecranului ca să nu i se vadă capătul când tragi harta */
+  function maskInLeaflet() {
+    var pane = map.createPane('locMask');
+    pane.style.zIndex = 350;
+    pane.style.pointerEvents = 'none';
+    var renderer = L.svg({ pane: 'locMask', padding: 0.6 });
+    var world = [[85, -180], [85, 180], [-85, 180], [-85, -180]];
+    L.polygon([world].concat(maskRings), {
+      renderer: renderer, interactive: false, stroke: false,
+      fillColor: '#0B0B0B', fillOpacity: MASK_FILL
+    }).addTo(map);
+    L.polygon(maskRings, {
+      renderer: renderer, interactive: false, fill: false,
+      color: '#0B0B0B', opacity: MASK_LINE, weight: 1.25
+    }).addTo(map);
   }
 
   /* Semnalul pentru ecranul de încărcare (js/loader.js) */
@@ -582,6 +641,7 @@
       attribution: OSM_ATTR,
       maxZoom: 19
     }).once('load', mapReady).addTo(map);
+    paintMask();
   }
 
   /* Toate etichetele cu nume: întâi name:ro, apoi scrierea latină, apoi
@@ -613,6 +673,8 @@
       var loaded = false;
       gl.once('load', function () {
         loaded = true;
+        baseGL = gl;
+        paintMask();
         mapReady();
       });
       /* Stilul n-a putut fi desenat (nu o bucată de hartă lipsă) */
@@ -788,22 +850,23 @@
      6. FOAIA DE JOS (telefon)
      ================================================ */
   /* Pe telefon nu e listă: harta e liberă, iar foaia apare doar cu un
-     restaurant ales (strânsă, la jumătate sau pe tot ecranul) și se
-     închide cu X, trasă în jos sau cu o atingere pe hartă. */
+     restaurant ales, la jumătate sau pe tot ecranul. Nu rămâne strânsă
+     doar cu titlul: trasă în jos se închide (la fel cu X sau cu o
+     atingere pe hartă). */
   var sheet = { state: 'closed', visible: 0, target: 0 };
-  var SHEET_ORDER = ['closed', 'peek', 'half', 'full'];
+  var SHEET_ORDER = ['closed', 'half', 'full'];
 
   function sheetHeights() {
-    if (root.dataset.view !== 'detail') return { closed: 0, peek: 0, half: 0, full: 0 };
+    if (root.dataset.view !== 'detail') return { closed: 0, half: 0, full: 0 };
     var H = root.clientHeight;
     var full = Math.max(160, H - sheetTop());
     var grab = el.panel.querySelector('.loc-panel__grab').offsetHeight;
-    /* X-ul stă peste colțul titlului, nu deasupra lui */
+    /* La jumătate se văd cel puțin titlul și butoanele (Direcții, Sună) */
     var head = el.detail.querySelector('.loc-detail__head');
-    var peek = grab + (head ? head.offsetHeight : 80) + 6;
-    peek = Math.min(peek, Math.round(H * 0.45));
-    var half = Math.max(peek + 60, Math.round(H * 0.5));
-    return { closed: 0, peek: Math.min(peek, full), half: Math.min(half, full), full: full };
+    var actions = el.detail.querySelector('.loc-actions');
+    var min = grab + (head ? head.offsetHeight : 80) + (actions ? actions.offsetHeight + 24 : 60);
+    var half = Math.max(min, Math.round(H * 0.5));
+    return { closed: 0, half: Math.min(half, full), full: full };
   }
 
   function sheetTop() {
@@ -894,10 +957,10 @@
     el.panel.addEventListener('touchend', end);
     el.panel.addEventListener('touchcancel', end);
 
-    /* Atingere pe mâner: strânsă ↔ la jumătate */
+    /* Atingere pe mâner: la jumătate ↔ pe tot ecranul */
     el.panel.querySelector('.loc-panel__grab').addEventListener('click', function () {
       if (!isSheet()) return;
-      setSheet(sheet.state === 'peek' ? 'half' : 'peek');
+      setSheet(sheet.state === 'full' ? 'half' : 'full');
     });
   }
 
