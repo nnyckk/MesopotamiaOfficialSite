@@ -138,6 +138,12 @@ body.page-locatii {
   font: 500 16px/1 var(--font-meso); /* 16px: altfel iPhone face zoom la atingere */
 }
 
+/* Fără conturul roșu de focus pe câmp: căsuța întreagă își închide
+   marginea la culoare când scrii în ea (.loc-search:focus-within) */
+.loc-search input:focus-visible {
+  outline: none;
+}
+
 .loc-search input::placeholder {
   color: #9A918B;
   opacity: 1;
@@ -1303,15 +1309,22 @@ a.loc-tag .ph-arrow-up-right {
 
 
 /* ================================================
-   9. TELEFON: foaia care se trage de jos
-   Înălțimea vizibilă vine din JS în --sheet-visible; foaia,
-   butonul „lângă mine” și atribuirea hărții se mută după ea.
+   9. TELEFON: doar harta, căutarea și filtrele
+   Nu e listă. Foaia de jos apare doar cu un restaurant ales și se
+   închide cu X, trasă în jos sau cu o atingere pe hartă. Înălțimea
+   vizibilă vine din JS în --sheet-visible; butonul „lângă mine” se
+   mută după ea.
    ================================================ */
 @media (max-width: 767px) {
   .loc {
     --pad: 12px;
     --sheet-top: 132px;
-    --sheet-visible: 120px;
+    --sheet-visible: 0px;
+  }
+
+  .loc-view--list,
+  .loc-legal {
+    display: none;
   }
 
   .loc-top {
@@ -1356,6 +1369,12 @@ a.loc-tag .ph-arrow-up-right {
     will-change: transform;
   }
 
+  /* Închisă: nici umbra ei nu se vede peste hartă */
+  .loc:not([data-sheet]) .loc-panel,
+  .loc[data-sheet="closed"] .loc-panel {
+    visibility: hidden;
+  }
+
   .loc-panel__grab {
     display: flex;
     justify-content: center;
@@ -1390,8 +1409,24 @@ a.loc-tag .ph-arrow-up-right {
     padding-inline: 10px;
   }
 
+  /* X-ul care închide foaia, sus în dreapta, lângă titlu */
   .loc-detail__bar {
-    padding-top: 0;
+    position: absolute;
+    top: 22px;
+    right: 14px;
+    padding: 0;
+    background: none;
+  }
+
+  .loc-back--close {
+    width: 40px;
+    padding: 0;
+    justify-content: center;
+    font-size: 18px;
+  }
+
+  .loc-detail__head {
+    padding-right: 64px;
   }
 
   .loc-detail__name {
@@ -1414,17 +1449,17 @@ a.loc-tag .ph-arrow-up-right {
     pointer-events: none;
   }
 
-  .loc .leaflet-bottom {
-    transform: translateY(calc(-1 * var(--sheet-visible)));
-  }
-
   /* Animațiile foii pornesc după prima așezare, nu la încărcare */
   .loc.is-ready:not(.is-dragging) .loc-panel {
     transition: transform 0.38s var(--ease);
   }
 
-  .loc.is-ready:not(.is-dragging) .loc-ctrls,
-  .loc.is-ready:not(.is-dragging) .leaflet-bottom {
+  /* La închidere foaia dispare abia după ce a coborât */
+  .loc.is-ready:not(.is-dragging)[data-sheet="closed"] .loc-panel {
+    transition: transform 0.38s var(--ease), visibility 0s linear 0.38s;
+  }
+
+  .loc.is-ready:not(.is-dragging) .loc-ctrls {
     transition: transform 0.38s var(--ease), opacity 0.2s ease;
   }
 
@@ -1440,8 +1475,7 @@ a.loc-tag .ph-arrow-up-right {
 @media (prefers-reduced-motion: reduce) {
   .loc *,
   .loc.is-ready:not(.is-dragging) .loc-panel,
-  .loc.is-ready:not(.is-dragging) .loc-ctrls,
-  .loc.is-ready:not(.is-dragging) .leaflet-bottom {
+  .loc.is-ready:not(.is-dragging) .loc-ctrls {
     transition: none !important;
     animation: none !important;
   }

@@ -22,7 +22,7 @@
   if (!root || !window.L) return;
 
   var el = {
-    map: $('locMap'), top: $('locTop'), search: $('locSearch'), clear: $('locSearchClear'),
+    map: $('locMap'), top: $('locTop'), form: $('locSearchForm'), search: $('locSearch'), clear: $('locSearchClear'),
     chips: $('locChips'), panel: $('locPanel'), listView: $('locListView'), list: $('locList'),
     count: $('locCount'), sort: $('locSort'), detail: $('locDetail'),
     locate: $('locLocate'), zoomIn: $('locZoomIn'), zoomOut: $('locZoomOut'), toast: $('locToast')
@@ -338,9 +338,11 @@
         '</' + tag + '></li>';
     }
 
-    return '<div class="loc-detail__bar">' +
-        '<button type="button" class="loc-back" data-back><i class="ph-bold ph-arrow-left" aria-hidden="true"></i>Toate restaurantele</button>' +
-      '</div>' +
+    /* Pe telefon nu e listă la care să te întorci: un X închide foaia */
+    var back = isSheet()
+      ? '<button type="button" class="loc-back loc-back--close" data-back aria-label="Închide"><i class="ph-bold ph-x" aria-hidden="true"></i></button>'
+      : '<button type="button" class="loc-back" data-back><i class="ph-bold ph-arrow-left" aria-hidden="true"></i>Toate restaurantele</button>';
+    return '<div class="loc-detail__bar">' + back + '</div>' +
       '<div class="loc-detail__head">' +
         '<p class="loc-detail__city">Mesopotamia · ' + esc(r.city) + '</p>' +
         '<h2 class="loc-detail__name" tabindex="-1">' + esc(r._title) + '</h2>' +
@@ -369,6 +371,7 @@
     opts = opts || {};
 
     if (root.dataset.view !== 'detail') listScroll = el.listView.scrollTop;
+    clearTimeout(hideTimer);
     setActive(id);
     el.detail.innerHTML = detailHTML(r);
     el.listView.hidden = true;
@@ -376,7 +379,7 @@
     el.detail.scrollTop = 0;
     root.dataset.view = 'detail';
 
-    if (isSheet()) setSheet(sheet.state === 'peek' || opts.half ? 'half' : sheet.state);
+    if (isSheet()) setSheet(sheet.state === 'closed' || sheet.state === 'peek' || opts.half ? 'half' : sheet.state);
 
     if (!opts.noPan) focusOn(r);
     try { history.replaceState(null, '', '#r' + r.id); } catch (e) {}
@@ -385,17 +388,32 @@
     if (h && opts.focus) h.focus({ preventScroll: true });
   }
 
-  function closeDetail(keepSheet) {
+  /* Pe telefon foaia coboară întâi și se golește după, ca să nu alunece
+     în jos goală */
+  var hideTimer = 0;
+
+  function hideDetail() {
+    el.detail.hidden = true;
+    el.detail.innerHTML = '';
+    el.listView.hidden = false;
+  }
+
+  function closeDetail() {
     if (root.dataset.view !== 'detail') return;
     var id = activeId;
     var hadFocus = el.panel.contains(document.activeElement);
     setActive(null);
-    el.detail.hidden = true;
-    el.detail.innerHTML = '';
-    el.listView.hidden = false;
-    el.listView.scrollTop = listScroll;
     root.dataset.view = 'list';
-    if (isSheet() && !keepSheet) setSheet(sheet.state);
+    if (isSheet()) {
+      setSheet('closed');
+      clearTimeout(hideTimer);
+      hideTimer = setTimeout(function () {
+        if (root.dataset.view !== 'detail') hideDetail();
+      }, 400);
+    } else {
+      hideDetail();
+      el.listView.scrollTop = listScroll;
+    }
     try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {}
 
     var b = el.list.querySelector('[data-id="' + id + '"]');
@@ -535,6 +553,78 @@
     document.dispatchEvent(new Event('locatii:ready'));
   }
 
+  /* Harta de bază: hartă vectorială (OpenFreeMap, desenată cu MapLibre)
+     cu numele locurilor în limba paginii: Ungaria, Ucraina, Budapesta,
+     Belgrad. Unde un loc nu are nume în română rămâne numele lui în
+     litere latine. Fără WebGL sau dacă stilul nu se încarcă, rămâne
+     harta OpenStreetMap obișnuită (nume în limba fiecărei țări). */
+  var MAP_STYLE = 'https://tiles.openfreemap.org/styles/liberty';
+  var MAP_LANG = (document.documentElement.lang || 'ro').slice(0, 2);
+  var OSM_ATTR = '© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>';
+  var VECTOR_ATTR = '<a href="https://openfreemap.org" target="_blank" rel="noopener">OpenFreeMap</a> © <a href="https://www.openmaptiles.org/" target="_blank" rel="noopener">OpenMapTiles</a> ' + OSM_ATTR;
+  var rasterBase = null;
+
+  function hasWebGL2() {
+    try {
+      var gl = document.createElement('canvas').getContext('webgl2');
+      if (!gl) return false;
+      var lose = gl.getExtension('WEBGL_lose_context');
+      if (lose) lose.loseContext();
+      return true;
+    } catch (e) {
+      return false;
+    }
+  }
+
+  function addRasterBase() {
+    if (rasterBase) return;
+    rasterBase = L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      attribution: OSM_ATTR,
+      maxZoom: 19
+    }).once('load', mapReady).addTo(map);
+  }
+
+  /* Toate etichetele cu nume: întâi name:ro, apoi scrierea latină, apoi
+     numele local. Etichetele cu numărul drumului (ref) rămân cum sunt. */
+  function localizeLabels(style) {
+    var field = ['coalesce', ['get', 'name:' + MAP_LANG], ['get', 'name:latin'], ['get', 'name']];
+    (style.layers || []).forEach(function (layer) {
+      var text = layer.layout && layer.layout['text-field'];
+      if (text && JSON.stringify(text).indexOf('name') !== -1) layer.layout['text-field'] = field;
+    });
+    return style;
+  }
+
+  function addBaseMap() {
+    if (typeof L.maplibreGL !== 'function' || !hasWebGL2()) {
+      addRasterBase();
+      return;
+    }
+    fetch(MAP_STYLE).then(function (res) {
+      if (!res.ok) throw new Error(res.status);
+      return res.json();
+    }).then(function (style) {
+      if (rasterBase) return;
+      var layer = L.maplibreGL({
+        style: localizeLabels(style),
+        attributionControl: { customAttribution: VECTOR_ATTR }
+      }).addTo(map);
+      var gl = layer.getMaplibreMap();
+      var loaded = false;
+      gl.once('load', function () {
+        loaded = true;
+        mapReady();
+      });
+      /* Stilul n-a putut fi desenat (nu o bucată de hartă lipsă) */
+      gl.on('error', function (e) {
+        if (loaded || e.tile || e.sourceId) return;
+        loaded = true;
+        map.removeLayer(layer);
+        addRasterBase();
+      });
+    }).catch(addRasterBase);
+  }
+
   /* startView: pune vederea de pornire înainte să intre pinii pe hartă.
      Altfel, când zoomul de pornire cade pe alt nivel de grupare decât cel
      inițial (ecrane mari), grupurile se refac animat și pinii alunecă. */
@@ -548,12 +638,9 @@
       worldCopyJump: false
     }).setView([45.9, 24.97], 7);
 
-    /* Când s-au încărcat primele bucăți de hartă, pleacă ecranul de
-       încărcare (js/loader.js) */
-    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
-      attribution: '© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>',
-      maxZoom: 19
-    }).once('load', mapReady).addTo(map);
+    /* Când harta s-a desenat prima oară, pleacă ecranul de încărcare
+       (js/loader.js) */
+    addBaseMap();
     map.attributionControl.setPrefix(false);
 
     cluster = L.markerClusterGroup({
@@ -589,16 +676,21 @@
     map.on('zoomend moveend', paintClusters);
     cluster.on('animationend', paintClusters);
 
-    /* Pe telefon, o atingere pe hartă strânge foaia */
+    /* Pe telefon, o atingere pe hartă închide restaurantul deschis */
     map.on('click', function () {
-      if (isSheet() && sheet.state !== 'peek') setSheet('peek');
+      if (isSheet() && root.dataset.view === 'detail') closeDetail();
       if (document.activeElement === el.search) el.search.blur();
     });
   }
 
+  /* Pe telefon nu e listă: căutarea arată rezultatele direct pe hartă */
+  function pinVisible(r) {
+    return passesFilters(r) && (!isSheet() || passesSearch(r));
+  }
+
   function refreshPins() {
     cluster.clearLayers();
-    cluster.addLayers(all.filter(passesFilters).map(function (r) { return markers[r.id]; }));
+    cluster.addLayers(all.filter(pinVisible).map(function (r) { return markers[r.id]; }));
     paintClusters();
   }
 
@@ -684,8 +776,10 @@
   function scheduleFit() {
     clearTimeout(fitTimer);
     fitTimer = setTimeout(function () {
-      if (!query && !filters.size && !me) fitRomania();
-      else fitTo(results());
+      if (!query && !filters.size && !me) { fitRomania(); return; }
+      var list = results();
+      if (list.length) fitTo(list);
+      else if (isSheet()) toast('Niciun restaurant găsit. Încearcă alt oraș sau scoate câteva filtre.');
     }, 380);
   }
 
@@ -693,24 +787,23 @@
   /* ================================================
      6. FOAIA DE JOS (telefon)
      ================================================ */
-  var sheet = { state: 'peek', visible: 0, target: 0 };
+  /* Pe telefon nu e listă: harta e liberă, iar foaia apare doar cu un
+     restaurant ales (strânsă, la jumătate sau pe tot ecranul) și se
+     închide cu X, trasă în jos sau cu o atingere pe hartă. */
+  var sheet = { state: 'closed', visible: 0, target: 0 };
+  var SHEET_ORDER = ['closed', 'peek', 'half', 'full'];
 
   function sheetHeights() {
+    if (root.dataset.view !== 'detail') return { closed: 0, peek: 0, half: 0, full: 0 };
     var H = root.clientHeight;
     var full = Math.max(160, H - sheetTop());
     var grab = el.panel.querySelector('.loc-panel__grab').offsetHeight;
-    var peek;
-    if (root.dataset.view === 'detail') {
-      var bar = el.detail.querySelector('.loc-detail__bar');
-      var head = el.detail.querySelector('.loc-detail__head');
-      peek = grab + (bar ? bar.offsetHeight : 0) + (head ? head.offsetHeight : 80) + 6;
-    } else {
-      var lh = el.listView.querySelector('.loc-list__head').offsetHeight;
-      peek = grab + lh + 48;
-    }
+    /* X-ul stă peste colțul titlului, nu deasupra lui */
+    var head = el.detail.querySelector('.loc-detail__head');
+    var peek = grab + (head ? head.offsetHeight : 80) + 6;
     peek = Math.min(peek, Math.round(H * 0.45));
     var half = Math.max(peek + 60, Math.round(H * 0.5));
-    return { peek: Math.min(peek, full), half: Math.min(half, full), full: full };
+    return { closed: 0, peek: Math.min(peek, full), half: Math.min(half, full), full: full };
   }
 
   function sheetTop() {
@@ -723,6 +816,7 @@
   }
 
   function setSheet(state) {
+    if (root.dataset.view !== 'detail') state = 'closed';
     var hs = sheetHeights();
     sheet.state = state;
     sheet.target = hs[state];
@@ -763,8 +857,8 @@
       e.preventDefault();
       var hs = sheetHeights();
       var v = drag.v0 - dy;
-      if (v > hs.full) v = hs.full + (v - hs.full) * 0.15;   /* rezistență la capete */
-      if (v < hs.peek) v = hs.peek - (hs.peek - v) * 0.3;
+      if (v > hs.full) v = hs.full + (v - hs.full) * 0.15;   /* rezistență sus */
+      if (v < 0) v = 0;
       setVisible(v);
 
       var dt = e.timeStamp - drag.lastT;
@@ -781,19 +875,20 @@
       dragEndedAt = Date.now();
 
       var hs = sheetHeights();
-      var order = ['peek', 'half', 'full'];
+      var order = SHEET_ORDER;
       var v = sheet.visible;
       var next;
       if (Math.abs(d.vel) > 0.45) {
         /* aruncată: trece la poziția următoare în direcția mișcării */
         if (d.vel < 0) next = order.filter(function (s) { return hs[s] > v + 2; })[0] || 'full';
-        else next = order.filter(function (s) { return hs[s] < v - 2; }).pop() || 'peek';
+        else next = order.filter(function (s) { return hs[s] < v - 2; }).pop() || 'closed';
       } else {
         next = order.reduce(function (best, s) {
           return Math.abs(hs[s] - v) < Math.abs(hs[best] - v) ? s : best;
-        }, 'peek');
+        }, 'closed');
       }
-      setSheet(next);
+      if (next === 'closed') closeDetail();
+      else setSheet(next);
     }
 
     el.panel.addEventListener('touchend', end);
@@ -844,7 +939,6 @@
       setMe({ lat: p.coords.latitude, lng: p.coords.longitude });
       var list = renderList();
       if (activeId != null) rerenderDetail();
-      if (isSheet() && sheet.state === 'peek') setSheet('half');
       el.listView.scrollTop = 0;
 
       /* Tu și cele mai apropiate trei restaurante */
@@ -881,36 +975,34 @@
      8. EVENIMENTE
      ================================================ */
   function bindEvents() {
-    /* Căutare */
+    /* Căutare: nu caută în timp ce scrii, ci doar la Enter (sau „Caută”
+       pe tastatura telefonului, care trimite formularul) */
     el.search.addEventListener('input', function () {
-      query = el.search.value.trim();
       el.clear.hidden = !el.search.value;
-      if (root.dataset.view === 'detail') closeDetail(true);
-      renderList();
+    });
+
+    el.form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      query = el.search.value.trim();
+      if (root.dataset.view === 'detail') closeDetail();
+      var list = renderList();
+      if (isSheet()) {
+        refreshPins();
+        el.search.blur();   /* închide tastatura, harta se vede întreagă */
+      }
       el.listView.scrollTop = 0;
-      scheduleFit();
+      if (query && list.length === 1) openDetail(list[0].id, { half: true });
+      else scheduleFit();
     });
 
     el.search.addEventListener('focus', function () {
-      if (isSheet()) {
-        if (root.dataset.view === 'detail') closeDetail(true);
-        setSheet('full');
-      }
+      if (isSheet() && root.dataset.view === 'detail') closeDetail();
     });
 
     el.search.addEventListener('keydown', function (e) {
       if (e.key === 'Escape' && el.search.value) {
         e.preventDefault();
         el.clear.click();
-      } else if (e.key === 'Enter') {
-        e.preventDefault();
-        var list = results();
-        if (isSheet()) {
-          el.search.blur();
-          setSheet(list.length ? 'half' : 'peek');
-        }
-        if (list.length === 1) openDetail(list[0].id, { half: true });
-        else scheduleFit();
       }
     });
 
@@ -919,6 +1011,7 @@
       query = '';
       el.clear.hidden = true;
       renderList();
+      if (isSheet()) refreshPins();
       scheduleFit();
       el.search.focus();
     });
@@ -1003,7 +1096,7 @@
 
   function applyFilters() {
     refreshPins();
-    if (activeId != null && !passesFilters(byId[activeId])) closeDetail(true);
+    if (activeId != null && !passesFilters(byId[activeId])) closeDetail();
     renderList();
     el.listView.scrollTop = 0;
     scheduleFit();
@@ -1031,10 +1124,18 @@
     }
   }
 
+  var lastMode = null;
+
   function layout() {
-    if (isSheet()) {
+    var mode = isSheet();
+    if (lastMode !== null && mode !== lastMode) {
+      if (cluster) refreshPins();   /* căutarea filtrează pinii doar pe telefon */
+      rerenderDetail();             /* X pe telefon, „Toate restaurantele” pe calculator */
+    }
+    lastMode = mode;
+    if (mode) {
       root.style.setProperty('--sheet-top', sheetTop() + 'px');
-      setSheet(sheet.state);
+      setSheet(root.dataset.view === 'detail' && sheet.state === 'closed' ? 'half' : sheet.state);
     } else {
       root.removeAttribute('data-sheet');
       root.style.removeProperty('--sheet-visible');
