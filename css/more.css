@@ -262,8 +262,6 @@
     height: var(--statusbar-h);
     background: #0B0B0B;
     pointer-events: none;
-    /* Rămâne pe loc la trecerea dintre pagini, nu se stinge cu restul */
-    view-transition-name: meso-statusbar;
   }
 }
 

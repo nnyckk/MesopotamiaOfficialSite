@@ -102,60 +102,24 @@
 }
 
 
-/* ---------- HERO — secțiune separată, cu video-ul de pe Acasă ---------- */
-.ct-hero {
-  position: relative;
-  overflow: hidden;
-  isolation: isolate;
-  background: var(--acasa-ink);
-  color: var(--color-white);
-  min-height: clamp(280px, 38vh, 400px);
-  display: flex;
-  align-items: flex-end;
-}
-
-.ct-hero__video {
-  position: absolute;
-  inset: 0;
-  z-index: -2;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-
-/* Voalul de pe Acasă, puțin mai închis ca textul să se citească */
-.ct-hero::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  background: linear-gradient(180deg, rgba(0, 0, 0, .35) 0%, rgba(0, 0, 0, .25) 40%, rgba(0, 0, 0, .8) 100%);
-}
-
+/* ---------- TITLUL PAGINII: simplu, pe fundalul paginii ---------- */
+/* Ca titlul paginilor legale: eticheta roșie, titlul mare, iar dedesubt
+   textul de prezentare, gri */
 .ct-hero__in {
-  width: 100%;
-  display: flex;
-  flex-wrap: wrap;
-  align-items: end;
-  justify-content: space-between;
-  gap: 16px 40px;
-  padding-block: 48px 40px;
+  padding-top: clamp(40px, 5vw, 64px);
 }
 
 .ct-hero__title {
-  font-size: clamp(32px, 4vw, 52px);
-}
-
-/* Roșul nu se citește peste video */
-.ct-hero .ct-eyebrow {
-  color: rgba(255, 255, 255, .75);
+  font-size: clamp(34px, 5vw, 56px);
+  color: var(--acasa-ink);
 }
 
 .ct-hero__lead {
-  margin: 0;
-  max-width: 52ch;
-  font-size: 15px;
-  color: rgba(255, 255, 255, .85);
+  margin: 18px 0 0;
+  max-width: 64ch;
+  font-size: 16px;
+  line-height: 1.65;
+  color: var(--acasa-muted);
 }
 
 
@@ -164,13 +128,34 @@
   padding-block: clamp(40px, 5vw, 64px) clamp(64px, 8vw, 104px);
 }
 
-/* Bara de taburi: gri-cald, colțuri rotunjite sus */
+/* Taburile și panoul de sub ele: un singur card mare, cu umbra
+   cardurilor de pe site (ca produsele din Meniu), puțin mai largă */
+.ct-card {
+  border-radius: 20px 20px 24px 24px;
+  box-shadow: 0 1px 2px rgba(11, 11, 11, .04), 0 10px 32px rgba(11, 11, 11, .08);
+}
+
+@media (max-width: 699px) {
+  .ct-card {
+    border-radius: 18px;
+  }
+}
+
+/* Tabletă: cardul e lipit de marginile ecranului, fără umbră */
+@media (min-width: 700px) and (max-width: 899px) {
+  .ct-card {
+    box-shadow: none;
+  }
+}
+
+/* Bara de taburi: gri-cald, colțuri rotunjite sus. Doar o margine
+   subțire în jurul taburilor, ca ele să fie cât mai mari. */
 .ct-tabs {
   position: relative;
   display: flex;
   align-items: flex-end;
   gap: 0;
-  padding: 8px 14px 0;
+  padding: 5px 5px 0;
   background: var(--acasa-tile);
   border-radius: 20px 20px 0 0;
   overflow-x: auto;
@@ -182,22 +167,26 @@
   display: none;
 }
 
+/* Taburile cresc cât să umple toată bara, la lățimi egale; dacă nu
+   încap, bara se derulează pe orizontală */
 .ct-tab {
   position: relative;
-  flex: none;
+  flex: 1 0 0;
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: 8px;
-  height: 42px;
+  height: 52px;
   padding: 0 18px;
   font-family: var(--font-acasa);
   font-weight: 600;
-  font-size: 13px;
+  font-size: 14px;
   line-height: 1;
   white-space: nowrap;
   color: var(--acasa-muted);
   border: 0;
-  border-radius: 12px 12px 0 0;
+  /* colțul barei (20px) minus marginea (5px), ca să fie paralele */
+  border-radius: 15px 15px 0 0;
   /* separatorul subțire dintre taburi, ca în Chrome */
   background: linear-gradient(rgba(11, 11, 11, .18), rgba(11, 11, 11, .18)) left center / 1px 18px no-repeat;
   cursor: pointer;
@@ -212,8 +201,10 @@
   background-image: none;
 }
 
+/* Iconițe pline (Phosphor Fill), ca în filtrele de la Locații și în
+   bara de categorii din Meniu */
 .ct-tab i {
-  font-size: 16px;
+  font-size: 18px;
 }
 
 .ct-tab:hover {
@@ -222,10 +213,11 @@
 }
 
 /* Tabul activ: alb, lipit de card, cu colțurile curbate spre exterior */
+/* Aceeași grosime ca la celelalte: la 700 fontul trece pe Archivo
+   îngust și textul pare mai mic */
 .ct-tab[aria-selected="true"] {
   background-color: var(--color-white);
   color: var(--acasa-ink);
-  font-weight: 700;
 }
 
 .ct-tab[aria-selected="true"] i {
@@ -252,68 +244,227 @@
   background: radial-gradient(circle at 100% 0, transparent 11.5px, var(--color-white) 12px);
 }
 
+/* Lângă marginea barei nu e loc pentru colțul întors (pe telefon
+   ::after e săgeata sau bifa din dreapta, rămâne) */
+@media (min-width: 700px) {
+  .ct-tab:first-child[aria-selected="true"]::before,
+  .ct-tab:last-child[aria-selected="true"]::after {
+    display: none;
+  }
+}
+
 .ct-tab:focus-visible {
   outline-offset: -3px;
 }
 
-/* Pe telefon: taburile unul sub altul, ca o listă (fără scroll orizontal) */
+/* ---------- TELEFON: întâi lista de subiecte, apoi formularul ----------
+   js/contact.js pune data-step pe .ct: „list” sau „form”. */
+.ct-back,
+.ct-tab__sub,
+.ct-hero__lead--short {
+  display: none;
+}
+
 @media (max-width: 699px) {
+  /* Textul lung de sus e înlocuit de un rând scurt: lista spune
+     singură la ce e bun fiecare formular */
+  .ct-hero__lead--long {
+    display: none;
+  }
+
+  .ct-hero__lead--short {
+    display: block;
+  }
+
+  /* Cardul mare de pe desktop nu mai există: fiecare subiect e
+     cardul lui, iar formularul are cardul lui */
+  .ct-card {
+    border-radius: 0;
+    box-shadow: none;
+  }
+
+  /* ---- Pasul 1: lista ---- */
   .ct-tabs {
     flex-direction: column;
     align-items: stretch;
-    gap: 6px;
-    padding: 8px;
-    border-radius: 18px 18px 0 0;
+    gap: 10px;
+    padding: 0;
+    background: none;
+    border-radius: 0;
     overflow: visible;
   }
 
   .ct-tab {
+    flex: none;
+    display: grid;
+    grid-template-columns: 44px minmax(0, 1fr) 16px;
+    grid-template-areas:
+      "icon name go"
+      "icon sub  go";
+    column-gap: 14px;
+    row-gap: 2px;
+    align-items: center;
     width: 100%;
-    height: 48px;
-    padding: 0 16px;
-    gap: 12px;
-    font-size: 14px;
-    border-radius: 12px;
-    background-image: none;
-    background-color: rgba(255, 255, 255, .45);
+    height: auto;
+    min-height: 76px;
+    padding: 14px 16px;
+    border-radius: 18px;
+    background: var(--color-white);
+    box-shadow: 0 1px 2px rgba(11, 11, 11, .04), 0 4px 14px rgba(11, 11, 11, .06);
+    color: var(--acasa-ink);
+    text-align: left;
+    white-space: normal;
+    transition: transform .15s ease, box-shadow .15s ease;
+    -webkit-tap-highlight-color: transparent;
   }
 
-  /* săgeata din dreapta fiecărui tab */
-  .ct-tab::after {
-    content: "\203A";
-    margin-left: auto;
-    font-size: 20px;
-    line-height: 1;
-    color: rgba(11, 11, 11, .3);
+  .ct-tab:active {
+    transform: scale(.98);
   }
 
-  .ct-tab i {
-    font-size: 18px;
-  }
-
-  .ct-tab[aria-selected="true"] {
+  .ct-tab:hover {
     background-color: var(--color-white);
-    box-shadow: inset 3px 0 0 var(--acasa-red);
   }
 
-  /* fără colțurile „browser” — tabul activ e un rând evidențiat */
-  .ct-tab[aria-selected="true"]::before {
-    content: none;
+  /* Iconița, într-un cerc roșu deschis */
+  .ct-tab i {
+    grid-area: icon;
+    width: 44px;
+    height: 44px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: rgba(227, 40, 44, .09);
+    color: var(--acasa-red);
+    font-size: 21px;
   }
 
+  .ct-tab__name {
+    grid-area: name;
+    align-self: end;
+    font-size: 16px;
+    font-weight: 600;
+    line-height: 1.25;
+  }
+
+  .ct-tab__sub {
+    grid-area: sub;
+    align-self: start;
+    display: block;
+    font-size: 13.5px;
+    font-weight: 400;
+    line-height: 1.35;
+    color: var(--acasa-muted);
+  }
+
+  /* Săgeata din dreapta, la fel la toate (în listă nu e nimic „ales”) */
+  .ct-tab::after,
   .ct-tab[aria-selected="true"]::after {
+    content: "\203A";
+    grid-area: go;
     position: static;
     width: auto;
     height: auto;
     background: none;
-    content: "\2713";
-    font-size: 15px;
-    font-weight: 700;
+    justify-self: end;
+    font-size: 24px;
+    font-weight: 400;
+    line-height: 1;
+    color: rgba(11, 11, 11, .3);
+  }
+
+  .ct-tab[aria-selected="true"]::before {
+    content: none;
+  }
+
+  .ct-tab[aria-selected="true"] {
+    background-color: var(--color-white);
+    box-shadow: 0 1px 2px rgba(11, 11, 11, .04), 0 4px 14px rgba(11, 11, 11, .06);
+  }
+
+  .ct-tab[aria-selected="true"] i {
     color: var(--acasa-red);
   }
 
-  .ct-panel {
-    border-radius: 0 0 18px 18px;
+  .ct[data-step="list"] .ct-panel,
+  .ct[data-step="list"] .ct-back {
+    display: none;
+  }
+
+  .ct[data-step="list"] .ct-tabs {
+    animation: ct-from-left .3s cubic-bezier(.2, .8, .2, 1);
+  }
+
+  /* ---- Pasul 2: formularul, pe tot ecranul ---- */
+  .ct[data-step="form"] .ct-hero,
+  .ct[data-step="form"] .ct-tabs {
+    display: none;
+  }
+
+  .ct[data-step="form"] .ct-body {
+    padding-top: 16px;
+  }
+
+  .ct-back {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    height: 40px;
+    margin-bottom: 14px;
+    padding: 0 16px 0 10px;
+    border: 0;
+    border-radius: 999px;
+    background: var(--color-white);
+    box-shadow: inset 0 0 0 1.5px var(--acasa-tile);
+    color: var(--acasa-ink);
+    font-family: var(--font-acasa);
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .ct-back i {
+    font-size: 16px;
+  }
+
+  .ct-back:active {
+    background: var(--acasa-paper);
+  }
+
+  /* .ct în față: regula generală a panoului vine mai jos în fișier */
+  .ct .ct-panel {
+    padding: 24px 20px 28px;
+    border-radius: 20px;
+    box-shadow: 0 1px 2px rgba(11, 11, 11, .04), 0 4px 14px rgba(11, 11, 11, .06);
+  }
+
+  .ct[data-step="form"] .ct-panel:not([hidden]) {
+    animation: ct-from-right .3s cubic-bezier(.2, .8, .2, 1);
+  }
+
+  .ct-panel__title:focus {
+    outline: none;
+  }
+
+  /* Butonul de trimitere, pe toată lățimea, ușor de apăsat cu degetul */
+  .ct .ct-panel .contact-form__actions .ct-btn {
+    width: 100%;
+  }
+}
+
+@keyframes ct-from-right {
+  from { opacity: 0; transform: translateX(24px); }
+}
+
+@keyframes ct-from-left {
+  from { opacity: 0; transform: translateX(-24px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ct[data-step] .ct-tabs,
+  .ct[data-step] .ct-panel {
+    animation: none !important;
   }
 }
 
@@ -432,7 +583,6 @@
 }
 
 .ct-platform--glovo { --brand: #FFC244; }
-.ct-platform--bolt  { --brand: #34D186; }
 .ct-platform--wolt  { --brand: #009DE0; }
 
 .ct-platform__name {
@@ -472,13 +622,12 @@
 }
 
 
-/* ---------- Carieră: fotografia ---------- */
+/* ---------- Carieră: fotografia, pe toată lățimea coloanei ---------- */
 .ct-photo {
   margin: 0;
   border-radius: 16px;
   overflow: hidden;
   aspect-ratio: 4 / 3;
-  max-width: 480px;
   background: var(--acasa-tile);
 }
 
@@ -492,14 +641,19 @@
 
 /* ---------- Formularele din pagina Contact: inputuri ca pe Acasă ---------- */
 .ct .contact-form {
-  gap: 14px;
+  gap: 18px;
+}
+
+/* Etichetele: mai mari și ușor de citit, nu mici cu majuscule */
+.ct .contact-field {
+  gap: 8px;
 }
 
 .ct .contact-field__label {
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: .08em;
-  text-transform: uppercase;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0;
+  text-transform: none;
   color: var(--acasa-ink);
 }
 
@@ -507,7 +661,7 @@
 .ct .contact-textarea {
   font-family: var(--font-acasa);
   font-size: 16px; /* sub 16px iOS face zoom pe input */
-  padding: 10px 18px;
+  padding: 12px 20px;
   background: var(--acasa-paper);
   border: 2px solid var(--acasa-tile);
   border-radius: 999px;
@@ -538,12 +692,12 @@
   background: var(--acasa-paper);
   border: 2px dashed rgba(11, 11, 11, 0.18);
   border-radius: 16px;
-  font-size: 13px;
-  padding: 20px;
+  font-size: 15px;
+  padding: 22px;
 }
 
 .ct .contact-file__hint {
-  font-size: 12px;
+  font-size: 13px;
 }
 
 .ct .contact-file__list {
@@ -568,15 +722,14 @@
 }
 
 .ct .contact-consent {
-  font-size: 13px;
+  font-size: 14px;
+  line-height: 1.55;
 }
 
 .ct .contact-consent__title {
   display: block;
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: .08em;
-  text-transform: uppercase;
+  font-size: 14px;
+  font-weight: 600;
   color: var(--acasa-ink);
   margin-bottom: 2px;
 }
@@ -896,3 +1049,294 @@
   display: none;
 }
 
+
+
+/* ---------- ZIUA/ORA: calendarul mic (js/contact.js) ---------- */
+.ct-date {
+  position: relative;
+}
+
+.ct .ct-date .contact-input {
+  cursor: pointer;
+  caret-color: transparent;
+  padding-right: 52px;
+}
+
+.ct .ct-date.is-open .contact-input {
+  border-color: var(--acasa-ink);
+}
+
+.ct-date__icon {
+  position: absolute;
+  right: 20px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 20px;
+  color: var(--acasa-muted);
+  pointer-events: none;
+}
+
+.ct-cal {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 0;
+  z-index: 40;
+  width: min(340px, 100%);
+  padding: 14px 16px 16px;
+  background: #FFFFFF;
+  border-radius: 22px;
+  box-shadow: 0 2px 6px rgba(11, 11, 11, .06), 0 18px 48px rgba(11, 11, 11, .16);
+  color: var(--acasa-ink);
+  animation: ct-cal-in .18s cubic-bezier(.2, .8, .2, 1);
+}
+
+.ct-cal[hidden] {
+  display: none;
+}
+
+@keyframes ct-cal-in {
+  from { opacity: 0; transform: translateY(-6px); }
+}
+
+/* În calendar, focusul de la tastatură e un inel negru subțire,
+   nu conturul roșu gros de pe restul paginii */
+.ct .ct-cal :focus-visible {
+  outline: 2px solid var(--acasa-ink);
+  outline-offset: 2px;
+}
+
+.ct-cal__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 8px;
+}
+
+.ct-cal__month {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.ct-cal__nav {
+  width: 38px;
+  height: 38px;
+  display: grid;
+  place-items: center;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--acasa-ink);
+  font-size: 17px;
+  cursor: pointer;
+  transition: background-color .15s ease, opacity .15s ease;
+}
+
+.ct-cal__nav:hover:not(:disabled) {
+  background: var(--acasa-paper);
+}
+
+.ct-cal__nav:disabled {
+  opacity: .25;
+  cursor: default;
+}
+
+/* La alegerea orei, săgețile lunii nu au ce căuta */
+.ct-cal.is-time .ct-cal__nav {
+  visibility: hidden;
+}
+
+.ct-cal__body {
+  display: grid;
+  align-content: center;
+}
+
+.ct-cal__grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 2px;
+}
+
+.ct-cal__grid--hours {
+  grid-template-columns: repeat(6, 1fr);
+  gap: 6px;
+}
+
+.ct-cal__grid--minutes {
+  grid-template-columns: repeat(4, 1fr);
+  gap: 6px;
+}
+
+.ct-cal__wd {
+  padding: 4px 0 6px;
+  font-size: 12px;
+  font-weight: 600;
+  text-align: center;
+  color: var(--acasa-muted);
+}
+
+.ct-cal__day,
+.ct-cal__cell {
+  border: 0;
+  background: transparent;
+  color: var(--acasa-ink);
+  font-family: var(--font-acasa);
+  font-size: 14px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+  transition: background-color .15s ease, color .15s ease;
+}
+
+.ct-cal__day {
+  aspect-ratio: 1;
+  min-height: 36px;
+  border-radius: 50%;
+}
+
+.ct-cal__cell {
+  height: 40px;
+  border-radius: 999px;
+  background: var(--acasa-paper);
+  font-size: 15px;
+}
+
+.ct-cal__day:hover:not(:disabled),
+.ct-cal__cell:hover:not(:disabled) {
+  background: var(--acasa-tile);
+}
+
+.ct-cal__day.is-today {
+  box-shadow: inset 0 0 0 1.5px var(--acasa-red);
+}
+
+.ct-cal__day[aria-pressed="true"],
+.ct-cal__cell[aria-pressed="true"],
+.ct-cal__day[aria-pressed="true"]:hover,
+.ct-cal__cell[aria-pressed="true"]:hover {
+  background: var(--acasa-red);
+  color: #FFFFFF;
+  box-shadow: none;
+}
+
+/* Zilele și orele din viitor: se văd, dar nu se pot alege */
+.ct-cal__day:disabled,
+.ct-cal__cell:disabled {
+  color: rgba(11, 11, 11, .2);
+  cursor: default;
+}
+
+.ct-cal__cell:disabled {
+  background: transparent;
+}
+
+/* Rândul cu ora: eticheta în stânga, ora ca o singură capsulă
+   „16 : 40” în dreapta; fiecare jumătate deschide grila ei */
+.ct-cal__time {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px solid rgba(11, 11, 11, .08);
+}
+
+.ct-cal__label {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.ct-cal__label i {
+  font-size: 18px;
+  color: var(--acasa-muted);
+}
+
+.ct-cal__clock {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 3px;
+  border-radius: 999px;
+  background: var(--acasa-paper);
+  box-shadow: inset 0 0 0 1.5px var(--acasa-tile);
+}
+
+.ct-cal__seg {
+  min-width: 52px;
+  height: 38px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--acasa-ink);
+  font-family: var(--font-acasa);
+  font-size: 17px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+  transition: background-color .15s ease, color .15s ease, box-shadow .15s ease;
+}
+
+.ct-cal__seg:hover {
+  background: #FFFFFF;
+  box-shadow: 0 1px 3px rgba(11, 11, 11, .08);
+}
+
+.ct-cal__seg[aria-expanded="true"],
+.ct-cal__seg[aria-expanded="true"]:hover {
+  background: var(--acasa-ink);
+  color: #FFFFFF;
+  box-shadow: none;
+}
+
+.ct-cal__colon {
+  padding: 0 1px;
+  font-size: 17px;
+  font-weight: 600;
+  color: var(--acasa-muted);
+}
+
+/* Butoanele de jos: două jumătăți egale */
+.ct-cal__foot {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-top: 14px;
+}
+
+.ct-cal__btn {
+  height: 44px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--acasa-ink);
+  color: #FFFFFF;
+  font-family: var(--font-acasa);
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color .15s ease;
+}
+
+.ct-cal__btn:hover {
+  background: #2A2A2A;
+}
+
+.ct-cal__btn--ghost {
+  background: var(--acasa-paper);
+  color: var(--acasa-ink);
+  box-shadow: inset 0 0 0 1.5px var(--acasa-tile);
+}
+
+.ct-cal__btn--ghost:hover {
+  background: var(--acasa-tile);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ct-cal {
+    animation: none;
+  }
+}
