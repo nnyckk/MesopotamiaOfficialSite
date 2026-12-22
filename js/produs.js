@@ -43,6 +43,8 @@
   }).then(function () {
     /* Conținutul apare lin abia când e gata (vezi .is-ready în produs.css) */
     document.body.classList.add('is-ready');
+    /* Pentru ecranul de încărcare (js/loader.js) */
+    document.dispatchEvent(new Event('produs:ready'));
   });
 
   function findProduct(categories, pid) {

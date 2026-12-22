@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+s<!DOCTYPE html>
 <html lang="ro">
 <head>
   <meta charset="UTF-8">
@@ -16,39 +16,18 @@
 
   <link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/regular/style.css">
   <link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/bold/style.css">
-  <link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/fill/style.css">
-  <link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/duotone/style.css">
 
   <!-- Leaflet -->
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
   <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.css">
-  <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.Default.css">
 
   <link rel="stylesheet" href="css/fonts.css?v=2">
   <link rel="stylesheet" href="css/more.css?v=5">
   <link rel="stylesheet" href="css/layout.css?v=24">
   <link rel="stylesheet" href="css/acasa-theme.css?v=3">
-  <link rel="stylesheet" href="css/locatii.css?v=7">
+  <link rel="stylesheet" href="css/locatii.css?v=14">
   <script>(function(){if(localStorage.getItem('theme')!=='dark')document.documentElement.dataset.theme='light';})()</script>
 
-  <style>
-    /* Cluster marker inline */
-    .rest-cluster {
-      width: 40px;
-      height: 40px;
-      background: var(--color-primary);
-      border: 2px solid #fff;
-      border-radius: 50%;
-      color: #fff;
-      font-family: var(--font-heading);
-      font-weight: 800;
-      font-size: 0.8rem;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      box-shadow: 0 2px 10px rgba(0,0,0,0.4);
-    }
-  </style>
 </head>
 <body class="page-locatii">
   <!-- Fâșia neagră de sub bara de stare (css/more.css) -->
@@ -90,226 +69,80 @@
       </nav>
     </div>
   </header>
+  <!-- Ecranul de încărcare (js/loader.js): așteaptă harta -->
+  <script src="js/loader.js?v=1" data-wait="locatii:ready"></script>
 
 
-  <!-- PAGE WRAP -->
-  <div class="rest-page-wrap">
+  <!-- LOCAȚII: harta pe tot ecranul, iar peste ea căutarea, filtrele și
+       panoul cu restaurantele (în stânga pe calculator, foaie care se trage
+       de jos pe telefon). Lista și detaliile se construiesc în js/locatii.js. -->
+  <main class="loc" id="loc">
+    <h1 class="sr-only">Restaurantele Mesopotamia</h1>
 
-  <!-- SHELL: SPLIT LAYOUT -->
-  <div class="rest-shell-wrap">
+    <div class="loc-map" id="locMap" role="region" aria-label="Harta restaurantelor Mesopotamia"></div>
 
-  <!-- BARA SEARCH + FILTRE -->
-  <div class="rest-toolbar">
-    <p class="rest-count" id="restCount" aria-live="polite">Se încarcă...</p>
-    <div class="rest-toolbar__search">
-      <i class="ph-bold ph-magnifying-glass" aria-hidden="true"></i>
-      <input
-        type="search"
-        id="restSearch"
-        placeholder="Găsește un restaurant..."
-        aria-label="Caută restaurant"
-        autocomplete="off"
-      >
-      <button class="rest-search-clear" id="restSearchClear" aria-label="Șterge căutarea" hidden>
-        <i class="ph-bold ph-x" aria-hidden="true"></i>
-      </button>
-      <button class="rest-filter-btn" id="restFilterBtn" aria-label="Deschide filtre">
-        <i class="ph-bold ph-sliders-horizontal" aria-hidden="true"></i>
-        <span>Filtrare</span>
-        <span class="rest-filter-count" id="restFilterCount" hidden></span>
-      </button>
-    </div>
-
-    <button class="rest-location-btn" id="restLocationBtn" aria-label="Restaurante lângă mine">
-      <i class="ph-bold ph-person"></i>
-    </button>
-
-    <!-- Comutator Hartă / Listă (desktop only) -->
-    <div class="rest-viewtoggle" role="tablist" aria-label="Mod afișare">
-      <button class="rest-viewtoggle__btn is-active" data-view="map" role="tab" aria-selected="true">
-        <i class="ph-bold ph-map-trifold" aria-hidden="true"></i><span>Hartă</span>
-      </button>
-      <button class="rest-viewtoggle__btn" data-view="list" role="tab" aria-selected="false">
-        <i class="ph-bold ph-list" aria-hidden="true"></i><span>Listă</span>
-      </button>
-    </div>
-  </div>
-
-  <div id="restToast" class="rest-toast" aria-live="polite"></div>
-
-  <div class="rest-shell" data-view="map">
-
-    <!-- PANOU STÂNGA -->
-    <aside class="rest-panel is-visible" id="restPanel" aria-label="Lista restaurante">
-
-      <!-- Handle (bottom sheet mobile) -->
-      <div class="rest-sheet-handle" id="restSheetHandle">
-        <div class="rest-sheet-handle__bar"></div>
-        <button class="rest-sheet-close" id="restSheetClose" aria-label="Închide">
+    <!-- Sus: căutarea și filtrele -->
+    <div class="loc-top" id="locTop">
+      <div class="loc-search">
+        <i class="ph-bold ph-magnifying-glass" aria-hidden="true"></i>
+        <input type="search" id="locSearch" placeholder="Caută un oraș sau un restaurant" aria-label="Caută un restaurant" autocomplete="off" enterkeyhint="search" aria-controls="locList">
+        <button type="button" class="loc-search__clear" id="locSearchClear" aria-label="Șterge căutarea" hidden>
           <i class="ph-bold ph-x" aria-hidden="true"></i>
         </button>
       </div>
 
-      <!-- Lista (mobile/tablet: aici; desktop: mutată vizual în dreapta prin CSS order) -->
-      <div class="rest-list" id="restList" role="list">
-        <!-- Generat dinamic din JS -->
-      </div>
-
-      <!-- Panou detaliu (desktop) -->
-      <div class="rest-detail" id="restDetail" aria-live="polite">
-        <div class="rest-detail__placeholder">
-          <i class="ph-bold ph-map-trifold" aria-hidden="true"></i>
-          <span>Alege o locație</span>
-          <span class="rest-detail__placeholder-hint">Apasă pe un restaurant ca să vezi detaliile.</span>
-        </div>
-      </div>
-
-    </aside>
-
-    <!-- Backdrop pentru modalul centrat de pe tabletă (frate după panel pt. selectorul ~) -->
-    <div class="rest-tablet-backdrop" id="restTabletBackdrop" aria-hidden="true"></div>
-
-    <!-- Buton locație floating (mobile) -->
-    <button class="rest-location-btn-map" id="restLocationBtnMap" aria-label="Restaurante lângă mine">
-      <i class="ph-bold ph-person"></i>
-      <span>Locația<br>mea</span>
-    </button>
-
-    <!-- HARTA -->
-    <div class="rest-map is-visible" id="restMapWrap">
-      <div id="restMap" aria-label="Harta restaurante Mesopotamia"></div>
-      <div class="map-lock-overlay" id="mapLockOverlay">
-        <div class="map-lock-hint">
-          <i class="ph-bold ph-mouse" id="mapHintIcon"></i>
-          <span id="mapScrollHint"></span>
-        </div>
+      <div class="loc-chips" id="locChips" role="group" aria-label="Filtre">
+        <!-- Iconițe pline (Phosphor Fill), ca în bara de categorii din Meniu -->
+        <button type="button" class="loc-chip" data-filter="openNow" aria-pressed="false"><svg class="loc-ico" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24Zm56,112H128a8,8,0,0,1-8-8V72a8,8,0,0,1,16,0v48h48a8,8,0,0,1,0,16Z"/></svg>Deschis acum</button>
+        <button type="button" class="loc-chip" data-filter="mesoCafe" aria-pressed="false"><svg class="loc-ico" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M208,80H32a8,8,0,0,0-8,8v48a96.3,96.3,0,0,0,32.54,72H32a8,8,0,0,0,0,16H208a8,8,0,0,0,0-16H183.46a96.59,96.59,0,0,0,27-40.09A40,40,0,0,0,248,128v-8A40,40,0,0,0,208,80Zm24,48a24,24,0,0,1-17.2,23,95.78,95.78,0,0,0,1.2-15V97.38A24,24,0,0,1,232,120ZM112,56V24a8,8,0,0,1,16,0V56a8,8,0,0,1-16,0Zm32,0V24a8,8,0,0,1,16,0V56a8,8,0,0,1-16,0ZM80,56V24a8,8,0,0,1,16,0V56a8,8,0,0,1-16,0Z"/></svg>Meso Cafe</button>
+        <button type="button" class="loc-chip" data-filter="mesoKids" aria-pressed="false"><svg class="loc-ico" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M134.16,24.1a4,4,0,0,0-3.56,1.81C120.3,41.48,120,55.79,120,56a8,8,0,0,0,9.68,7.79A8.24,8.24,0,0,0,136,55.68,8,8,0,0,1,144.8,48a8.14,8.14,0,0,1,7.2,8.23,24,24,0,0,1-48-.27c0-.63.09-10.78,5.44-24a4,4,0,0,0-4.59-5.39A104.16,104.16,0,0,0,24.07,131.66C26,186.72,71.23,231,126.32,231.9a104,104,0,0,0,7.84-207.8ZM80,127.91a12,12,0,1,1,12,12A12,12,0,0,1,80,127.91Zm80.27,54.77a61,61,0,0,1-64.54,0,8,8,0,0,1,8.54-13.54,45,45,0,0,0,47.46,0,8,8,0,0,1,8.54,13.54ZM164,139.91a12,12,0,1,1,12-12A12,12,0,0,1,164,139.91Z"/></svg>Meso Kids</button>
+        <button type="button" class="loc-chip" data-filter="terasa" aria-pressed="false"><svg class="loc-ico" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M240,126.63A112.21,112.21,0,0,0,128,24h0A112.21,112.21,0,0,0,16.05,126.63,16,16,0,0,0,32,144h88v56a32,32,0,0,0,64,0,8,8,0,0,0-16,0,16,16,0,0,1-32,0V144h88a16,16,0,0,0,16-17.37ZM32,128a96.15,96.15,0,0,1,76.2-85.89C96.48,58,81.85,86.11,80.17,128H32Zm143.83,0c-1.68-41.89-16.31-70-28-85.94A96.07,96.07,0,0,1,224,128Z"/></svg>Terasă</button>
+        <button type="button" class="loc-chip" data-filter="glovo" aria-pressed="false"><svg class="loc-ico" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M216,40H40A16,16,0,0,0,24,56V200a16,16,0,0,0,16,16H216a16,16,0,0,0,16-16V56A16,16,0,0,0,216,40Zm-88,96A48.05,48.05,0,0,1,80,88a8,8,0,0,1,16,0,32,32,0,0,0,64,0,8,8,0,0,1,16,0A48.05,48.05,0,0,1,128,136Z"/></svg>Glovo</button>
+        <button type="button" class="loc-chip" data-filter="wolt" aria-pressed="false"><svg class="loc-ico" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M216,40V224a8,8,0,0,1-16,0V176H152a8,8,0,0,1-8-8,268.75,268.75,0,0,1,7.22-56.88c9.78-40.49,28.32-67.63,53.63-78.47A8,8,0,0,1,216,40Zm-96.11-1.31a8,8,0,1,0-15.78,2.63L111.89,88H88V40a8,8,0,0,0-16,0V88H48.11l7.78-46.68a8,8,0,1,0-15.78-2.63l-8,48A8.17,8.17,0,0,0,32,88a48.07,48.07,0,0,0,40,47.32V224a8,8,0,0,0,16,0V135.32A48.07,48.07,0,0,0,128,88a8.17,8.17,0,0,0-.11-1.31Z"/></svg>Wolt</button>
       </div>
     </div>
 
-  </div><!-- /.rest-shell -->
-  </div><!-- /.rest-shell-wrap -->
-  </div><!-- /.rest-page-wrap -->
+    <!-- Panoul cu restaurantele: lista sau detaliile unuia -->
+    <section class="loc-panel" id="locPanel" aria-label="Restaurante">
+      <div class="loc-panel__grab" aria-hidden="true"><span></span></div>
 
-
-  <!-- FOOTER -->
-  <footer class="footer" aria-label="Footer">
-    <div class="wrap footer__top">
-      <div class="footer__legal">
-        <p>© 2026 Mesopotamia.ro<br>Toate drepturile rezervate.</p>
-        <p>SC SET-CORPORATION SRL<br>J33/838/2011 · RO 29084042</p>
-        <div class="anpc">
-          <a href="https://anpc.ro/ce-este-sal/" target="_blank" rel="nofollow"><img src="icons/anpc-sal.webp" width="600" height="149" alt="Soluționarea Alternativă a Litigiilor"></a>
-          <a href="https://ec.europa.eu/consumers/odr" target="_blank" rel="nofollow"><img src="icons/anpc-sol.svg" alt="Soluționarea Online a Litigiilor"></a>
+      <div class="loc-view loc-view--list" id="locListView">
+        <div class="loc-list__head">
+          <p class="loc-list__count" id="locCount" aria-live="polite">Se încarcă restaurantele</p>
+          <p class="loc-list__sort" id="locSort" hidden>Cele mai apropiate primele</p>
         </div>
+        <ul class="loc-list" id="locList"></ul>
       </div>
-      <div class="footer__groups">
-        <nav aria-label="Ajutor">
-          <h4>Ajutor</h4>
-          <ul>
-            <li><a href="https://www.mesopotamia.ro/wp-content/uploads/2026/12/Valori-Nutritionale-Mesopotamia-16.12.2026.pdf" target="_blank" rel="noopener">Valori nutriționale</a></li>
-            <li><a href="contact.html?form=sesizari">Sugestii și reclamații</a></li>
-            <li><a href="contact.html">Contact</a></li>
-          </ul>
-        </nav>
-        <nav aria-label="Legal">
-          <h4>Legal</h4>
-          <ul>
-            <li><a href="privacy.html">Confidențialitate</a></li>
-            <li><a href="cookies.html">Cookies</a></li>
-            <li><a href="termeni.html">Termeni și condiții</a></li>
-          </ul>
-        </nav>
-      </div>
-      <div>
-        <h4>Urmărește-ne</h4>
-        <div class="social">
-          <a href="https://www.facebook.com/mesopotamia.ro" target="_blank" rel="noopener" aria-label="Facebook"><svg fill="currentColor" viewBox="0 0 256 256"><path d="M232,128a104.16,104.16,0,0,1-91.55,103.26,4,4,0,0,1-4.45-4V152h24a8,8,0,0,0,8-8.53,8.17,8.17,0,0,0-8.25-7.47H136V112a16,16,0,0,1,16-16h16a8,8,0,0,0,8-8.53A8.17,8.17,0,0,0,167.73,80H152a32,32,0,0,0-32,32v24H96a8,8,0,0,0-8,8.53A8.17,8.17,0,0,0,96.27,152H120v75.28a4,4,0,0,1-4.44,4A104.15,104.15,0,0,1,24.07,124.09c2-54,45.74-97.9,99.78-100A104.12,104.12,0,0,1,232,128Z"/></svg></a>
-          <a href="https://www.instagram.com/mesopotamia.ro/" target="_blank" rel="noopener" aria-label="Instagram"><svg fill="currentColor" viewBox="0 0 256 256"><path d="M176,24H80A56.06,56.06,0,0,0,24,80v96a56.06,56.06,0,0,0,56,56h96a56.06,56.06,0,0,0,56-56V80A56.06,56.06,0,0,0,176,24ZM128,176a48,48,0,1,1,48-48A48.05,48.05,0,0,1,128,176Zm60-96a12,12,0,1,1,12-12A12,12,0,0,1,188,80Zm-28,48a32,32,0,1,1-32-32A32,32,0,0,1,160,128Z"/></svg></a>
-          <a href="https://www.tiktok.com/@mesopotamia.ro" target="_blank" rel="noopener" aria-label="TikTok"><svg fill="currentColor" viewBox="0 0 256 256"><path d="M232,80v40a8,8,0,0,1-8,8,103.25,103.25,0,0,1-48-11.71V156a76,76,0,0,1-152,0c0-36.9,26.91-69.52,62.6-75.88A8,8,0,0,1,96,88v42.69a8,8,0,0,1-4.57,7.23A20,20,0,1,0,120,156V24a8,8,0,0,1,8-8h40a8,8,0,0,1,8,8,48.05,48.05,0,0,0,48,48A8,8,0,0,1,232,80Z"/></svg></a>
-          <a href="https://www.linkedin.com/company/mesopotamia-romania" target="_blank" rel="noopener" aria-label="LinkedIn"><svg fill="currentColor" viewBox="0 0 256 256"><path d="M216,24H40A16,16,0,0,0,24,40V216a16,16,0,0,0,16,16H216a16,16,0,0,0,16-16V40A16,16,0,0,0,216,24ZM96,176a8,8,0,0,1-16,0V112a8,8,0,0,1,16,0ZM88,96a12,12,0,1,1,12-12A12,12,0,0,1,88,96Zm96,80a8,8,0,0,1-16,0V140a20,20,0,0,0-40,0v36a8,8,0,0,1-16,0V112a8,8,0,0,1,15.79-1.78A36,36,0,0,1,184,140Z"/></svg></a>
-        </div>
+
+      <div class="loc-view loc-view--detail" id="locDetail" hidden></div>
+
+      <!-- Mereu jos în panou (pagina nu are footer) -->
+      <p class="loc-legal">
+        <span>© 2026 Mesopotamia.ro</span>
+        <a href="privacy.html">Confidențialitate</a>
+        <a href="cookies.html">Cookies</a>
+        <a href="termeni.html">Termeni</a>
+      </p>
+    </section>
+
+    <!-- Butoanele hărții: locația mea și zoom -->
+    <div class="loc-ctrls" id="locCtrls">
+      <button type="button" class="loc-ctrl loc-ctrl--locate" id="locLocate" aria-label="Restaurantele de lângă mine" aria-pressed="false">
+        <i class="ph-bold ph-crosshair" aria-hidden="true"></i>
+      </button>
+      <div class="loc-ctrl-group">
+        <button type="button" class="loc-ctrl" id="locZoomIn" aria-label="Mărește harta"><i class="ph-bold ph-plus" aria-hidden="true"></i></button>
+        <button type="button" class="loc-ctrl" id="locZoomOut" aria-label="Micșorează harta"><i class="ph-bold ph-minus" aria-hidden="true"></i></button>
       </div>
     </div>
 
-    <div class="wrap wordmark" aria-label="meso">
-      <svg viewBox="0 0 1559.1 394.8" role="img" aria-label="meso">
-        <path class="l" style="--i:0" d="M0,378.7V8.1h118.8l71.3,252.7L260.6,8.1h119v370.4h-73.8V86.8l-78.1,291.7h-76.3L73.6,86.8v291.7H0v.2Z"/>
-        <path class="l" style="--i:1" d="M649.5,284l84,13.1c-10.8,29-27.8,50.9-51.1,66-23.3,15.1-52.5,22.7-87.3,22.7-55.4,0-96.3-17-122.9-50.9-20.9-27.2-31.5-61.5-31.5-103s13.7-88.3,41.3-116.3c27.6-28,62.4-42.1,104.5-42.1s84.8,14.7,112.2,44c27.4,29.4,40.5,74.4,39.3,134.9h-211c.6,23.5,7.4,41.7,20.4,54.6,12.9,12.9,29.2,19.6,48.5,19.6s24.3-3.3,33.3-10.2c9-6.7,15.9-17.6,20.4-32.7v.2ZM654.4,204.1c-.6-22.9-6.9-40.3-18.8-52.3-11.9-11.9-26.6-17.8-43.9-17.8s-33.5,6.3-45.6,18.8c-11.9,12.5-17.8,29.6-17.6,51.1h125.9v.2Z"/>
-        <path class="l" style="--i:2" d="M775.8,293.9l84.6-12.1c3.5,15.5,11,27,21.9,35,11,8,26.4,11.9,46.2,11.9s38.2-3.7,49.1-11.2c7.4-5.3,11.2-12.3,11.2-21.1s-2-11-6.1-14.9c-4.1-3.7-13.5-7.2-28.2-10.4-67.9-14.1-111-26.8-129.2-38.6-25.3-16.1-37.8-38.6-37.8-67.1s11-47.6,32.7-65.2c21.7-17.6,55.6-26.4,101.2-26.4s76,6.7,97.1,20c21.1,13.3,35.8,33.1,43.9,59.1l-79.5,13.7c-3.3-11.6-9.8-20.6-19.4-26.8-9.6-6.3-23.1-9.2-40.5-9.2s-38,2.9-47.6,8.8c-6.5,4.1-9.6,9.4-9.6,16.1s2.7,10.4,8.4,14.3c7.6,5.3,33.9,12.7,78.7,22.1,44.8,9.4,76.2,21.3,94,35.2,17.6,14.1,26.4,33.7,26.4,58.7s-12.1,50.9-36.6,70.7c-24.5,19.8-60.5,29.6-108.3,29.6s-77.7-8.2-103-24.7c-25.3-16.4-41.9-39-49.5-67.1l-.2-.4Z"/>
-        <path class="l" style="--i:3" d="M1126,225.6c0-26.2,6.9-51.7,20.8-76.2,13.7-24.5,33.3-43.3,58.5-56.2,25.3-12.9,53.4-19.4,84.8-19.4,48.2,0,87.7,14.7,118.4,44,30.7,29.4,46.2,66.4,46.2,111.2s-15.5,82.6-46.6,112.4c-31.1,29.8-70.3,44.6-117.3,44.6s-57-6.3-83.4-18.6c-26.4-12.3-46.6-30.5-60.3-54.4-13.7-23.9-20.8-53.1-20.8-87.3l-.4-.2ZM1212.4,229.7c0,29.6,7.4,52.3,22.5,68.1,15.1,15.9,33.5,23.7,55.4,23.7s40.3-7.8,55.2-23.7c14.9-15.7,22.3-38.6,22.3-68.7s-7.4-51.7-22.3-67.5c-14.9-15.7-33.3-23.7-55.2-23.7s-40.5,7.8-55.4,23.7c-14.9,15.9-22.5,38.4-22.5,68.1Z"/>
-        <rect class="sq" style="--i:5" x="1474.9" y="310.6" width="84.2" height="84.2"/>
-      </svg>
-    </div>
-  </footer>
-
-  <!-- FILTER MODAL -->
-  <div class="rest-filter-overlay" id="restFilterOverlay" aria-hidden="true">
-    <div class="rest-filter-overlay__backdrop" id="restFilterBackdrop"></div>
-    <div class="rest-filter-modal" role="dialog" aria-label="Filtrare restaurante">
-      <div class="rest-filter-modal__handle"></div>
-      <div class="rest-filter-modal__header">
-        <span class="rest-filter-modal__title">Filtrare</span>
-        <button class="rest-filter-modal__close" id="restFilterClose" aria-label="Închide filtre">
-          <i class="ph-bold ph-x"></i>
-        </button>
-      </div>
-      <div class="rest-filter-modal__body">
-        <p class="rest-filter-modal__section-label">Program</p>
-        <label class="rest-filter-check">
-          <input type="checkbox" value="openNow">
-          <span class="rest-filter-check__box"></span>
-          <i class="ph ph-clock" aria-hidden="true"></i>
-          <span>Deschis acum</span>
-        </label>
-        <p class="rest-filter-modal__section-label">Facilități</p>
-        <label class="rest-filter-check">
-          <input type="checkbox" value="mesoCafe">
-          <span class="rest-filter-check__box"></span>
-          <i class="ph-bold ph-coffee" aria-hidden="true"></i>
-          <span>Meso Cafe</span>
-        </label>
-        <label class="rest-filter-check">
-          <input type="checkbox" value="mesoKids">
-          <span class="rest-filter-check__box"></span>
-          <i class="ph-bold ph-baby" aria-hidden="true"></i>
-          <span>Meso Kids</span>
-        </label>
-        <label class="rest-filter-check">
-          <input type="checkbox" value="terasa">
-          <span class="rest-filter-check__box"></span>
-          <i class="ph-bold ph-umbrella" aria-hidden="true"></i>
-          <span>Terasă</span>
-        </label>
-        <p class="rest-filter-modal__section-label">Livrare</p>
-        <label class="rest-filter-check">
-          <input type="checkbox" value="glovo">
-          <span class="rest-filter-check__box"></span>
-          <i class="ph-bold ph-shopping-bag rest-filter-check__icon--glovo" aria-hidden="true"></i>
-          <span>Glovo</span>
-        </label>
-        <label class="rest-filter-check">
-          <input type="checkbox" value="boltFood">
-          <span class="rest-filter-check__box"></span>
-          <i class="ph-bold ph-lightning rest-filter-check__icon--bolt" aria-hidden="true"></i>
-          <span>Bolt Food</span>
-        </label>
-        <label class="rest-filter-check">
-          <input type="checkbox" value="wolt">
-          <span class="rest-filter-check__box"></span>
-          <i class="ph-bold ph-fork-knife rest-filter-check__icon--wolt" aria-hidden="true"></i>
-          <span>Wolt</span>
-        </label>
-      </div>
-      <div class="rest-filter-modal__footer">
-        <button class="rest-filter-modal__reset" id="restFilterReset">Resetează filtrele</button>
-      </div>
-    </div>
-  </div>
+    <div class="loc-toast" id="locToast" role="status" aria-live="polite"></div>
+  </main>
 
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
   <script src="https://unpkg.com/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js"></script>
   <script src="js/main.js?v=9"></script>
-  <script src="js/locatii.js?v=6"></script>
+  <script src="js/locatii.js?v=13"></script>
 
   <nav class="nav-bottom" id="navBottom" aria-label="Navigare principală">
     <a href="index.html"      class="nav-bottom__item"><i class="ph-bold ph-house"></i><span>Acasă</span></a>

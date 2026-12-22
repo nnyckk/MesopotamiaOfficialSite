@@ -1,1811 +1,1448 @@
 /* ================================================
    MESOPOTAMIA — locatii.css
-   ================================================ */
+   Pagina Locații: harta pe tot ecranul, iar peste ea:
+   - sus, căutarea și filtrele (pastile);
+   - panoul cu restaurantele: pe calculator și tabletă în stânga,
+     fix, ca la Google Maps; pe telefon o foaie care
+     se trage de jos (strânsă, la jumătate sau pe tot ecranul);
+   - în dreapta jos, butonul „lângă mine” și zoom-ul.
+   Lista și detaliile se construiesc în js/locatii.js.
 
+   Fontul 'Meso': 400–600 e Inter (texte), 700–900 e Archivo
+   Narrow (titluri), deci etichetele mici stau la 600.
+   ================================================ */
 
 
 /* ================================================
-   1. PAGE WRAP
+   1. PAGINA: fără derulare, harta ține tot spațiul
    ================================================ */
-.rest-page-wrap {
-  margin-top: var(--header-h);
-  padding-block: var(--space-xl) var(--space-3xl);
-}
-
-/* Wrapper care adauga marginile de container */
-.rest-shell-wrap {
-  max-width: var(--container-max);
-  margin-inline: auto;
-  padding-inline: var(--container-pad);
-  padding-bottom: var(--space-xl);
-}
-
-
-/* ================================================
-   2. SHELL — big card
-   ================================================ */
-.rest-shell {
-  display: flex;
-  height: clamp(520px, calc(100vh - var(--header-h) - 220px), 720px);
-  border-radius: var(--radius-xl);
-  border: 1px solid var(--color-border);
-  box-shadow: none;
+html,
+body.page-locatii {
+  height: 100%;
   overflow: hidden;
-  background: var(--color-surface);
+  overscroll-behavior: none;
+}
+
+.loc {
+  /* --pad: distanța panoului față de header și de jos.
+     --edge: marginea stânga/dreapta a elementelor de pe hartă (lipite
+     de marginea ecranului, ca la Google Maps). */
+  --pad: 16px;
+  --edge: var(--pad);
+  --panel-w: 460px;
+  --radius: 24px;
+  --ink: #0B0B0B;
+  --muted: #6B625D;
+  --paper: #F8F8F8;
+  --line: rgba(11, 11, 11, 0.08);
+  --red: #E3282C;
+  --green: #128A43;
+  --amber: #A86A00;
+  --ease: cubic-bezier(.32, .72, 0, 1);
+  --shadow: 0 1px 2px rgba(11, 11, 11, 0.08), 0 6px 24px rgba(11, 11, 11, 0.14);
+
+  position: fixed;
+  top: var(--header-h);
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 1;
+  isolation: isolate;
+  overflow: hidden;
+  font-family: var(--font-meso);
+  color: var(--ink);
+  background: #EDEAE4;
+}
+
+/* Telefon și tabletă: între header și bara de jos */
+@media (max-width: 899px) {
+  .loc {
+    bottom: calc(var(--nav-bottom-h) + var(--nav-bottom-safe));
+  }
+}
+
+.loc-map {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+
+/* Fără greutate de selector, ca stilurile butoanelor de mai jos să câștige */
+:where(.loc) button {
+  font: inherit;
+  color: inherit;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.loc :focus-visible {
+  outline: 2px solid var(--red);
+  outline-offset: 2px;
 }
 
 
 /* ================================================
-   3. PANOU STÂNGA — search + lista
+   2. SUS: CĂUTARE ȘI FILTRE
+   Pe calculator căutarea stă în capul panoului, iar filtrele
+   plutesc pe hartă în dreapta lui. Pe telefon amândouă plutesc
+   sus, peste hartă.
    ================================================ */
-.rest-panel {
-  display: flex;
-  flex-direction: column;
-  width: 400px;
-  flex-shrink: 0;
-  border-right: 1px solid var(--color-border);
-  background: var(--color-surface);
-  overflow: hidden;
-}
-
-
-/* Search bar */
-/* Toolbar: search + filtre deasupra cardului */
-.rest-toolbar {
+.loc-top {
+  position: absolute;
+  z-index: 30;
+  top: calc(var(--pad) + 12px);
+  left: calc(var(--edge) + 12px);
+  right: var(--edge);
   display: flex;
   align-items: center;
-  justify-content: center;
-  gap: var(--space-lg);
-  margin-bottom: var(--space-lg);
-  flex-wrap: wrap;
-}
-
-.rest-toolbar__search {
-  position: relative;
-  width: 520px;
-  flex-shrink: 0;
-  display: flex;
-  align-items: stretch;
-  border-radius: var(--radius-full);
-  border: 1px solid var(--color-border);
-  /* Alb, ca inputul de email de pe Acasă (era gri închis) */
-  background: #FFFFFF;
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
-  overflow: hidden;
-  transition: border-color var(--transition-fast);
-}
-
-.rest-toolbar__search:focus-within {
-  border-color: var(--color-primary);
-}
-
-.rest-toolbar__search > i {
-  position: absolute;
-  left: 0.85rem;
-  top: 50%;
-  transform: translateY(-50%);
-  color: var(--color-text-dim);
-  font-size: 0.85rem;
+  gap: 24px;
   pointer-events: none;
-  z-index: 1;
 }
 
-.rest-toolbar__search input {
+.loc-top > * {
+  pointer-events: auto;
+}
+
+.loc-search {
+  flex: none;
+  width: calc(var(--panel-w) - 24px);
+  height: 52px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 6px 0 18px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: #fff;
+  transition: box-shadow 0.3s ease, border-color 0.3s ease;
+}
+
+.loc-search:focus-within {
+  border-color: var(--ink);
+}
+
+.loc-search > i {
+  flex: none;
+  font-size: 1.1rem;
+  color: var(--muted);
+}
+
+.loc-search input {
   flex: 1;
   min-width: 0;
-  padding: 0.75rem 0.85rem 0.75rem 2.5rem;
-  border: none;
-  background: transparent;
-  color: var(--color-text);
-  font-size: 16px; /* sub 16px → iOS face zoom automat */
-  outline: none;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  outline: 0;
+  background: none;
+  color: var(--ink);
+  font: 500 16px/1 var(--font-meso); /* 16px: altfel iPhone face zoom la atingere */
 }
 
-.rest-toolbar__search input::placeholder {
-  color: var(--color-text-dim);
+.loc-search input::placeholder {
+  color: #9A918B;
+  opacity: 1;
 }
 
-/* Ascunde X-ul nativ al input[type=search] (Chrome/Safari/Edge) */
-.rest-toolbar__search input::-webkit-search-cancel-button {
+.loc-search input::-webkit-search-cancel-button {
   -webkit-appearance: none;
   appearance: none;
 }
 
-/* Buton X propriu pentru golirea căutării */
-.rest-search-clear {
-  flex-shrink: 0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 32px;
-  align-self: stretch;
+.loc-search__clear {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
   background: none;
-  border: none;
-  color: var(--color-text-dim);
-  font-size: 0.9rem;
+  color: var(--muted);
   cursor: pointer;
-  transition: color var(--transition-fast);
 }
 
-.rest-search-clear[hidden] {
+.loc-search__clear[hidden] {
   display: none;
 }
 
 @media (hover: hover) {
-  .rest-search-clear:hover {
-    color: var(--color-primary);
+  .loc-search__clear:hover {
+    background: var(--paper);
+    color: var(--ink);
   }
 }
 
-[data-theme="light"] .rest-toolbar__search {
-  background: #FFFFFF;
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
-  border-color: rgba(0,0,0,0.15);
-}
-
-/* Buton Filtrare */
-.rest-filter-btn {
-  flex-shrink: 0;
+/* Pastilele de filtrare: se derulează pe orizontală dacă nu încap */
+.loc-chips {
+  flex: 1;
+  min-width: 0;
   display: flex;
-  align-items: center;
-  gap: 6px;
-  padding: 0 1rem;
-  border: none;
-  border-left: 1px solid var(--color-border);
-  background: none;
-  color: var(--color-text-muted);
-  font-size: 0.75rem;
-  font-weight: 700;
-  font-family: var(--font-body);
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-  cursor: pointer;
-  transition: background var(--transition-fast), color var(--transition-fast);
-  white-space: nowrap;
+  gap: 8px;
+  padding: 6px 4px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 28px), transparent);
+  mask-image: linear-gradient(to right, #000 calc(100% - 28px), transparent);
 }
 
-@media (hover: hover) {
-  .rest-filter-btn:hover {
-    background: var(--color-surface-2);
-    color: var(--color-text);
-  }
+.loc-chips::-webkit-scrollbar {
+  display: none;
 }
 
-.rest-filter-btn.has-filters {
-  color: var(--color-primary);
-}
-
-.rest-filter-count[hidden] { display: none; }
-
-.rest-filter-count {
+.loc-chip {
+  flex: none;
   display: inline-flex;
   align-items: center;
-  justify-content: center;
-  min-width: 18px;
-  height: 18px;
-  padding: 0 4px;
-  background: var(--color-primary);
-  color: #fff;
-  border-radius: var(--radius-full);
-  font-size: 0.65rem;
-  font-weight: 800;
-}
-
-/* ================================================
-   BUTON LOCAȚIE
-   ================================================ */
-
-/* Buton locație în toolbar (desktop/tablet) — pastilă ca pe mobile:
-   fundal alb, iconiță roșie; albastru când e activ */
-.rest-location-btn {
-  flex-shrink: 0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 46px;
-  height: 46px;
-  padding: 0;
-  border: 2px solid transparent;
-  border-radius: var(--radius-full);
+  gap: 7px;
+  height: 38px;
+  padding: 0 15px 0 13px;
+  border: 0;
+  border-radius: 999px;
   background: #fff;
-  color: var(--color-primary);
-  font-size: 1.2rem;
-  cursor: pointer;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
-  transition: color var(--transition-fast), border-color var(--transition-fast);
-}
-
-.rest-location-btn.is-active {
-  border-color: #3b82f6;
-  color: #3b82f6;
-}
-
-@media (hover: hover) {
-  .rest-location-btn:hover {
-    background: #fff;
-    color: #3b82f6;
-  }
-  .rest-location-btn-map:hover {
-    color: var(--color-accent);
-    border-color: var(--color-accent);
-  }
-  [data-theme="light"] .rest-location-btn-map:hover {
-    color: var(--color-primary);
-    border-color: var(--color-primary);
-  }
-}
-
-/* Buton floating în hartă — vizibil doar pe mobile */
-.rest-location-btn-map {
-  display: none;
-}
-
-@media (max-width: 899px) {
-  /* Ascunde butonul din toolbar și zoom controls */
-  .rest-location-btn { display: none !important; }
-  .leaflet-control-zoom { display: none !important; }
-
-  /* Buton floating bottom-right, în root stacking context ca și search bar */
-  .rest-location-btn-map {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: 3px;
-    position: fixed;
-    bottom: calc(var(--nav-bottom-h) + var(--nav-bottom-safe) + 0.75rem);
-    right: 0.75rem;
-    z-index: 8;
-    width: 62px;
-    height: 62px;
-    border-radius: var(--radius-lg);
-    border: 2px solid transparent;
-    background: #fff;
-    color: var(--color-primary);
-    font-size: 1.55rem;
-    cursor: pointer;
-    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.3);
-    transition: background var(--transition-fast), transform var(--transition-fast);
-  }
-
-  .rest-location-btn-map span {
-    font-family: var(--font-body);
-    font-size: 0.52rem;
-    font-weight: 700;
-    letter-spacing: 0.02em;
-    text-transform: uppercase;
-    line-height: 1.15;
-    text-align: center;
-  }
-
-  .rest-location-btn-map.is-active {
-    border: 2px solid #3b82f6;
-    color: #3b82f6;
-  }
-}
-
-
-
-/* Marker "Tu ești aici" — cerc albastru cu icon om */
-.rest-user-marker {
-  width: 32px;
-  height: 32px;
-  background: #3b82f6;
-  border: 2px solid #fff;
-  border-radius: 50%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  box-shadow: 0 2px 8px rgba(0,0,0,0.4);
-  color: #fff;
-  font-size: 0.85rem;
-}
-
-/* Toast notificare */
-.rest-toast {
-  position: fixed;
-  top: calc(var(--header-h) + 4.5rem);
-  left: 50%;
-  transform: translateX(-50%) translateY(-8px);
-  background: var(--color-surface);
-  border: 1px solid var(--color-border);
-  color: var(--color-text);
-  font-size: 0.875rem;
-  padding: 0.65rem 1.25rem;
-  border-radius: var(--radius-full);
-  box-shadow: var(--shadow-md);
-  z-index: 2000;
-  opacity: 0;
-  pointer-events: none;
-  transition: opacity 0.25s ease, transform 0.25s ease;
+  color: var(--ink);
+  font-size: 14px;
+  font-weight: 600;
   white-space: nowrap;
-}
-
-.rest-toast.is-visible {
-  opacity: 1;
-  transform: translateX(-50%) translateY(0);
-}
-
-.rest-toast.is-error {
-  background: #2a0a0b;
-  border-color: var(--color-primary);
-  color: #ff6b6b;
-}
-
-/* ================================================
-   FILTER MODAL
-   ================================================ */
-.rest-filter-overlay {
-  position: fixed;
-  inset: 0;
-  z-index: 999;
-  background: transparent;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: var(--space-lg);
-  visibility: hidden;
-  pointer-events: none;
-  backdrop-filter: blur(0);
-  -webkit-backdrop-filter: blur(0);
-  transition: background 0.3s ease, backdrop-filter 0.3s ease, visibility 0s 0.3s;
-}
-
-.rest-filter-overlay.is-open {
-  visibility: visible;
-  pointer-events: auto;
-  background: var(--color-overlay);
-  backdrop-filter: blur(var(--overlay-blur));
-  -webkit-backdrop-filter: blur(var(--overlay-blur));
-  transition: background 0.3s ease, backdrop-filter 0.3s ease, visibility 0s;
-}
-
-.rest-filter-overlay__backdrop {
-  position: absolute;
-  inset: 0;
-}
-
-.rest-filter-modal {
-  background: var(--color-surface);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-xl);
-  width: 100%;
-  max-width: 420px;
-  max-height: 85vh;
-  display: flex;
-  flex-direction: column;
-  overflow: hidden;
-  position: relative;
-  transform: translateY(16px) scale(0.97);
-  transition: transform 0.25s ease;
-}
-
-.rest-filter-overlay.is-open .rest-filter-modal {
-  transform: translateY(0) scale(1);
-}
-
-.rest-filter-modal__handle {
-  display: none;
-}
-
-.rest-filter-modal__header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: var(--space-lg) var(--space-lg) var(--space-md);
-  border-bottom: 1px solid var(--color-border);
-  flex-shrink: 0;
-}
-
-.rest-filter-modal__title {
-  font-family: var(--font-heading);
-  font-size: 1.1rem;
-  font-weight: 700;
-  color: var(--color-text);
-}
-
-.rest-filter-modal__close {
-  width: 36px;
-  height: 36px;
-  border-radius: var(--radius-full);
-  background: var(--color-surface-2);
-  border: 1px solid var(--color-border);
-  color: var(--color-text-muted);
-  font-size: 1rem;
-  display: flex;
-  align-items: center;
-  justify-content: center;
   cursor: pointer;
-  transition: all var(--transition-fast);
+  box-shadow: 0 1px 2px rgba(11, 11, 11, 0.12), 0 2px 8px rgba(11, 11, 11, 0.10);
+  transition: background 0.15s ease, color 0.15s ease, transform 0.15s ease;
 }
 
-@media (hover: hover) {
-  .rest-filter-modal__close:hover {
-    background: var(--color-surface-3, var(--color-surface-2));
-    color: var(--color-text);
-  }
-}
-
-.rest-filter-modal__body {
-  flex: 1;
-  overflow-y: auto;
-  padding: var(--space-md) var(--space-lg);
-}
-
-.rest-filter-modal__section-label {
-  font-family: var(--font-heading);
-  font-size: 0.72rem;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--color-text-dim);
-  margin: var(--space-lg) 0 var(--space-sm);
-}
-
-.rest-filter-modal__section-label:first-child {
-  margin-top: 0;
-}
-
-.rest-filter-check {
-  display: flex;
-  align-items: center;
-  gap: var(--space-md);
-  padding: 0.7rem 0;
-  cursor: pointer;
-  border-bottom: 1px solid var(--color-border);
-  color: var(--color-text);
-  font-size: 0.95rem;
-  transition: color var(--transition-fast);
-}
-
-
-.rest-filter-check:last-child {
-  border-bottom: none;
-}
-
-@media (hover: hover) {
-  .rest-filter-check:hover {
-    color: var(--color-primary);
-  }
-}
-
-.rest-filter-check input[type="checkbox"] {
-  display: none;
-}
-
-.rest-filter-check__box {
-  width: 22px;
-  height: 22px;
-  border: 2px solid var(--color-border);
-  border-radius: 6px;
-  flex-shrink: 0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  transition: all var(--transition-fast);
-  margin-left: auto;
-  order: 10;
-}
-
-.rest-filter-check input:checked ~ .rest-filter-check__box {
-  background: var(--color-primary);
-  border-color: var(--color-primary);
-}
-
-.rest-filter-check input:checked ~ .rest-filter-check__box::after {
-  content: '';
+/* Iconițele pline (SVG Phosphor Fill), mărimea vine din font-size */
+.loc-ico {
+  flex: none;
+  width: 1em;
+  height: 1em;
   display: block;
-  width: 5px;
-  height: 9px;
-  border: 2px solid #fff;
-  border-top: none;
-  border-left: none;
-  transform: rotate(45deg) translate(-1px, -1px);
 }
 
-.rest-filter-check i {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex-shrink: 0;
-  width: 36px;
-  height: 36px;
-  font-size: 0.9rem;
-  background: var(--color-surface-2);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-md);
-  color: var(--color-accent);
+.loc-chip .loc-ico {
+  font-size: 17px;
+  color: var(--red);
+  transition: color 0.15s ease;
 }
 
-[data-theme="light"] .rest-filter-check i {
-  color: var(--color-primary);
+.loc-chip[aria-pressed="true"] {
+  background: var(--ink);
+  color: #fff;
 }
 
-.rest-filter-check i.rest-filter-check__icon--glovo { color: #e07000; }
-.rest-filter-check i.rest-filter-check__icon--bolt  { color: #34d399; }
-.rest-filter-check i.rest-filter-check__icon--wolt  { color: #009de0; }
-
-.rest-filter-modal__footer {
-  padding: var(--space-md) var(--space-lg);
-  border-top: 1px solid var(--color-border);
-  flex-shrink: 0;
+.loc-chip[aria-pressed="true"] .loc-ico {
+  color: #fff;
 }
 
-.rest-filter-modal__reset {
-  width: 100%;
-  padding: 0.65rem;
-  border-radius: var(--radius-full);
-  border: 1px solid var(--color-border);
-  background: none;
-  color: var(--color-text-muted);
-  font-family: var(--font-heading);
-  font-size: 0.8rem;
-  font-weight: 700;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-  cursor: pointer;
-  transition: all var(--transition-fast);
+.loc-chip:active {
+  transform: scale(0.95);
 }
 
 @media (hover: hover) {
-  .rest-filter-modal__reset:hover {
-    border-color: var(--color-primary);
-    color: var(--color-primary);
+  .loc-chip[aria-pressed="false"]:hover {
+    background: var(--paper);
   }
-}
-
-/* Counter */
-.rest-count {
-  flex-shrink: 0;
-  font-family: var(--font-heading);
-  font-size: 1.1rem;
-  font-weight: 800;
-  color: var(--color-text);
-  white-space: nowrap;
-}
-
-/* Lista restaurante */
-.rest-list {
-  flex: 1;
-  overflow-y: auto;
-  scrollbar-width: thin;
-  scrollbar-color: var(--color-border) transparent;
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-md);
-  padding: var(--space-md) 0;
-}
-
-.rest-list::-webkit-scrollbar {
-  width: 4px;
-}
-
-.rest-list::-webkit-scrollbar-thumb {
-  background: var(--color-border);
-  border-radius: 2px;
-}
-
-/* Mesaj zero rezultate */
-.rest-empty {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: var(--space-sm);
-  height: 200px;
-  color: var(--color-text-dim);
-  font-size: 0.9rem;
-  text-align: center;
-  padding: var(--space-xl);
-}
-
-.rest-empty i {
-  font-size: 2rem;
-  color: var(--color-border);
 }
 
 
 /* ================================================
-   4. CARD RESTAURANT
+   3. PANOUL CU RESTAURANTE (calculator și tabletă)
    ================================================ */
-.rest-card {
+.loc-panel {
+  position: absolute;
+  z-index: 20;
+  top: var(--pad);
+  left: var(--edge);
+  bottom: var(--pad);
+  width: var(--panel-w);
   display: flex;
   flex-direction: column;
-  border: none;
-  border-bottom: 1px solid var(--color-border);
-  border-left: 3px solid transparent;
-  border-radius: 0;
-  cursor: pointer;
-  transition: background var(--transition-fast), box-shadow var(--transition-fast), border-color var(--transition-fast);
+  /* sus stă căutarea (.loc-top), care plutește peste panou */
+  padding-top: 80px;
+  border-radius: var(--radius);
+  background: var(--paper);
+  box-shadow: var(--shadow);
   overflow: hidden;
-  flex-shrink: 0;
+}
+
+.loc-panel__grab {
+  display: none;
+}
+
+/* Lista și detaliile: fiecare se derulează în panou */
+.loc-view {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(11, 11, 11, 0.18) transparent;
+}
+
+.loc-view[hidden] {
+  display: none;
+}
+
+/* ================================================
+   4. LISTA: carduri cu poză, nume, program și adresă
+   ================================================ */
+.loc-list__head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 6px 22px 12px;
+}
+
+.loc-list__count {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.loc-list__sort {
+  margin: 0;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--muted);
+}
+
+.loc-list__sort[hidden] {
+  display: none;
+}
+
+.loc-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 0;
+  padding: 0 12px 12px;
+  list-style: none;
+}
+
+.loc-item {
+  width: 100%;
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 12px;
+  border: 0;
+  border-radius: 20px;
+  background: #fff;
+  text-align: left;
+  cursor: pointer;
+  box-shadow: 0 1px 2px rgba(11, 11, 11, 0.05);
+  transition: box-shadow 0.2s ease, transform 0.15s ease;
 }
 
 @media (hover: hover) {
-  .rest-card:hover {
-    background: var(--color-surface-2);
-    box-shadow: 0 4px 10px -4px rgba(0,0,0,0.35), 0 -4px 10px -4px rgba(0,0,0,0.35);
+  .loc-item:hover {
+    box-shadow: 0 0 0 1px rgba(11, 11, 11, 0.10), 0 6px 18px rgba(11, 11, 11, 0.10);
   }
 }
 
-.rest-card.is-active {
-  background: var(--color-surface-2);
-  border: 1px solid var(--color-primary);
-  border-left: 4px solid var(--color-primary);
-  box-shadow: 0 4px 10px -4px rgba(0,0,0,0.35), 0 -4px 10px -4px rgba(0,0,0,0.35);
+.loc-item:active {
+  transform: scale(0.985);
 }
 
-.rest-card__banner {
-  width: 100%;
-  height: 130px;
-  flex-shrink: 0;
+.loc-item.is-active {
+  box-shadow: 0 0 0 2px var(--red);
+}
+
+.loc-item__thumb {
+  flex: none;
+  width: 84px;
+  height: 84px;
+  display: grid;
+  place-items: center;
   overflow: hidden;
-  position: relative;
+  border-radius: 14px;
+  background: #EFEAE6;
+  color: #B5ABA4;
+  font-size: 1.7rem;
 }
 
-.rest-card__img {
+.loc-item__thumb img {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  display: block;
-  transition: transform 0.35s ease;
 }
 
-.rest-card__img-placeholder {
-  width: 100%;
-  height: 100%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 2.8rem;
-  color: rgba(255, 255, 255, 0.18);
-  transition: transform 0.35s ease;
-}
-
-
-.rest-card__body {
-  padding: var(--space-md);
-  display: flex;
-  flex-direction: column;
-  gap: 5px;
-}
-
-.rest-card__name {
-  font-family: var(--font-heading);
-  font-size: 0.9rem;
-  font-weight: 700;
-  color: var(--color-text);
-  line-height: 1.25;
-  padding: var(--space-sm) var(--space-md) 0;
-}
-
-.rest-card__meta {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  font-size: 0.75rem;
-  color: var(--color-text-muted);
-}
-
-.rest-card__meta i {
-  font-size: 0.7rem;
-  color: var(--color-primary);
-  flex-shrink: 0;
-  width: 12px;
-  text-align: center;
-}
-
-/* Adresa = link de direcții, cu iconiță-indiciu la dreapta */
-.rest-card__address {
-  align-items: center;
-}
-
-.rest-card__address > span {
+.loc-item__main {
   flex: 1;
   min-width: 0;
-}
-
-.rest-card__address-go {
-  flex-shrink: 0;
-  color: var(--color-secondary) !important;
-  font-size: 0.85rem !important;
-  transition: transform var(--transition-fast);
-}
-
-@media (hover: hover) {
-  .rest-card__address:hover .rest-card__address-go {
-    transform: translateX(2px);
-  }
-}
-
-
-.rest-card__badge-groups {
   display: flex;
   flex-direction: column;
-  margin-top: var(--space-sm);
+  gap: 3px;
 }
 
-.rest-card__badge-row {
+.loc-item__top {
   display: flex;
-  flex-direction: column;
-  gap: 6px;
-  padding: var(--space-sm) 0;
-  border-top: 1px solid var(--color-border);
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
 }
 
-.rest-card__badge-row:first-child {
-  border-top: none;
-  padding-top: 0;
+.loc-item__city {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
 }
 
-.rest-card__badge-wrap {
+.loc-item__dist {
+  flex: none;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.loc-item__name {
+  font-size: 19px;
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+  text-transform: uppercase;
+}
+
+.loc-item__addr {
+  overflow: hidden;
+  font-size: 13px;
+  line-height: 1.35;
+  color: var(--muted);
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.loc-item__tags {
   display: flex;
   flex-wrap: wrap;
-  gap: 6px;
+  gap: 4px 10px;
+  margin-top: 3px;
 }
 
-.rest-card__badge-label {
-  font-size: 0.65rem;
-  font-weight: 700;
-  font-family: var(--font-heading);
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-  color: var(--color-text-dim);
-}
-
-.rest-badge {
+.loc-item__tags span {
   display: inline-flex;
   align-items: center;
-  gap: 3px;
-  padding: 0.15rem 0.5rem;
-  border-radius: var(--radius-full);
-  font-size: 0.65rem;
-  font-weight: 700;
-  font-family: var(--font-heading);
-  letter-spacing: 0.03em;
-  text-transform: uppercase;
-  white-space: nowrap;
+  gap: 4px;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--muted);
 }
 
-/* Badge de livrare cu link — elimină stilul default de link */
-.rest-badge-link {
-  text-decoration: none;
-  display: inline-flex;
+.loc-item__tags .loc-ico {
+  font-size: 13px;
+  color: var(--red);
+}
+
+/* Starea programului: „Deschis · închide la 22:00” */
+.loc-status {
+  font-size: 13px;
+  line-height: 1.35;
+  color: var(--muted);
+}
+
+.loc-status b {
+  font-weight: 600;
+}
+
+.loc-status--open b { color: var(--green); }
+.loc-status--soon b { color: var(--amber); }
+.loc-status--closed b { color: var(--red); }
+
+/* Titlul unei țări în listă: „UNGARIA ──── 2 restaurante” */
+.loc-group {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 16px;
+  padding: 0 10px 2px;
+}
+
+.loc-group:first-child {
+  margin-top: 0;
+}
+
+.loc-group::before {
+  content: "";
+  order: 1;
+  flex: 1;
+  height: 1px;
+  background: rgba(11, 11, 11, 0.14);
+}
+
+.loc-group__name {
+  font-size: 19px;
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.loc-group__n {
+  order: 2;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--muted);
+}
+
+/* Nimic găsit */
+.loc-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 36px 20px;
+  text-align: center;
+  font-size: 14px;
+  color: var(--muted);
+}
+
+.loc-empty i {
+  margin-bottom: 4px;
+  font-size: 2.2rem;
+  color: #C9C0B9;
+}
+
+.loc-empty b {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.loc-empty button {
+  margin-top: 10px;
+  padding: 10px 18px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--ink);
+  color: #fff;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+/* Mereu jos în panou: drepturile și linkurile legale (pagina nu are
+   footer). Lista și detaliile se derulează deasupra. */
+.loc-legal {
+  flex: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 14px;
+  margin: 0;
+  padding: 12px 22px 16px;
+  border-top: 1px solid var(--line);
+  background: var(--paper);
+  font-size: 12px;
+  color: #9A918B;
+}
+
+.loc-legal a {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 2px;
 }
 
 @media (hover: hover) {
-  .rest-badge-link:hover .rest-badge {
-    filter: brightness(1.15);
+  .loc-legal a:hover {
+    color: var(--ink);
   }
 }
 
-.rest-badge--cafe {
-  /* roșu Acasă (era galben) */
-  background: var(--color-primary-faint);
-  color: var(--color-primary);
-  border: 1px solid rgba(227, 40, 44, 0.3);
-}
-
-.rest-badge--kids {
-  background: rgba(14, 111, 68, 0.15);
-  color: var(--color-secondary);
-  border: 1px solid rgba(14, 111, 68, 0.3);
-}
-
-.rest-badge--terasa {
-  background: rgba(30, 144, 255, 0.12);
-  color: #4da6ff;
-  border: 1px solid rgba(30, 144, 255, 0.25);
-}
-
-.rest-badge--glovo {
-  background: rgba(255, 160, 0, 0.15);
-  color: #e07000;
-  border: 1px solid rgba(255, 160, 0, 0.3);
-}
-
-.rest-badge--bolt {
-  background: rgba(52, 211, 153, 0.12);
-  color: #059669;
-  border: 1px solid rgba(52, 211, 153, 0.3);
-}
-
-.rest-badge--wolt {
-  background: rgba(0, 157, 224, 0.12);
-  color: #0077aa;
-  border: 1px solid rgba(0, 157, 224, 0.3);
-}
-
 
 /* ================================================
-   5. STATUS PROGRAM
+   5. DETALIILE UNUI RESTAURANT (în același panou)
    ================================================ */
-.rest-card__hours-lines {
-  display: flex;
-  flex-direction: column;
-  flex: 1;
-  min-width: 0;
-  gap: 3px;
+.loc-detail__bar {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  padding: 2px 12px 10px;
+  background: var(--paper);
 }
 
-.rest-card__hours-line {
-  display: flex;
+.loc-back {
+  display: inline-flex;
   align-items: center;
-  gap: var(--space-sm);
-}
-
-
-.rest-status {
-  font-size: 0.7rem;
-  font-weight: 700;
-  font-family: var(--font-heading);
-  letter-spacing: 0.03em;
-  text-transform: uppercase;
-  padding: 0.15rem 0.5rem;
-  border-radius: var(--radius-full);
-  white-space: nowrap;
-  flex-shrink: 0;
-  align-self: flex-start;
-}
-
-.rest-status--open {
-  background: rgba(34, 197, 94, 0.12);
-  color: #22c55e;
-  border: 1px solid rgba(34, 197, 94, 0.3);
-}
-
-.rest-status--closing-soon,
-.rest-status--opening-soon {
-  background: rgba(250, 189, 2, 0.12);
-  /* chihlimbar fix: accentul e acum roșu și s-ar confunda cu „Închis” */
-  color: #A86A00;
-  border: 1px solid rgba(250, 189, 2, 0.3);
-}
-
-.rest-status--closed {
-  background: rgba(220, 38, 38, 0.12);
-  color: var(--color-primary);
-  border: 1px solid rgba(220, 38, 38, 0.3);
-}
-
-
-/* ================================================
-   6. HARTA
-   ================================================ */
-
-/* Overlay lock */
-.map-lock-overlay {
-  position: absolute;
-  inset: 0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  pointer-events: none;
-  z-index: 400;
-  background: rgba(0, 0, 0, 0);
-  transition: background 0.25s ease;
-}
-
-.map-lock-overlay.is-visible {
-  background: rgba(0, 0, 0, 0.45);
-  pointer-events: none;
-}
-
-.map-lock-hint {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 0.5rem;
-  color: #fff;
-  font-size: 1.1rem;
+  gap: 8px;
+  height: 40px;
+  padding: 0 16px 0 12px;
+  border: 0;
+  border-radius: 999px;
+  background: #fff;
+  font-size: 14px;
   font-weight: 600;
-  text-shadow: 0 1px 4px rgba(0,0,0,0.5);
-  opacity: 0;
-  transition: opacity 0.2s ease;
-  pointer-events: none;
+  cursor: pointer;
+  box-shadow: 0 1px 2px rgba(11, 11, 11, 0.08);
 }
 
-.map-lock-hint i {
-  font-size: 2rem;
+@media (hover: hover) {
+  .loc-back:hover {
+    box-shadow: 0 0 0 1px rgba(11, 11, 11, 0.12), 0 4px 12px rgba(11, 11, 11, 0.08);
+  }
 }
 
-.map-lock-overlay.is-visible .map-lock-hint {
-  opacity: 1;
+.loc-detail__photo {
+  height: 180px;
+  margin: 0 12px 14px;
+  overflow: hidden;
+  border-radius: 20px;
+  background: #EFEAE6;
 }
 
-
-.rest-map {
-  flex: 1;
-  position: relative;
-}
-
-#restMap {
+.loc-detail__photo img {
   width: 100%;
   height: 100%;
+  object-fit: cover;
 }
 
-/* Zoom controls sub header */
-.leaflet-top,
-.leaflet-bottom {
-  z-index: 600;
+.loc-detail__head {
+  padding: 12px 22px 4px;
 }
 
-/* Marker custom */
-.rest-marker {
-  width: 32px;
-  height: 32px;
-  background: var(--color-primary);
-  border: 2px solid #fff;
-  border-radius: 50%;
-  display: flex;
+.loc-detail__city {
+  margin: 0 0 4px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.loc-detail__name {
+  margin: 0 0 8px;
+  font-size: 32px;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+  outline: none;
+}
+
+.loc-detail__head .loc-status {
+  font-size: 14px;
+}
+
+.loc-detail__dist {
+  font-weight: 600;
+  color: var(--ink);
+}
+
+/* Butoanele mari: Direcții, Sună, Trimite */
+.loc-actions {
+  display: grid;
+  grid-template-columns: 1.3fr 1fr 1fr;
+  gap: 8px;
+  padding: 14px 12px 16px;
+}
+
+.loc-btn {
+  display: inline-flex;
   align-items: center;
   justify-content: center;
-  box-shadow: 0 2px 8px rgba(0,0,0,0.4);
-  transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1),
-              background 0.25s ease,
-              box-shadow 0.25s ease;
+  gap: 7px;
+  height: 46px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 999px;
+  background: #fff;
+  color: var(--ink);
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  box-shadow: 0 1px 2px rgba(11, 11, 11, 0.08);
+  transition: transform 0.15s ease, background 0.15s ease;
 }
 
-.rest-marker.is-active {
-  background: var(--color-accent);
-  transform: scale(1.3);
-  box-shadow: 0 4px 14px rgba(0,0,0,0.45);
-  z-index: 1000 !important;
+.loc-btn i {
+  font-size: 1.05rem;
 }
 
-.rest-marker svg {
+.loc-btn--primary {
+  background: var(--red);
+  color: #fff;
+  box-shadow: none;
+}
+
+.loc-btn:active {
+  transform: scale(0.96);
+}
+
+@media (hover: hover) {
+  .loc-btn:hover {
+    background: #F1EEEB;
+  }
+
+  .loc-btn--primary:hover {
+    background: #C9201F;
+  }
+}
+
+/* Cardurile albe cu rânduri, ca pe pagina „Mai mult” */
+.loc-block {
+  margin: 0 12px 14px;
+}
+
+.loc-block__label {
+  margin: 0 0 8px 10px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.loc-info {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  overflow: hidden;
+  border-radius: 20px;
+  background: #fff;
+  box-shadow: 0 1px 2px rgba(11, 11, 11, 0.05);
+}
+
+.loc-info__row {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-height: 58px;
+  padding: 10px 16px;
+  color: var(--ink);
+  font-size: 15px;
+  line-height: 1.35;
+  text-decoration: none;
+  transition: background 0.15s ease;
+}
+
+.loc-info li + li .loc-info__row::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 66px;
+  right: 0;
+  height: 1px;
+  background: var(--line);
+}
+
+.loc-info__ico {
+  flex: none;
+  width: 36px;
+  height: 36px;
+  display: grid;
+  place-items: center;
+  border-radius: 11px;
+  background: var(--paper);
+  color: var(--red);
+  font-size: 1.1rem;
+}
+
+.loc-info__txt {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.loc-info__go {
+  flex: none;
+  color: #9A918B;
+}
+
+a.loc-info__row:active {
+  background: var(--paper);
+}
+
+@media (hover: hover) {
+  a.loc-info__row:hover {
+    background: var(--paper);
+  }
+
+  a.loc-info__row:hover .loc-info__go {
+    color: var(--red);
+  }
+}
+
+/* Programul pe zile; ziua de azi îngroșată */
+.loc-hours {
+  margin: 0;
+  padding: 8px 16px;
+  list-style: none;
+  border-radius: 20px;
+  background: #fff;
+  box-shadow: 0 1px 2px rgba(11, 11, 11, 0.05);
+}
+
+.loc-hours li {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 7px 0;
+  font-size: 15px;
+  color: var(--muted);
+}
+
+.loc-hours li.is-today {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+/* Azi: în loc de „azi”, starea de acum (Deschis, Închis...) */
+.loc-now {
+  margin-left: 8px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-style: normal;
+  font-weight: 600;
+  vertical-align: 1px;
+  white-space: nowrap;
+}
+
+.loc-now--open {
+  background: rgba(18, 138, 67, 0.1);
+  color: var(--green);
+}
+
+.loc-now--soon {
+  background: rgba(168, 106, 0, 0.12);
+  color: var(--amber);
+}
+
+.loc-now--closed {
+  background: rgba(227, 40, 44, 0.1);
+  color: var(--red);
+}
+
+/* Facilități și platformele de livrare */
+.loc-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.loc-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  height: 38px;
+  padding: 0 14px;
+  border-radius: 999px;
+  background: #fff;
+  color: var(--ink);
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+  box-shadow: 0 1px 2px rgba(11, 11, 11, 0.06);
+}
+
+.loc-tag .loc-ico {
+  font-size: 17px;
+  color: var(--red);
+}
+
+a.loc-tag .ph-arrow-up-right {
+  color: #9A918B;
+  font-size: 0.85rem;
+}
+
+@media (hover: hover) {
+  a.loc-tag:hover {
+    box-shadow: 0 0 0 1px rgba(11, 11, 11, 0.12), 0 4px 12px rgba(11, 11, 11, 0.08);
+  }
+}
+
+.loc-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+}
+
+.loc-dot--glovo { background: #FFC244; }
+.loc-dot--wolt { background: #009DE0; }
+
+
+/* ================================================
+   6. BUTOANELE HĂRȚII (dreapta jos)
+   ================================================ */
+.loc-ctrls {
+  position: absolute;
+  z-index: 20;
+  right: var(--edge);
+  bottom: 30px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.loc-ctrl {
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  padding: 0;
+  border: 0;
+  background: #fff;
+  font-size: 1.25rem;
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.loc-ctrl--locate {
+  border-radius: 50%;
+  color: var(--ink);
+  box-shadow: var(--shadow);
+}
+
+.loc-ctrl--locate[aria-pressed="true"] {
+  color: #1A73E8;
+}
+
+.loc-ctrl--locate.is-loading i {
+  animation: loc-spin 1s linear infinite;
+}
+
+@keyframes loc-spin {
+  to { transform: rotate(360deg); }
+}
+
+.loc-ctrl-group {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border-radius: 16px;
+  box-shadow: var(--shadow);
+}
+
+.loc-ctrl-group .loc-ctrl + .loc-ctrl {
+  border-top: 1px solid var(--line);
+}
+
+@media (hover: hover) {
+  .loc-ctrl:hover {
+    background: var(--paper);
+  }
+}
+
+/* Mesaj scurt (ex. locația nu e disponibilă) */
+.loc-toast {
+  position: absolute;
+  z-index: 40;
+  top: calc(var(--pad) + 84px);
+  left: 50%;
+  max-width: calc(100% - 32px);
+  padding: 11px 18px;
+  border-radius: 999px;
+  background: var(--ink);
+  color: #fff;
+  font-size: 14px;
+  font-weight: 500;
+  text-align: center;
+  box-shadow: var(--shadow);
+  opacity: 0;
+  pointer-events: none;
+  transform: translate(-50%, -8px);
+  transition: opacity 0.25s ease, transform 0.25s ease;
+}
+
+.loc-toast.is-visible {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+
+/* ================================================
+   7. HARTA: pinii, grupurile de pini, locația ta
+   ================================================ */
+.loc .leaflet-container {
+  background: #EDEAE4;
+  font-family: var(--font-meso);
+}
+
+/* Harta puțin mai stinsă, ca pinii roșii să iasă în față */
+.loc .leaflet-tile-pane {
+  filter: saturate(0.55) brightness(1.03);
+}
+
+/* Stratul care închide restul hărții în afara României (js) */
+.loc .leaflet-locMask-pane {
+  transition: opacity 0.4s ease;
+}
+
+.loc.is-local .leaflet-locMask-pane {
+  opacity: 0;
+}
+
+.loc .leaflet-control-attribution {
+  padding: 1px 6px;
+  border-radius: 6px 0 0 0;
+  background: rgba(255, 255, 255, 0.85);
+  font-size: 10px;
+}
+
+.loc .leaflet-control-attribution a {
+  color: var(--muted);
+}
+
+/* Pinul: picătură roșie cu furculiță și cuțit, umbră pe hartă și
+   eticheta cu numele. De departe pinii sunt puțin mai mici; eticheta
+   apare la hover, la pinul ales și, de aproape (zoom 12+), la toți.
+   --pin-k: mărimea după stare (hover, ales). */
+.loc-pin-wrap {
+  background: none;
+  border: 0;
+  outline: none;
+}
+
+.loc-pin {
+  --pin-s: 0.86;
+  --pin-k: 1;
+  --pin-lift: 0px;
+  position: relative;
+  width: 34px;
+  height: 44px;
+}
+
+.loc.is-near .loc-pin {
+  --pin-s: 1;
+}
+
+.loc-pin__body {
+  position: absolute;
+  inset: 0;
+  transform-origin: 50% 100%;
+  transform: translateY(var(--pin-lift)) scale(calc(var(--pin-s) * var(--pin-k)));
+  transition: transform 0.3s cubic-bezier(.34, 1.56, .64, 1);
+  animation: locPinIn 0.4s cubic-bezier(.34, 1.56, .64, 1) backwards;
+}
+
+.loc-pin__drop {
+  display: block;
+  width: 100%;
+  height: 100%;
+  filter: drop-shadow(0 2px 2px rgba(11, 11, 11, 0.25));
+}
+
+.loc-pin__drop path {
+  fill: var(--red);
+  stroke: #fff;
+  stroke-width: 2;
+  transition: fill 0.2s ease;
+}
+
+.loc-pin__ico {
+  position: absolute;
+  left: 10px;
+  top: 9.5px;
   width: 14px;
   height: 14px;
   fill: #fff;
 }
 
-/* Cluster — roșu brand, cerc cu border alb */
-.rest-cluster {
+/* Umbra de pe hartă, sub vârf: se micșorează când pinul se ridică */
+.loc-pin__shadow {
+  position: absolute;
+  left: 50%;
+  bottom: -3px;
+  width: 18px;
+  height: 7px;
+  margin-left: -9px;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(11, 11, 11, 0.35), rgba(11, 11, 11, 0));
+  transition: transform 0.3s ease, opacity 0.3s ease;
+}
+
+/* Eticheta: orașul (doar de departe) și numele restaurantului.
+   Stă deasupra pinului, cu un vârf spre el; înălțimea urmează
+   mărimea pinului (departe, aproape, hover, ales). */
+.loc-pin__label {
+  position: absolute;
+  left: 50%;
+  bottom: calc(44px * var(--pin-s) * var(--pin-k) - var(--pin-lift) + 8px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 5px 10px 6px;
+  border-radius: 10px;
+  background: #fff;
+  color: var(--ink);
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.1;
+  white-space: nowrap;
+  box-shadow: 0 1px 2px rgba(11, 11, 11, 0.12), 0 4px 12px rgba(11, 11, 11, 0.14);
+  opacity: 0;
+  transform: translate(-50%, 4px);
+  pointer-events: none;
+  transition: opacity 0.18s ease, transform 0.18s ease, bottom 0.3s cubic-bezier(.34, 1.56, .64, 1);
+}
+
+.loc-pin__label::after,
+.loc-cluster__label::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 100%;
+  margin-left: -6px;
+  border: 6px solid transparent;
+  border-top-color: #fff;
+  border-bottom-width: 0;
+}
+
+.loc-pin__label small {
+  margin-bottom: 2px;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.loc.is-near .loc-pin__label small {
+  display: none;
+}
+
+.loc.is-near .loc-pin__label,
+.loc-pin.is-hover .loc-pin__label,
+.loc-pin.is-active .loc-pin__label,
+.loc-pin-wrap:focus-visible .loc-pin__label {
+  opacity: 1;
+  transform: translate(-50%, 0);
+  pointer-events: auto;
+}
+
+/* Sub mouse (pe hartă sau pe cardul din listă): se ridică puțin */
+.loc-pin.is-hover,
+.loc-pin-wrap:focus-visible .loc-pin {
+  --pin-k: 1.12;
+  --pin-lift: -3px;
+}
+
+.loc-pin.is-hover .loc-pin__shadow {
+  transform: scale(0.8);
+  opacity: 0.7;
+}
+
+@media (hover: hover) {
+  .loc-pin-wrap:hover .loc-pin {
+    --pin-k: 1.12;
+    --pin-lift: -3px;
+  }
+
+  .loc-pin-wrap:hover .loc-pin__shadow {
+    transform: scale(0.8);
+    opacity: 0.7;
+  }
+
+  .loc-pin-wrap:hover .loc-pin__label {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
+}
+
+/* Pinul ales: negru, mai mare, cu un val care pornește de sub el */
+.loc-pin.is-active {
+  --pin-k: 1.22;
+  --pin-lift: 0px;
+}
+
+.loc-pin.is-active .loc-pin__drop path {
+  fill: var(--ink);
+}
+
+.loc-pin.is-active .loc-pin__shadow::after {
+  content: '';
+  position: absolute;
+  inset: -2px;
+  border-radius: 50%;
+  border: 2px solid var(--ink);
+  animation: locPinPulse 1.8s ease-out infinite;
+}
+
+/* Grupul de pini: cerc roșu cu halou, mai mare când are mai mulți.
+   La hover (sau când cardul de sub mouse e în el) arată orașele. */
+.loc-cluster-wrap {
+  background: none;
+  border: 0;
+}
+
+.loc-cluster {
+  position: relative;
   width: 100%;
   height: 100%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  animation: locPinIn 0.4s cubic-bezier(.34, 1.56, .64, 1) backwards;
+}
+
+.loc-cluster__n {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  border: 3px solid #fff;
   border-radius: 50%;
-  border: 2px solid #fff;
-  background: var(--color-primary);
+  background: var(--red);
   color: #fff;
-  font-family: var(--font-heading);
+  font-size: 17px;
+  font-weight: 800;
+  box-shadow: 0 0 0 5px rgba(255, 255, 255, 0.55), 0 3px 10px rgba(11, 11, 11, 0.28);
+  cursor: pointer;
+  transition: transform 0.3s cubic-bezier(.34, 1.56, .64, 1), box-shadow 0.3s ease, background 0.2s ease;
+}
+
+/* Eticheta stă deasupra grupului, cu un vârf spre el */
+.loc-cluster__label {
+  position: absolute;
+  left: 50%;
+  bottom: calc(100% + 14px);
+  padding: 6px 10px;
+  border-radius: 10px;
+  background: #fff;
+  color: var(--ink);
+  font-size: 14px;
   font-weight: 700;
-  font-size: 0.85rem;
-  box-shadow: 0 2px 8px rgba(0,0,0,0.4);
+  line-height: 1.1;
+  white-space: nowrap;
+  box-shadow: 0 1px 2px rgba(11, 11, 11, 0.12), 0 4px 12px rgba(11, 11, 11, 0.14);
+  opacity: 0;
+  transform: translate(-50%, 4px);
+  pointer-events: none;
+  transition: opacity 0.18s ease, transform 0.18s ease;
+}
+
+/* Grupul evidențiat stă peste ceilalți pini, ca eticheta să se vadă */
+.loc-cluster-wrap.is-hover,
+.loc-cluster-wrap.is-active {
+  z-index: 10000 !important;
+}
+
+.loc-cluster-wrap.is-hover .loc-cluster__n {
+  transform: scale(1.1);
+  box-shadow: 0 0 0 8px rgba(255, 255, 255, 0.65), 0 4px 14px rgba(11, 11, 11, 0.3);
+}
+
+.loc-cluster-wrap.is-hover .loc-cluster__label,
+.loc-cluster-wrap.is-active .loc-cluster__label,
+.loc-cluster-wrap:focus-visible .loc-cluster__label {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+/* Restaurantul ales e în grup: grupul devine negru */
+.loc-cluster-wrap.is-active .loc-cluster__n {
+  background: var(--ink);
+}
+
+@media (hover: hover) {
+  .loc-cluster-wrap:hover {
+    z-index: 10000 !important;
+  }
+
+  .loc-cluster-wrap:hover .loc-cluster__n {
+    transform: scale(1.1);
+    box-shadow: 0 0 0 8px rgba(255, 255, 255, 0.65), 0 4px 14px rgba(11, 11, 11, 0.3);
+  }
+
+  .loc-cluster-wrap:hover .loc-cluster__label {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
+}
+
+.loc-cluster-wrap:active .loc-cluster__n {
+  transform: scale(0.94);
+}
+
+/* Pinii și grupurile apar cu un mic salt (la pornire, la filtre și
+   când un grup se desface) */
+@keyframes locPinIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px) scale(0.5);
+  }
+}
+
+@keyframes locPinPulse {
+  from {
+    transform: scale(1);
+    opacity: 0.6;
+  }
+  to {
+    transform: scale(3.2);
+    opacity: 0;
+  }
+}
+
+/* Locația ta: punct albastru cu halou */
+.loc-me {
+  width: 20px;
+  height: 20px;
+  border: 3px solid #fff;
+  border-radius: 50%;
+  background: #1A73E8;
+  box-shadow: 0 0 0 8px rgba(26, 115, 232, 0.18), 0 1px 4px rgba(11, 11, 11, 0.3);
 }
 
 
 /* ================================================
-   9. RESPONSIVE
+   8. LĂȚIMEA PANOULUI: mai îngust pe tabletă, mai lat pe ecrane mari
    ================================================ */
-
-/* Tablet: card full width, tabs + un singur view vizibil */
-
-/* Handle și close — ascunse implicit, vizibile doar pe mobile */
-.rest-sheet-handle,
-.rest-sheet-close {
-  display: none;
+@media (min-width: 768px) and (max-width: 1099px) {
+  .loc {
+    --panel-w: 400px;
+  }
 }
 
-/* Backdrop modal tabletă — ascuns implicit, activat doar pe tabletă */
-.rest-tablet-backdrop {
-  display: none;
-}
-
-/* Mobile: filter modal → bottom sheet (exact pattern ca meniu.html) */
-@media (max-width: 899px) {
-  .rest-filter-overlay {
-    padding: 0;
-    padding-bottom: calc(var(--nav-bottom-h) + var(--nav-bottom-safe));
-    align-items: flex-end;
-  }
-
-  .rest-filter-modal {
-    max-width: 100%;
-    max-height: calc(100dvh - var(--header-h) - 1rem - var(--nav-bottom-h) - var(--nav-bottom-safe));
-    border-radius: var(--radius-xl) var(--radius-xl) 0 0;
-    transform: translateY(100%);
-    transition: transform 0.3s cubic-bezier(0.32, 0.72, 0, 1);
-  }
-
-  .rest-filter-overlay.is-open .rest-filter-modal {
-    transform: translateY(0);
-  }
-
-  .rest-filter-modal__handle {
-    display: block;
-    width: 40px;
-    height: 4px;
-    background: var(--color-border);
-    border-radius: var(--radius-full);
-    margin: var(--space-sm) auto;
-    flex-shrink: 0;
-  }
-
-  .rest-filter-modal__close {
-    display: none;
+/* Ecrane foarte late: lista ceva mai lată */
+@media (min-width: 1800px) {
+  .loc {
+    --panel-w: 500px;
   }
 }
 
 
-/* Mobile: bottom sheet */
-@media (max-width: 899px) {
-  html, body {
-    overflow: hidden;
-    overscroll-behavior: none;
-    touch-action: none;
+/* ================================================
+   9. TELEFON: foaia care se trage de jos
+   Înălțimea vizibilă vine din JS în --sheet-visible; foaia,
+   butonul „lângă mine” și atribuirea hărții se mută după ea.
+   ================================================ */
+@media (max-width: 767px) {
+  .loc {
+    --pad: 12px;
+    --sheet-top: 132px;
+    --sheet-visible: 120px;
   }
 
-  .rest-page-wrap {
-    margin-top: 0;
-    padding-block: 0;
-    height: 100svh;
-    overflow: hidden;
-  }
-
-  .rest-shell-wrap {
-    height: 100%;
-    max-width: 100%;
-    padding: 0;
-    overflow: hidden;
-  }
-
-  .rest-toolbar {
-    position: fixed;
-    top: var(--header-h);
-    left: 0;
-    right: 0;
-    z-index: 998;
-    padding: var(--space-sm) var(--space-md);
-    pointer-events: none;
-  }
-
-  .rest-toolbar__search {
-    width: 100%;
-    pointer-events: all;
-  }
-
-  .rest-filter-btn span:not(.rest-filter-count) {
-    display: none;
-  }
-
-  .rest-shell {
-    height: 100%;
-    border: none;
-    border-radius: 0;
-  }
-
-
-  /* Harta fullscreen */
-  .rest-map {
-    position: fixed !important;
-    inset: 0;
-    height: 100% !important;
-    z-index: 5;
-    display: block !important;
-  }
-
-  /* Bottom sheet */
-  .rest-panel {
-    position: fixed !important;
-    bottom: 0;
-    left: 0;
-    right: 0;
-    width: 100%;
-    height: calc(100dvh - var(--sheet-top, calc(var(--header-h) + 4.5rem)));
-    z-index: 999;
-    background: var(--color-surface);
-    border-radius: var(--radius-xl) var(--radius-xl) 0 0;
-    border: none;
-    border-top: 1px solid var(--color-border);
-    border-left: none;
-    transform: translateY(100%);
-    transition: transform 0.3s cubic-bezier(0.32, 0.72, 0, 1);
-    will-change: transform;
-    overflow: hidden;
-    display: flex !important;
+  .loc-top {
+    top: 12px;
+    left: 12px;
+    right: 12px;
     flex-direction: column;
+    align-items: stretch;
+    gap: 6px;
   }
 
-  .rest-panel.sheet--half {
-    transform: translateY(var(--sheet-peek, calc(100% - 325px)));
+  .loc-search {
+    width: auto;
+    border-color: transparent;
+    box-shadow: var(--shadow);
   }
 
-  .rest-panel.sheet--full {
-    transform: translateY(0);
+  .loc-search:focus-within {
+    border-color: var(--ink);
   }
 
-  /* Tabletă (641–899px): cardul devine MODAL CENTRAT, nu bottom-sheet.
-     Fundal întunecat + card centrat, apare prin scale/opacity. Fără swipe. */
-  @media (min-width: 641px) {
-    .rest-panel {
-      top: 50%;
-      bottom: auto;
-      left: 50%;
-      right: auto;
-      width: calc(100% - 2 * var(--space-xl));
-      max-width: 480px;
-      height: auto;
-      max-height: calc(100dvh - var(--header-h) - var(--nav-bottom-h) - 2 * var(--space-xl) - var(--nav-bottom-safe));
-      border-radius: var(--radius-xl);
-      border: 1px solid var(--color-border);
-      box-shadow: var(--shadow-lg);
-      /* Centrare constantă; animăm doar opacitatea (fade simplu, fără scale) */
-      transform: translate(-50%, -50%);
-      opacity: 0;
-      visibility: hidden;
-      transition: opacity 0.25s ease, visibility 0s 0.25s;
-    }
-
-    /* Stările half/full devin „deschis" (modalul nu are half pe tabletă).
-       Transform explicit ca să bată regula mobile .sheet--full { translateY }. */
-    .rest-panel.sheet--half,
-    .rest-panel.sheet--full {
-      transform: translate(-50%, -50%);
-      opacity: 1;
-      visibility: visible;
-      transition: opacity 0.25s ease;
-    }
-
-    /* Handle-ul de swipe nu are sens pe tabletă */
-    .rest-sheet-handle__bar {
-      display: none;
-    }
-
-    /* Modalul se strânge la conținut; scroll doar dacă depășește max-height */
-    .rest-panel .rest-list {
-      flex: 0 1 auto;
-      overflow-y: auto;
-      padding-bottom: 0;
-    }
-
-    .rest-panel .rest-card.is-active {
-      height: auto;
-      overflow: visible;
-    }
-
-    /* Backdrop întunecat din spatele modalului */
-    .rest-tablet-backdrop {
-      display: block;
-      position: fixed;
-      inset: 0;
-      z-index: 998;
-      background: var(--color-overlay);
-      backdrop-filter: blur(var(--overlay-blur));
-      -webkit-backdrop-filter: blur(var(--overlay-blur));
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 0.25s ease;
-    }
-
-    .rest-panel.sheet--half ~ .rest-tablet-backdrop,
-    .rest-panel.sheet--full ~ .rest-tablet-backdrop {
-      opacity: 1;
-      pointer-events: auto;
-    }
+  /* Pastilele ajung până la marginile ecranului */
+  .loc-chips {
+    margin: 0 -12px;
+    padding: 6px 12px 8px;
+    -webkit-mask-image: none;
+    mask-image: none;
   }
 
-
-  /* Handle */
-  .rest-sheet-handle {
-    display: flex;
-    flex-direction: row;
-    align-items: center;
-    justify-content: center;
-    position: relative;
-    padding: 20px 16px;
-    flex-shrink: 0;
-    cursor: grab;
+  .loc-panel {
+    top: var(--sheet-top);
+    left: 0;
+    right: 0;
+    bottom: 0;
+    width: auto;
+    padding-top: 0;
+    border-radius: var(--radius) var(--radius) 0 0;
+    box-shadow: 0 -2px 24px rgba(11, 11, 11, 0.16);
+    transform: translateY(calc(100% - var(--sheet-visible)));
+    transition: none;
     touch-action: none;
-    border-bottom: 1px solid var(--color-border);
+    will-change: transform;
   }
 
-  .rest-sheet-handle__bar {
+  .loc-panel__grab {
+    display: flex;
+    justify-content: center;
+    padding: 10px 0 8px;
+    cursor: grab;
+  }
+
+  .loc-panel__grab span {
     width: 40px;
     height: 4px;
-    background: var(--color-border);
-    border-radius: var(--radius-full);
+    border-radius: 999px;
+    background: rgba(11, 11, 11, 0.2);
   }
 
-  .rest-sheet-close {
-    display: flex;
-    position: absolute;
-    right: 16px;
-    top: 50%;
-    transform: translateY(-50%);
-    width: 32px;
-    height: 32px;
-    align-items: center;
-    justify-content: center;
-    background: var(--color-surface-2);
-    border: 1px solid var(--color-border);
-    border-radius: 50%;
-    color: var(--color-text-muted);
-    font-size: 0.85rem;
-    cursor: pointer;
+  /* Conținutul se derulează doar cu foaia trasă pe tot ecranul;
+     altfel tragerea mută foaia */
+  .loc-view {
+    overflow: hidden;
+    touch-action: none;
   }
 
-
-
-  .rest-count {
-    display: none;
-  }
-
-  .rest-card:not(.is-active) {
-    display: none;
-  }
-
-  /* Card activ = detail view */
-  .rest-card.is-active {
-    border: none;
-    border-left: none;
-    box-shadow: none;
-    border-radius: 0;
-    height: 100%;
+  .loc[data-sheet="full"] .loc-view {
     overflow-y: auto;
-    overflow-x: hidden;
-    cursor: default;
-    touch-action: none; /* blochează native scroll cât sheet-ul e half */
-  }
-
-  /* Scroll nativ pe card doar când sheet-ul e full */
-  .rest-panel.sheet--full .rest-card.is-active {
     touch-action: pan-y;
   }
 
-  .rest-list {
-    flex: 1;
-    overflow: hidden;
-    overflow-y: auto;
-    max-height: unset;
-    padding: 0;
-    padding-bottom: calc(var(--nav-bottom-h) + var(--nav-bottom-safe));
+  .loc-list__head {
+    padding: 0 20px 12px;
   }
 
-  .rest-card.is-active .rest-card__sticky-header {
-    position: static;
-    flex-shrink: 0;
+  .loc-list {
+    padding-inline: 10px;
   }
 
-  .rest-card.is-active .rest-card__banner {
-    height: 150px;
+  .loc-detail__bar {
+    padding-top: 0;
   }
 
-  .rest-card.is-active .rest-card__name {
-    font-size: 1.05rem;
-    font-weight: 800;
-    letter-spacing: -0.01em;
-    line-height: 1.25;
-    padding: var(--space-md);
-    border-bottom: none;
+  .loc-detail__name {
+    font-size: 28px;
   }
 
-  /* Body scrollabil */
-  .rest-card.is-active .rest-card__body {
-    padding: 0 var(--space-md) var(--space-xl);
-    gap: 0;
+  /* Butonul „lângă mine” și atribuirea stau deasupra foii */
+  .loc-ctrls {
+    right: 12px;
+    bottom: 26px;
+    transform: translateY(calc(-1 * var(--sheet-visible)));
   }
 
-  .rest-card.is-active .rest-card__meta {
-    font-size: 0.95rem;
-    gap: var(--space-sm);
-    align-items: center;
-    padding: var(--space-sm) 0;
-    border-bottom: 1px solid var(--color-border);
-    color: var(--color-text);
+  .loc-ctrl-group {
+    display: none;
   }
 
-  .rest-card__hours-lines > .rest-status {
-    margin-top: 4px;
-    align-self: flex-start;
+  .loc[data-sheet="full"] .loc-ctrls {
+    opacity: 0;
+    pointer-events: none;
   }
 
-  .rest-card.is-active .rest-card__hours {
-    align-items: flex-start;
+  .loc .leaflet-bottom {
+    transform: translateY(calc(-1 * var(--sheet-visible)));
   }
 
-  .rest-card.is-active .rest-card__meta:last-of-type {
-    border-bottom: none;
+  /* Animațiile foii pornesc după prima așezare, nu la încărcare */
+  .loc.is-ready:not(.is-dragging) .loc-panel {
+    transition: transform 0.38s var(--ease);
   }
 
-  .rest-card.is-active .rest-card__meta i {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    flex-shrink: 0;
-    width: 36px;
-    height: 36px;
-    font-size: 0.85rem;
-    background: var(--color-surface-2);
-    border: 1px solid var(--color-border);
-    border-radius: var(--radius-md);
-    color: var(--color-accent);
-    margin-top: 0;
+  .loc.is-ready:not(.is-dragging) .loc-ctrls,
+  .loc.is-ready:not(.is-dragging) .leaflet-bottom {
+    transition: transform 0.38s var(--ease), opacity 0.2s ease;
   }
 
-  [data-theme="light"] .rest-card.is-active .rest-card__meta i {
-    color: var(--color-primary);
+  .loc-toast {
+    top: var(--sheet-top);
   }
-
-  .rest-card.is-active .rest-card__tel,
-  .rest-card.is-active .rest-card__address,
-  .rest-card.is-active .rest-card__email {
-    text-decoration: none;
-    color: var(--color-text);
-    font-weight: 500;
-  }
-
-  .rest-card.is-active .rest-card__tel i,
-  .rest-card.is-active .rest-card__address i,
-  .rest-card.is-active .rest-card__email i {
-    color: var(--color-accent);
-  }
-
-  [data-theme="light"] .rest-card.is-active .rest-card__tel i,
-  [data-theme="light"] .rest-card.is-active .rest-card__address i,
-  [data-theme="light"] .rest-card.is-active .rest-card__email i {
-    color: var(--color-primary);
-  }
-
-  .rest-card.is-active .rest-card__badge-groups {
-    margin-top: var(--space-md);
-    gap: var(--space-sm);
-  }
-
-  .rest-card.is-active .rest-card__badge-label {
-    font-size: 0.7rem;
-    min-width: 58px;
-  }
-
-  .rest-card.is-active .rest-badge {
-    padding: 0.3rem 0.75rem;
-    font-size: 0.72rem;
-  }
-
 }
 
 
 /* ================================================
-   10. DESKTOP — moduri Hartă / Listă + panou detaliu
-   (totul izolat la > 1024px, fără impact pe mobile/tablet)
+   10. FĂRĂ ANIMAȚII, la cerere
    ================================================ */
-
-/* Comutatorul și panoul de detaliu există doar pe desktop */
-.rest-viewtoggle {
-  display: none;
+@media (prefers-reduced-motion: reduce) {
+  .loc *,
+  .loc.is-ready:not(.is-dragging) .loc-panel,
+  .loc.is-ready:not(.is-dragging) .loc-ctrls,
+  .loc.is-ready:not(.is-dragging) .leaflet-bottom {
+    transition: none !important;
+    animation: none !important;
+  }
 }
-
-.rest-detail {
-  display: none;
-}
-
-@media (min-width: 900px) {
-
-  /* Butonul de locație trăiește pe hartă (ca pe mobile), nu în toolbar */
-  .rest-location-btn {
-    display: none;
-  }
-
-  .rest-shell {
-    position: relative;
-  }
-
-  /* Butonul floating de locație — vizibil pe desktop doar în mod Hartă */
-  .rest-shell[data-view="map"] .rest-location-btn-map {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: 3px;
-    position: absolute;
-    top: var(--space-lg);
-    right: var(--space-lg);
-    z-index: 500;
-    width: 62px;
-    height: 62px;
-    border-radius: var(--radius-lg);
-    border: 2px solid transparent;
-    background: #fff;
-    color: var(--color-primary);
-    font-size: 1.55rem;
-    cursor: pointer;
-    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.3);
-    transition: color var(--transition-fast), border-color var(--transition-fast),
-                background var(--transition-fast);
-  }
-
-  @media (hover: hover) {
-    .rest-shell[data-view="map"] .rest-location-btn-map:hover {
-      color: #3b82f6;
-    }
-  }
-
-
-  .rest-shell[data-view="map"] .rest-location-btn-map span {
-    font-family: var(--font-body);
-    font-size: 0.52rem;
-    font-weight: 700;
-    letter-spacing: 0.02em;
-    text-transform: uppercase;
-    line-height: 1.15;
-    text-align: center;
-  }
-
-  .rest-shell[data-view="map"] .rest-location-btn-map.is-active {
-    border-color: #3b82f6;
-    color: #3b82f6;
-  }
-
-  /* Comutator Hartă / Listă lângă search */
-  .rest-viewtoggle {
-    display: inline-flex;
-    gap: 4px;
-    padding: 4px;
-    border-radius: var(--radius-full);
-    background: var(--color-surface);
-    border: 1px solid var(--color-border);
-  }
-
-  .rest-viewtoggle__btn {
-    display: inline-flex;
-    align-items: center;
-    gap: var(--space-sm);
-    padding: 0.5rem 1.1rem;
-    border: none;
-    border-radius: var(--radius-full);
-    background: none;
-    color: var(--color-text-muted);
-    font-family: var(--font-body);
-    font-size: 0.85rem;
-    font-weight: 600;
-    cursor: pointer;
-    transition: background var(--transition-fast), color var(--transition-fast);
-  }
-
-  @media (hover: hover) {
-    .rest-viewtoggle__btn:not(.is-active):hover {
-      color: var(--color-text);
-    }
-  }
-
-  .rest-viewtoggle__btn.is-active {
-    background: var(--color-primary);
-    color: var(--color-white);
-  }
-
-  /* ── Mod HARTĂ: panou stânga arată detaliul, lista e ascunsă ── */
-  .rest-shell[data-view="map"] .rest-list {
-    display: none;
-  }
-
-  .rest-shell[data-view="map"] .rest-detail {
-    display: flex;
-    flex-direction: column;
-    flex: 1;
-    min-height: 0;
-    overflow: hidden;
-  }
-
-  /* Placeholder „Alege o locație" */
-  .rest-detail__placeholder {
-    flex: 1;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    text-align: center;
-    gap: var(--space-sm);
-    padding: var(--space-2xl) var(--space-lg);
-    color: var(--color-text-muted);
-  }
-
-  .rest-detail__placeholder i {
-    font-size: 2.6rem;
-    color: var(--color-text-dim);
-    margin-bottom: var(--space-sm);
-  }
-
-  .rest-detail__placeholder > span:first-of-type {
-    font-family: var(--font-heading);
-    font-weight: 700;
-    font-size: 1rem;
-    color: var(--color-text);
-  }
-
-  .rest-detail__placeholder-hint {
-    font-size: 0.85rem;
-    max-width: 240px;
-    line-height: 1.5;
-  }
-
-  /* Cardul din panoul de detaliu: ocupă tot panoul, stil mărit */
-  .rest-detail .rest-card {
-    position: relative;
-    cursor: default;
-    display: flex;
-    flex-direction: column;
-    flex: 1;
-    min-height: 0;
-    border: none;
-    border-radius: 0;
-    background: transparent;
-    box-shadow: none;
-    overflow: hidden;
-    animation: rest-detail-in 0.25s ease both;
-  }
-
-  @keyframes rest-detail-in {
-    from { opacity: 0; }
-    to   { opacity: 1; }
-  }
-
-  /* Fade-out la deselectare (clasă pusă de JS înainte de a goli panoul) */
-  .rest-detail.is-leaving .rest-card {
-    animation: rest-detail-out 0.2s ease both;
-  }
-
-  @keyframes rest-detail-out {
-    from { opacity: 1; }
-    to   { opacity: 0; }
-  }
-
-  /* Poza rămâne fixă sus; doar zona de jos derulează */
-  .rest-detail .rest-card__banner {
-    flex-shrink: 0;
-    height: 220px;
-    box-shadow: 0 6px 14px -8px transparent;
-    transition: box-shadow var(--transition-fast);
-    z-index: 2;
-  }
-
-  /* Buton de deselectare peste poză (colț dreapta-sus) */
-  .rest-detail__close {
-    position: absolute;
-    top: var(--space-md);
-    right: var(--space-md);
-    z-index: 3;
-    width: 36px;
-    height: 36px;
-    border-radius: var(--radius-full);
-    border: 1px solid rgba(0, 0, 0, 0.12);
-    background: rgba(255, 255, 255, 0.85);
-    color: var(--color-text-muted);
-    font-size: 1rem;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    cursor: pointer;
-    transition: background var(--transition-fast), color var(--transition-fast);
-  }
-
-  @media (hover: hover) {
-    .rest-detail__close:hover {
-      background: #fff;
-      color: var(--color-primary);
-    }
-  }
-
-  /* Umbra sub poză apare doar când zona de info e derulată */
-  .rest-detail.is-scrolled .rest-card__banner {
-    box-shadow: 0 6px 14px -8px rgba(0, 0, 0, 0.4);
-  }
-
-  /* Zona scrollabilă (titlu + info) — scrollbar doar aici, subțire */
-  .rest-detail__scroll {
-    flex: 1;
-    min-height: 0;
-    overflow-y: auto;
-    scrollbar-width: thin;
-    scrollbar-color: var(--color-border) transparent;
-  }
-
-  .rest-detail__scroll::-webkit-scrollbar {
-    width: 4px;
-  }
-
-  .rest-detail__scroll::-webkit-scrollbar-thumb {
-    background: var(--color-border);
-    border-radius: 2px;
-  }
-
-  .rest-detail .rest-card__name {
-    font-size: 1.4rem;
-    font-weight: 800;
-    padding: var(--space-lg) var(--space-lg) var(--space-sm);
-  }
-
-  .rest-detail .rest-card__body {
-    padding: 0 var(--space-lg) var(--space-lg);
-    gap: 0;
-  }
-
-  .rest-detail .rest-card__meta,
-  .rest-shell[data-view="list"] .rest-card__meta {
-    font-size: 0.9rem;
-    line-height: 1.35;
-    gap: var(--space-sm);
-    align-items: center;
-    padding: var(--space-sm) 0;
-    border-bottom: 1px solid var(--color-border);
-    color: var(--color-text);
-  }
-
-  /* Textul din rândul de adresă, centrat vertical lângă iconițe */
-  .rest-detail .rest-card__address,
-  .rest-shell[data-view="list"] .rest-card__address {
-    align-items: center;
-  }
-
-  .rest-detail .rest-card__address > span,
-  .rest-shell[data-view="list"] .rest-card__address > span {
-    align-self: center;
-  }
-
-  .rest-detail .rest-card__meta:last-of-type,
-  .rest-shell[data-view="list"] .rest-card__meta:last-of-type {
-    border-bottom: none;
-  }
-
-  .rest-detail .rest-card__hours,
-  .rest-shell[data-view="list"] .rest-card__hours {
-    align-items: flex-start;
-  }
-
-  /* Iconițe în pătrat, ca pe mobile (inclusiv săgeata de direcții) */
-  .rest-detail .rest-card__meta i,
-  .rest-shell[data-view="list"] .rest-card__meta i {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    flex-shrink: 0;
-    width: 34px;
-    height: 34px;
-    font-size: 0.8rem;
-    background: var(--color-surface-2);
-    border: 1px solid var(--color-border);
-    border-radius: var(--radius-md);
-    color: var(--color-accent);
-    margin-top: 0;
-  }
-
-  [data-theme="light"] .rest-detail .rest-card__meta i:not(.rest-card__address-go),
-  [data-theme="light"] .rest-shell[data-view="list"] .rest-card__meta i:not(.rest-card__address-go) {
-    color: var(--color-primary);
-  }
-
-  .rest-detail .rest-card__badge-label,
-  .rest-shell[data-view="list"] .rest-card__badge-label {
-    font-size: 0.72rem;
-  }
-
-  .rest-detail .rest-badge,
-  .rest-shell[data-view="list"] .rest-badge {
-    font-size: 0.72rem;
-    padding: 0.28rem 0.65rem;
-  }
-
-  .rest-detail .rest-card__badge-groups,
-  .rest-shell[data-view="list"] .rest-card__badge-groups {
-    margin-top: var(--space-sm);
-    gap: var(--space-md);
-  }
-
-  /* ── Mod LISTĂ: detaliu stânga (ca la hartă) + grilă carduri compacte dreapta ── */
-  .rest-shell[data-view="list"] .rest-map {
-    display: none;
-  }
-
-  /* Panoul stâng devine container orizontal: detaliu + grilă */
-  .rest-shell[data-view="list"] .rest-panel {
-    position: static;
-    flex-direction: row;
-    width: 100%;
-    border-right: none;
-    overflow: hidden;
-  }
-
-  /* Detaliu = coloana stângă (ca la hartă) */
-  .rest-shell[data-view="list"] .rest-detail {
-    order: 0;
-    display: flex;
-    flex-direction: column;
-    width: 400px;
-    flex-shrink: 0;
-    min-height: 0;
-    border-right: 1px solid var(--color-border);
-    overflow: hidden;
-  }
-
-  /* Grila de carduri compacte = coloana dreaptă (în locul hărții) */
-  .rest-shell[data-view="list"] .rest-list {
-    order: 1;
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    grid-auto-rows: max-content;
-    column-gap: var(--space-lg);
-    row-gap: var(--space-lg);
-    align-content: start;
-    align-items: start;
-    flex: 1;
-    min-height: 0;
-    overflow-y: auto;
-    padding: var(--space-lg);
-  }
-
-  /* Cardurile compacte din GRILĂ (poză + nume + status + ore).
-     Selectorul .rest-list le ține separate de cardul din panoul de detaliu. */
-  .rest-shell[data-view="list"] .rest-list .rest-card {
-    position: static;
-    transform: none;
-    display: flex;
-    flex-direction: column;
-    height: auto;
-    min-height: 0;
-    max-height: none;
-    cursor: pointer;
-    border: 1px solid var(--color-border);
-    border-radius: var(--radius-lg);
-    overflow: hidden;
-  }
-
-  .rest-shell[data-view="list"] .rest-list .rest-card__sticky-header {
-    position: static;
-    flex-shrink: 0;
-  }
-
-  .rest-shell[data-view="list"] .rest-list .rest-card__banner {
-    height: 130px;
-    flex-shrink: 0;
-    border-radius: var(--radius-lg) var(--radius-lg) 0 0;
-  }
-
-  .rest-shell[data-view="list"] .rest-list .rest-card__name {
-    font-size: 1rem;
-    font-weight: 800;
-    padding: var(--space-md) var(--space-md) var(--space-sm);
-  }
-
-  .rest-shell[data-view="list"] .rest-list .rest-card__body {
-    position: static;
-    display: flex;
-    flex-direction: column;
-    flex: 1;
-    height: auto;
-    max-height: none;
-    overflow: visible;
-    padding: 0 var(--space-md) var(--space-md);
-    gap: 0;
-  }
-
-  /* Compact = doar poză + nume. Tot body-ul (ore, adresă, telefon...) e ascuns;
-     detaliile apar în panoul din stânga la click. */
-  .rest-shell[data-view="list"] .rest-list .rest-card__body {
-    display: none;
-  }
-
-  .rest-shell[data-view="list"] .rest-list .rest-card__name {
-    padding: var(--space-md);
-  }
-
-  @media (hover: hover) {
-    .rest-shell[data-view="list"] .rest-list .rest-card:hover {
-      border-color: var(--color-primary);
-      background: var(--color-surface);
-      box-shadow: none;
-    }
-  }
-
-  /* Card selectat în grilă — contur roșu 1px + fundal mai gri */
-  .rest-shell[data-view="list"] .rest-list .rest-card.is-active {
-    background: var(--color-surface-2);
-    border: 1px solid var(--color-primary);
-    border-left: 1px solid var(--color-primary);
-    box-shadow: var(--shadow-sm);
-  }
-
-}
-

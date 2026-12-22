@@ -1,1012 +1,1091 @@
+/* ================================================
+   LOCAȚII: harta pe tot ecranul cu restaurantele Mesopotamia.
+
+   - Căutarea (oraș, nume, adresă) și filtrele restrâng lista.
+     Filtrele ascund și pinii; căutarea doar mută harta pe rezultate,
+     ca restaurantele din jur să rămână vizibile.
+   - Un card sau un pin deschide detaliile în același panou, iar
+     harta se mută pe restaurant, în partea care nu e acoperită.
+   - Calculator și tabletă (de la 768px): panou fix în stânga.
+     Telefon: foaie trasă de jos, cu trei poziții (strânsă, la
+     jumătate, tot ecranul).
+   - Butonul „lângă mine” ordonează lista după distanță.
+   - Adresa paginii primește #r<id> pentru restaurantul deschis,
+     ca linkul să poată fi trimis.
+   ================================================ */
 (function () {
   'use strict';
 
-  /* ── State global ───────────────────────────────────────── */
-  let allRestaurants = [];
-  let map            = null;
-  let markers        = {};
-  let markerCluster  = null;
-  let activeId       = null;
-  let activeFilters  = new Set();
-  let searchQuery    = '';
-  let userLocation   = null; // { lat, lng } când locația e activă
-  let userMarker     = null; // marker Leaflet pentru "Tu ești aici"
+  function $(id) { return document.getElementById(id); }
 
-  /* ── Bottom sheet ───────────────────────────────────────── */
-  var sheetEl    = document.getElementById('restPanel');
-  var handleEl   = document.getElementById('restSheetHandle');
-  var closeBtn   = document.getElementById('restSheetClose');
-  var sheetState = 'hidden'; // 'hidden' | 'half' | 'full'
+  var root = $('loc');
+  if (!root || !window.L) return;
 
-  /* Sub 900px = mobile (hartă full + card peste hartă); de la 900px = desktop
-     (hartă/listă + panou). Mobile se împarte în telefon (sheet cu swipe) și
-     tabletă (modal centrat, fără swipe). */
-  function isMobile() { return window.innerWidth < 900; }
-  function isDesktop() { return window.innerWidth >= 900; }
+  var el = {
+    map: $('locMap'), top: $('locTop'), search: $('locSearch'), clear: $('locSearchClear'),
+    chips: $('locChips'), panel: $('locPanel'), listView: $('locListView'), list: $('locList'),
+    count: $('locCount'), sort: $('locSort'), detail: $('locDetail'),
+    locate: $('locLocate'), zoomIn: $('locZoomIn'), zoomOut: $('locZoomOut'), toast: $('locToast')
+  };
 
-  /* Telefon: bottom-sheet cu swipe (sub 641px). */
-  function isPhone() { return window.innerWidth < 641; }
+  var sheetMq = window.matchMedia('(max-width: 767px)');
+  var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  function isSheet() { return sheetMq.matches; }
 
-  /* Tabletă: modal centrat, fără swipe (641–899px). */
-  function isTablet() { return window.innerWidth >= 641 && window.innerWidth < 900; }
+  var all = [];             /* toate restaurantele */
+  var byId = {};
+  var filters = new Set();
+  var query = '';
+  var me = null;            /* locația ta: { lat, lng } */
+  var activeId = null;      /* restaurantul deschis în panou */
+  var hoverId = null;       /* cardul de sub mouse (pinul lui crește) */
+  var listScroll = 0;
 
-  /* Schimbă starea bottom sheet-ului și aplică clasa CSS corespunzătoare. */
-  function setSheet(state) {
-    sheetState = state;
-    sheetEl.classList.remove('sheet--half', 'sheet--full');
-    if (state === 'half') sheetEl.classList.add('sheet--half');
-    if (state === 'full') sheetEl.classList.add('sheet--full');
-    var navEl = document.getElementById('navBottom');
-    // Umbra has-sheet doar pe telefon (sheet lipit de nav); pe tabletă e modal centrat.
-    if (navEl) navEl.classList.toggle('has-sheet', state !== 'hidden' && isPhone());
-    if (state === 'hidden') {
-      // Pe tabletă, lasă cardul vizibil pe durata fade-out-ului, apoi curăță
-      // (altfel cardul devine display:none instant și modalul „se strânge").
-      if (isTablet()) {
-        setTimeout(clearActive, 250);
-      } else {
-        clearActive();
-      }
-    }
-  }
+  var map, cluster, meMarker;
+  var markers = {};
 
-  /* Dezactivează restaurantul activ: pinul redevine normal, cardul își pierde is-active. */
-  function clearActive() {
-    if (activeId && markers[activeId]) {
-      setMarkerActive(markers[activeId], false);
-    }
-    activeId = null;
-    document.querySelectorAll('.rest-card.is-active').forEach(function (c) {
-      c.classList.remove('is-active');
-    });
-    // Desktop: revino la placeholderul „Alege o locație".
-    if (isDesktop()) renderDetail(null);
-  }
 
-  if (closeBtn) {
-    closeBtn.addEventListener('click', function () { setSheet('hidden'); });
-  }
-
-  /* Tabletă: click pe fundalul întunecat (overlay) închide modalul. */
-  var tabletBackdrop = document.getElementById('restTabletBackdrop');
-  if (tabletBackdrop) {
-    tabletBackdrop.addEventListener('click', function () {
-      if (isTablet()) setSheet('hidden');
+  /* ================================================
+     1. UTILITARE: text, program, distanță
+     ================================================ */
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
     });
   }
 
-  /* ── Swipe state ────────────────────────────────────────── */
-  var swipeStartY = 0;
-  var swipeBaseY  = 0;
-  var peekHeight  = 325;
-  var gestureType = null; // 'sheet' | 'card' | null
-
-  /*
-   * Recalculează înălțimea vizibilă a sheet-ului în starea "half"
-   * măsurând elementele reale din DOM și setează variabilele CSS aferente.
-   */
-  function updatePeekHeight() {
-    var handleH   = handleEl ? handleEl.offsetHeight : 0;
-    var listPadT  = listEl   ? parseInt(getComputedStyle(listEl).paddingTop) || 0 : 0;
-    var sticky    = sheetEl.querySelector('.rest-card.is-active .rest-card__sticky-header');
-    var stickyH   = sticky ? sticky.offsetHeight : 0;
-    var body      = sheetEl.querySelector('.rest-card.is-active .rest-card__body');
-    var bodyPadT  = body ? parseInt(getComputedStyle(body).paddingTop) || 0 : 0;
-    var allMeta   = sheetEl.querySelectorAll('.rest-card.is-active .rest-card__meta');
-    var metaH     = allMeta.length > 0 ? allMeta[0].offsetHeight : 0;
-    var meta2H    = allMeta.length > 1 ? Math.round(allMeta[1].offsetHeight * 0.45) : 30;
-    peekHeight    = handleH + listPadT + stickyH + bodyPadT + metaH + meta2H;
-    if (!sticky && isMobile()) {
-      var countH    = countEl ? countEl.offsetHeight : 0;
-      var firstCard = listEl  ? listEl.querySelector('.rest-card') : null;
-      var cardPeek  = firstCard ? Math.round(firstCard.offsetHeight * 0.35) : 80;
-      peekHeight   += countH + cardPeek;
-    }
-    sheetEl.style.setProperty('--sheet-peek',  'calc(100% - ' + peekHeight + 'px)');
-    sheetEl.style.setProperty('--peek-height', peekHeight + 'px');
-
-    // Offset de sus pentru starea full: marginea de jos a searchbar + gap egal cu
-    // distanța searchbar↔header (padding-top toolbar). Astfel spațiul de sub searchbar
-    // până la panoul full e identic cu cel de deasupra searchbar-ului.
-    if (isMobile()) {
-      var toolbar = document.querySelector('.rest-toolbar');
-      if (toolbar) {
-        var tb  = toolbar.getBoundingClientRect();
-        var gap = parseInt(getComputedStyle(toolbar).paddingTop) || 8;
-        sheetEl.style.setProperty('--sheet-top', (tb.bottom + gap) + 'px');
-      }
-    }
+  /* Fără diacritice și litere mari, ca „timisoara” să găsească „Timișoara” */
+  function norm(s) {
+    return String(s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
   }
 
-  /* Returnează offsetul translateY curent al sheet-ului în pixeli. */
-  function getBaseTranslatePx() {
-    var h = sheetEl.offsetHeight;
-    if (sheetState === 'half') return h - peekHeight;
-    if (sheetState === 'full') return 0;
-    return h;
-  }
+  var DAY_KEYS = { 'Dum': 0, 'Lun': 1, 'Mar': 2, 'Mie': 3, 'Joi': 4, 'Vin': 5, 'Sâm': 6 };
+  var DAY_NAMES = ['Duminică', 'Luni', 'Marți', 'Miercuri', 'Joi', 'Vineri', 'Sâmbătă'];
 
-  /* ── Touch handlers pentru bottom sheet ─────────────────── */
-  sheetEl.addEventListener('touchstart', function (e) {
-    if (!isPhone()) return; // swipe doar pe telefon; tabletă = modal centrat
-    swipeStartY = e.touches[0].clientY;
-    swipeBaseY  = getBaseTranslatePx();
-    sheetEl.style.transition = 'none';
-    sheetEl.classList.add('is-swiping');
-    gestureType = null;
-  }, { passive: true });
-
-  sheetEl.addEventListener('touchmove', function (e) {
-    if (!isPhone()) return;
-    var delta         = e.touches[0].clientY - swipeStartY;
-    var activeCard    = listEl ? listEl.querySelector('.rest-card.is-active') : null;
-    var cardScrollTop = activeCard ? activeCard.scrollTop : 0;
-
-    // Determină tipul gestului o singură dată per touch-sequence
-    if (gestureType === null) {
-      if (sheetState === 'half') {
-        gestureType = 'sheet'; // half: orice swipe expandează/închide sheet-ul
-      } else if (Math.abs(delta) > 3) {
-        // full: swipe jos din vârf = colapsare; altfel = scroll card
-        gestureType = (delta > 0 && cardScrollTop === 0) ? 'sheet' : 'card';
-      }
-    }
-
-    if (gestureType !== 'sheet') return;
-
-    e.preventDefault(); // blochează scroll nativ cât timp mutăm sheet-ul
-    var newY = Math.max(0, swipeBaseY + delta);
-    sheetEl.style.transform = 'translateY(' + newY + 'px)';
-  }, { passive: false });
-
-  sheetEl.addEventListener('touchend', function (e) {
-    if (!isPhone()) return;
-    var delta = e.changedTouches[0].clientY - swipeStartY;
-    sheetEl.style.transform = '';
-    sheetEl.style.transition = '';
-    sheetEl.classList.remove('is-swiping');
-    if (gestureType === 'sheet') {
-      if (delta > 80)                            setSheet(sheetState === 'full' ? 'half' : 'hidden');
-      else if (delta < -80 && sheetState === 'half') setSheet('full');
-    }
-  }, { passive: true });
-
-  /* ── Gradiente fallback pentru bannere fără imagine ─────── */
-  var BANNER_GRADIENTS = [
-    'linear-gradient(135deg, #6b0109 0%, #c4031b 100%)',
-    'linear-gradient(135deg, #0a3d6b 0%, #1565c0 100%)',
-    'linear-gradient(135deg, #1b4a1e 0%, #2e7d32 100%)',
-    'linear-gradient(135deg, #4a1a42 0%, #7b1fa2 100%)',
-    'linear-gradient(135deg, #5c2a00 0%, #bf6000 100%)',
-  ];
-
-  /* Returnează un gradient CSS ciclic bazat pe id-ul restaurantului. */
-  function getBannerStyle(id) {
-    return BANNER_GRADIENTS[(id - 1) % BANNER_GRADIENTS.length];
-  }
-
-  /* ── Toast ──────────────────────────────────────────────── */
-  var toastTimer = null;
-
-  /* Afișează un mesaj toast care dispare automat după `duration` ms. */
-  function showToast(message, duration, type) {
-    var el = document.getElementById('restToast');
-    if (!el) return;
-    clearTimeout(toastTimer);
-    el.textContent = message;
-    el.classList.toggle('is-error', type === 'error');
-    el.classList.add('is-visible');
-    toastTimer = setTimeout(function () {
-      el.classList.remove('is-visible', 'is-error');
-    }, duration || 3000);
-  }
-
-  /* ── DOM refs ───────────────────────────────────────────── */
-  const listEl         = document.getElementById('restList');
-  const countEl        = document.getElementById('restCount');
-  const searchEl       = document.getElementById('restSearch');
-  const mapWrap        = document.getElementById('restMapWrap');
-  const shellEl        = document.querySelector('.rest-shell');
-  const detailEl       = document.getElementById('restDetail');
-  const viewToggleBtns = document.querySelectorAll('.rest-viewtoggle__btn');
-  const filterBtn      = document.getElementById('restFilterBtn');
-  const filterCount    = document.getElementById('restFilterCount');
-  const filterOverlay  = document.getElementById('restFilterOverlay');
-  const filterClose    = document.getElementById('restFilterClose');
-  const filterBackdrop = document.getElementById('restFilterBackdrop');
-  const filterReset    = document.getElementById('restFilterReset');
-  const checkboxes     = filterOverlay ? filterOverlay.querySelectorAll('input[type="checkbox"]') : [];
-
-  /* ================================================
-     1. INIT HARTĂ
-  ================================================ */
-  /* Inițializează harta Leaflet cu tile-uri OSM, cluster de markeri și control zoom. */
-  function initMap() {
-    map = L.map('restMap', {
-      center: [45.9432, 24.9668],
-      zoom: 9,
-      zoomControl: false,
-      scrollWheelZoom: false,
-    });
-
-    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
-      attribution: '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',
-      maxZoom: 19,
-    }).addTo(map);
-
-    L.control.zoom({ position: 'bottomright' }).addTo(map);
-
-    const mapEl     = document.getElementById('restMap');
-    const overlayEl = document.getElementById('mapLockOverlay');
-    const hintSpan  = document.getElementById('mapScrollHint');
-    const hintIcon  = document.getElementById('mapHintIcon');
-
-    if (isMobile()) {
-      map.dragging.enable();
-      map.scrollWheelZoom.enable();
-    } else {
-      /* Desktop: Ctrl/Cmd + scroll pentru zoom, 2 degete pe touch */
-      const isMac = /Mac|iPhone|iPod|iPad/.test(navigator.platform);
-      if (hintSpan) hintSpan.textContent = 'Folosește ' + (isMac ? '⌘ Cmd' : 'Ctrl') + ' + Scroll pentru zoom pe hartă';
-      let hintTimer = null;
-
-      /* Afișează overlay-ul de hint și îl ascunde automat după 1.8s. */
-      function showHint(icon, text) {
-        if (!overlayEl) return;
-        if (hintIcon) hintIcon.className = icon;
-        if (hintSpan) hintSpan.textContent = text;
-        overlayEl.classList.add('is-visible');
-        clearTimeout(hintTimer);
-        hintTimer = setTimeout(function () {
-          overlayEl.classList.remove('is-visible');
-        }, 1800);
-      }
-
-      mapEl.addEventListener('wheel', function (e) {
-        if (e.ctrlKey || e.metaKey) {
-          e.preventDefault();
-          map.scrollWheelZoom.enable();
-        } else {
-          map.scrollWheelZoom.disable();
-          showHint('ph-bold ph-mouse', 'Folosește ' + (isMac ? '⌘ Cmd' : 'Ctrl') + ' + Scroll pentru zoom pe hartă');
-        }
-      }, { passive: false });
-
-      var isTouchDevice = 'ontouchstart' in window || navigator.maxTouchPoints > 0;
-      if (isTouchDevice) {
-        map.dragging.disable();
-        mapEl.addEventListener('touchstart', function (e) {
-          if (e.touches.length >= 2) {
-            map.dragging.enable();
-            clearTimeout(hintTimer);
-            overlayEl && overlayEl.classList.remove('is-visible');
-          } else {
-            map.dragging.disable();
-            showHint('ph-bold ph-hand-pointing', 'Folosește 2 degete pentru a muta harta');
-          }
-        }, { passive: true });
-        mapEl.addEventListener('touchend', function (e) {
-          if (e.touches.length < 2) map.dragging.disable();
-        }, { passive: true });
-      }
-    }
-
-    markerCluster = L.markerClusterGroup({
-      showCoverageOnHover: false,
-      maxClusterRadius: 50,
-      iconCreateFunction: function (cluster) {
-        return L.divIcon({
-          html: '<div class="rest-cluster">' + cluster.getChildCount() + '</div>',
-          className: '',
-          iconSize: [40, 40],
-          iconAnchor: [20, 20],
-        });
-      },
-    });
-    map.addLayer(markerCluster);
-  }
-
-  /* ================================================
-     2. MARKER CUSTOM
-  ================================================ */
-  /* Creează un icon Leaflet custom (pin SVG). Pornește mereu inactiv;
-     activarea se face ulterior prin setMarkerActive (toggle de clasă). */
-  function makeIcon() {
-    return L.divIcon({
-      html: '<div class="rest-marker">' +
-        '<svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">' +
-        '<path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/>' +
-        '</svg></div>',
-      className: '',
-      iconSize: [32, 32],
-      iconAnchor: [16, 32],
-    });
-  }
-
-  /* ================================================
-     3. BADGE LIVRARE
-  ================================================ */
-  /*
-   * Returnează HTML pentru un badge de livrare.
-   * Dacă valoarea e un URL string, badge-ul devine link către acea platformă.
-   */
-  function deliveryBadge(value, cls, label) {
-    if (!value) return '';
-    const badge = '<span class="rest-badge rest-badge--' + cls + '">' + label + '</span>';
-    return typeof value === 'string'
-      ? '<a href="' + value + '" target="_blank" rel="noopener" class="rest-badge-link">' + badge + '</a>'
-      : badge;
-  }
-
-  /* ================================================
-     4. CENTRARE HARTĂ PE PIN (MOBILE)
-  ================================================ */
-  /*
-   * Centrează harta pe coordonatele date, ținând cont de zona vizibilă:
-   * header (sus) și bottom sheet (jos). Utilizat exclusiv pe mobile.
-   */
-  function panToPin(lat, lng) {
-    var headerH       = (document.querySelector('.header') || { offsetHeight: 60 }).offsetHeight;
-    var navEl         = document.getElementById('navBottom');
-    var navH          = navEl ? navEl.offsetHeight : 0;
-    var visibleBottom = window.innerHeight - navH - peekHeight;
-    var desiredPinY   = headerH + (visibleBottom - headerH) * 0.5;
-    var screenOffsetY = desiredPinY - window.innerHeight / 2;
-    var zoom          = Math.max(map.getZoom(), 14);
-    var pinPx         = map.project([lat, lng], zoom);
-    var centerPx      = pinPx.subtract(L.point(0, screenOffsetY));
-    map.setView(map.unproject(centerPx, zoom), zoom, { animate: true });
-  }
-
-  /* ================================================
-     5. MARKERI
-  ================================================ */
-  /* Șterge toți markerii și îi reconstruiește din lista filtrată de restaurante. */
-  function buildMarkers(restaurants) {
-    markerCluster.clearLayers();
-    markers = {};
-
-    restaurants.forEach(function (r) {
-      const marker = L.marker([r.lat, r.lng], { icon: makeIcon() });
-
-      marker.on('click', function () {
-        // Desktop: re-click pe pinul activ îl deselectează (revine la placeholder).
-        if (isDesktop() && activeId === r.id) {
-          clearActive();
-          return;
-        }
-        // Dacă restaurantul nu e în lista curentă (filtrat de search), golește
-        // search-ul ca să apară cardul lui — altfel sheet-ul ar fi gol.
-        if (searchQuery && !matchesSearch(r)) {
-          searchEl.value = '';
-          searchQuery = '';
-          updateSearchClear();
-          update();
-        }
-        // Desktop mod Hartă: centrează pe pin + arată cardul în panoul de detaliu.
-        setActive(r.id, isDesktop());
-        scrollToCard(r.id);
-        if (isPhone()) {
-          updatePeekHeight();
-          setSheet('half');
-          panToPin(r.lat, r.lng);
-        } else if (isTablet()) {
-          // Tabletă: modal centrat complet, fără swipe.
-          setSheet('full');
-        }
-      });
-
-      markers[r.id] = marker;
-      markerCluster.addLayer(marker);
-    });
-  }
-
-  /* ================================================
-     6. STATUS PROGRAM
-  ================================================ */
-  var DAY_MAP = { 'Lun': 1, 'Mar': 2, 'Mie': 3, 'Joi': 4, 'Vin': 5, 'Sâm': 6, 'Dum': 0 };
-
-  /*
-   * Parsează string-ul de ore (ex: "Lun–Vin 10:00–22:00 | Sâm–Dum 10:00–23:00")
-   * și returnează statusul curent: { cls, label }.
-   */
-  function getStatus(hoursStr) {
-    var now      = new Date();
-    var today    = now.getDay();
-    var nowMin   = now.getHours() * 60 + now.getMinutes();
-    var segments = hoursStr.split('|').map(function (s) { return s.trim(); });
-
-    for (var i = 0; i < segments.length; i++) {
-      var m = segments[i].match(/^(\w+)(?:[–\-](\w+))?\s+(\d{1,2}):(\d{2})[–\-](\d{1,2}):(\d{2})$/);
-      if (!m) continue;
-
-      var dStart = DAY_MAP[m[1]];
-      var dEnd   = m[2] ? DAY_MAP[m[2]] : dStart;
-      if (dStart === undefined || dEnd === undefined) continue;
-
-      var days = [];
-      var d = dStart;
-      for (var k = 0; k < 8; k++) {
-        days.push(d);
-        if (d === dEnd) break;
+  /* „Lun–Vin 10:00–22:00 | Sâm–Dum 11:00–23:00” devine programul pe
+     fiecare zi (0 = duminică), în minute de la miezul nopții. */
+  function parseHours(str) {
+    var week = [null, null, null, null, null, null, null];
+    String(str || '').split('|').forEach(function (seg) {
+      var m = seg.trim().match(/^([^\s–-]+)(?:\s*[–-]\s*([^\s–-]+))?\s+(\d{1,2}):(\d{2})\s*[–-]\s*(\d{1,2}):(\d{2})$/);
+      if (!m) return;
+      var a = DAY_KEYS[m[1]];
+      var b = m[2] ? DAY_KEYS[m[2]] : a;
+      if (a == null || b == null) return;
+      var o = +m[3] * 60 + +m[4];
+      var c = +m[5] * 60 + +m[6];
+      if (c <= o) c += 1440;            /* închide după miezul nopții */
+      for (var d = a, k = 0; k < 7; k++) {
+        week[d] = { o: o, c: c };
+        if (d === b) break;
         d = (d + 1) % 7;
       }
-      if (days.indexOf(today) === -1) continue;
+    });
+    return week;
+  }
 
-      var openMin  = parseInt(m[3]) * 60 + parseInt(m[4]);
-      var closeMin = parseInt(m[5]) * 60 + parseInt(m[6]);
+  function hhmm(min) {
+    min = min % 1440;
+    var h = Math.floor(min / 60), m = min % 60;
+    return (h < 10 ? '0' : '') + h + ':' + (m < 10 ? '0' : '') + m;
+  }
 
-      if (nowMin >= openMin && nowMin < closeMin) {
-        if (closeMin - nowMin <= 30) return { cls: 'closing-soon', label: 'Închide în curând' };
-        return { cls: 'open', label: 'Deschis' };
-      }
-      if (nowMin < openMin && openMin - nowMin <= 30) return { cls: 'opening-soon', label: 'Deschide în curând' };
+  /* Starea de acum: deschis, închide curând, închis (și când se schimbă) */
+  function statusOf(r) {
+    var now = new Date();
+    var d = now.getDay();
+    var m = now.getHours() * 60 + now.getMinutes();
+    var w = r._week;
+    var prev = w[(d + 6) % 7];
+    var t = w[d];
+
+    function open(close) {
+      return close - m <= 30
+        ? { key: 'soon', open: true, label: 'Închide în curând', note: 'la ' + hhmm(close) }
+        : { key: 'open', open: true, label: 'Deschis', note: 'închide la ' + hhmm(close) };
     }
 
-    return { cls: 'closed', label: 'Închis' };
+    if (prev && prev.c > 1440 && m < prev.c - 1440) return open(prev.c - 1440);
+    if (t && m >= t.o && m < t.c) return open(t.c);
+    if (t && m < t.o) {
+      return t.o - m <= 30
+        ? { key: 'soon', open: false, label: 'Deschide în curând', note: 'la ' + hhmm(t.o) }
+        : { key: 'closed', open: false, label: 'Închis', note: 'deschide la ' + hhmm(t.o) };
+    }
+    for (var k = 1; k <= 7; k++) {
+      var n = w[(d + k) % 7];
+      if (n) {
+        var when = k === 1 ? 'mâine' : DAY_NAMES[(d + k) % 7].toLowerCase();
+        return { key: 'closed', open: false, label: 'Închis', note: 'deschide ' + when + ' la ' + hhmm(n.o) };
+      }
+    }
+    return { key: 'closed', open: false, label: 'Închis', note: '' };
   }
 
-  /* Generează HTML-ul pentru rândul de ore al unui card, cu badge de status la final. */
-  function renderHours(hoursStr) {
-    var segments = hoursStr.split('|').map(function (s) { return s.trim(); });
-    var status   = getStatus(hoursStr);
-    var badge    = '<span class="rest-status rest-status--' + status.cls + '">' + status.label + '</span>';
-    var lines    = segments.map(function (seg) {
-      return '<span class="rest-card__hours-line">' + seg + '</span>';
-    });
-    return '<div class="rest-card__meta rest-card__hours">' +
-      '<i class="ph ph-clock"></i>' +
-      '<span class="rest-card__hours-lines">' + lines.join('') + badge + '</span>' +
-    '</div>';
+  function statusHTML(r) {
+    var s = statusOf(r);
+    return '<span class="loc-status loc-status--' + s.key + '"><b>' + s.label + '</b>' +
+      (s.note ? ' · ' + s.note : '') + '</span>';
   }
+
+  /* Pastila de lângă ziua de azi, în program: Deschis, Închis etc. */
+  function nowPillHTML(r) {
+    var s = statusOf(r);
+    return '<em class="loc-now loc-now--' + s.key + '">' + s.label + '</em>';
+  }
+
+  function distanceKm(a, b) {
+    var rad = Math.PI / 180;
+    var dLat = (b.lat - a.lat) * rad;
+    var dLng = (b.lng - a.lng) * rad;
+    var x = Math.pow(Math.sin(dLat / 2), 2) +
+      Math.cos(a.lat * rad) * Math.cos(b.lat * rad) * Math.pow(Math.sin(dLng / 2), 2);
+    return 12742 * Math.asin(Math.sqrt(x));
+  }
+
+  function fmtKm(d) {
+    if (d < 1) return Math.max(10, Math.round(d * 100) * 10) + ' m';
+    if (d < 100) return d.toFixed(1).replace('.', ',') + ' km';
+    return Math.round(d) + ' km';
+  }
+
+  /* 1 restaurant, 2–19 restaurante, 20+ de restaurante */
+  function countText(n) {
+    if (n === 0) return 'Niciun restaurant';
+    if (n === 1) return '1 restaurant';
+    var rest = n % 100;
+    return n + (rest >= 1 && rest <= 19 ? ' restaurante' : ' de restaurante');
+  }
+
+  /* „Mesopotamia Oradea – Prima Shop” → „Prima Shop” (orașul apare separat) */
+  function prepare(r) {
+    var parts = String(r.name).replace(/^Mesopotamia\s+/i, '').split(/\s+[–-]\s+/);
+    r._title = parts.length > 1 ? parts.slice(1).join(' ') : parts[0];
+    r._full = 'Mesopotamia ' + r.city + ', ' + r._title;
+    r._week = parseHours(r.hours);
+    r.country = r.country || HOME;
+    r._search = norm([r.name, r.city, r.county, r.country, r.address].join(' '));
+    r.features = r.features || {};
+    r.delivery = r.delivery || {};
+    return r;
+  }
+
 
   /* ================================================
-     7. RENDER LISTĂ
-  ================================================ */
-  /* Construiește HTML-ul interior al unui card de restaurant (reutilizat de listă
-     și de panoul de detaliu desktop). */
-  function buildCardHTML(r) {
-    let featureBadges = '';
-    if (r.features.mesoCafe) featureBadges += '<span class="rest-badge rest-badge--cafe"><i class="ph-bold ph-coffee"></i> Meso Cafe</span>';
-    if (r.features.mesoKids) featureBadges += '<span class="rest-badge rest-badge--kids"><i class="ph-bold ph-baby"></i> Meso Kids</span>';
-    if (r.features.terasa)   featureBadges += '<span class="rest-badge rest-badge--terasa"><i class="ph-bold ph-umbrella"></i> Terasă</span>';
+     2. FILTRE, CĂUTARE, ORDINE
+     ================================================ */
+  function passesFilters(r) {
+    var ok = true;
+    filters.forEach(function (f) {
+      if (!ok) return;
+      if (f === 'openNow') ok = statusOf(r).open;
+      else if (f in r.features) ok = !!r.features[f];
+      else ok = !!r.delivery[f];
+    });
+    return ok;
+  }
 
-    let deliveryBadges = '';
-    deliveryBadges += deliveryBadge(r.delivery.glovo,    'glovo', 'Glovo');
-    deliveryBadges += deliveryBadge(r.delivery.boltFood, 'bolt',  'Bolt Food');
-    deliveryBadges += deliveryBadge(r.delivery.wolt,     'wolt',  'Wolt');
+  function passesSearch(r) {
+    if (!query) return true;
+    return norm(query).split(/[\s,]+/).filter(Boolean).every(function (t) {
+      return r._search.indexOf(t) !== -1;
+    });
+  }
 
-    var bannerContent = r.image
-      ? '<img class="rest-card__img" src="' + r.image + '" alt="' + r.name + '" loading="lazy">'
-      : '<div class="rest-card__img-placeholder" style="background:' + getBannerStyle(r.id) + '"><i class="ph-bold ph-storefront"></i></div>';
+  /* Restaurantele sunt grupate pe țări: întâi România, apoi celelalte
+     (acum Ungaria), fiecare cu titlul ei în listă. Cu „lângă mine”, țara
+     cu restaurantul cel mai apropiat urcă prima. */
+  var HOME = 'România';
 
-    var dirUrl  = 'https://www.google.com/maps/dir/?api=1&destination=' +
-      (r.lat != null && r.lng != null ? r.lat + ',' + r.lng : encodeURIComponent(r.address));
+  function countryRank(list) {
+    var rank = {};
+    list.forEach(function (r) {
+      var v = me ? r._dist : (r.country === HOME ? 0 : 1);
+      if (!(r.country in rank) || v < rank[r.country]) rank[r.country] = v;
+    });
+    return rank;
+  }
 
-    return '<div class="rest-card__sticky-header">' +
-        '<div class="rest-card__banner">' + bannerContent + '</div>' +
-        '<div class="rest-card__name">' + r.name + '</div>' +
+  function results() {
+    var list = all.filter(function (r) { return passesFilters(r) && passesSearch(r); });
+    var rank = countryRank(list);
+    list.sort(function (a, b) {
+      if (a.country !== b.country) {
+        return (rank[a.country] - rank[b.country]) || a.country.localeCompare(b.country, 'ro');
+      }
+      if (me) return a._dist - b._dist;
+      return a.city.localeCompare(b.city, 'ro') || a._title.localeCompare(b._title, 'ro');
+    });
+    return list;
+  }
+
+
+  /* ================================================
+     3. LISTA
+     ================================================ */
+  /* Iconițe pline (Phosphor Fill), aceleași ca în filtre */
+  var ICON = {
+    coffee: 'M208,80H32a8,8,0,0,0-8,8v48a96.3,96.3,0,0,0,32.54,72H32a8,8,0,0,0,0,16H208a8,8,0,0,0,0-16H183.46a96.59,96.59,0,0,0,27-40.09A40,40,0,0,0,248,128v-8A40,40,0,0,0,208,80Zm24,48a24,24,0,0,1-17.2,23,95.78,95.78,0,0,0,1.2-15V97.38A24,24,0,0,1,232,120ZM112,56V24a8,8,0,0,1,16,0V56a8,8,0,0,1-16,0Zm32,0V24a8,8,0,0,1,16,0V56a8,8,0,0,1-16,0ZM80,56V24a8,8,0,0,1,16,0V56a8,8,0,0,1-16,0Z',
+    baby: 'M134.16,24.1a4,4,0,0,0-3.56,1.81C120.3,41.48,120,55.79,120,56a8,8,0,0,0,9.68,7.79A8.24,8.24,0,0,0,136,55.68,8,8,0,0,1,144.8,48a8.14,8.14,0,0,1,7.2,8.23,24,24,0,0,1-48-.27c0-.63.09-10.78,5.44-24a4,4,0,0,0-4.59-5.39A104.16,104.16,0,0,0,24.07,131.66C26,186.72,71.23,231,126.32,231.9a104,104,0,0,0,7.84-207.8ZM80,127.91a12,12,0,1,1,12,12A12,12,0,0,1,80,127.91Zm80.27,54.77a61,61,0,0,1-64.54,0,8,8,0,0,1,8.54-13.54,45,45,0,0,0,47.46,0,8,8,0,0,1,8.54,13.54ZM164,139.91a12,12,0,1,1,12-12A12,12,0,0,1,164,139.91Z',
+    umbrella: 'M240,126.63A112.21,112.21,0,0,0,128,24h0A112.21,112.21,0,0,0,16.05,126.63,16,16,0,0,0,32,144h88v56a32,32,0,0,0,64,0,8,8,0,0,0-16,0,16,16,0,0,1-32,0V144h88a16,16,0,0,0,16-17.37ZM32,128a96.15,96.15,0,0,1,76.2-85.89C96.48,58,81.85,86.11,80.17,128H32Zm143.83,0c-1.68-41.89-16.31-70-28-85.94A96.07,96.07,0,0,1,224,128Z'
+  };
+
+  function ico(name) {
+    return '<svg class="loc-ico" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="' + ICON[name] + '"/></svg>';
+  }
+
+  var FEATURES = [
+    ['mesoCafe', 'coffee', 'Meso Cafe'],
+    ['mesoKids', 'baby', 'Meso Kids'],
+    ['terasa', 'umbrella', 'Terasă']
+  ];
+
+  var DELIVERY = [
+    ['glovo', 'Glovo'],
+    ['wolt', 'Wolt']
+  ];
+
+  function itemHTML(r) {
+    var tags = FEATURES.filter(function (f) { return r.features[f[0]]; }).map(function (f) {
+      return '<span>' + ico(f[1]) + f[2] + '</span>';
+    }).join('');
+    var thumb = r.image
+      ? '<img src="' + esc(r.image) + '" alt="" loading="lazy" decoding="async">'
+      : '<i class="ph-bold ph-storefront" aria-hidden="true"></i>';
+
+    return '<li><button type="button" class="loc-item' + (r.id === activeId ? ' is-active' : '') +
+      '" data-id="' + r.id + '" aria-label="' + esc(r._full) + '">' +
+      '<span class="loc-item__thumb">' + thumb + '</span>' +
+      '<span class="loc-item__main" aria-hidden="true">' +
+        '<span class="loc-item__top"><span class="loc-item__city">' + esc(r.city) + '</span>' +
+          (me ? '<span class="loc-item__dist">' + fmtKm(r._dist) + '</span>' : '') + '</span>' +
+        '<span class="loc-item__name">' + esc(r._title) + '</span>' +
+        statusHTML(r) +
+        '<span class="loc-item__addr">' + esc(r.address) + '</span>' +
+        (tags ? '<span class="loc-item__tags">' + tags + '</span>' : '') +
+      '</span></button></li>';
+  }
+
+  function emptyHTML() {
+    var any = query || filters.size;
+    return '<li class="loc-empty"><i class="ph-bold ph-storefront" aria-hidden="true"></i>' +
+      '<b>Niciun restaurant găsit</b>' +
+      '<span>' + (any ? 'Încearcă alt oraș sau scoate câteva filtre.' : 'Lista nu e disponibilă acum.') + '</span>' +
+      (any ? '<button type="button" data-reset>Arată toate restaurantele</button>' : '') + '</li>';
+  }
+
+  /* Titlul unei țări în listă. România primește titlu doar când nu e
+     prima (de exemplu cu „lângă mine” din Ungaria). */
+  function groupHTML(country, n) {
+    return '<li class="loc-group" role="presentation"><span class="loc-group__name">' + esc(country) +
+      '</span><span class="loc-group__n">' + countText(n) + '</span></li>';
+  }
+
+  function renderList() {
+    var list = results();
+    el.count.textContent = countText(list.length);
+    el.sort.hidden = !me;
+    if (!list.length) {
+      el.list.innerHTML = emptyHTML();
+      return list;
+    }
+    var per = {};
+    list.forEach(function (r) { per[r.country] = (per[r.country] || 0) + 1; });
+    el.list.innerHTML = list.map(function (r, i) {
+      var start = i === 0 || list[i - 1].country !== r.country;
+      var head = start && (i > 0 || r.country !== HOME) ? groupHTML(r.country, per[r.country]) : '';
+      return head + itemHTML(r);
+    }).join('');
+    return list;
+  }
+
+
+  /* ================================================
+     4. DETALII
+     ================================================ */
+  function detailHTML(r) {
+    var today = new Date().getDay();
+    var dir = 'https://www.google.com/maps/dir/?api=1&destination=' + encodeURIComponent(r.lat + ',' + r.lng);
+    var tel = String(r.phone || '').replace(/[^\d+]/g, '');
+
+    var hours = [1, 2, 3, 4, 5, 6, 0].map(function (d) {
+      var t = r._week[d];
+      return '<li' + (d === today ? ' class="is-today"' : '') + '><span>' + DAY_NAMES[d] +
+        (d === today ? nowPillHTML(r) : '') + '</span>' +
+        '<span>' + (t ? hhmm(t.o) + ' - ' + hhmm(t.c) : 'Închis') + '</span></li>';
+    }).join('');
+
+    var feats = FEATURES.filter(function (f) { return r.features[f[0]]; }).map(function (f) {
+      return '<span class="loc-tag">' + ico(f[1]) + f[2] + '</span>';
+    }).join('');
+
+    var deliv = DELIVERY.filter(function (p) { return r.delivery[p[0]]; }).map(function (p) {
+      var v = r.delivery[p[0]];
+      var inner = '<span class="loc-dot loc-dot--' + p[0] + '" aria-hidden="true"></span>' + p[1];
+      return typeof v === 'string'
+        ? '<a class="loc-tag" href="' + esc(v) + '" target="_blank" rel="noopener">' + inner +
+          '<i class="ph-bold ph-arrow-up-right" aria-hidden="true"></i></a>'
+        : '<span class="loc-tag">' + inner + '</span>';
+    }).join('');
+
+    function row(href, icon, text, ext) {
+      var tag = href ? 'a' : 'div';
+      return '<li><' + tag + ' class="loc-info__row"' +
+        (href ? ' href="' + esc(href) + '"' + (ext ? ' target="_blank" rel="noopener"' : '') : '') + '>' +
+        '<span class="loc-info__ico"><i class="ph-bold ' + icon + '" aria-hidden="true"></i></span>' +
+        '<span class="loc-info__txt">' + esc(text) + '</span>' +
+        (href ? '<i class="ph-bold ' + (ext ? 'ph-arrow-up-right' : 'ph-caret-right') + ' loc-info__go" aria-hidden="true"></i>' : '') +
+        '</' + tag + '></li>';
+    }
+
+    return '<div class="loc-detail__bar">' +
+        '<button type="button" class="loc-back" data-back><i class="ph-bold ph-arrow-left" aria-hidden="true"></i>Toate restaurantele</button>' +
       '</div>' +
-      '<div class="rest-card__body">' +
-        renderHours(r.hours) +
-        '<a class="rest-card__meta rest-card__address" href="' + dirUrl + '" target="_blank" rel="noopener" aria-label="Direcții către ' + r.name + ' – ' + r.address + '"><i class="ph-bold ph-map-pin"></i><span>' + r.address + '</span><i class="ph-bold ph-navigation-arrow rest-card__address-go" aria-hidden="true"></i></a>' +
-        '<a class="rest-card__meta rest-card__tel" href="tel:' + r.phone.replace(/\s/g, '') + '"><i class="ph-bold ph-phone"></i>' + r.phone + '</a>' +
-        (r.email ? '<a class="rest-card__meta rest-card__email" href="mailto:' + r.email + '"><i class="ph ph-envelope"></i>' + r.email + '</a>' : '') +
-        (featureBadges || deliveryBadges
-          ? '<div class="rest-card__badge-groups">' +
-              (featureBadges ? '<div class="rest-card__badge-row"><span class="rest-card__badge-label">Facilități</span><div class="rest-card__badge-wrap">' + featureBadges + '</div></div>' : '') +
-              (deliveryBadges ? '<div class="rest-card__badge-row"><span class="rest-card__badge-label">Livrare</span><div class="rest-card__badge-wrap">' + deliveryBadges + '</div></div>' : '') +
-            '</div>'
-          : '') +
-      '</div>';
+      '<div class="loc-detail__head">' +
+        '<p class="loc-detail__city">Mesopotamia · ' + esc(r.city) + '</p>' +
+        '<h2 class="loc-detail__name" tabindex="-1">' + esc(r._title) + '</h2>' +
+        '<p class="loc-detail__state">' + statusHTML(r) +
+          (me ? ' <span class="loc-detail__dist">· ' + fmtKm(r._dist) + ' de tine</span>' : '') + '</p>' +
+      '</div>' +
+      '<div class="loc-actions">' +
+        '<a class="loc-btn loc-btn--primary" href="' + dir + '" target="_blank" rel="noopener"><i class="ph-bold ph-navigation-arrow" aria-hidden="true"></i>Direcții</a>' +
+        (tel ? '<a class="loc-btn" href="tel:' + tel + '"><i class="ph-bold ph-phone" aria-hidden="true"></i>Sună</a>' : '') +
+        '<button type="button" class="loc-btn" data-share><i class="ph-bold ph-share-network" aria-hidden="true"></i>Trimite</button>' +
+      '</div>' +
+      (r.image ? '<div class="loc-detail__photo"><img src="' + esc(r.image) + '" alt="' + esc(r._full) + '" loading="lazy"></div>' : '') +
+      '<div class="loc-block"><ul class="loc-info">' +
+        row(dir, 'ph-map-pin', r.address, true) +
+        (tel ? row('tel:' + tel, 'ph-phone', r.phone) : '') +
+        (r.email ? row('mailto:' + r.email, 'ph-envelope', r.email) : '') +
+      '</ul></div>' +
+      '<section class="loc-block"><h3 class="loc-block__label">Program</h3><ul class="loc-hours">' + hours + '</ul></section>' +
+      (feats ? '<section class="loc-block"><h3 class="loc-block__label">Facilități</h3><div class="loc-tags">' + feats + '</div></section>' : '') +
+      (deliv ? '<section class="loc-block"><h3 class="loc-block__label">Comandă cu livrare</h3><div class="loc-tags">' + deliv + '</div></section>' : '');
   }
 
-  /* Randează lista de carduri în DOM folosind DocumentFragment pentru performanță. */
-  function renderList(restaurants) {
-    listEl.innerHTML = '';
-    countEl.textContent = restaurants.length + ' locații';
+  function openDetail(id, opts) {
+    var r = byId[id];
+    if (!r) return;
+    opts = opts || {};
 
-    if (!restaurants.length) {
-      listEl.innerHTML = '<div class="rest-empty"><i class="ph-bold ph-storefront"></i><span>Nicio locație găsită.</span><span>Încearcă un alt termen de căutare.</span></div>';
-      return;
-    }
+    if (root.dataset.view !== 'detail') listScroll = el.listView.scrollTop;
+    setActive(id);
+    el.detail.innerHTML = detailHTML(r);
+    el.listView.hidden = true;
+    el.detail.hidden = false;
+    el.detail.scrollTop = 0;
+    root.dataset.view = 'detail';
 
-    const frag = document.createDocumentFragment();
-    restaurants.forEach(function (r) {
-      const card = document.createElement('div');
-      card.className = 'rest-card' + (r.id === activeId ? ' is-active' : '');
-      card.dataset.id = r.id;
+    if (isSheet()) setSheet(sheet.state === 'peek' || opts.half ? 'half' : sheet.state);
 
-      card.innerHTML = buildCardHTML(r);
+    if (!opts.noPan) focusOn(r);
+    try { history.replaceState(null, '', '#r' + r.id); } catch (e) {}
 
-      card.addEventListener('click', function (e) {
-        if (e.target.closest('a')) return;
-        // Desktop (mod Listă): re-click pe cardul selectat îl deselectează.
-        if (isDesktop() && activeId === r.id) {
-          clearActive();
-          return;
-        }
-        // Centrează harta pe pin doar când sheet-ul e pe jumătate deschis
-        setActive(r.id, isMobile() && sheetState === 'half');
-        var rect     = card.getBoundingClientRect();
-        var listRect = listEl.getBoundingClientRect();
-        if (rect.top < listRect.top || rect.bottom > listRect.bottom) {
-          card.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-        }
-      });
-
-      frag.appendChild(card);
-    });
-    listEl.appendChild(frag);
+    var h = el.detail.querySelector('.loc-detail__name');
+    if (h && opts.focus) h.focus({ preventScroll: true });
   }
 
-  /* Randează cardul unui restaurant în panoul de detaliu desktop (mod Hartă).
-     Cu r === null afișează placeholderul „Alege o locație". */
-  /* Construiește HTML-ul placeholderului „Alege o locație" (după mod). */
-  function detailPlaceholderHTML() {
-    var listMode = shellEl && shellEl.dataset.view === 'list';
-    var icon  = listMode ? 'ph ph-storefront' : 'ph ph-map-trifold';
-    var title = listMode ? 'Alege un restaurant' : 'Alege o locație de pe hartă';
-    var hint  = listMode
-      ? 'Apasă pe un card ca să vezi detaliile restaurantului.'
-      : 'Apasă pe un pin ca să vezi detaliile restaurantului.';
-    return '<div class="rest-detail__placeholder">' +
-      '<i class="ph-bold ' + icon + '" aria-hidden="true"></i>' +
-      '<span>' + title + '</span>' +
-      '<span class="rest-detail__placeholder-hint">' + hint + '</span>' +
-    '</div>';
+  function closeDetail(keepSheet) {
+    if (root.dataset.view !== 'detail') return;
+    var id = activeId;
+    var hadFocus = el.panel.contains(document.activeElement);
+    setActive(null);
+    el.detail.hidden = true;
+    el.detail.innerHTML = '';
+    el.listView.hidden = false;
+    el.listView.scrollTop = listScroll;
+    root.dataset.view = 'list';
+    if (isSheet() && !keepSheet) setSheet(sheet.state);
+    try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {}
+
+    var b = el.list.querySelector('[data-id="' + id + '"]');
+    if (b && hadFocus) b.focus({ preventScroll: true });
   }
 
-  function renderDetail(r) {
-    if (!detailEl) return;
-    if (!r) {
-      // Deselectare: dacă există un card, fade-out înainte de placeholder.
-      var existing = detailEl.querySelector('.rest-card');
-      if (existing) {
-        detailEl.classList.add('is-leaving');
-        setTimeout(function () {
-          detailEl.classList.remove('is-leaving');
-          detailEl.innerHTML = detailPlaceholderHTML();
-        }, 200);
-      } else {
-        detailEl.innerHTML = detailPlaceholderHTML();
-      }
-      return;
-    }
-    detailEl.classList.remove('is-leaving'); // anulează un fade-out în curs
-    const card = document.createElement('div');
-    card.className = 'rest-card is-active';
-    card.dataset.id = r.id;
-    card.innerHTML = buildCardHTML(r);
-
-    // Desktop: poza rămâne fixă sus, restul (titlu + info) într-o zonă scrollabilă
-    // cu scrollbar propriu — ca la modalul de produs din meniu.
-    var banner = card.querySelector('.rest-card__banner');
-    var name   = card.querySelector('.rest-card__name');
-    var body   = card.querySelector('.rest-card__body');
-    if (banner && name && body) {
-      var scroller = document.createElement('div');
-      scroller.className = 'rest-detail__scroll';
-      scroller.appendChild(name);
-      scroller.appendChild(body);
-      // Buton de închidere (deselectare) peste poză
-      var closeDetail = document.createElement('button');
-      closeDetail.className = 'rest-detail__close';
-      closeDetail.setAttribute('aria-label', 'Închide');
-      closeDetail.innerHTML = '<i class="ph-bold ph-x" aria-hidden="true"></i>';
-      closeDetail.addEventListener('click', clearActive);
-      card.innerHTML = '';
-      card.appendChild(banner);
-      card.appendChild(closeDetail);
-      card.appendChild(scroller);
-    }
-
-    detailEl.innerHTML = '';
-    detailEl.appendChild(card);
-    var scroller2 = card.querySelector('.rest-detail__scroll');
-    if (scroller2) scroller2.scrollTop = 0;
-    updateDetailScrolled();
-  }
-
-  /* Marchează panoul de detaliu cu .is-scrolled doar dacă zona de sub poză
-     are conținut scrollabil și a fost derulată (controlează umbra sub poză). */
-  function updateDetailScrolled() {
-    if (!detailEl) return;
-    var sc = detailEl.querySelector('.rest-detail__scroll');
-    var scrolled = sc && (sc.scrollHeight - sc.clientHeight > 4) && sc.scrollTop > 4;
-    detailEl.classList.toggle('is-scrolled', !!scrolled);
-  }
-
-  /* ================================================
-     8. ACTIVE STATE
-  ================================================ */
-  /* Comută clasa is-active pe elementul DOM al markerului (păstrează nodul
-     ca să se vadă tranziția CSS, în loc să recreeze iconul cu setIcon). */
-  function setMarkerActive(marker, active) {
-    if (!marker) return;
-    var el = marker.getElement();
-    var dot = el && el.querySelector('.rest-marker');
-    if (dot) dot.classList.toggle('is-active', active);
-  }
-
-  /*
-   * Setează restaurantul activ: actualizează markerul pe hartă, cardul din listă
-   * și starea bottom sheet-ului.
-   * panMap=true → centrează harta pe pin (când sheet e half și se dă click pe card).
-   */
-  function setActive(id, panMap) {
-    if (activeId && markers[activeId]) {
-      setMarkerActive(markers[activeId], false);
-    }
-
+  function setActive(id) {
+    var prev = activeId;
     activeId = id;
-
-    if (markers[id]) {
-      setMarkerActive(markers[id], true);
-      if (panMap) {
-        const r = getRestaurantById(id);
-        if (r) {
-          markerCluster.zoomToShowLayer(markers[id], function () {
-            // Pinul tocmai a fost scos din cluster și randat → re-aplică starea activă
-            // (getElement() era null cât timp pinul era ascuns/clusterizat).
-            setMarkerActive(markers[id], true);
-            if (isMobile()) {
-              panToPin(r.lat, r.lng);
-            } else {
-              // Zoom mai aproape pe desktop ca pinul să iasă din cluster și să fie izolat.
-              map.setView([r.lat, r.lng], 16, { animate: true });
-            }
-          });
-        }
-      }
-    }
-
-    document.querySelectorAll('.rest-card').forEach(function (c) {
-      c.classList.toggle('is-active', Number(c.dataset.id) === id);
-    });
-
-    // Desktop: umple panoul de detaliu cu restaurantul activ.
-    if (isDesktop()) {
-      const r = getRestaurantById(id);
-      if (r) renderDetail(r);
+    if (prev != null) paintPin(prev);
+    if (id != null) paintPin(id);
+    paintClusters();
+    var items = el.list.querySelectorAll('.loc-item');
+    for (var i = 0; i < items.length; i++) {
+      items[i].classList.toggle('is-active', +items[i].dataset.id === id);
     }
   }
 
-  /* Găsește un restaurant după id în lista încărcată. */
-  function getRestaurantById(id) {
-    return allRestaurants.find(function (x) { return x.id === id; });
-  }
-
-  /* Scroll-ează lista până la cardul cu id-ul dat (desktop/tablet). */
-  function scrollToCard(id) {
-    const card = listEl.querySelector('[data-id="' + id + '"]');
-    if (card) card.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-  }
 
   /* ================================================
-     9. FILTRARE + CĂUTARE
-  ================================================ */
-  function normalize(str) {
-    return str.toLowerCase()
-      .replace(/[ăâ]/g, 'a')
-      .replace(/[î]/g,  'i')
-      .replace(/[șş]/g, 's')
-      .replace(/[țţ]/g, 't');
-  }
+     5. HARTA
+     ================================================ */
+  var NEAR_ZOOM = 12;        /* de aici în sus, toți pinii își arată numele */
+  var FORK_KNIFE = 'M216,40V224a8,8,0,0,1-16,0V176H152a8,8,0,0,1-8-8,268.75,268.75,0,0,1,7.22-56.88c9.78-40.49,28.32-67.63,53.63-78.47A8,8,0,0,1,216,40Zm-96.11-1.31a8,8,0,1,0-15.78,2.63L111.89,88H88V40a8,8,0,0,0-16,0V88H48.11l7.78-46.68a8,8,0,1,0-15.78-2.63l-8,48A8.17,8.17,0,0,0,32,88a48.07,48.07,0,0,0,40,47.32V224a8,8,0,0,0,16,0V135.32A48.07,48.07,0,0,0,128,88a8.17,8.17,0,0,0-.11-1.31Z';
 
-  /* True dacă restaurantul trece de filtrele active (checkbox-uri). */
-  function matchesFilters(r) {
-    return activeFilters.size === 0 || Array.from(activeFilters).every(function (f) {
-      if (f === 'openNow')   { var cls = getStatus(r.hours).cls; return cls === 'open' || cls === 'closing-soon'; }
-      if (f === 'mesoCafe')  return r.features.mesoCafe;
-      if (f === 'mesoKids')  return r.features.mesoKids;
-      if (f === 'terasa')    return r.features.terasa;
-      if (f === 'glovo')     return r.delivery.glovo;
-      if (f === 'boltFood')  return r.delivery.boltFood;
-      if (f === 'wolt')      return r.delivery.wolt;
-      return true;
+  /* Pinul: picătură cu furculiță și cuțit, umbră și eticheta cu numele */
+  function pinIcon(r) {
+    return L.divIcon({
+      className: 'loc-pin-wrap',
+      html: '<div class="loc-pin">' +
+        '<span class="loc-pin__shadow"></span>' +
+        '<span class="loc-pin__body">' +
+          '<svg class="loc-pin__drop" viewBox="0 0 34 44" aria-hidden="true">' +
+            '<path d="M17 1.5C8.4 1.5 1.5 8.3 1.5 16.7 1.5 28.4 17 42.5 17 42.5s15.5-14.1 15.5-25.8C32.5 8.3 25.6 1.5 17 1.5z"/></svg>' +
+          '<svg class="loc-pin__ico" viewBox="0 0 256 256" aria-hidden="true"><path d="' + FORK_KNIFE + '"/></svg>' +
+        '</span>' +
+        '<span class="loc-pin__label"><small>' + esc(r.city) + ' </small>' + esc(r._title) + '</span>' +
+      '</div>',
+      iconSize: [34, 44],
+      iconAnchor: [17, 43]
     });
   }
 
-  /* True dacă restaurantul se potrivește textului de căutare. */
-  function matchesSearch(r) {
-    const q = normalize(searchQuery);
-    return !q || normalize(r.name).includes(q) || normalize(r.city).includes(q);
-  }
-
-  /* Lista (filtre + search) — ce se afișează în panoul cu carduri. */
-  function getListResults() {
-    return allRestaurants.filter(function (r) {
-      return matchesFilters(r) && matchesSearch(r);
+  /* Grupul: mărimea după câte restaurante are; eticheta cu orașele */
+  function clusterIcon(c) {
+    var kids = c.getAllChildMarkers();
+    var n = kids.length;
+    var size = n < 3 ? 40 : n < 6 ? 46 : 52;
+    var cities = [];
+    kids.forEach(function (m) {
+      if (cities.indexOf(m.options.city) < 0) cities.push(m.options.city);
+    });
+    var label = cities.length <= 2
+      ? cities.join(', ')
+      : cities.slice(0, 2).join(', ') + ' +' + (cities.length - 2);
+    return L.divIcon({
+      className: 'loc-cluster-wrap',
+      html: '<div class="loc-cluster"><span class="loc-cluster__n">' + n + '</span>' +
+        '<span class="loc-cluster__label" aria-hidden="true">' + esc(label) + '</span></div>',
+      iconSize: [size, size]
     });
   }
 
-  /* Harta (doar filtre) — search-ul nu ascunde pinii, doar mută harta pe
-     rezultate. Astfel locațiile din jur rămân vizibile când cauți un oraș. */
-  function getMapResults() {
-    return allRestaurants.filter(matchesFilters);
+  /* Starea vizuală a pinului (ales / sub mouse). Pinul poate lipsi din
+     pagină cât stă într-un grup; se repictează când apare ('add'). */
+  function paintPin(id) {
+    var m = markers[id];
+    if (!m) return;
+    m.setZIndexOffset(id === activeId ? 20000 : id === hoverId ? 10000 : 0);
+    var node = m.getElement();
+    var pin = node && node.querySelector('.loc-pin');
+    if (!pin) return;
+    pin.classList.toggle('is-active', id === activeId);
+    pin.classList.toggle('is-hover', id === hoverId && id !== activeId);
   }
 
-  /* Rerenderează lista și markerii, apoi ajustează bounds hărții. */
-  function update() {
-    const listResults = getListResults();
-    const mapResults  = getMapResults();
+  /* Când restaurantul de sub mouse sau cel ales stă într-un grup,
+     grupul se evidențiază. Grupurile se refac la zoom și la mutarea
+     hărții, deci se repictează după fiecare. */
+  function paintClusters() {
+    if (!map) return;
+    var old = el.map.querySelectorAll('.loc-cluster-wrap.is-hover, .loc-cluster-wrap.is-active');
+    for (var i = 0; i < old.length; i++) old[i].classList.remove('is-hover', 'is-active');
+    mark(hoverId, 'is-hover');
+    mark(activeId, 'is-active');
 
-    // Dacă restaurantul activ nu mai trece filtrele, deselectează-l ca să nu
-    // rămână un card gol în sheet (mobile) / panou (desktop).
-    if (activeId != null && !mapResults.some(function (r) { return r.id === activeId; })) {
-      if (isMobile()) {
-        setSheet('hidden'); // setSheet('hidden') apelează clearActive()
+    function mark(id, cls) {
+      var m = id != null && markers[id];
+      if (!m || !cluster.hasLayer(m)) return;
+      var p = cluster.getVisibleParent(m);
+      var node = p && p !== m && p.getElement && p.getElement();
+      if (node) node.classList.add(cls);
+    }
+  }
+
+  function updateNear() {
+    var z = map.getZoom();
+    root.classList.toggle('is-near', z >= NEAR_ZOOM);
+    root.classList.toggle('is-local', z >= MASK_OFF_ZOOM);
+  }
+
+  /* România și Ungaria rămân luminoase, restul hărții (alte țări, marea)
+     e puțin mai închis: un strat cu câte o gaură în forma fiecărei țări.
+     Contururile vin din data/countries.json (o listă de inele, fiecare cu
+     lat, lng la rând; granița comună e identică în ambele, deci nu rămân
+     fâșii). Se stinge de la zoom 11, unde contează orașul, nu granița. */
+  var MASK_OFF_ZOOM = 11;
+
+  function addCountryMask() {
+    fetch('data/countries.json').then(function (res) {
+      if (!res.ok) throw new Error(res.status);
+      return res.json();
+    }).then(function (list) {
+      var rings = list.map(function (flat) {
+        var ring = [];
+        for (var i = 0; i + 1 < flat.length; i += 2) ring.push([flat[i], flat[i + 1]]);
+        return ring;
+      }).filter(function (ring) { return ring.length > 2; });
+      if (!rings.length) return;
+      var pane = map.createPane('locMask');
+      pane.style.zIndex = 350;
+      pane.style.pointerEvents = 'none';
+      var world = [[85, -180], [85, 180], [-85, 180], [-85, -180]];
+      L.polygon([world].concat(rings), {
+        pane: 'locMask', interactive: false, stroke: false,
+        fillColor: '#0B0B0B', fillOpacity: 0.12
+      }).addTo(map);
+      L.polygon(rings, {
+        pane: 'locMask', interactive: false, fill: false,
+        color: '#0B0B0B', opacity: 0.26, weight: 1.25
+      }).addTo(map);
+    }).catch(function () { /* fără contur, harta rămâne la fel */ });
+  }
+
+  /* Semnalul pentru ecranul de încărcare (js/loader.js) */
+  function mapReady() {
+    document.dispatchEvent(new Event('locatii:ready'));
+  }
+
+  /* startView: pune vederea de pornire înainte să intre pinii pe hartă.
+     Altfel, când zoomul de pornire cade pe alt nivel de grupare decât cel
+     inițial (ecrane mari), grupurile se refac animat și pinii alunecă. */
+  function initMap(startView) {
+    map = L.map(el.map, {
+      zoomControl: false,
+      minZoom: 5,
+      maxZoom: 18,
+      zoomSnap: 0.25,
+      wheelPxPerZoomLevel: 100,
+      worldCopyJump: false
+    }).setView([45.9, 24.97], 7);
+
+    /* Când s-au încărcat primele bucăți de hartă, pleacă ecranul de
+       încărcare (js/loader.js) */
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      attribution: '© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>',
+      maxZoom: 19
+    }).once('load', mapReady).addTo(map);
+    map.attributionControl.setPrefix(false);
+
+    cluster = L.markerClusterGroup({
+      showCoverageOnHover: false,
+      zoomToBoundsOnClick: false,
+      spiderfyOnMaxZoom: false,
+      disableClusteringAtZoom: 14,
+      /* Pe telefon, de departe, grupuri mai largi ca să nu se calce */
+      maxClusterRadius: function (z) { return isSheet() && z < 8 ? 64 : 46; },
+      iconCreateFunction: clusterIcon
+    });
+
+    /* Grup de pini: zoom pe el, în partea de hartă care se vede */
+    cluster.on('clusterclick', function (e) {
+      zoomCluster(e.layer);
+    });
+
+    all.forEach(function (r) {
+      var m = L.marker([r.lat, r.lng], { icon: pinIcon(r), keyboard: true, riseOnHover: true, riseOffset: 10000, city: r.city });
+      m.on('click', function () { openDetail(r.id, { focus: false }); });
+      m.on('add', function () { paintPin(r.id); });
+      markers[r.id] = m;
+    });
+
+    if (startView) startView();
+    map.addLayer(cluster);
+    refreshPins();
+    addCountryMask();
+
+    /* După ce grupul de pini s-a refăcut (handler-ele lui rulează primele) */
+    updateNear();
+    map.on('zoomend', updateNear);
+    map.on('zoomend moveend', paintClusters);
+    cluster.on('animationend', paintClusters);
+
+    /* Pe telefon, o atingere pe hartă strânge foaia */
+    map.on('click', function () {
+      if (isSheet() && sheet.state !== 'peek') setSheet('peek');
+      if (document.activeElement === el.search) el.search.blur();
+    });
+  }
+
+  function refreshPins() {
+    cluster.clearLayers();
+    cluster.addLayers(all.filter(passesFilters).map(function (r) { return markers[r.id]; }));
+    paintClusters();
+  }
+
+  /* Partea de hartă neacoperită de panou, căutare și butoane (în px) */
+  function freeBox(sheetVisible) {
+    var size = map.getSize();
+    var rootTop = root.getBoundingClientRect().top;
+    var box = { l: 0, t: 0, r: size.x, b: size.y };
+    if (isSheet()) {
+      box.t = el.top.getBoundingClientRect().bottom - rootTop;
+      box.b = size.y - (sheetVisible != null ? sheetVisible : sheet.visible);
+    } else {
+      box.l = el.panel.getBoundingClientRect().right - root.getBoundingClientRect().left;
+      box.t = el.chips.getBoundingClientRect().bottom - rootTop;
+    }
+    return box;
+  }
+
+  /* Centrul hărții pentru care latlng ajunge în mijlocul zonei libere */
+  function centerFor(latlng, zoom) {
+    var size = map.getSize();
+    var b = freeBox(isSheet() ? sheet.target : null);
+    var target = L.point((b.l + b.r) / 2, (b.t + b.b) / 2);
+    var shift = target.subtract(size.divideBy(2));
+    return map.unproject(map.project(latlng, zoom).subtract(shift), zoom);
+  }
+
+  function focusOn(r, zoom) {
+    if (!map) return;
+    zoom = Math.max(zoom || 15, map.getZoom());
+    var center = centerFor([r.lat, r.lng], zoom);
+    if (reduceMotion.matches) map.setView(center, zoom, { animate: false });
+    else map.flyTo(center, zoom, { duration: 0.7 });
+  }
+
+  /* Click pe un grup: nu lipim pinii de margini, lăsăm aer în jur
+     (CLUSTER_AIR niveluri de zoom sub cât ar încăpea), ca să se vadă și
+     orașul. Dar destul de aproape cât grupul să se desfacă. */
+  var CLUSTER_AIR = 1.5;
+
+  function zoomCluster(c) {
+    var bounds = c.getBounds();
+    var size = map.getSize();
+    var b = freeBox(isSheet() ? sheet.target : null);
+    var pad = L.point(size.x - (b.r - b.l) + 64, size.y - (b.b - b.t) + 64);
+    var fit = map.getBoundsZoom(bounds, false, pad);
+    var split = (typeof c._zoom === 'number' ? c._zoom : Math.round(map.getZoom())) + 1;
+    var zoom = Math.max(split, Math.floor((Math.min(fit, 15) - CLUSTER_AIR) * 4) / 4);
+    zoom = Math.min(zoom, map.getMaxZoom());
+    map.setView(centerFor(bounds.getCenter(), zoom), zoom, { animate: !reduceMotion.matches });
+  }
+
+  function fitBounds(bounds, maxZoom, instant) {
+    if (!map || !bounds.isValid()) return;
+    var size = map.getSize();
+    var b = freeBox(isSheet() ? sheet.target : null);
+    /* Margine mai mică pe zonele înguste (telefon, tabletă), ca
+       România să umple spațiul liber */
+    var mx = b.r - b.l < 520 ? 10 : 32;
+    var my = b.b - b.t < 520 ? 12 : 32;
+    map.fitBounds(bounds, {
+      paddingTopLeft: [b.l + mx, b.t + my],
+      paddingBottomRight: [size.x - b.r + mx, size.y - b.b + my],
+      maxZoom: maxZoom || 13,
+      animate: !instant && !reduceMotion.matches
+    });
+  }
+
+  function fitTo(list, instant) {
+    if (!list.length) return;
+    var bounds = L.latLngBounds(list.map(function (r) { return [r.lat, r.lng]; }));
+    fitBounds(bounds, 13, instant);
+  }
+
+  /* România întreagă, centrată în partea de hartă care se vede */
+  var ROMANIA = L.latLngBounds([43.62, 20.26], [48.27, 29.7]);
+
+  function fitRomania(instant) {
+    fitBounds(ROMANIA, 9, instant);
+  }
+
+  var fitTimer = 0;
+  function scheduleFit() {
+    clearTimeout(fitTimer);
+    fitTimer = setTimeout(function () {
+      if (!query && !filters.size && !me) fitRomania();
+      else fitTo(results());
+    }, 380);
+  }
+
+
+  /* ================================================
+     6. FOAIA DE JOS (telefon)
+     ================================================ */
+  var sheet = { state: 'peek', visible: 0, target: 0 };
+
+  function sheetHeights() {
+    var H = root.clientHeight;
+    var full = Math.max(160, H - sheetTop());
+    var grab = el.panel.querySelector('.loc-panel__grab').offsetHeight;
+    var peek;
+    if (root.dataset.view === 'detail') {
+      var bar = el.detail.querySelector('.loc-detail__bar');
+      var head = el.detail.querySelector('.loc-detail__head');
+      peek = grab + (bar ? bar.offsetHeight : 0) + (head ? head.offsetHeight : 80) + 6;
+    } else {
+      var lh = el.listView.querySelector('.loc-list__head').offsetHeight;
+      peek = grab + lh + 48;
+    }
+    peek = Math.min(peek, Math.round(H * 0.45));
+    var half = Math.max(peek + 60, Math.round(H * 0.5));
+    return { peek: Math.min(peek, full), half: Math.min(half, full), full: full };
+  }
+
+  function sheetTop() {
+    return el.top.getBoundingClientRect().bottom - root.getBoundingClientRect().top + 6;
+  }
+
+  function setVisible(v) {
+    sheet.visible = v;
+    root.style.setProperty('--sheet-visible', Math.round(v) + 'px');
+  }
+
+  function setSheet(state) {
+    var hs = sheetHeights();
+    sheet.state = state;
+    sheet.target = hs[state];
+    root.dataset.sheet = state;
+    setVisible(hs[state]);
+  }
+
+  var drag = null;
+  var dragEndedAt = 0;
+
+  function bindSheet() {
+    el.panel.addEventListener('touchstart', function (e) {
+      if (!isSheet() || e.touches.length !== 1) { drag = null; return; }
+      var t = e.touches[0];
+      var view = root.dataset.view === 'detail' ? el.detail : el.listView;
+      drag = {
+        x0: t.clientX, y0: t.clientY, v0: sheet.visible, mode: null, view: view,
+        handle: !!e.target.closest('.loc-panel__grab, .loc-list__head, .loc-detail__bar'),
+        lastY: t.clientY, lastT: e.timeStamp, vel: 0
+      };
+    }, { passive: true });
+
+    el.panel.addEventListener('touchmove', function (e) {
+      if (!drag) return;
+      var t = e.touches[0];
+      var dy = t.clientY - drag.y0;
+      var dx = t.clientX - drag.x0;
+
+      if (!drag.mode) {
+        if (Math.abs(dy) < 6 && Math.abs(dx) < 6) return;
+        if (Math.abs(dx) > Math.abs(dy)) drag.mode = 'x';
+        else if (sheet.state !== 'full' || drag.handle || (dy > 0 && drag.view.scrollTop <= 0)) drag.mode = 'sheet';
+        else drag.mode = 'scroll';
+        if (drag.mode === 'sheet') root.classList.add('is-dragging');
+      }
+      if (drag.mode !== 'sheet') return;
+
+      e.preventDefault();
+      var hs = sheetHeights();
+      var v = drag.v0 - dy;
+      if (v > hs.full) v = hs.full + (v - hs.full) * 0.15;   /* rezistență la capete */
+      if (v < hs.peek) v = hs.peek - (hs.peek - v) * 0.3;
+      setVisible(v);
+
+      var dt = e.timeStamp - drag.lastT;
+      if (dt > 0) drag.vel = (t.clientY - drag.lastY) / dt;
+      drag.lastY = t.clientY;
+      drag.lastT = e.timeStamp;
+    }, { passive: false });
+
+    function end() {
+      var d = drag;
+      drag = null;
+      if (!d || d.mode !== 'sheet') return;
+      root.classList.remove('is-dragging');
+      dragEndedAt = Date.now();
+
+      var hs = sheetHeights();
+      var order = ['peek', 'half', 'full'];
+      var v = sheet.visible;
+      var next;
+      if (Math.abs(d.vel) > 0.45) {
+        /* aruncată: trece la poziția următoare în direcția mișcării */
+        if (d.vel < 0) next = order.filter(function (s) { return hs[s] > v + 2; })[0] || 'full';
+        else next = order.filter(function (s) { return hs[s] < v - 2; }).pop() || 'peek';
       } else {
-        clearActive();
+        next = order.reduce(function (best, s) {
+          return Math.abs(hs[s] - v) < Math.abs(hs[best] - v) ? s : best;
+        }, 'peek');
       }
+      setSheet(next);
     }
 
-    renderList(listResults);
-    buildMarkers(mapResults);
+    el.panel.addEventListener('touchend', end);
+    el.panel.addEventListener('touchcancel', end);
 
-    if (map && !userLocation) {
-      // Zoom pe rezultatele căutate dacă există; altfel pe tot ce e pe hartă.
-      const focusList = listResults.length ? listResults : mapResults;
-      if (focusList.length) {
-        const bounds = focusList.map(function (r) { return [r.lat, r.lng]; });
-        map.fitBounds(bounds, { padding: [10, 10], maxZoom: 13 });
-      }
-    }
+    /* Atingere pe mâner: strânsă ↔ la jumătate */
+    el.panel.querySelector('.loc-panel__grab').addEventListener('click', function () {
+      if (!isSheet()) return;
+      setSheet(sheet.state === 'peek' ? 'half' : 'peek');
+    });
   }
+
 
   /* ================================================
-     10. LOCAȚIE
-  ================================================ */
-
-  /* Dezactivează modul "lângă mine": șterge markerul, state-ul și starea
-     activă de pe butoane. NU re-randează (apelantul decide când). */
-  function clearLocation() {
-    if (!userLocation) return;
-    userLocation = null;
-    if (userMarker) { map.removeLayer(userMarker); userMarker = null; }
-    [document.getElementById('restLocationBtn'), document.getElementById('restLocationBtnMap')]
-      .forEach(function (b) { if (b) b.classList.remove('is-active'); });
+     7. LOCAȚIA TA
+     ================================================ */
+  function setMe(pos) {
+    me = pos;
+    el.locate.setAttribute('aria-pressed', me ? 'true' : 'false');
+    el.locate.setAttribute('aria-label', me ? 'Oprește ordonarea după distanță' : 'Restaurantele de lângă mine');
+    if (meMarker) { map.removeLayer(meMarker); meMarker = null; }
+    all.forEach(function (r) { r._dist = me ? distanceKm(me, r) : null; });
+    if (me) {
+      meMarker = L.marker([me.lat, me.lng], {
+        icon: L.divIcon({ className: 'loc-pin-wrap', html: '<div class="loc-me"></div>', iconSize: [20, 20], iconAnchor: [10, 10] }),
+        keyboard: false,
+        interactive: false,
+        zIndexOffset: 2000
+      }).addTo(map);
+    }
   }
 
-  /*
-   * Activează sau dezactivează modul "lângă mine".
-   * Dacă locația e deja activă, o resetează. Altfel solicită permisiunea.
-   */
-  function toggleLocation() {
-    var btn = document.getElementById('restLocationBtn');
-
-    var allBtns = [document.getElementById('restLocationBtn'), document.getElementById('restLocationBtnMap')];
-
-    if (userLocation) {
-      clearLocation();
-      update();
+  function locate() {
+    if (me) {
+      setMe(null);
+      renderList();
+      if (activeId != null) rerenderDetail();
+      scheduleFit();
       return;
     }
-
     if (!navigator.geolocation) {
-      showToast('Browserul tău nu suportă localizarea.', 3000, 'error');
+      toast('Browserul tău nu poate afla locația.');
       return;
     }
+    el.locate.classList.add('is-loading');
+    navigator.geolocation.getCurrentPosition(function (p) {
+      el.locate.classList.remove('is-loading');
+      setMe({ lat: p.coords.latitude, lng: p.coords.longitude });
+      var list = renderList();
+      if (activeId != null) rerenderDetail();
+      if (isSheet() && sheet.state === 'peek') setSheet('half');
+      el.listView.scrollTop = 0;
 
-    btn.classList.add('is-loading');
-
-    navigator.geolocation.getCurrentPosition(
-      function (pos) {
-        userLocation = { lat: pos.coords.latitude, lng: pos.coords.longitude };
-        allBtns.forEach(function (b) { if (b) b.classList.remove('is-loading'); });
-        allBtns.forEach(function (b) { if (b) b.classList.add('is-active'); });
-
-        // Marker "Tu ești aici"
-        if (userMarker) map.removeLayer(userMarker);
-        userMarker = L.marker([userLocation.lat, userLocation.lng], {
-          icon: L.divIcon({
-            html: '<div class="rest-user-marker"><i class="ph-bold ph-person"></i></div>',
-            className: '',
-            iconSize: [32, 32],
-            iconAnchor: [16, 16],
-          }),
-          zIndexOffset: 1000,
-        }).addTo(map);
-
-        update();
-        map.setView([userLocation.lat, userLocation.lng], 13, { animate: true });
-      },
-      function () {
-        allBtns.forEach(function (b) { if (b) b.classList.remove('is-loading'); });
-        showToast('Nu s-a putut obține locația. Verifică permisiunile.', 3000, 'error');
-      },
-      { timeout: 8000 }
-    );
+      /* Tu și cele mai apropiate trei restaurante */
+      var near = list.slice(0, 3);
+      var bounds = L.latLngBounds([[me.lat, me.lng]]);
+      near.forEach(function (r) { bounds.extend([r.lat, r.lng]); });
+      fitBounds(bounds, 14);
+    }, function (err) {
+      el.locate.classList.remove('is-loading');
+      toast(err && err.code === 1
+        ? 'Permite accesul la locație din setările browserului.'
+        : 'Nu am putut afla locația ta.');
+    }, { enableHighAccuracy: false, timeout: 10000, maximumAge: 120000 });
   }
+
+  function rerenderDetail() {
+    var r = byId[activeId];
+    if (!r || root.dataset.view !== 'detail') return;
+    var y = el.detail.scrollTop;
+    el.detail.innerHTML = detailHTML(r);
+    el.detail.scrollTop = y;
+  }
+
+  var toastTimer = 0;
+  function toast(msg) {
+    el.toast.textContent = msg;
+    el.toast.classList.add('is-visible');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { el.toast.classList.remove('is-visible'); }, 3200);
+  }
+
 
   /* ================================================
-     11. EVENTS
-  ================================================ */
-  searchEl.addEventListener('focus', function () {
-    if (isMobile()) setSheet('hidden');
-  });
-
-  var searchClearBtn = document.getElementById('restSearchClear');
-
-  /* Arată butonul X doar când există text în câmpul de căutare. */
-  function updateSearchClear() {
-    if (searchClearBtn) searchClearBtn.hidden = searchEl.value.length === 0;
-  }
-
-  searchEl.addEventListener('input', function () {
-    searchQuery = searchEl.value.trim();
-    // Căutarea oprește modul "lângă mine": altfel harta ar rămâne pe locația ta,
-    // nu pe rezultatele căutate.
-    if (searchQuery && userLocation) clearLocation();
-    updateSearchClear();
-    update();
-  });
-
-  if (searchClearBtn) {
-    searchClearBtn.addEventListener('click', function () {
-      searchEl.value = '';
-      searchQuery = '';
-      updateSearchClear();
-      update();
-      searchEl.focus();
+     8. EVENIMENTE
+     ================================================ */
+  function bindEvents() {
+    /* Căutare */
+    el.search.addEventListener('input', function () {
+      query = el.search.value.trim();
+      el.clear.hidden = !el.search.value;
+      if (root.dataset.view === 'detail') closeDetail(true);
+      renderList();
+      el.listView.scrollTop = 0;
+      scheduleFit();
     });
-  }
 
-  /* ── Filter modal ───────────────────────────────────────── */
-
-  /* Actualizează badge-ul numeric de pe butonul de filtrare. */
-  function updateFilterBadge() {
-    const n = activeFilters.size;
-    filterBtn.classList.toggle('has-filters', n > 0);
-    filterCount.hidden     = n === 0;
-    filterCount.textContent = n;
-  }
-
-  /* Deschide modalul/sheet-ul de filtrare. */
-  function openFilterModal() {
-    filterOverlay.classList.add('is-open');
-    filterOverlay.setAttribute('aria-hidden', 'false');
-    document.body.style.overflow = 'hidden';
-  }
-
-  /* Închide modalul/sheet-ul de filtrare. */
-  function closeFilterModal() {
-    filterOverlay.classList.remove('is-open');
-    filterOverlay.setAttribute('aria-hidden', 'true');
-    document.body.style.overflow = '';
-  }
-
-  filterBtn.addEventListener('click', openFilterModal);
-  filterClose.addEventListener('click', closeFilterModal);
-  filterBackdrop.addEventListener('click', closeFilterModal);
-
-  /* Swipe-down pentru a închide filter sheet pe mobile */
-  const filterSheet = filterOverlay ? filterOverlay.querySelector('.rest-filter-modal') : null;
-  const filterBody  = filterOverlay ? filterOverlay.querySelector('.rest-filter-modal__body') : null;
-  if (filterSheet) {
-    let swipeStartY = 0;
-
-    filterSheet.addEventListener('touchstart', function (e) {
-      swipeStartY = e.touches[0].clientY;
-      filterSheet.style.transition = 'none';
-    }, { passive: true });
-
-    filterSheet.addEventListener('touchmove', function (e) {
-      const delta = e.touches[0].clientY - swipeStartY;
-      if (delta > 0 && (!filterBody || filterBody.scrollTop === 0)) {
-        filterSheet.style.transform = 'translateY(' + delta + 'px)';
+    el.search.addEventListener('focus', function () {
+      if (isSheet()) {
+        if (root.dataset.view === 'detail') closeDetail(true);
+        setSheet('full');
       }
-    }, { passive: true });
-
-    filterSheet.addEventListener('touchend', function (e) {
-      const delta = e.changedTouches[0].clientY - swipeStartY;
-      filterSheet.style.transform = '';
-      filterSheet.style.transition = '';
-      if (delta > 80) closeFilterModal();
-    }, { passive: true });
-  }
-
-  filterReset.addEventListener('click', function () {
-    activeFilters.clear();
-    checkboxes.forEach(function (cb) { cb.checked = false; });
-    updateFilterBadge();
-    update();
-  });
-
-  checkboxes.forEach(function (cb) {
-    cb.addEventListener('change', function () {
-      if (cb.checked) activeFilters.add(cb.value);
-      else            activeFilters.delete(cb.value);
-      updateFilterBadge();
-      update();
     });
-  });
 
-  /* Comutator Hartă / Listă (desktop) — schimbă data-view pe shell. */
-  if (viewToggleBtns.length && shellEl) {
-    viewToggleBtns.forEach(function (btn) {
-      btn.addEventListener('click', function () {
-        const view = btn.dataset.view;
-        if (shellEl.dataset.view === view) return;
-        viewToggleBtns.forEach(function (b) {
-          var on = b === btn;
-          b.classList.toggle('is-active', on);
-          b.setAttribute('aria-selected', on ? 'true' : 'false');
-        });
-        shellEl.dataset.view = view;
-        if (view === 'map') {
-          // Harta a fost ascunsă în mod Listă → recalculează dimensiunea,
-          // apoi centrează pe restaurantul selectat din listă (dacă există).
-          setTimeout(function () {
-            map.invalidateSize();
-            if (activeId != null && markers[activeId]) {
-              setActive(activeId, true);
-            }
-          }, 320);
-        } else {
-          // Mod Listă: sincronizează panoul de detaliu cu selecția curentă.
-          var ar = activeId != null ? getRestaurantById(activeId) : null;
-          renderDetail(ar || null);
+    el.search.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && el.search.value) {
+        e.preventDefault();
+        el.clear.click();
+      } else if (e.key === 'Enter') {
+        e.preventDefault();
+        var list = results();
+        if (isSheet()) {
+          el.search.blur();
+          setSheet(list.length ? 'half' : 'peek');
         }
-      });
+        if (list.length === 1) openDetail(list[0].id, { half: true });
+        else scheduleFit();
+      }
     });
+
+    el.clear.addEventListener('click', function () {
+      el.search.value = '';
+      query = '';
+      el.clear.hidden = true;
+      renderList();
+      scheduleFit();
+      el.search.focus();
+    });
+
+    /* Filtre */
+    el.chips.addEventListener('click', function (e) {
+      var chip = e.target.closest('.loc-chip');
+      if (!chip) return;
+      var f = chip.dataset.filter;
+      if (filters.has(f)) filters.delete(f); else filters.add(f);
+      chip.setAttribute('aria-pressed', filters.has(f) ? 'true' : 'false');
+      applyFilters();
+    });
+
+    /* Rotița mouse-ului derulează pastilele pe orizontală */
+    el.chips.addEventListener('wheel', function (e) {
+      if (el.chips.scrollWidth <= el.chips.clientWidth || Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
+      e.preventDefault();
+      el.chips.scrollLeft += e.deltaY;
+    }, { passive: false });
+
+    /* Lista: card ales, „arată tot”, pinul cardului de sub mouse */
+    el.list.addEventListener('click', function (e) {
+      if (Date.now() - dragEndedAt < 350) return;
+      if (e.target.closest('[data-reset]')) { resetAll(); return; }
+      var item = e.target.closest('.loc-item');
+      if (item) openDetail(+item.dataset.id, { focus: e.detail === 0, half: true });
+    });
+
+    el.list.addEventListener('mouseover', function (e) {
+      var item = e.target.closest('.loc-item');
+      var id = item ? +item.dataset.id : null;
+      if (id === hoverId) return;
+      var prev = hoverId;
+      hoverId = id;
+      if (prev != null) paintPin(prev);
+      if (id != null) paintPin(id);
+      paintClusters();
+    });
+
+    el.list.addEventListener('mouseleave', function () {
+      var prev = hoverId;
+      hoverId = null;
+      if (prev != null) paintPin(prev);
+      paintClusters();
+    });
+
+    /* Detalii: înapoi și trimite */
+    el.detail.addEventListener('click', function (e) {
+      if (Date.now() - dragEndedAt < 350) return;
+      if (e.target.closest('[data-back]')) { closeDetail(); return; }
+      if (e.target.closest('[data-share]')) share();
+    });
+
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && root.dataset.view === 'detail' && document.activeElement !== el.search) closeDetail();
+    });
+
+    el.locate.addEventListener('click', locate);
+    el.zoomIn.addEventListener('click', function () { map.zoomIn(); });
+    el.zoomOut.addEventListener('click', function () { map.zoomOut(); });
+
+    /* Schimbare între telefon și calculator, rotirea ecranului */
+    var resizeTimer = 0;
+    window.addEventListener('resize', function () {
+      clearTimeout(resizeTimer);
+      resizeTimer = setTimeout(layout, 120);
+    });
+
+    /* Programul se schimbă cu ora: starea se reîmprospătează în fiecare minut */
+    setInterval(function () {
+      if (filters.has('openNow')) refreshPins();
+      var y = el.listView.scrollTop;
+      renderList();
+      el.listView.scrollTop = y;
+      var st = el.detail.querySelector('.loc-detail__state .loc-status');
+      if (st && byId[activeId]) st.outerHTML = statusHTML(byId[activeId]);
+      var pill = el.detail.querySelector('.loc-now');
+      if (pill && byId[activeId]) pill.outerHTML = nowPillHTML(byId[activeId]);
+    }, 60000);
   }
 
-  /* Umbra de sub poză apare la scroll-ul zonei de info (capture, scroll nu face bubble) */
-  if (detailEl) {
-    detailEl.addEventListener('scroll', updateDetailScrolled, true);
+  function applyFilters() {
+    refreshPins();
+    if (activeId != null && !passesFilters(byId[activeId])) closeDetail(true);
+    renderList();
+    el.listView.scrollTop = 0;
+    scheduleFit();
   }
 
-  /* Escape deselectează restaurantul activ (desktop) */
-  document.addEventListener('keydown', function (e) {
-    if (e.key === 'Escape' && isDesktop() && activeId != null) {
-      clearActive();
+  function resetAll() {
+    filters.clear();
+    el.chips.querySelectorAll('.loc-chip').forEach(function (c) { c.setAttribute('aria-pressed', 'false'); });
+    el.search.value = '';
+    query = '';
+    el.clear.hidden = true;
+    applyFilters();
+  }
+
+  function share() {
+    var r = byId[activeId];
+    if (!r) return;
+    var url = location.href;
+    if (navigator.share) {
+      navigator.share({ title: r._full, text: r._full + ', ' + r.address, url: url }).catch(function () {});
+    } else if (navigator.clipboard) {
+      navigator.clipboard.writeText(url).then(function () { toast('Linkul a fost copiat.'); }, function () { toast(url); });
+    } else {
+      toast(url);
     }
-  });
+  }
 
-  var locationBtn    = document.getElementById('restLocationBtn');
-  var locationBtnMap = document.getElementById('restLocationBtnMap');
-  if (locationBtn)    locationBtn.addEventListener('click', toggleLocation);
-  if (locationBtnMap) locationBtnMap.addEventListener('click', toggleLocation);
+  function layout() {
+    if (isSheet()) {
+      root.style.setProperty('--sheet-top', sheetTop() + 'px');
+      setSheet(sheet.state);
+    } else {
+      root.removeAttribute('data-sheet');
+      root.style.removeProperty('--sheet-visible');
+      sheet.visible = 0;
+    }
+    if (map) map.invalidateSize();
+  }
 
-  /* Recalculează înălțimile dinamice la resize / rotire ecran. */
-  var resizeTimer;
-  window.addEventListener('resize', function () {
-    clearTimeout(resizeTimer);
-    resizeTimer = setTimeout(function () {
-      if (isMobile()) updatePeekHeight();
-    }, 150);
-  });
 
   /* ================================================
-     12. ÎNCĂRCARE DATE
-  ================================================ */
+     9. PORNIRE
+     ================================================ */
+  bindSheet();
+
   fetch('data/restaurants.json')
-    .then(function (r) { return r.json(); })
+    .then(function (res) {
+      if (!res.ok) throw new Error(res.status);
+      return res.json();
+    })
     .then(function (data) {
-      allRestaurants = data.restaurants;
-      initMap();
-      update();
+      all = (data.restaurants || []).filter(function (r) { return r.lat != null && r.lng != null; }).map(prepare);
+      all.forEach(function (r) { byId[r.id] = r; });
 
-      sheetEl.classList.add('is-visible');
-      mapWrap.classList.add('is-visible');
-      if (isDesktop()) {
-        // Desktop: panou + hartă simultan; mod Hartă implicit
-        if (shellEl) shellEl.dataset.view = 'map';
-        renderDetail(null); // placeholder „Alege o locație"
+      root.dataset.view = 'list';
+      layout();
+      renderList();
+
+      var m = /^#r(\d+)$/.exec(location.hash);
+      var start = m ? byId[+m[1]] : null;
+      initMap(function () {
+        if (start) map.setView([start.lat, start.lng], 15, { animate: false });
+        else fitRomania(true);
+      });
+      bindEvents();
+      layout();
+
+      if (start) {
+        openDetail(start.id, { noPan: true });
+        focusOn(start);
       }
-      // Mobile (<900px): harta fullscreen + bottom sheet (clasele de mai sus)
 
-      // Calculează înălțimile dinamice (--sheet-top / --sheet-peek) din DOM-ul real,
-      // ca să nu se folosească valorile fallback hardcodate din CSS.
-      updatePeekHeight();
-
-      setTimeout(function () { map.invalidateSize(); }, 100);
+      /* Animațiile foii doar după prima așezare */
+      requestAnimationFrame(function () {
+        requestAnimationFrame(function () { root.classList.add('is-ready'); });
+      });
     })
     .catch(function (err) {
-      console.error('Eroare la încărcarea restaurantelor:', err);
-      listEl.innerHTML = '<div class="rest-empty"><i class="ph-bold ph-warning"></i><span>Eroare la încărcarea locațiilor.</span></div>';
+      mapReady();
+      console.error('Locații: nu s-au putut încărca restaurantele', err);
+      el.count.textContent = 'Restaurantele nu s-au putut încărca';
+      el.list.innerHTML = '<li class="loc-empty"><i class="ph-bold ph-warning" aria-hidden="true"></i>' +
+        '<b>Restaurantele nu s-au putut încărca</b><span>Reîncarcă pagina peste câteva momente.</span></li>';
     });
-
 })();

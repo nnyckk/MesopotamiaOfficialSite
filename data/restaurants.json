@@ -2,457 +2,1731 @@
   "restaurants": [
     {
       "id": 1,
-      "name": "Mesopotamia Oradea – Prima Shop",
-      "city": "Oradea",
-      "county": "Bihor",
-      "address": "Str. Bulevardul Decebal 61A, 410219 Oradea",
-      "phone": "0259 412 345",
-      "email": "oradea@mesopotamia.ro",
-      "lat": 47.05878,
-      "lng": 21.91608,
-      "hours": "Lun–Vin 10:00–22:00 | Sâm–Dum 11:00–23:00",
-      "image": "images/restaurante/oradea-prima-shop_800x300.jpg",
-      "features": { "mesoCafe": true, "mesoKids": false, "terasa": true },
-      "delivery": { "glovo": "https://glovoapp.com/ro/ro/oradea/stores/mesopotamia-ord", "boltFood": "https://boltfood.ro/", "wolt": "https://wolt.com/" }
+      "name": "Mesopotamia Alba Iulia - Carolina Mall",
+      "city": "Alba Iulia",
+      "county": "Alba",
+      "address": "Carolina Mall, Str. Alexandru Ioan Cuza, Alba Iulia",
+      "phone": "0729 073 864",
+      "lat": 46.08587,
+      "lng": 23.59418,
+      "hours": "Lun-Dum 10:00-22:00",
+      "features": {
+        "mesoCafe": true,
+        "mesoKids": false,
+        "terasa": false
+      },
+      "delivery": {
+        "glovo": true,
+        "wolt": true
+      }
     },
     {
       "id": 2,
-      "name": "Mesopotamia Oradea – Lotus Center",
-      "city": "Oradea",
-      "county": "Bihor",
-      "address": "Str. Nufărului 30, 410583 Oradea",
-      "phone": "0259 418 900",
-      "email": "oradea@mesopotamia.ro",
-      "lat": 47.03610478614698,
-      "lng": 21.94875255124961,
-      "hours": "Lun–Dum 10:00–22:00",
-      "image": "images/restaurante/oradea-lotus-center_800x300.jpg",
-      "features": { "mesoCafe": true, "mesoKids": true, "terasa": false },
-      "delivery": { "glovo": true, "boltFood": false, "wolt": false }
+      "name": "Mesopotamia Arad - AFI Arad",
+      "city": "Arad",
+      "county": "Arad",
+      "address": "AFI Arad, Calea Aurel Vlaicu 14, 310141 Arad",
+      "phone": "0729 073 917",
+      "lat": 46.19158,
+      "lng": 21.31755,
+      "hours": "Lun-Dum 10:00-22:00",
+      "features": {
+        "mesoCafe": true,
+        "mesoKids": false,
+        "terasa": false
+      },
+      "delivery": {
+        "glovo": true,
+        "wolt": true
+      }
     },
     {
       "id": 3,
-      "name": "Mesopotamia Cluj – Mărăști",
-      "city": "Cluj-Napoca",
-      "county": "Cluj",
-      "address": "Calea Dorobanților nr. 14-16, Cluj-Napoca",
-      "phone": "0264 591 200",
-      "email": "cluj@mesopotamia.ro",
-      "lat": 46.7712,
-      "lng": 23.5886,
-      "hours": "Lun–Vin 10:00–22:00 | Sâm–Dum 11:00–23:00",
-      "features": { "mesoCafe": true, "mesoKids": true, "terasa": true },
-      "delivery": { "glovo": true, "boltFood": true, "wolt": true }
+      "name": "Mesopotamia Arad - Atrium Mall",
+      "city": "Arad",
+      "county": "Arad",
+      "address": "Atrium Mall, Calea Aurel Vlaicu 10-12, 310141 Arad",
+      "phone": "0720 058 634",
+      "lat": 46.19075,
+      "lng": 21.3207,
+      "hours": "Lun-Dum 10:00-22:00",
+      "features": {
+        "mesoCafe": true,
+        "mesoKids": false,
+        "terasa": false
+      },
+      "delivery": {
+        "glovo": false,
+        "wolt": false
+      }
     },
     {
       "id": 4,
-      "name": "Mesopotamia Cluj – Polus Center",
-      "city": "Cluj-Napoca",
-      "county": "Cluj",
-      "address": "Str. Aurel Vlaicu nr. 158, Cluj-Napoca",
-      "phone": "0264 415 050",
-      "email": "cluj@mesopotamia.ro",
-      "lat": 46.7489,
-      "lng": 23.6012,
-      "hours": "Lun–Dum 10:00–22:00",
-      "features": { "mesoCafe": false, "mesoKids": false, "terasa": false },
-      "delivery": { "glovo": true, "boltFood": true, "wolt": true }
+      "name": "Mesopotamia Bacău - Arena Mall",
+      "city": "Bacău",
+      "county": "Bacău",
+      "address": "Arena Mall, Str. Ștefan cel Mare 28, 600359 Bacău",
+      "phone": "0720 056 715",
+      "lat": 46.58053,
+      "lng": 26.91673,
+      "hours": "Lun-Dum 10:00-21:00",
+      "features": {
+        "mesoCafe": true,
+        "mesoKids": false,
+        "terasa": false
+      },
+      "delivery": {
+        "glovo": true,
+        "wolt": true
+      }
     },
     {
       "id": 5,
-      "name": "Mesopotamia Timișoara – Iulius Town",
-      "city": "Timișoara",
-      "county": "Timiș",
-      "address": "Iulius Town, Piața Consiliul Europei 2, Timișoara",
-      "phone": "0256 307 900",
-      "email": "timisoara@mesopotamia.ro",
-      "lat": 45.766706117286425,
-      "lng": 21.22865595988046,
-      "hours": "Lun–Dum 10:00–22:00",
-      "image": "images/restaurante/timisoara-iulius-town_800x300.jpg",
-      "features": { "mesoCafe": true, "mesoKids": false, "terasa": false },
-      "delivery": { "glovo": true, "boltFood": true, "wolt": true }
+      "name": "Mesopotamia Bacău - Centru",
+      "city": "Bacău",
+      "county": "Bacău",
+      "address": "Str. Pictor Theodor Aman 40, Bacău",
+      "phone": "0726 381 847",
+      "lat": 46.55783,
+      "lng": 26.91453,
+      "hours": "Lun-Dum 10:00-24:00",
+      "features": {
+        "mesoCafe": true,
+        "mesoKids": true,
+        "terasa": false
+      },
+      "delivery": {
+        "glovo": true,
+        "wolt": true
+      }
     },
     {
       "id": 6,
-      "name": "Mesopotamia Timișoara – Funshop",
-      "city": "Timișoara",
-      "county": "Timiș",
-      "address": "Funshop Park, Calea Stan Vidrighin 7, Timișoara",
-      "phone": "0256 201 111",
-      "email": "timisoara@mesopotamia.ro",
-      "lat": 45.74027,
-      "lng": 21.25899,
-      "hours": "Lun–Vin 10:00–22:00 | Sâm–Dum 10:00–23:00",
-      "image": "images/restaurante/timisoara-funshop_800x300.jpg",
-      "features": { "mesoCafe": true, "mesoKids": true, "terasa": true },
-      "delivery": { "glovo": true, "boltFood": true, "wolt": false }
-    },
-    {
-      "id": 32,
-      "name": "Mesopotamia Timișoara – UBC",
-      "city": "Timișoara",
-      "county": "Timiș",
-      "address": "Strada Aristide Demetriade 1, Timișoara-UBC, Timișoara",
-      "phone": "0256 201 111",
-      "email": "timisoara@mesopotamia.ro",
-      "lat": 45.76581,
-      "lng": 21.22673,
-      "hours": "Lun–Dum 10:00–22:00",
-      "image": "images/restaurante/timisoara-ubc_800x300.jpg",
-      "features": { "mesoCafe": true, "mesoKids": false, "terasa": false },
-      "delivery": { "glovo": true, "boltFood": true, "wolt": true }
+      "name": "Mesopotamia Baia Mare - Vivo",
+      "city": "Baia Mare",
+      "county": "Maramureș",
+      "address": "Vivo Baia Mare, Str. Victoriei 73, 430122 Baia Mare",
+      "phone": "0791 007 090",
+      "lat": 47.65717,
+      "lng": 23.5465,
+      "hours": "Lun-Dum 10:00-22:00",
+      "features": {
+        "mesoCafe": true,
+        "mesoKids": false,
+        "terasa": false
+      },
+      "delivery": {
+        "glovo": true,
+        "wolt": true
+      }
     },
     {
       "id": 7,
-      "name": "Mesopotamia București – Mega Mall",
-      "city": "București",
-      "county": "Ilfov",
-      "address": "Bd. Pierre de Coubertin nr. 3-5, București",
-      "phone": "021 306 0200",
-      "email": "bucuresti@mesopotamia.ro",
-      "lat": 44.4268,
-      "lng": 26.1485,
-      "hours": "Lun–Dum 10:00–22:00",
-      "features": { "mesoCafe": true, "mesoKids": true, "terasa": false },
-      "delivery": { "glovo": true, "boltFood": true, "wolt": true }
+      "name": "Mesopotamia Bârlad - Value Centre",
+      "city": "Bârlad",
+      "county": "Vaslui",
+      "address": "Bârlad Value Centre, Bd. Republicii 320B, Bârlad",
+      "phone": "0791 007 086",
+      "lat": 46.24511,
+      "lng": 27.68147,
+      "hours": "Lun-Dum 10:00-22:00",
+      "features": {
+        "mesoCafe": true,
+        "mesoKids": false,
+        "terasa": false
+      },
+      "delivery": {
+        "glovo": true,
+        "wolt": false
+      }
     },
     {
       "id": 8,
-      "name": "Mesopotamia București – AFI Cotroceni",
-      "city": "București",
-      "county": "Ilfov",
-      "address": "Bd. Vasile Milea nr. 4, București",
-      "phone": "021 406 8800",
-      "email": "bucuresti@mesopotamia.ro",
-      "lat": 44.4301,
-      "lng": 26.0548,
-      "hours": "Lun–Dum 10:00–22:00",
-      "features": { "mesoCafe": true, "mesoKids": false, "terasa": false },
-      "delivery": { "glovo": true, "boltFood": true, "wolt": true }
+      "name": "Mesopotamia Botoșani - Uvertura Mall",
+      "city": "Botoșani",
+      "county": "Botoșani",
+      "address": "Uvertura Mall, Calea Națională 91, Botoșani",
+      "phone": "0725 259 985",
+      "lat": 47.74743,
+      "lng": 26.66587,
+      "hours": "Lun-Vin 10:00-21:00 | Sâm-Dum 10:00-22:00",
+      "features": {
+        "mesoCafe": true,
+        "mesoKids": false,
+        "terasa": false
+      },
+      "delivery": {
+        "glovo": true,
+        "wolt": true
+      }
     },
     {
       "id": 9,
-      "name": "Mesopotamia Brașov – Coresi Mall",
-      "city": "Brașov",
-      "county": "Brașov",
-      "address": "Calea Feldioarei nr. 14, Brașov",
-      "phone": "0268 418 555",
-      "email": "brasov@mesopotamia.ro",
-      "lat": 45.6312,
-      "lng": 25.6124,
-      "hours": "Lun–Dum 10:00–22:00",
-      "features": { "mesoCafe": true, "mesoKids": true, "terasa": true },
-      "delivery": { "glovo": true, "boltFood": true, "wolt": false }
+      "name": "Mesopotamia Brăila - Brăila Mall",
+      "city": "Brăila",
+      "county": "Brăila",
+      "address": "Brăila Mall, Str. Principală 4B, Vărsătura, Brăila",
+      "phone": "0770 776 659",
+      "lat": 45.23046,
+      "lng": 27.93871,
+      "hours": "Lun-Dum 10:00-22:00",
+      "features": {
+        "mesoCafe": true,
+        "mesoKids": false,
+        "terasa": false
+      },
+      "delivery": {
+        "glovo": true,
+        "wolt": true
+      }
     },
     {
       "id": 10,
-      "name": "Mesopotamia Brașov – Centru",
-      "city": "Brașov",
-      "county": "Brașov",
-      "address": "Str. Mureșenilor nr. 22, Brașov",
-      "phone": "0268 474 100",
-      "email": "brasov@mesopotamia.ro",
-      "lat": 45.6417,
-      "lng": 25.5899,
-      "hours": "Lun–Vin 10:00–22:00 | Sâm–Dum 10:00–23:00",
-      "features": { "mesoCafe": false, "mesoKids": false, "terasa": false },
-      "delivery": { "glovo": false, "boltFood": true, "wolt": false }
+      "name": "Mesopotamia Brăila - Brăila Plaza",
+      "city": "Brăila",
+      "county": "Brăila",
+      "address": "Str. Industriei 17M, Brăila",
+      "phone": "0791 333 782",
+      "lat": 45.29321,
+      "lng": 27.96575,
+      "hours": "Lun-Dum 10:00-22:00",
+      "features": {
+        "mesoCafe": false,
+        "mesoKids": false,
+        "terasa": true
+      },
+      "delivery": {
+        "glovo": false,
+        "wolt": false
+      }
     },
     {
       "id": 11,
-      "name": "Mesopotamia Iași – Palas Mall",
-      "city": "Iași",
-      "county": "Iași",
-      "address": "Str. Palas nr. 7A, Iași",
-      "phone": "0332 800 700",
-      "email": "iasi@mesopotamia.ro",
-      "lat": 47.1589,
-      "lng": 27.5874,
-      "hours": "Lun–Dum 10:00–22:00",
-      "features": { "mesoCafe": true, "mesoKids": true, "terasa": false },
-      "delivery": { "glovo": true, "boltFood": true, "wolt": true }
+      "name": "Mesopotamia Bran - Bran Plaza",
+      "city": "Bran",
+      "county": "Brașov",
+      "address": "Bran Plaza, Tohanu Nou, Bran, jud. Brașov",
+      "phone": "0725 518 169",
+      "lat": 45.53667,
+      "lng": 25.37499,
+      "hours": "Lun-Dum 10:00-22:00",
+      "features": {
+        "mesoCafe": true,
+        "mesoKids": true,
+        "terasa": false
+      },
+      "delivery": {
+        "glovo": false,
+        "wolt": false
+      }
     },
     {
       "id": 12,
-      "name": "Mesopotamia Iași – Copou",
-      "city": "Iași",
-      "county": "Iași",
-      "address": "Bd. Carol I nr. 11, Iași",
-      "phone": "0332 408 500",
-      "email": "iasi@mesopotamia.ro",
-      "lat": 47.1712,
-      "lng": 27.5700,
-      "hours": "Lun–Vin 10:00–21:00 | Sâm–Dum 11:00–22:00",
-      "features": { "mesoCafe": false, "mesoKids": false, "terasa": false },
-      "delivery": { "glovo": true, "boltFood": false, "wolt": false }
+      "name": "Mesopotamia Brașov - Carrefour",
+      "city": "Brașov",
+      "county": "Brașov",
+      "address": "Carrefour Brașov, Calea București 107, Brașov",
+      "phone": "0725 600 412",
+      "lat": 45.63216,
+      "lng": 25.63946,
+      "hours": "Lun-Dum 09:30-22:00",
+      "features": {
+        "mesoCafe": true,
+        "mesoKids": false,
+        "terasa": false
+      },
+      "delivery": {
+        "glovo": true,
+        "wolt": true
+      }
     },
     {
       "id": 13,
-      "name": "Mesopotamia Sibiu – Promenada",
-      "city": "Sibiu",
-      "county": "Sibiu",
-      "address": "Str. Ștefan cel Mare nr. 1, Sibiu",
-      "phone": "0269 225 100",
-      "email": "sibiu@mesopotamia.ro",
-      "lat": 45.7983,
-      "lng": 24.1256,
-      "hours": "Lun–Dum 10:00–22:00",
-      "features": { "mesoCafe": true, "mesoKids": false, "terasa": false },
-      "delivery": { "glovo": true, "boltFood": true, "wolt": false }
+      "name": "Mesopotamia Brașov - Coresi",
+      "city": "Brașov",
+      "county": "Brașov",
+      "address": "Coresi Shopping Resort, Str. Zaharia Stancu 1, 500167 Brașov",
+      "phone": "0720 050 290",
+      "lat": 45.67296,
+      "lng": 25.61665,
+      "hours": "Lun-Dum 10:00-22:00",
+      "features": {
+        "mesoCafe": true,
+        "mesoKids": false,
+        "terasa": false
+      },
+      "delivery": {
+        "glovo": true,
+        "wolt": true
+      }
     },
     {
       "id": 14,
-      "name": "Mesopotamia Arad – Atrium Center",
-      "city": "Arad",
-      "county": "Arad",
-      "address": "Str. Caius Iacob nr. 1, Arad",
-      "phone": "0257 281 900",
-      "email": "arad@mesopotamia.ro",
-      "lat": 46.1866,
-      "lng": 21.3123,
-      "hours": "Lun–Dum 10:00–22:00",
-      "features": { "mesoCafe": true, "mesoKids": true, "terasa": true },
-      "delivery": { "glovo": true, "boltFood": false, "wolt": false }
+      "name": "Mesopotamia Brașov - AFI Brașov",
+      "city": "Brașov",
+      "county": "Brașov",
+      "address": "AFI Brașov, Bd. 15 Noiembrie 78, Brașov",
+      "phone": "0791 331 472",
+      "lat": 45.64991,
+      "lng": 25.6104,
+      "hours": "Lun-Dum 10:00-22:00",
+      "features": {
+        "mesoCafe": true,
+        "mesoKids": false,
+        "terasa": false
+      },
+      "delivery": {
+        "glovo": true,
+        "wolt": true
+      }
     },
     {
       "id": 15,
-      "name": "Mesopotamia Constanța – City Park",
-      "city": "Constanța",
-      "county": "Constanța",
-      "address": "Bd. Tomis nr. 391, Constanța",
-      "phone": "0241 541 200",
-      "email": "constanta@mesopotamia.ro",
-      "lat": 44.1598,
-      "lng": 28.6348,
-      "hours": "Lun–Dum 10:00–22:00",
-      "features": { "mesoCafe": true, "mesoKids": false, "terasa": false },
-      "delivery": { "glovo": true, "boltFood": true, "wolt": false }
+      "name": "Mesopotamia București - AFI City Bucureștii Noi",
+      "city": "București",
+      "county": "București",
+      "address": "AFI City, Bd. Laminorului 138B, 012956 București",
+      "phone": "0790 381 893",
+      "lat": 44.49838,
+      "lng": 26.03564,
+      "hours": "Lun-Dum 11:00-21:00",
+      "features": {
+        "mesoCafe": true,
+        "mesoKids": false,
+        "terasa": false
+      },
+      "delivery": {
+        "glovo": true,
+        "wolt": true
+      }
     },
     {
       "id": 16,
-      "name": "Mesopotamia Oradea – Vasile Alecsandri",
-      "city": "Oradea",
-      "county": "Bihor",
-      "address": "Str. Vasile Alecsandri 4, 410072 Oradea",
-      "phone": "0259 418 900",
-      "email": "oradea@mesopotamia.ro",
-      "lat": 47.05441,
-      "lng": 21.92957,
-      "hours": "Lun–Dum 10:00–22:00",
-      "image": "images/restaurante/oradea-vasile-alecsandri_800x300.jpg",
-      "features": { "mesoCafe": true, "mesoKids": false, "terasa": false },
-      "delivery": { "glovo": true, "boltFood": true, "wolt": true }
+      "name": "Mesopotamia București - AFI Cotroceni",
+      "city": "București",
+      "county": "București",
+      "address": "AFI Cotroceni, Bd. General Paul Teodorescu 4, 061344 București",
+      "phone": "0725 600 416",
+      "lat": 44.43033,
+      "lng": 26.0522,
+      "hours": "Lun-Dum 10:00-22:00",
+      "features": {
+        "mesoCafe": true,
+        "mesoKids": false,
+        "terasa": false
+      },
+      "delivery": {
+        "glovo": true,
+        "wolt": true
+      }
     },
     {
       "id": 17,
-      "name": "Mesopotamia Cluj – Vivo",
-      "city": "Cluj-Napoca",
-      "county": "Cluj",
-      "address": "Str. Fabricii de Zahăr nr. 97, Cluj-Napoca",
-      "phone": "0264 407 100",
-      "email": "cluj@mesopotamia.ro",
-      "lat": 46.7801,
-      "lng": 23.5512,
-      "hours": "Lun–Dum 10:00–22:00",
-      "features": { "mesoCafe": true, "mesoKids": true, "terasa": false },
-      "delivery": { "glovo": true, "boltFood": true, "wolt": true }
+      "name": "Mesopotamia București - Auchan Drumul Taberei",
+      "city": "București",
+      "county": "București",
+      "address": "Drumul Taberei Park, Str. Brașov 25, 061444 București",
+      "phone": "0791 007 094",
+      "lat": 44.41706,
+      "lng": 26.03589,
+      "hours": "Lun-Dum 10:00-22:00",
+      "features": {
+        "mesoCafe": true,
+        "mesoKids": false,
+        "terasa": false
+      },
+      "delivery": {
+        "glovo": true,
+        "wolt": true
+      }
     },
     {
       "id": 18,
-      "name": "Mesopotamia Craiova – Electroputere",
-      "city": "Craiova",
-      "county": "Dolj",
-      "address": "Calea București nr. 32, Craiova",
-      "phone": "0251 412 300",
-      "email": "craiova@mesopotamia.ro",
-      "lat": 44.3302,
-      "lng": 23.8014,
-      "hours": "Lun–Dum 10:00–22:00",
-      "features": { "mesoCafe": true, "mesoKids": false, "terasa": true },
-      "delivery": { "glovo": true, "boltFood": true, "wolt": false }
+      "name": "Mesopotamia București - Auchan Titan",
+      "city": "București",
+      "county": "București",
+      "address": "Auchan Titan, Bd. 1 Decembrie 1918 33A, 032455 București",
+      "phone": "0728 070 979",
+      "lat": 44.42072,
+      "lng": 26.17927,
+      "hours": "Lun-Dum 09:00-21:00",
+      "features": {
+        "mesoCafe": true,
+        "mesoKids": false,
+        "terasa": false
+      },
+      "delivery": {
+        "glovo": true,
+        "wolt": true
+      }
     },
     {
       "id": 19,
-      "name": "Mesopotamia Galați – Dunărea",
-      "city": "Galați",
-      "county": "Galați",
-      "address": "Str. Brăilei nr. 153, Galați",
-      "phone": "0236 311 200",
-      "email": "galati@mesopotamia.ro",
-      "lat": 45.4353,
-      "lng": 28.0490,
-      "hours": "Lun–Vin 10:00–22:00 | Sâm–Dum 11:00–23:00",
-      "features": { "mesoCafe": false, "mesoKids": false, "terasa": false },
-      "delivery": { "glovo": true, "boltFood": false, "wolt": false }
+      "name": "Mesopotamia București - Feeria Băneasa",
+      "city": "București",
+      "county": "București",
+      "address": "Feeria, Șos. București-Ploiești 44A, Sector 1, București",
+      "phone": "0790 381 894",
+      "lat": 44.50953,
+      "lng": 26.08867,
+      "hours": "Lun-Dum 10:00-22:00",
+      "features": {
+        "mesoCafe": true,
+        "mesoKids": false,
+        "terasa": false
+      },
+      "delivery": {
+        "glovo": true,
+        "wolt": true
+      }
     },
     {
       "id": 20,
-      "name": "Mesopotamia Ploiești – AFI",
-      "city": "Ploiești",
-      "county": "Prahova",
-      "address": "Str. Mimiului nr. 1, Ploiești",
-      "phone": "0244 521 100",
-      "email": "ploiesti@mesopotamia.ro",
-      "lat": 44.9431,
-      "lng": 26.0201,
-      "hours": "Lun–Dum 10:00–22:00",
-      "features": { "mesoCafe": true, "mesoKids": true, "terasa": false },
-      "delivery": { "glovo": true, "boltFood": true, "wolt": false }
+      "name": "Mesopotamia București - Bragadiru",
+      "city": "București",
+      "county": "Ilfov",
+      "address": "Șos. Alexandriei 116-118, Bragadiru, jud. Ilfov",
+      "phone": "0725 518 738",
+      "lat": 44.38878,
+      "lng": 26.0096,
+      "hours": "Lun-Dum 10:00-24:00",
+      "features": {
+        "mesoCafe": true,
+        "mesoKids": false,
+        "terasa": false
+      },
+      "delivery": {
+        "glovo": false,
+        "wolt": false
+      }
     },
     {
       "id": 21,
-      "name": "Mesopotamia Bacău – Arena Mall",
-      "city": "Bacău",
-      "county": "Bacău",
-      "address": "Calea Mărășești nr. 1, Bacău",
-      "phone": "0234 571 400",
-      "email": "bacau@mesopotamia.ro",
-      "lat": 46.5671,
-      "lng": 26.9148,
-      "hours": "Lun–Dum 10:00–22:00",
-      "features": { "mesoCafe": true, "mesoKids": false, "terasa": false },
-      "delivery": { "glovo": true, "boltFood": true, "wolt": false }
+      "name": "Mesopotamia București - Colosseum",
+      "city": "București",
+      "county": "București",
+      "address": "Colosseum Mall, Șos. Chitilei 284, 012407 București",
+      "phone": "0790 381 899",
+      "lat": 44.49155,
+      "lng": 26.01509,
+      "hours": "Lun-Dum 10:00-22:00",
+      "features": {
+        "mesoCafe": true,
+        "mesoKids": false,
+        "terasa": false
+      },
+      "delivery": {
+        "glovo": true,
+        "wolt": true
+      }
     },
     {
       "id": 22,
-      "name": "Mesopotamia Pitești – Trivale",
-      "city": "Pitești",
-      "county": "Argeș",
-      "address": "Str. Exercițiu nr. 6, Pitești",
-      "phone": "0248 612 200",
-      "email": "pitesti@mesopotamia.ro",
-      "lat": 44.8614,
-      "lng": 24.8512,
-      "hours": "Lun–Dum 10:00–22:00",
-      "features": { "mesoCafe": false, "mesoKids": true, "terasa": false },
-      "delivery": { "glovo": true, "boltFood": false, "wolt": false }
+      "name": "Mesopotamia București - Supernova Lujerului",
+      "city": "București",
+      "county": "București",
+      "address": "Supernova Lujerului, Bd. Iuliu Maniu 19, 061106 București",
+      "phone": "0720 052 494",
+      "lat": 44.4329,
+      "lng": 26.03692,
+      "hours": "Lun-Dum 09:30-21:30",
+      "features": {
+        "mesoCafe": true,
+        "mesoKids": false,
+        "terasa": false
+      },
+      "delivery": {
+        "glovo": true,
+        "wolt": true
+      }
     },
     {
       "id": 23,
-      "name": "Mesopotamia Baia Mare – Centru",
-      "city": "Baia Mare",
-      "county": "Maramureș",
-      "address": "Str. Victoriei nr. 84, Baia Mare",
-      "phone": "0262 218 500",
-      "email": "baiamare@mesopotamia.ro",
-      "lat": 47.6567,
-      "lng": 23.5694,
-      "hours": "Lun–Vin 10:00–22:00 | Sâm–Dum 11:00–23:00",
-      "features": { "mesoCafe": true, "mesoKids": false, "terasa": false },
-      "delivery": { "glovo": true, "boltFood": true, "wolt": false }
+      "name": "Mesopotamia București - DN1 Value Centre",
+      "city": "București",
+      "county": "Ilfov",
+      "address": "DN1 Value Centre, Calea București 2bis, Balotești, jud. Ilfov",
+      "phone": "0791 330 171",
+      "lat": 44.60434,
+      "lng": 26.06705,
+      "hours": "Lun-Dum 09:00-21:00",
+      "features": {
+        "mesoCafe": true,
+        "mesoKids": false,
+        "terasa": false
+      },
+      "delivery": {
+        "glovo": true,
+        "wolt": false
+      }
     },
     {
       "id": 24,
-      "name": "Mesopotamia Suceava – Shopping City",
-      "city": "Suceava",
-      "county": "Suceava",
-      "address": "Str. Prigoriei nr. 3, Suceava",
-      "phone": "0230 522 300",
-      "email": "suceava@mesopotamia.ro",
-      "lat": 47.6512,
-      "lng": 26.2701,
-      "hours": "Lun–Dum 10:00–22:00",
-      "features": { "mesoCafe": true, "mesoKids": true, "terasa": false },
-      "delivery": { "glovo": true, "boltFood": true, "wolt": false }
+      "name": "Mesopotamia București - Mega Mall",
+      "city": "București",
+      "county": "București",
+      "address": "Mega Mall, Bd. Pierre de Coubertin 3-5, 021901 București",
+      "phone": "0720 056 653",
+      "lat": 44.44178,
+      "lng": 26.15221,
+      "hours": "Lun-Dum 10:00-22:00",
+      "features": {
+        "mesoCafe": true,
+        "mesoKids": false,
+        "terasa": false
+      },
+      "delivery": {
+        "glovo": true,
+        "wolt": true
+      }
     },
     {
       "id": 25,
-      "name": "Mesopotamia Târgu Mureș – Plaza",
-      "city": "Târgu Mureș",
-      "county": "Mureș",
-      "address": "Str. Gheorghe Doja nr. 237, Târgu Mureș",
-      "phone": "0265 268 400",
-      "email": "targu-mures@mesopotamia.ro",
-      "lat": 46.5412,
-      "lng": 24.5823,
-      "hours": "Lun–Dum 10:00–22:00",
-      "features": { "mesoCafe": true, "mesoKids": false, "terasa": false },
-      "delivery": { "glovo": true, "boltFood": false, "wolt": false }
+      "name": "Mesopotamia București - M Park Mihai Bravu",
+      "city": "București",
+      "county": "București",
+      "address": "M Park Mihai Bravu, Șos. Mihai Bravu 319, Sector 3, București",
+      "phone": "0725 517 898",
+      "lat": 44.41643,
+      "lng": 26.13673,
+      "hours": "Lun-Dum 09:00-24:00",
+      "features": {
+        "mesoCafe": true,
+        "mesoKids": true,
+        "terasa": false
+      },
+      "delivery": {
+        "glovo": false,
+        "wolt": false
+      }
     },
     {
       "id": 26,
-      "name": "Mesopotamia Alba Iulia – Centru",
-      "city": "Alba Iulia",
-      "county": "Alba",
-      "address": "Bd. Revoluției 1989 nr. 58, Alba Iulia",
-      "phone": "0258 812 100",
-      "email": "albaiulia@mesopotamia.ro",
-      "lat": 46.0697,
-      "lng": 23.5804,
-      "hours": "Lun–Vin 10:00–21:00 | Sâm–Dum 11:00–22:00",
-      "features": { "mesoCafe": false, "mesoKids": false, "terasa": false },
-      "delivery": { "glovo": false, "boltFood": true, "wolt": false }
+      "name": "Mesopotamia București - Carrefour Militari",
+      "city": "București",
+      "county": "Ilfov",
+      "address": "Carrefour Militari, A1 București-Pitești km 11,4, Chiajna",
+      "phone": "0790 381 892",
+      "lat": 44.43872,
+      "lng": 25.95903,
+      "hours": "Lun-Dum 10:00-22:00",
+      "features": {
+        "mesoCafe": true,
+        "mesoKids": false,
+        "terasa": false
+      },
+      "delivery": {
+        "glovo": true,
+        "wolt": true
+      }
     },
     {
       "id": 27,
-      "name": "Mesopotamia Râmnicu Vâlcea – Mercur",
-      "city": "Râmnicu Vâlcea",
-      "county": "Vâlcea",
-      "address": "Calea lui Traian nr. 147, Râmnicu Vâlcea",
-      "phone": "0250 731 200",
-      "email": "ramnicu-valcea@mesopotamia.ro",
-      "lat": 45.1058,
-      "lng": 24.3712,
-      "hours": "Lun–Dum 10:00–22:00",
-      "features": { "mesoCafe": false, "mesoKids": false, "terasa": false },
-      "delivery": { "glovo": true, "boltFood": false, "wolt": false }
+      "name": "Mesopotamia București - Militari Shopping",
+      "city": "București",
+      "county": "București",
+      "address": "Militari Shopping, Bd. Iuliu Maniu 558, 061129 București",
+      "phone": "0791 332 187",
+      "lat": 44.4401,
+      "lng": 25.98188,
+      "hours": "Lun-Dum 10:00-22:00",
+      "features": {
+        "mesoCafe": true,
+        "mesoKids": false,
+        "terasa": false
+      },
+      "delivery": {
+        "glovo": true,
+        "wolt": true
+      }
     },
     {
       "id": 28,
-      "name": "Mesopotamia Buzău – Grand",
-      "city": "Buzău",
-      "county": "Buzău",
-      "address": "Bd. Unirii nr. 234, Buzău",
-      "phone": "0238 712 300",
-      "email": "buzau@mesopotamia.ro",
-      "lat": 45.1512,
-      "lng": 26.8234,
-      "hours": "Lun–Dum 10:00–22:00",
-      "features": { "mesoCafe": true, "mesoKids": false, "terasa": true },
-      "delivery": { "glovo": true, "boltFood": true, "wolt": false }
+      "name": "Mesopotamia București - Bucur Obor",
+      "city": "București",
+      "county": "București",
+      "address": "Bucur Obor, Șos. Mihai Bravu 1, 021172 București",
+      "phone": "0790 381 896",
+      "lat": 44.45035,
+      "lng": 26.12675,
+      "hours": "Lun-Dum 10:00-22:00",
+      "features": {
+        "mesoCafe": true,
+        "mesoKids": false,
+        "terasa": false
+      },
+      "delivery": {
+        "glovo": true,
+        "wolt": true
+      }
     },
     {
       "id": 29,
-      "name": "Mesopotamia Focșani – Centru",
-      "city": "Focșani",
-      "county": "Vrancea",
-      "address": "Bd. Independenței nr. 10, Focșani",
-      "phone": "0237 221 400",
-      "email": "focsani@mesopotamia.ro",
-      "lat": 45.6952,
-      "lng": 27.1868,
-      "hours": "Lun–Vin 10:00–21:00 | Sâm–Dum 11:00–22:00",
-      "features": { "mesoCafe": false, "mesoKids": false, "terasa": false },
-      "delivery": { "glovo": false, "boltFood": true, "wolt": false }
+      "name": "Mesopotamia București - ONE Cotroceni Park",
+      "city": "București",
+      "county": "București",
+      "address": "One Cotroceni Park, Str. Sergent Nuțu Ion 44, 052034 București",
+      "phone": "0790 381 898",
+      "lat": 44.42616,
+      "lng": 26.0629,
+      "hours": "Lun-Vin 11:00-21:00",
+      "features": {
+        "mesoCafe": true,
+        "mesoKids": false,
+        "terasa": false
+      },
+      "delivery": {
+        "glovo": true,
+        "wolt": true
+      }
     },
     {
       "id": 30,
-      "name": "Mesopotamia Deva – Centru",
-      "city": "Deva",
-      "county": "Hunedoara",
-      "address": "Str. 1 Decembrie nr. 16, Deva",
-      "phone": "0254 211 300",
-      "email": "deva@mesopotamia.ro",
-      "lat": 45.8801,
-      "lng": 22.9112,
-      "hours": "Lun–Vin 10:00–21:00 | Sâm–Dum 11:00–22:00",
-      "features": { "mesoCafe": false, "mesoKids": false, "terasa": true },
-      "delivery": { "glovo": false, "boltFood": false, "wolt": false }
+      "name": "Mesopotamia București - ParkLake",
+      "city": "București",
+      "county": "București",
+      "address": "ParkLake, Str. Liviu Rebreanu 4, 031783 București",
+      "phone": "0720 055 625",
+      "lat": 44.42067,
+      "lng": 26.14963,
+      "hours": "Lun-Dum 10:00-22:00",
+      "features": {
+        "mesoCafe": true,
+        "mesoKids": false,
+        "terasa": false
+      },
+      "delivery": {
+        "glovo": true,
+        "wolt": true
+      }
     },
     {
       "id": 31,
-      "name": "Mesopotamia București – Sun Plaza",
+      "name": "Mesopotamia București - Piața Romană",
+      "city": "București",
+      "county": "București",
+      "address": "Bd. General Gheorghe Magheru 26, 010335 București",
+      "phone": "0790 381 890",
+      "lat": 44.44485,
+      "lng": 26.09822,
+      "hours": "Lun-Dum 10:00-22:00",
+      "features": {
+        "mesoCafe": true,
+        "mesoKids": false,
+        "terasa": false
+      },
+      "delivery": {
+        "glovo": true,
+        "wolt": true
+      }
+    },
+    {
+      "id": 32,
+      "name": "Mesopotamia București - Pipera Plaza",
       "city": "București",
       "county": "Ilfov",
-      "address": "Calea Văcărești nr. 391, București",
-      "phone": "021 306 9100",
-      "email": "bucuresti@mesopotamia.ro",
-      "lat": 44.4012,
-      "lng": 26.1034,
-      "hours": "Lun–Dum 10:00–22:00",
-      "features": { "mesoCafe": true, "mesoKids": true, "terasa": false },
-      "delivery": { "glovo": true, "boltFood": true, "wolt": true }
+      "address": "Pipera Plaza, Șos. București Nord, Voluntari",
+      "phone": "0791 332 182",
+      "lat": 44.49034,
+      "lng": 26.12802,
+      "hours": "Lun-Dum 09:00-21:00",
+      "features": {
+        "mesoCafe": true,
+        "mesoKids": false,
+        "terasa": false
+      },
+      "delivery": {
+        "glovo": true,
+        "wolt": false
+      }
+    },
+    {
+      "id": 33,
+      "name": "Mesopotamia București - Plaza România",
+      "city": "București",
+      "county": "București",
+      "address": "Plaza România, Bd. Timișoara 26, 061331 București",
+      "phone": "0720 052 747",
+      "lat": 44.42848,
+      "lng": 26.03517,
+      "hours": "Lun-Dum 10:00-22:00",
+      "features": {
+        "mesoCafe": true,
+        "mesoKids": false,
+        "terasa": false
+      },
+      "delivery": {
+        "glovo": true,
+        "wolt": true
+      }
+    },
+    {
+      "id": 34,
+      "name": "Mesopotamia București - Promenada",
+      "city": "București",
+      "county": "București",
+      "address": "Promenada, Calea Floreasca 246B, Sector 1, București",
+      "phone": "0725 300 111",
+      "lat": 44.47819,
+      "lng": 26.10341,
+      "hours": "Lun-Dum 10:00-22:00",
+      "features": {
+        "mesoCafe": true,
+        "mesoKids": false,
+        "terasa": false
+      },
+      "delivery": {
+        "glovo": true,
+        "wolt": true
+      }
+    },
+    {
+      "id": 35,
+      "name": "Mesopotamia București - Sun Plaza",
+      "city": "București",
+      "county": "București",
+      "address": "Sun Plaza, Calea Văcărești 391, Sector 4, București",
+      "phone": "0791 308 570",
+      "lat": 44.39544,
+      "lng": 26.12305,
+      "hours": "Lun-Dum 10:00-22:00",
+      "features": {
+        "mesoCafe": true,
+        "mesoKids": false,
+        "terasa": false
+      },
+      "delivery": {
+        "glovo": true,
+        "wolt": true
+      }
+    },
+    {
+      "id": 36,
+      "name": "Mesopotamia București - M Park Titan",
+      "city": "București",
+      "county": "București",
+      "address": "M Park Titan, Str. Ilioara 54F, 032126 București",
+      "phone": "0791 332 183",
+      "lat": 44.40918,
+      "lng": 26.16045,
+      "hours": "Lun-Dum 09:00-21:00",
+      "features": {
+        "mesoCafe": true,
+        "mesoKids": false,
+        "terasa": false
+      },
+      "delivery": {
+        "glovo": false,
+        "wolt": false
+      }
+    },
+    {
+      "id": 37,
+      "name": "Mesopotamia București - București Mall Vitan",
+      "city": "București",
+      "county": "București",
+      "address": "București Mall, Calea Vitan 55-59, Sector 3, București",
+      "phone": "0720 052 229",
+      "lat": 44.42026,
+      "lng": 26.12669,
+      "hours": "Lun-Dum 10:00-22:00",
+      "features": {
+        "mesoCafe": false,
+        "mesoKids": false,
+        "terasa": false
+      },
+      "delivery": {
+        "glovo": true,
+        "wolt": true
+      }
+    },
+    {
+      "id": 38,
+      "name": "Mesopotamia București - Vulcan Value Centre",
+      "city": "București",
+      "county": "București",
+      "address": "Vulcan Value Centre, Str. Mihail Sebastian 88, Sector 5, București",
+      "phone": "0720 054 905",
+      "lat": 44.41788,
+      "lng": 26.07299,
+      "hours": "Lun-Dum 10:00-22:00",
+      "features": {
+        "mesoCafe": true,
+        "mesoKids": false,
+        "terasa": false
+      },
+      "delivery": {
+        "glovo": true,
+        "wolt": true
+      }
+    },
+    {
+      "id": 39,
+      "name": "Mesopotamia Buzău - Shopping City",
+      "city": "Buzău",
+      "county": "Buzău",
+      "address": "Shopping City Buzău, Bd. Unirii 232, 120021 Buzău",
+      "phone": "0771 068 266",
+      "lat": 45.16301,
+      "lng": 26.81776,
+      "hours": "Lun-Dum 10:00-22:00",
+      "features": {
+        "mesoCafe": true,
+        "mesoKids": false,
+        "terasa": false
+      },
+      "delivery": {
+        "glovo": true,
+        "wolt": true
+      }
+    },
+    {
+      "id": 40,
+      "name": "Mesopotamia Cluj-Napoca - Centru",
+      "city": "Cluj-Napoca",
+      "county": "Cluj",
+      "address": "Str. Universității 3, 400091 Cluj-Napoca",
+      "phone": "0725 801 030",
+      "lat": 46.76837,
+      "lng": 23.59011,
+      "hours": "Lun-Dum 10:00-22:00",
+      "features": {
+        "mesoCafe": true,
+        "mesoKids": false,
+        "terasa": false
+      },
+      "delivery": {
+        "glovo": true,
+        "wolt": true
+      }
+    },
+    {
+      "id": 41,
+      "name": "Mesopotamia Cluj-Napoca - Iulius Mall",
+      "city": "Cluj-Napoca",
+      "county": "Cluj",
+      "address": "Iulius Mall, Bd. Alexandru Vaida Voevod 53B, Cluj-Napoca",
+      "phone": "0791 332 186",
+      "lat": 46.77237,
+      "lng": 23.62797,
+      "hours": "Lun-Dum 10:00-22:00",
+      "features": {
+        "mesoCafe": true,
+        "mesoKids": false,
+        "terasa": false
+      },
+      "delivery": {
+        "glovo": true,
+        "wolt": true
+      }
+    },
+    {
+      "id": 42,
+      "name": "Mesopotamia Cluj-Napoca - Urbano",
+      "city": "Cluj-Napoca",
+      "county": "Cluj",
+      "address": "Urbano Shopping & Living, DN1 km 488, Luna de Sus, Florești",
+      "phone": "0725 518 305",
+      "lat": 46.74775,
+      "lng": 23.45001,
+      "hours": "Lun-Dum 10:00-22:00",
+      "features": {
+        "mesoCafe": true,
+        "mesoKids": true,
+        "terasa": false
+      },
+      "delivery": {
+        "glovo": false,
+        "wolt": false
+      }
+    },
+    {
+      "id": 43,
+      "name": "Mesopotamia Cluj-Napoca - Vivo",
+      "city": "Cluj-Napoca",
+      "county": "Cluj",
+      "address": "Vivo Cluj, Str. Avram Iancu 492-500, 407280 Florești",
+      "phone": "0791 007 089",
+      "lat": 46.75042,
+      "lng": 23.53374,
+      "hours": "Lun-Dum 10:00-22:00",
+      "features": {
+        "mesoCafe": true,
+        "mesoKids": false,
+        "terasa": false
+      },
+      "delivery": {
+        "glovo": true,
+        "wolt": true
+      }
+    },
+    {
+      "id": 44,
+      "name": "Mesopotamia Constanța - City Park",
+      "city": "Constanța",
+      "county": "Constanța",
+      "address": "City Park Mall, Bd. Alexandru Lăpușneanu 116C, Constanța",
+      "phone": "0721 203 083",
+      "lat": 44.20369,
+      "lng": 28.63197,
+      "hours": "Lun-Dum 10:00-22:00",
+      "features": {
+        "mesoCafe": true,
+        "mesoKids": false,
+        "terasa": false
+      },
+      "delivery": {
+        "glovo": true,
+        "wolt": true
+      }
+    },
+    {
+      "id": 45,
+      "name": "Mesopotamia Constanța - TOM",
+      "city": "Constanța",
+      "county": "Constanța",
+      "address": "TOM Constanța, Bd. Tomis 391, Constanța",
+      "phone": "0725 518 146",
+      "lat": 44.21289,
+      "lng": 28.60402,
+      "hours": "Lun-Dum 09:00-21:00",
+      "features": {
+        "mesoCafe": true,
+        "mesoKids": true,
+        "terasa": false
+      },
+      "delivery": {
+        "glovo": false,
+        "wolt": false
+      }
+    },
+    {
+      "id": 46,
+      "name": "Mesopotamia Constanța - Vivo",
+      "city": "Constanța",
+      "county": "Constanța",
+      "address": "Vivo Constanța, Bd. Aurel Vlaicu 220, Constanța",
+      "phone": "0770 430 509",
+      "lat": 44.19857,
+      "lng": 28.60977,
+      "hours": "Lun-Dum 10:00-22:00",
+      "features": {
+        "mesoCafe": true,
+        "mesoKids": false,
+        "terasa": false
+      },
+      "delivery": {
+        "glovo": true,
+        "wolt": true
+      }
+    },
+    {
+      "id": 47,
+      "name": "Mesopotamia Craiova - Electroputere",
+      "city": "Craiova",
+      "county": "Dolj",
+      "address": "Electroputere Parc, Calea București 80, 200440 Craiova",
+      "phone": "0725 801 031",
+      "lat": 44.31259,
+      "lng": 23.83442,
+      "hours": "Lun-Dum 10:00-22:00",
+      "features": {
+        "mesoCafe": true,
+        "mesoKids": false,
+        "terasa": false
+      },
+      "delivery": {
+        "glovo": true,
+        "wolt": true
+      }
+    },
+    {
+      "id": 48,
+      "name": "Mesopotamia Craiova - Promenada",
+      "city": "Craiova",
+      "county": "Dolj",
+      "address": "Promenada Mall, Calea Severinului 61, 200769 Craiova",
+      "phone": "0729 073 923",
+      "lat": 44.33075,
+      "lng": 23.77054,
+      "hours": "Lun-Dum 10:00-22:00",
+      "features": {
+        "mesoCafe": true,
+        "mesoKids": false,
+        "terasa": false
+      },
+      "delivery": {
+        "glovo": true,
+        "wolt": true
+      }
+    },
+    {
+      "id": 49,
+      "name": "Mesopotamia Deva - Shopping City",
+      "city": "Deva",
+      "county": "Hunedoara",
+      "address": "Shopping City Deva, Calea Zarandului 87, 330182 Deva",
+      "phone": "0791 007 092",
+      "lat": 45.86228,
+      "lng": 22.92913,
+      "hours": "Lun-Dum 10:00-22:00",
+      "features": {
+        "mesoCafe": false,
+        "mesoKids": false,
+        "terasa": false
+      },
+      "delivery": {
+        "glovo": true,
+        "wolt": true
+      }
+    },
+    {
+      "id": 50,
+      "name": "Mesopotamia Galați - Shopping City",
+      "city": "Galați",
+      "county": "Galați",
+      "address": "Shopping City Galați, Bd. George Coșbuc 251, Galați",
+      "phone": "0721 203 137",
+      "lat": 45.45232,
+      "lng": 28.03124,
+      "hours": "Lun-Dum 10:00-22:00",
+      "features": {
+        "mesoCafe": true,
+        "mesoKids": false,
+        "terasa": false
+      },
+      "delivery": {
+        "glovo": true,
+        "wolt": true
+      }
+    },
+    {
+      "id": 51,
+      "name": "Mesopotamia Iași - Iulius Mall",
+      "city": "Iași",
+      "county": "Iași",
+      "address": "Iulius Mall, Bd. Tudor Vladimirescu, Iași",
+      "phone": "0720 052 660",
+      "lat": 47.15529,
+      "lng": 27.60574,
+      "hours": "Lun-Dum 10:00-22:00",
+      "features": {
+        "mesoCafe": true,
+        "mesoKids": false,
+        "terasa": false
+      },
+      "delivery": {
+        "glovo": true,
+        "wolt": true
+      }
+    },
+    {
+      "id": 52,
+      "name": "Mesopotamia Iași - Mall Moldova",
+      "city": "Iași",
+      "county": "Iași",
+      "address": "Mall Moldova, Șos. Păcurari 121, Iași",
+      "phone": "0725 546 705",
+      "lat": 47.16766,
+      "lng": 27.51419,
+      "hours": "Lun-Dum 10:00-22:00",
+      "features": {
+        "mesoCafe": true,
+        "mesoKids": false,
+        "terasa": false
+      },
+      "delivery": {
+        "glovo": true,
+        "wolt": true
+      }
+    },
+    {
+      "id": 53,
+      "name": "Mesopotamia Iași - Palas",
+      "city": "Iași",
+      "county": "Iași",
+      "address": "Palas Mall, Str. Palas 7A, 700259 Iași",
+      "phone": "0720 051 503",
+      "lat": 47.15526,
+      "lng": 27.58897,
+      "hours": "Lun-Dum 10:00-22:00",
+      "features": {
+        "mesoCafe": false,
+        "mesoKids": false,
+        "terasa": false
+      },
+      "delivery": {
+        "glovo": true,
+        "wolt": true
+      }
+    },
+    {
+      "id": 54,
+      "name": "Mesopotamia Oradea - Vasile Alecsandri",
+      "city": "Oradea",
+      "county": "Bihor",
+      "address": "Casa Deutsch, Str. Vasile Alecsandri 4, 410072 Oradea",
+      "phone": "0790 381 895",
+      "lat": 47.0544,
+      "lng": 21.92973,
+      "hours": "Lun-Dum 12:00-24:00",
+      "image": "images/restaurante/oradea-vasile-alecsandri_800x300.jpg",
+      "features": {
+        "mesoCafe": true,
+        "mesoKids": false,
+        "terasa": false
+      },
+      "delivery": {
+        "glovo": true,
+        "wolt": true
+      }
+    },
+    {
+      "id": 55,
+      "name": "Mesopotamia Oradea - Lotus Center",
+      "city": "Oradea",
+      "county": "Bihor",
+      "address": "Lotus Center, Str. Nufărului 30, 410583 Oradea",
+      "phone": "0720 059 363",
+      "lat": 47.03595,
+      "lng": 21.95076,
+      "hours": "Lun-Dum 10:00-22:00",
+      "image": "images/restaurante/oradea-lotus-center_800x300.jpg",
+      "features": {
+        "mesoCafe": true,
+        "mesoKids": true,
+        "terasa": false
+      },
+      "delivery": {
+        "glovo": true,
+        "wolt": true
+      }
+    },
+    {
+      "id": 56,
+      "name": "Mesopotamia Oradea - Magnolia Center",
+      "city": "Oradea",
+      "county": "Bihor",
+      "address": "Magnolia Center, Str. Transilvaniei 1, Oradea",
+      "phone": "0790 381 897",
+      "lat": 47.07496,
+      "lng": 21.91488,
+      "hours": "Lun-Dum 10:00-22:00",
+      "features": {
+        "mesoCafe": true,
+        "mesoKids": false,
+        "terasa": false
+      },
+      "delivery": {
+        "glovo": true,
+        "wolt": true
+      }
+    },
+    {
+      "id": 57,
+      "name": "Mesopotamia Oradea - Prima Shops",
+      "city": "Oradea",
+      "county": "Bihor",
+      "address": "Prima Shops, Bd. Decebal 61A, 410219 Oradea",
+      "phone": "0720 059 596",
+      "lat": 47.05897,
+      "lng": 21.91587,
+      "hours": "Lun-Dum 10:00-22:00",
+      "image": "images/restaurante/oradea-prima-shop_800x300.jpg",
+      "features": {
+        "mesoCafe": true,
+        "mesoKids": false,
+        "terasa": false
+      },
+      "delivery": {
+        "glovo": true,
+        "wolt": true
+      }
+    },
+    {
+      "id": 58,
+      "name": "Mesopotamia Piatra Neamț - Shopping City",
+      "city": "Piatra Neamț",
+      "county": "Neamț",
+      "address": "Shopping City Piatra Neamț, Bd. Decebal 79, Piatra Neamț",
+      "phone": "0791 007 095",
+      "lat": 46.93452,
+      "lng": 26.34789,
+      "hours": "Lun-Dum 10:00-22:00",
+      "features": {
+        "mesoCafe": true,
+        "mesoKids": false,
+        "terasa": false
+      },
+      "delivery": {
+        "glovo": true,
+        "wolt": true
+      }
+    },
+    {
+      "id": 59,
+      "name": "Mesopotamia Pitești - Argeș Mall",
+      "city": "Pitești",
+      "county": "Argeș",
+      "address": "Argeș Mall, Str. Tudor Vladimirescu 37, 110186 Pitești",
+      "phone": "0791 308 557",
+      "lat": 44.84362,
+      "lng": 24.89625,
+      "hours": "Lun-Dum 10:00-22:00",
+      "features": {
+        "mesoCafe": true,
+        "mesoKids": false,
+        "terasa": false
+      },
+      "delivery": {
+        "glovo": true,
+        "wolt": true
+      }
+    },
+    {
+      "id": 60,
+      "name": "Mesopotamia Pitești - Retail Park",
+      "city": "Pitești",
+      "county": "Argeș",
+      "address": "Pitești Retail Park, DN65B, Geamăna, Bradu, jud. Argeș",
+      "phone": "0791 331 470",
+      "lat": 44.82292,
+      "lng": 24.91047,
+      "hours": "Lun-Dum 09:00-21:00",
+      "features": {
+        "mesoCafe": true,
+        "mesoKids": false,
+        "terasa": false
+      },
+      "delivery": {
+        "glovo": false,
+        "wolt": false
+      }
+    },
+    {
+      "id": 61,
+      "name": "Mesopotamia Pitești - Vivo",
+      "city": "Pitești",
+      "county": "Argeș",
+      "address": "Vivo Pitești, Calea București 36, Pitești",
+      "phone": "0791 007 093",
+      "lat": 44.86589,
+      "lng": 24.88386,
+      "hours": "Lun-Dum 10:00-22:00",
+      "features": {
+        "mesoCafe": true,
+        "mesoKids": false,
+        "terasa": false
+      },
+      "delivery": {
+        "glovo": true,
+        "wolt": true
+      }
+    },
+    {
+      "id": 62,
+      "name": "Mesopotamia Ploiești - AFI Ploiești",
+      "city": "Ploiești",
+      "county": "Prahova",
+      "address": "AFI Ploiești, Str. Calomfirescu 2, 100176 Ploiești",
+      "phone": "0725 600 413",
+      "lat": 44.94684,
+      "lng": 26.03241,
+      "hours": "Lun-Dum 10:00-22:00",
+      "features": {
+        "mesoCafe": true,
+        "mesoKids": false,
+        "terasa": false
+      },
+      "delivery": {
+        "glovo": true,
+        "wolt": true
+      }
+    },
+    {
+      "id": 63,
+      "name": "Mesopotamia Ploiești - Centru",
+      "city": "Ploiești",
+      "county": "Prahova",
+      "address": "Str. General Vasile Milea 1, Bl. A, Ploiești",
+      "phone": "0720 054 973",
+      "lat": 44.94312,
+      "lng": 26.01965,
+      "hours": "Lun-Dum 10:00-22:00",
+      "features": {
+        "mesoCafe": true,
+        "mesoKids": false,
+        "terasa": false
+      },
+      "delivery": {
+        "glovo": true,
+        "wolt": true
+      }
+    },
+    {
+      "id": 64,
+      "name": "Mesopotamia Ploiești - Shopping City",
+      "city": "Ploiești",
+      "county": "Prahova",
+      "address": "Shopping City Ploiești, Str. Republicii 76, Blejoi",
+      "phone": "0720 050 240",
+      "lat": 44.96614,
+      "lng": 25.97278,
+      "hours": "Lun-Dum 10:00-22:00",
+      "features": {
+        "mesoCafe": true,
+        "mesoKids": false,
+        "terasa": false
+      },
+      "delivery": {
+        "glovo": true,
+        "wolt": true
+      }
+    },
+    {
+      "id": 65,
+      "name": "Mesopotamia Ploiești - Prahova Value Centre",
+      "city": "Ploiești",
+      "county": "Prahova",
+      "address": "Prahova Value Centre, Piața 1 Decembrie 1918 nr. 1, Ploiești",
+      "phone": "0791 007 088",
+      "lat": 44.92796,
+      "lng": 26.03682,
+      "hours": "Lun-Dum 09:00-21:00",
+      "features": {
+        "mesoCafe": true,
+        "mesoKids": false,
+        "terasa": false
+      },
+      "delivery": {
+        "glovo": true,
+        "wolt": true
+      }
+    },
+    {
+      "id": 66,
+      "name": "Mesopotamia Rădăuți - Magazinul General",
+      "city": "Rădăuți",
+      "county": "Suceava",
+      "address": "Magazinul General, Str. Unirii 5, Rădăuți",
+      "phone": "0720 050 929",
+      "lat": 47.84537,
+      "lng": 25.91546,
+      "hours": "Lun-Dum 10:00-22:00",
+      "features": {
+        "mesoCafe": true,
+        "mesoKids": false,
+        "terasa": false
+      },
+      "delivery": {
+        "glovo": true,
+        "wolt": false
+      }
+    },
+    {
+      "id": 67,
+      "name": "Mesopotamia Râmnicu Vâlcea - Shopping City",
+      "city": "Râmnicu Vâlcea",
+      "county": "Vâlcea",
+      "address": "Shopping City Râmnicu Vâlcea, Str. Ferdinand 38A, Râmnicu Vâlcea",
+      "phone": "0791 007 091",
+      "lat": 45.11174,
+      "lng": 24.38155,
+      "hours": "Lun-Dum 10:00-22:00",
+      "features": {
+        "mesoCafe": true,
+        "mesoKids": false,
+        "terasa": false
+      },
+      "delivery": {
+        "glovo": true,
+        "wolt": true
+      }
+    },
+    {
+      "id": 68,
+      "name": "Mesopotamia Roman - Value Centre",
+      "city": "Roman",
+      "county": "Neamț",
+      "address": "Roman Value Centre, Str. Mihai Viteazu 3, Roman",
+      "phone": "0725 600 414",
+      "lat": 46.9373,
+      "lng": 26.92352,
+      "hours": "Lun-Dum 10:00-22:00",
+      "features": {
+        "mesoCafe": true,
+        "mesoKids": false,
+        "terasa": false
+      },
+      "delivery": {
+        "glovo": true,
+        "wolt": false
+      }
+    },
+    {
+      "id": 69,
+      "name": "Mesopotamia Satu Mare - Shopping City",
+      "city": "Satu Mare",
+      "county": "Satu Mare",
+      "address": "Shopping City Satu Mare, Str. Careiului 17, Satu Mare",
+      "phone": "0720 059 734",
+      "lat": 47.78535,
+      "lng": 22.86896,
+      "hours": "Lun-Dum 10:00-22:00",
+      "features": {
+        "mesoCafe": true,
+        "mesoKids": false,
+        "terasa": false
+      },
+      "delivery": {
+        "glovo": true,
+        "wolt": true
+      }
+    },
+    {
+      "id": 70,
+      "name": "Mesopotamia Sfântu Gheorghe - Sepsi Value Centre",
+      "city": "Sfântu Gheorghe",
+      "county": "Covasna",
+      "address": "Sepsi Value Centre, Str. Lunca Oltului 31-35, Sfântu Gheorghe",
+      "phone": "0725 259 986",
+      "lat": 45.8695,
+      "lng": 25.79902,
+      "hours": "Lun-Dum 10:00-22:00",
+      "features": {
+        "mesoCafe": true,
+        "mesoKids": false,
+        "terasa": false
+      },
+      "delivery": {
+        "glovo": true,
+        "wolt": true
+      }
+    },
+    {
+      "id": 71,
+      "name": "Mesopotamia Sibiu - Prima Shopping Center",
+      "city": "Sibiu",
+      "county": "Sibiu",
+      "address": "Prima Shopping Center, Calea Surii Mari 39C, Sibiu",
+      "phone": "0725 518 036",
+      "lat": 45.82331,
+      "lng": 24.1474,
+      "hours": "Lun-Dum 10:00-23:00",
+      "features": {
+        "mesoCafe": true,
+        "mesoKids": false,
+        "terasa": true
+      },
+      "delivery": {
+        "glovo": false,
+        "wolt": false
+      }
+    },
+    {
+      "id": 72,
+      "name": "Mesopotamia Sibiu - Promenada Mall",
+      "city": "Sibiu",
+      "county": "Sibiu",
+      "address": "Promenada Sibiu, Str. Lector 1-3A, Sibiu",
+      "phone": "0725 801 032",
+      "lat": 45.79703,
+      "lng": 24.16302,
+      "hours": "Lun-Dum 10:00-22:00",
+      "features": {
+        "mesoCafe": true,
+        "mesoKids": false,
+        "terasa": false
+      },
+      "delivery": {
+        "glovo": true,
+        "wolt": true
+      }
+    },
+    {
+      "id": 73,
+      "name": "Mesopotamia Sibiu - Shopping City",
+      "city": "Sibiu",
+      "county": "Sibiu",
+      "address": "Shopping City Sibiu, Șos. Sibiului 5, Șelimbăr",
+      "phone": "0725 801 033",
+      "lat": 45.77721,
+      "lng": 24.17139,
+      "hours": "Lun-Dum 10:00-22:00",
+      "features": {
+        "mesoCafe": true,
+        "mesoKids": false,
+        "terasa": false
+      },
+      "delivery": {
+        "glovo": true,
+        "wolt": true
+      }
+    },
+    {
+      "id": 74,
+      "name": "Mesopotamia Sinaia - Sinaia Plaza",
+      "city": "Sinaia",
+      "county": "Prahova",
+      "address": "Sinaia Plaza, Calea Brașovului 50-52, Sinaia",
+      "phone": "0791 308 558",
+      "lat": 45.36936,
+      "lng": 25.54336,
+      "hours": "Lun-Dum 10:00-22:00",
+      "features": {
+        "mesoCafe": true,
+        "mesoKids": false,
+        "terasa": false
+      },
+      "delivery": {
+        "glovo": true,
+        "wolt": false
+      }
+    },
+    {
+      "id": 75,
+      "name": "Mesopotamia Suceava - Areni",
+      "city": "Suceava",
+      "county": "Suceava",
+      "address": "Bd. 1 Mai 2A, Suceava",
+      "phone": "0725 546 582",
+      "lat": 47.63851,
+      "lng": 26.24216,
+      "hours": "Lun-Dum 08:00-24:00",
+      "features": {
+        "mesoCafe": true,
+        "mesoKids": true,
+        "terasa": false
+      },
+      "delivery": {
+        "glovo": true,
+        "wolt": true
+      }
+    },
+    {
+      "id": 76,
+      "name": "Mesopotamia Suceava - Iulius Mall",
+      "city": "Suceava",
+      "county": "Suceava",
+      "address": "Iulius Mall, Calea Unirii 22, 720018 Suceava",
+      "phone": "0720 050 143",
+      "lat": 47.65916,
+      "lng": 26.27184,
+      "hours": "Lun-Dum 10:00-22:00",
+      "features": {
+        "mesoCafe": true,
+        "mesoKids": false,
+        "terasa": false
+      },
+      "delivery": {
+        "glovo": true,
+        "wolt": true
+      }
+    },
+    {
+      "id": 77,
+      "name": "Mesopotamia Târgoviște - Dâmbovița Mall",
+      "city": "Târgoviște",
+      "county": "Dâmbovița",
+      "address": "Dâmbovița Mall, Bd. Regele Ferdinand 6, Târgoviște",
+      "phone": "0725 103 912",
+      "lat": 44.91151,
+      "lng": 25.46376,
+      "hours": "Lun-Dum 10:00-22:00",
+      "features": {
+        "mesoCafe": true,
+        "mesoKids": false,
+        "terasa": false
+      },
+      "delivery": {
+        "glovo": true,
+        "wolt": true
+      }
+    },
+    {
+      "id": 78,
+      "name": "Mesopotamia Târgu Jiu - Shopping City",
+      "city": "Târgu Jiu",
+      "county": "Gorj",
+      "address": "Shopping City Târgu Jiu, Str. Termocentralei 10, Târgu Jiu",
+      "phone": "0720 051 267",
+      "lat": 45.02423,
+      "lng": 23.2647,
+      "hours": "Lun-Dum 10:00-22:00",
+      "features": {
+        "mesoCafe": true,
+        "mesoKids": false,
+        "terasa": false
+      },
+      "delivery": {
+        "glovo": true,
+        "wolt": false
+      }
+    },
+    {
+      "id": 79,
+      "name": "Mesopotamia Târgu Mureș - Shopping City",
+      "city": "Târgu Mureș",
+      "county": "Mureș",
+      "address": "Shopping City Târgu Mureș, Bd. 1 Decembrie 1918 nr. 242, Târgu Mureș",
+      "phone": "0726 381 991",
+      "lat": 46.5282,
+      "lng": 24.59652,
+      "hours": "Lun-Dum 10:00-22:00",
+      "features": {
+        "mesoCafe": true,
+        "mesoKids": false,
+        "terasa": false
+      },
+      "delivery": {
+        "glovo": true,
+        "wolt": true
+      }
+    },
+    {
+      "id": 80,
+      "name": "Mesopotamia Timișoara - Iulius Town",
+      "city": "Timișoara",
+      "county": "Timiș",
+      "address": "Iulius Town, Piața Consiliul Europei 2, 300627 Timișoara",
+      "phone": "0725 103 913",
+      "lat": 45.76638,
+      "lng": 21.22839,
+      "hours": "Lun-Dum 10:00-22:00",
+      "image": "images/restaurante/timisoara-iulius-town_800x300.jpg",
+      "features": {
+        "mesoCafe": true,
+        "mesoKids": false,
+        "terasa": false
+      },
+      "delivery": {
+        "glovo": true,
+        "wolt": true
+      }
+    },
+    {
+      "id": 81,
+      "name": "Mesopotamia Timișoara - Shopping City",
+      "city": "Timișoara",
+      "county": "Timiș",
+      "address": "Shopping City Timișoara, Calea Șagului 100, Timișoara",
+      "phone": "0720 057 620",
+      "lat": 45.72466,
+      "lng": 21.1987,
+      "hours": "Lun-Dum 10:00-22:00",
+      "features": {
+        "mesoCafe": true,
+        "mesoKids": false,
+        "terasa": false
+      },
+      "delivery": {
+        "glovo": true,
+        "wolt": true
+      }
+    },
+    {
+      "id": 82,
+      "name": "Mesopotamia Timișoara - UBC",
+      "city": "Timișoara",
+      "county": "Timiș",
+      "address": "United Business Center, Str. Aristide Demetriade 1, Timișoara",
+      "phone": "0725 546 634",
+      "lat": 45.76724,
+      "lng": 21.22647,
+      "hours": "Lun-Dum 10:00-22:00",
+      "image": "images/restaurante/timisoara-ubc_800x300.jpg",
+      "features": {
+        "mesoCafe": true,
+        "mesoKids": false,
+        "terasa": false
+      },
+      "delivery": {
+        "glovo": true,
+        "wolt": true
+      }
+    },
+    {
+      "id": 83,
+      "name": "Mesopotamia Timișoara - Funshop",
+      "city": "Timișoara",
+      "county": "Timiș",
+      "address": "Funshop Park, Calea Stan Vidrighin 7, 300571 Timișoara",
+      "phone": "0725 801 034",
+      "lat": 45.74111,
+      "lng": 21.25955,
+      "hours": "Lun-Dum 10:00-22:00",
+      "image": "images/restaurante/timisoara-funshop_800x300.jpg",
+      "features": {
+        "mesoCafe": true,
+        "mesoKids": false,
+        "terasa": false
+      },
+      "delivery": {
+        "glovo": true,
+        "wolt": true
+      }
+    },
+    {
+      "id": 84,
+      "name": "Mesopotamia Zalău - Value Centre",
+      "city": "Zalău",
+      "county": "Sălaj",
+      "address": "Zalău Value Centre, Bd. Mihai Viteazul 58B, 457105 Zalău",
+      "phone": "0720 057 732",
+      "lat": 47.20214,
+      "lng": 23.05687,
+      "hours": "Lun-Dum 09:00-21:00",
+      "features": {
+        "mesoCafe": true,
+        "mesoKids": false,
+        "terasa": false
+      },
+      "delivery": {
+        "glovo": true,
+        "wolt": false
+      }
+    },
+    {
+      "id": 85,
+      "name": "Mesopotamia Budapesta - Etele Plaza",
+      "city": "Budapesta",
+      "county": "Ungaria",
+      "country": "Ungaria",
+      "address": "Etele Plaza, Hadak útja 1, 1119 Budapesta",
+      "phone": "+36 30 125 4694",
+      "lat": 47.464,
+      "lng": 19.0249,
+      "hours": "Lun-Dum 10:00-22:00",
+      "features": {
+        "mesoCafe": true,
+        "mesoKids": false,
+        "terasa": false
+      },
+      "delivery": {
+        "glovo": false,
+        "wolt": true
+      }
+    },
+    {
+      "id": 86,
+      "name": "Mesopotamia Budapesta - WestEnd",
+      "city": "Budapesta",
+      "county": "Ungaria",
+      "country": "Ungaria",
+      "address": "WestEnd City Center, Váci út 1-3, 1062 Budapesta",
+      "phone": "+36 30 083 3255",
+      "lat": 47.51276,
+      "lng": 19.05862,
+      "hours": "Lun-Dum 10:00-22:00",
+      "features": {
+        "mesoCafe": true,
+        "mesoKids": false,
+        "terasa": false
+      },
+      "delivery": {
+        "glovo": false,
+        "wolt": true
+      }
     }
   ]
 }

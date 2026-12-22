@@ -1,0 +1,158 @@
+/* ================================================
+   MESOPOTAMIA: legal.css
+   Paginile legale: Confidențialitate, Cookies, Termeni.
+   Doar text, cu fontul și culorile din acasa-theme.css
+   (se încarcă după el). Înlocuiește stilul vechi din
+   layout.css (secțiunea LEGAL PAGE).
+   ================================================ */
+
+.legal-page {
+  padding: calc(var(--header-h) + 64px) 24px 112px;
+}
+
+.legal-page__inner {
+  max-width: 760px;
+  margin: 0 auto;
+}
+
+
+/* ------------------------------------------------
+   1. TITLUL PAGINII
+   ------------------------------------------------ */
+.legal-page__eyebrow {
+  margin: 0 0 12px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--acasa-red);
+}
+
+.legal-page__title {
+  margin: 0;
+  font-family: var(--font-acasa);
+  font-size: clamp(34px, 5vw, 56px);
+  font-weight: 800;
+  line-height: 0.96;
+  letter-spacing: -0.03em;
+  text-transform: uppercase;
+  text-wrap: balance;
+  color: var(--acasa-ink);
+}
+
+.legal-page__meta {
+  margin: 16px 0 0;
+  font-size: 13px;
+  color: var(--acasa-muted);
+}
+
+/* O linie subțire între titlu și text */
+.legal-page__inner > .legal-page__section:first-of-type {
+  margin-top: 40px;
+  padding-top: 40px;
+  border-top: 1px solid rgba(11, 11, 11, 0.10);
+}
+
+
+/* ------------------------------------------------
+   2. SECȚIUNI
+   ------------------------------------------------ */
+.legal-page__section {
+  margin-bottom: 48px;
+}
+
+.legal-page__section:last-child {
+  margin-bottom: 0;
+}
+
+.legal-page__section h2 {
+  margin: 0 0 16px;
+  font-family: var(--font-acasa);
+  font-size: clamp(21px, 2.4vw, 26px);
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+  color: var(--acasa-ink);
+}
+
+.legal-page__section p,
+.legal-page__list li {
+  font-size: 16px;
+  line-height: 1.7;
+  color: var(--acasa-muted);
+}
+
+.legal-page__section p {
+  margin: 0 0 16px;
+}
+
+.legal-page__section p:last-child {
+  margin-bottom: 0;
+}
+
+.legal-page strong {
+  font-weight: 600;
+  color: var(--acasa-ink);
+}
+
+
+/* ------------------------------------------------
+   3. LISTE ȘI LINKURI
+   ------------------------------------------------ */
+.legal-page__list {
+  margin: 0 0 16px;
+  padding-left: 22px;
+  list-style: disc;
+}
+
+.legal-page__list li {
+  margin-bottom: 6px;
+  padding-left: 4px;
+}
+
+.legal-page__list li::marker {
+  color: var(--acasa-red);
+}
+
+.legal-page__list .legal-page__list {
+  margin: 6px 0 0;
+  list-style: circle;
+}
+
+.legal-page a {
+  color: var(--acasa-red);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-thickness: 1px;
+  overflow-wrap: anywhere;
+}
+
+@media (hover: hover) {
+  .legal-page a:hover {
+    color: var(--acasa-red-deep);
+  }
+}
+
+
+/* ------------------------------------------------
+   4. TELEFON
+   ------------------------------------------------ */
+@media (max-width: 767px) {
+  .legal-page {
+    padding: calc(var(--header-h) + 36px) 20px 64px;
+  }
+
+  .legal-page__inner > .legal-page__section:first-of-type {
+    margin-top: 28px;
+    padding-top: 28px;
+  }
+
+  .legal-page__section {
+    margin-bottom: 40px;
+  }
+
+  .legal-page__section p,
+  .legal-page__list li {
+    font-size: 15px;
+  }
+}

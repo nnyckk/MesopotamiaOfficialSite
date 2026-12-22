@@ -1,7 +1,7 @@
 /* Mesopotamia — service worker.
    Bump CACHE when shipping changes, or clients keep serving the old files. */
 
-var CACHE = 'meso-v12';
+var CACHE = 'meso-v13';
 
 /* Only the shell: pages and the assets every page needs. Product images are
    left out on purpose — they are many and heavy, and the runtime cache below
@@ -19,6 +19,7 @@ var SHELL = [
   'css/layout.css',
   'css/index.css',
   'js/main.js',
+  'js/loader.js',
   'icons/LogoMesopotamia_darkmode.svg',
   'icons/LogoMesopotamia_lightmode.svg',
   'manifest.webmanifest',
