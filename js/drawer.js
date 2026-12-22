@@ -89,28 +89,30 @@
             '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>' +
           '</button>' +
         '</div>' +
-        group('drwG1', T.g1, '<div class="more__list">' +
-          row(P + (EN ? 'en/' : '') + 'index.html#despre', 'ph-info', T.about) +
-          row(P + 'cariera.html', 'ph-briefcase', T.career) +
-          row(T.langHref, 'ph-globe', T.lang, false, ' lang="' + T.langCode + '"') +
-        '</div>') +
-        group('drwG2', T.g2, '<div class="more__list">' +
-          row(NUTRI, 'ph-file-text', T.nutri, true) +
-          row(P + 'contact.html?form=sesizari', 'ph-chat-circle-dots', T.feedback) +
-        '</div>') +
-        group('drwG3', T.g3, '<div class="more__list">' +
-          row(P + 'privacy.html', 'ph-shield-check', T.privacy) +
-          row(P + 'cookies.html', 'ph-cookie', T.cookies) +
-          row(P + 'termeni.html', 'ph-scroll', T.terms) +
-          row('https://anpc.ro/', 'ph-scales', 'ANPC', true) +
-        '</div>') +
-        group('drwG4', T.g4, '<div class="more__social">' + social + '</div>') +
-        '<div class="more__foot">' +
-          '<div class="more__anpc">' +
-            '<a href="https://anpc.ro/ce-este-sal/" target="_blank" rel="nofollow"><img src="' + P + 'icons/anpc-sal.webp" width="600" height="149" alt="' + T.sal + '" loading="lazy"></a>' +
-            '<a href="https://ec.europa.eu/consumers/odr" target="_blank" rel="nofollow"><img src="' + P + 'icons/anpc-sol.svg" width="600" height="149" alt="' + T.sol + '" loading="lazy"></a>' +
+        '<div class="drawer__scroll">' +
+          group('drwG1', T.g1, '<div class="more__list">' +
+            row(P + (EN ? 'en/' : '') + 'index.html#despre', 'ph-info', T.about) +
+            row(P + 'cariera.html', 'ph-briefcase', T.career) +
+            row(T.langHref, 'ph-globe', T.lang, false, ' lang="' + T.langCode + '"') +
+          '</div>') +
+          group('drwG2', T.g2, '<div class="more__list">' +
+            row(NUTRI, 'ph-file-text', T.nutri, true) +
+            row(P + 'contact.html?form=sesizari', 'ph-chat-circle-dots', T.feedback) +
+          '</div>') +
+          group('drwG3', T.g3, '<div class="more__list">' +
+            row(P + 'privacy.html', 'ph-shield-check', T.privacy) +
+            row(P + 'cookies.html', 'ph-cookie', T.cookies) +
+            row(P + 'termeni.html', 'ph-scroll', T.terms) +
+            row('https://anpc.ro/', 'ph-scales', 'ANPC', true) +
+          '</div>') +
+          group('drwG4', T.g4, '<div class="more__social">' + social + '</div>') +
+          '<div class="more__foot">' +
+            '<div class="more__anpc">' +
+              '<a href="https://anpc.ro/ce-este-sal/" target="_blank" rel="nofollow"><img src="' + P + 'icons/anpc-sal.webp" width="600" height="149" alt="' + T.sal + '" loading="lazy"></a>' +
+              '<a href="https://ec.europa.eu/consumers/odr" target="_blank" rel="nofollow"><img src="' + P + 'icons/anpc-sol.svg" width="600" height="149" alt="' + T.sol + '" loading="lazy"></a>' +
+            '</div>' +
+            '<p>' + T.copy + '<br>SC SET-CORPORATION SRL · J33/838/2011 · RO 29084042</p>' +
           '</div>' +
-          '<p>' + T.copy + '<br>SC SET-CORPORATION SRL · J33/838/2011 · RO 29084042</p>' +
         '</div>' +
       '</div>';
     document.body.appendChild(el);
@@ -130,7 +132,7 @@
     btn.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg>';
     host.insertBefore(btn, host.firstChild);
 
-    var drawer = null, panel, backdrop, closeBtn;
+    var drawer = null, panel, scroller, backdrop, closeBtn;
     var isOpen = false, closeTimer = 0;
     var root = document.documentElement;
 
@@ -140,6 +142,7 @@
       panel = drawer.querySelector('.drawer__panel');
       backdrop = drawer.querySelector('.drawer__backdrop');
       closeBtn = drawer.querySelector('.drawer__close');
+      scroller = drawer.querySelector('.drawer__scroll');
 
       backdrop.addEventListener('click', function () { close(); });
       closeBtn.addEventListener('click', function () { close(); });
@@ -163,6 +166,7 @@
       clearTimeout(closeTimer);
       isOpen = true;
       drawer.hidden = false;
+      scroller.scrollTop = 0;             /* lista pornește mereu de sus */
       root.classList.add('drawer-anim');  /* pagina alunecă spre dreapta odată cu panoul */
       void drawer.offsetWidth;            /* pornește tranziția de la poziția închisă */
       drawer.classList.add('is-open');

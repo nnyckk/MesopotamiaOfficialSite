@@ -359,11 +359,16 @@
   inset: 0;
   background: rgba(11, 11, 11, 0.4);
   opacity: 0;
+  touch-action: none;   /* pe zona întunecată nu se derulează nimic */
   transition: opacity 0.32s ease;
 }
 
-/* Panoul începe sub fâșia neagră de sus (.statusbar), ca să i se vadă și
-   colțul de sus rotunjit, nu doar cel de jos. */
+/* Panoul: începe sub fâșia neagră de sus (.statusbar) și ține tot ecranul
+   în înălțime, cu marginile drepte. Sus stă fix sigla cu X-ul
+   (.drawer__head); dedesubt e lista (.drawer__scroll), care se derulează
+   singură când nu încape.
+   touch-action: pan-y lasă browserului doar derularea pe verticală;
+   tragerea spre stânga (închiderea) o tratează js/drawer.js. */
 .drawer__panel {
   position: absolute;
   top: var(--statusbar-h);
@@ -372,15 +377,12 @@
   width: var(--drawer-w);
   display: flex;
   flex-direction: column;
-  gap: 24px;
-  padding: 14px 16px calc(env(safe-area-inset-bottom, 0px) + 24px);
-  overflow-y: auto;
-  overscroll-behavior: contain;
-  -webkit-overflow-scrolling: touch;
+  overflow: hidden;
+  touch-action: pan-y;
   background: #F8F8F8;
   color: #0B0B0B;
   font-family: var(--font-meso, 'Meso', Arial, sans-serif);
-  border-radius: 0 24px 24px 0;
+  border-radius: 0;
   box-shadow: 8px 0 40px rgba(11, 11, 11, 0.18);
   transform: translate3d(-102%, 0, 0);
   transition: transform 0.34s cubic-bezier(.2, .8, .2, 1);
@@ -404,11 +406,34 @@
 
 /* Sus: sigla și X */
 .drawer__head {
+  flex: none;
   display: flex;
   align-items: center;
   justify-content: space-between;
   min-height: 48px;
-  padding-left: 4px;
+  padding: 14px 16px 10px 20px;
+  box-sizing: content-box;
+}
+
+/* Lista: ocupă restul înălțimii și se derulează în ea, fără să ducă
+   derularea mai departe la pagina din spate (overscroll-behavior). */
+.drawer__scroll {
+  flex: 1 1 auto;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  padding: 14px 16px calc(env(safe-area-inset-bottom, 0px) + 24px);
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* Blocurile din listă își păstrează înălțimea (nu se strâng ca să încapă);
+   ce nu încape se derulează. */
+.drawer__scroll > * {
+  flex-shrink: 0;
 }
 
 .drawer__logo {
@@ -447,24 +472,33 @@
   transition-duration: 0.06s;
 }
 
+/* Siglele ANPC și datele firmei stau la capătul listei */
 .drawer .more__foot {
   margin-top: auto;
 }
 
 /* Cu panoul deschis pagina din spate nu se mai derulează. Doar pe <html>:
-   cu overflow și pe <body>, body-ul devine el containerul de derulare și
-   bara de categorii din Meniu (lipită sus, sticky) sare înapoi la locul
-   ei din pagină, adică dispare din ecran. Pe telefon, atingerile de pe
-   zona întunecată sunt oprite din js/drawer.js. */
-html.drawer-is-open {
+   cu overflow hidden și pe <body>, body-ul devine el containerul de
+   derulare și bara de categorii din Meniu (lipită sus, sticky) sare înapoi
+   la locul ei din pagină, adică dispare din ecran. Pe telefon, atingerile
+   de pe zona întunecată sunt oprite din js/drawer.js.
+   Ambele reguli de aici țin cât e pagina mutată, adică și pe durata
+   închiderii (clasa drawer-anim pleacă abia după ce pagina a revenit). */
+html.drawer-anim {
   overflow: hidden;
 }
 
-/* Body-ul are overflow-x: hidden (css/layout.css). Cât timp <html> are
-   overflow: hidden, asta l-ar face pe body container de derulare separat
-   și tot ar strica bara lipită. Pe durata panoului body-ul rămâne simplu. */
-html.drawer-is-open body {
-  overflow: visible;
+/* Pagina împinsă spre dreapta iese din ecran. Fără tăietura de aici,
+   telefonul vede pagina mai lată decât ecranul și micșorează tot: fereastra
+   devine mai lată și mult mai înaltă, panoul iese pe jos din ecran și lista
+   nu mai are ce derula, iar la închidere header-ul e mai lat și logo-ul din
+   mijlocul lui rămâne în dreapta până se termină animația.
+   overflow-x: clip taie ce iese în dreapta, dar nu face din body un
+   container de derulare (cum ar face hidden), deci bara lipită din Meniu
+   rămâne la locul ei. */
+html.drawer-anim body {
+  overflow-x: clip;
+  overflow-y: visible;
 }
 
 @media (prefers-reduced-motion: reduce) {
