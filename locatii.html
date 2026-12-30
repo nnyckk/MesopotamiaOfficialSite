@@ -12,6 +12,8 @@
   <meta name="apple-mobile-web-app-title" content="Mesopotamia">
   <meta name="description" content="Mesopotamia – Găsește cel mai apropiat restaurant. Peste 100 de locații în toată România.">
   <title>Locații – Mesopotamia®</title>
+  <link rel="alternate" hreflang="ro" href="locatii.html">
+  <link rel="alternate" hreflang="en" href="en/locatii.html">
 
 
   <link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/regular/style.css">
@@ -26,7 +28,7 @@
   <link rel="stylesheet" href="css/more.css?v=6">
   <link rel="stylesheet" href="css/layout.css?v=25">
   <link rel="stylesheet" href="css/acasa-theme.css?v=3">
-  <link rel="stylesheet" href="css/locatii.css?v=16">
+  <link rel="stylesheet" href="css/locatii.css?v=17">
   <script>(function(){if(localStorage.getItem('theme')!=='dark')document.documentElement.dataset.theme='light';})()</script>
 
 </head>
@@ -49,7 +51,7 @@
           <li class="nav__item--desktop"><a href="cariera.html" class="nav__link">Carieră</a></li>
           <li><a href="contact.html"     class="nav__link">Contact</a></li>
           <li class="nav__actions-mobile">
-            <a href="locatii-en.html" class="nav__lang" aria-label="Switch to English">
+            <a href="en/locatii.html" class="nav__lang" hreflang="en" aria-label="Switch to English">
               <i class="ph-bold ph-globe" aria-hidden="true"></i>
               <span>EN</span>
             </a>
@@ -57,7 +59,7 @@
 
         </ul>
         <div class="nav__actions">
-          <a href="locatii-en.html" class="nav__lang" aria-label="Switch to English">
+          <a href="en/locatii.html" class="nav__lang" hreflang="en" aria-label="Switch to English">
             <i class="ph-bold ph-globe" aria-hidden="true"></i>
             <span>EN</span>
           </a>
@@ -143,11 +145,11 @@
 
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
   <script src="https://unpkg.com/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js"></script>
-  <script src="js/main.js?v=9"></script>
+  <script src="js/main.js?v=10"></script>
   <!-- Harta de bază vectorială, cu numele locurilor în română -->
   <script src="https://unpkg.com/maplibre-gl@5.24.2/dist/maplibre-gl.js"></script>
   <script src="https://unpkg.com/@maplibre/maplibre-gl-leaflet@0.1.4/leaflet-maplibre-gl.js"></script>
-  <script src="js/locatii.js?v=18"></script>
+  <script src="js/locatii.js?v=19"></script>
 
   <nav class="nav-bottom" id="navBottom" aria-label="Navigare principală">
     <a href="index.html"      class="nav-bottom__item"><i class="ph-bold ph-house"></i><span>Acasă</span></a>
@@ -156,6 +158,6 @@
     <a href="contact.html"    class="nav-bottom__item"><i class="ph ph-envelope"></i><span>Contact</span></a>
   </nav>
 
-<script src="js/drawer.js?v=4" defer></script>
+<script src="js/drawer.js?v=5" defer></script>
 </body>
 </html>

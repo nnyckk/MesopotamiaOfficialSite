@@ -5,6 +5,23 @@
 (function () {
   'use strict';
 
+  /* Pagina în engleză (en/produs.html): numele și ingredientele vin din câmpurile
+     „_en”, iar alergenii, notele și variantele din lista „_en” din nutritional.json.
+     data-root („../”, pe <html>) duce din en/ în folderul site-ului. */
+  var EN = document.documentElement.lang === 'en';
+  var P = document.documentElement.dataset.root || '';
+  var T = EN ? {
+    notFound: 'Product not found', title: 'nutritional information', noAllergens: 'No declared allergens',
+    energy: 'Energy', fat: 'Fat', saturated: 'of which saturates', carbs: 'Carbohydrate', sugars: 'of which sugars',
+    fibre: 'Fibre', protein: 'Protein', salt: 'Salt'
+  } : {
+    notFound: 'Produsul nu a fost găsit', title: 'informații nutriționale', noAllergens: 'Fără alergeni declarați',
+    energy: 'Valoare energetică', fat: 'Grăsimi', saturated: 'din care acizi grași saturați', carbs: 'Glucide', sugars: 'din care zaharuri',
+    fibre: 'Fibre', protein: 'Proteine', salt: 'Sare'
+  };
+  var words = {};
+  function tr(text) { return words[text] || text; }
+
   var params = new URLSearchParams(location.search);
   var id = params.get('id');
   var wanted = params.get('v');
@@ -30,12 +47,16 @@
   setTimeout(function () { document.body.classList.add('is-ready'); }, 1500);
 
   Promise.all([
-    fetch('data/products.json').then(function (r) { return r.json(); }),
-    fetch('data/nutritional.json').then(function (r) { return r.json(); })
+    fetch(P + 'data/products.json').then(function (r) { return r.json(); }),
+    fetch(P + 'data/nutritional.json').then(function (r) { return r.json(); })
   ]).then(function (res) {
     var found = findProduct(res[0].categories, id);
     var info = id && res[1][id];
     if (!found || !info) return notFound();
+    if (EN) {
+      words = res[1]._en || {};
+      found.product.name = found.product.name_en || found.product.name;
+    }
     render(found.product, found.cat, info);
   }).catch(function (err) {
     console.error('Nu s-au putut încărca datele produsului:', err);
@@ -59,7 +80,7 @@
 
   function notFound() {
     document.body.classList.add('produs--empty');
-    el.name.textContent = 'Produsul nu a fost găsit';
+    el.name.textContent = T.notFound;
     el.img.parentNode.hidden = true;
     el.ingrSection.hidden = true;
     el.nutriSection.hidden = true;
@@ -67,7 +88,7 @@
   }
 
   function render(p, cat, info) {
-    document.title = p.name + ', informații nutriționale | Mesopotamia®';
+    document.title = p.name + ', ' + T.title + ' | Mesopotamia®';
     el.name.textContent = p.name;
     el.back.href = 'meniu.html#' + cat.id;
     if (p.imgScale) el.img.style.scale = String(Number(p.imgScale));
@@ -86,7 +107,7 @@
         var b = document.createElement('button');
         b.type = 'button';
         b.className = 'modal-switch__btn';
-        b.textContent = o.label;
+        b.textContent = tr(o.label);
         b.addEventListener('click', function () { select(i, true); });
         el.options.appendChild(b);
         return b;
@@ -111,7 +132,7 @@
 
   /* Varianta WebP de 960px a pozei (generată din PNG-ul original, mult mai mic ca fișier) */
   function webp(src) {
-    return /^images\/products\/.+\.(png|jpe?g)$/i.test(src || '') ? src.replace(/\.(png|jpe?g)$/i, '-960.webp') : src;
+    return P + (/^images\/products\/.+\.(png|jpe?g)$/i.test(src || '') ? src.replace(/\.(png|jpe?g)$/i, '-960.webp') : src);
   }
 
   function imageFor(p, o) {
@@ -121,7 +142,7 @@
 
   function showImage(p, o, animate) {
     var src = imageFor(p, o);
-    el.img.alt = p.name + (o.label ? ', ' + o.label : '');
+    el.img.alt = p.name + (o.label ? ', ' + tr(o.label) : '');
     if (el.img.getAttribute('src') === src) return;
     if (!animate || !el.img.animate || matchMedia('(prefers-reduced-motion: reduce)').matches) {
       el.img.src = src;
@@ -139,7 +160,7 @@
     el.spicy.hidden = !o.spicy;
 
     el.ingrSection.hidden = !o.ingredients;
-    el.ingr.innerHTML = o.ingredients || ''; /* text din fișa noastră, cu alergenii în <strong> */
+    el.ingr.innerHTML = (EN && o.ingredients_en) || o.ingredients || ''; /* text din fișa noastră, cu alergenii în <strong> */
 
     el.all.innerHTML = '';
     var list = o.allergens && o.allergens.length ? o.allergens : null;
@@ -147,27 +168,27 @@
       list.forEach(function (a) {
         var li = document.createElement('li');
         li.className = 'produs__chip';
-        li.textContent = a;
+        li.textContent = tr(a);
         el.all.appendChild(li);
       });
     } else {
       var li = document.createElement('li');
       li.className = 'produs__chip produs__chip--none';
-      li.textContent = 'Fără alergeni declarați';
+      li.textContent = T.noAllergens;
       el.all.appendChild(li);
     }
 
     var n = o.nutrition || {};
     el.per.textContent = 'per ' + (o.per || '100 g');
     var rows = [
-      ['Valoare energetică', energy(n), false],
-      ['Grăsimi', g(n.fat), false],
-      ['din care acizi grași saturați', g(n.saturated_fat), true],
-      ['Glucide', g(n.carbs), false],
-      ['din care zaharuri', g(n.sugars), true],
-      ['Fibre', g(n.fibre), false],
-      ['Proteine', g(n.protein), false],
-      ['Sare', g(n.salt), false]
+      [T.energy, energy(n), false],
+      [T.fat, g(n.fat), false],
+      [T.saturated, g(n.saturated_fat), true],
+      [T.carbs, g(n.carbs), false],
+      [T.sugars, g(n.sugars), true],
+      [T.fibre, g(n.fibre), false],
+      [T.protein, g(n.protein), false],
+      [T.salt, g(n.salt), false]
     ].filter(function (r) { return r[1]; });
     el.nutriSection.hidden = !rows.length;
     el.nutri.innerHTML = '';
@@ -183,17 +204,19 @@
     el.notes.innerHTML = '';
     (o.notes || []).forEach(function (t) {
       var pEl = document.createElement('p');
-      pEl.textContent = t;
+      pEl.textContent = tr(t);
       el.notes.appendChild(pEl);
     });
   }
 
-  function g(v) { return v == null ? '' : v + ' g'; }
+  /* 7,44 în română, 7.44 în engleză */
+  function num(v) { return EN ? String(v).replace(',', '.') : v; }
+  function g(v) { return v == null ? '' : num(v) + ' g'; }
 
   function energy(n) {
     var parts = [];
-    if (n.energy_kj != null) parts.push(n.energy_kj + ' kJ');
-    if (n.energy_kcal != null) parts.push(n.energy_kcal + ' kcal');
+    if (n.energy_kj != null) parts.push(num(n.energy_kj) + ' kJ');
+    if (n.energy_kcal != null) parts.push(num(n.energy_kcal) + ' kcal');
     return parts.join(' / ');
   }
 })();

@@ -4,7 +4,7 @@
    - sus, căutarea și filtrele (pastile);
    - panoul cu restaurantele: pe calculator și tabletă în stânga,
      fix, ca la Google Maps; pe telefon o foaie care
-     se trage de jos (strânsă, la jumătate sau pe tot ecranul);
+     se trage de jos (până sub poză sau pe tot ecranul);
    - în dreapta jos, butonul „lângă mine” și zoom-ul.
    Lista și detaliile se construiesc în js/locatii.js.
 
@@ -419,14 +419,16 @@ body.page-locatii {
   text-overflow: ellipsis;
 }
 
-.loc-item__tags {
+.loc-item__tags,
+.loc-detail__feats {
   display: flex;
   flex-wrap: wrap;
   gap: 4px 10px;
   margin-top: 3px;
 }
 
-.loc-item__tags span {
+.loc-item__tags span,
+.loc-detail__feats li {
   display: inline-flex;
   align-items: center;
   gap: 4px;
@@ -435,7 +437,8 @@ body.page-locatii {
   color: var(--muted);
 }
 
-.loc-item__tags .loc-ico {
+.loc-item__tags .loc-ico,
+.loc-detail__feats .loc-ico {
   font-size: 13px;
   color: var(--red);
 }
@@ -587,12 +590,17 @@ body.page-locatii {
   }
 }
 
+/* Proporția pozelor (1600 x 600 px): așa nu sunt tăiate pe niciun ecran */
 .loc-detail__photo {
-  height: 180px;
+  display: grid;
+  place-items: center;
+  aspect-ratio: 8 / 3;
   margin: 0 12px 14px;
   overflow: hidden;
   border-radius: 20px;
-  background: #EFEAE6;
+  background: #E9E9E9;
+  color: #A6A6A6;
+  font-size: 48px;
 }
 
 .loc-detail__photo img {
@@ -626,6 +634,21 @@ body.page-locatii {
 
 .loc-detail__head .loc-status {
   font-size: 14px;
+}
+
+/* Facilitățile și livrarea: doar informativ, mici, sub program */
+.loc-detail__feats {
+  margin: 8px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.loc-detail__feats li {
+  font-size: 13px;
+}
+
+.loc-detail__feats .loc-ico {
+  font-size: 15px;
 }
 
 .loc-detail__dist {
@@ -820,53 +843,6 @@ a.loc-info__row:active {
   background: rgba(227, 40, 44, 0.1);
   color: var(--red);
 }
-
-/* Facilități și platformele de livrare */
-.loc-tags {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-}
-
-.loc-tag {
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  height: 38px;
-  padding: 0 14px;
-  border-radius: 999px;
-  background: #fff;
-  color: var(--ink);
-  font-size: 14px;
-  font-weight: 600;
-  text-decoration: none;
-  box-shadow: 0 1px 2px rgba(11, 11, 11, 0.06);
-}
-
-.loc-tag .loc-ico {
-  font-size: 17px;
-  color: var(--red);
-}
-
-a.loc-tag .ph-arrow-up-right {
-  color: #9A918B;
-  font-size: 0.85rem;
-}
-
-@media (hover: hover) {
-  a.loc-tag:hover {
-    box-shadow: 0 0 0 1px rgba(11, 11, 11, 0.12), 0 4px 12px rgba(11, 11, 11, 0.08);
-  }
-}
-
-.loc-dot {
-  width: 10px;
-  height: 10px;
-  border-radius: 50%;
-}
-
-.loc-dot--glovo { background: #FFC244; }
-.loc-dot--wolt { background: #009DE0; }
 
 
 /* ================================================
@@ -1352,6 +1328,25 @@ a.loc-tag .ph-arrow-up-right {
     padding: 6px 12px 8px;
     -webkit-mask-image: none;
     mask-image: none;
+    /* La swipe se opresc în poziții fixe; locul lor exact, spațiul și
+       lățimea le potrivește placeChips() din js */
+    gap: var(--chip-gap, 8px);
+    scroll-snap-type: x mandatory;
+  }
+
+  .loc-chip {
+    padding: 0 calc(15px + var(--chip-grow, 0px)) 0 calc(13px + var(--chip-grow, 0px));
+    scroll-snap-align: start;
+    scroll-margin-left: 40px;
+  }
+
+  .loc-chip:first-child {
+    scroll-margin-left: 12px;
+  }
+
+  .loc-chip:last-child {
+    scroll-snap-align: end;
+    scroll-margin-right: 12px;
   }
 
   .loc-panel {
@@ -1431,6 +1426,11 @@ a.loc-tag .ph-arrow-up-right {
 
   .loc-detail__name {
     font-size: 28px;
+  }
+
+  /* Sub X e loc pe toată lățimea */
+  .loc-detail__feats {
+    margin-right: -42px;
   }
 
   /* Butonul „lângă mine” și atribuirea stau deasupra foii */

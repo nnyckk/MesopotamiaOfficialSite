@@ -1,222 +1,117 @@
 /* ================================================
-   MESOPOTAMIA — cariera.js
-   Formular de aplicare inline: upload CV, validare
-   front-end, submit Web3Forms. Refolosește clasele
-   .contact-* și logica din contact.js (adaptată inline).
+   MESOPOTAMIA: cariera.js
+   Data nașterii din formularul de aplicare: un câmp în care
+   data se scrie (pe calculator) sau se alege din calendar.
+
+   Calendarul, validarea și trimiterea sunt în contact.js,
+   comune cu pagina Contact. Aici e doar scrisul în câmp.
    ================================================ */
 
 (function () {
   'use strict';
 
-  var EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-  var MAX_MB_DEFAULT = 5;
+  var YOUNGEST = 14;      /* anii din listă: de acum 14 ani */
+  var OLDEST = 85;        /* până acum 85 de ani */
+  var START_YEAR = 2000;  /* anul afișat până se alege altul */
+  var EN = document.documentElement.lang === 'en';
+  var WRONG = EN ? 'This date is not correct. Example: 14.02.1999' : 'Data nu e corectă. Exemplu: 14.02.1999';
 
-  function init() {
-    var panel = document.querySelector('.career-form-panel');
-    if (!panel) return;
-    initForms(panel);
-  }
+  function pad(n) { return (n < 10 ? '0' : '') + n; }
 
-  /* ---- File dropzone + validation + submit ---- */
-  function initForms(scope) {
-    /* File dropzones */
-    scope.querySelectorAll('.contact-file').forEach(function (wrap) {
-      var input = wrap.querySelector('input[type="file"]');
-      var zone  = wrap.querySelector('.contact-file__zone');
-      var list  = wrap.querySelector('.contact-file__list');
-      if (!input || !zone) return;
-
-      ['dragenter', 'dragover'].forEach(function (ev) {
-        zone.addEventListener(ev, function (e) {
-          e.preventDefault();
-          wrap.classList.add('is-dragover');
-        });
-      });
-      ['dragleave', 'drop'].forEach(function (ev) {
-        zone.addEventListener(ev, function (e) {
-          e.preventDefault();
-          wrap.classList.remove('is-dragover');
-        });
-      });
-      zone.addEventListener('drop', function (e) {
-        if (e.dataTransfer && e.dataTransfer.files.length) {
-          input.files = e.dataTransfer.files;
-          input.dispatchEvent(new Event('change'));
-        }
-      });
-
-      input.addEventListener('change', function () {
-        wrap.classList.remove('is-invalid');
-        if (!input.files.length) {
-          if (list) { list.classList.remove('is-active'); list.innerHTML = ''; }
-          return;
-        }
-        var file = input.files[0];
-        var maxMb = parseInt(input.dataset.maxmb, 10) || MAX_MB_DEFAULT;
-        if (file.size > maxMb * 1024 * 1024) {
-          wrap.classList.add('is-invalid');
-          input.value = '';
-          if (list) { list.classList.remove('is-active'); list.innerHTML = ''; }
-          return;
-        }
-        if (list) {
-          list.classList.add('is-active');
-          list.innerHTML = '<i class="ph-bold ph-paperclip" aria-hidden="true"></i> <span>' +
-            escapeHtml(file.name) + '</span>';
-          var rm = document.createElement('button');
-          rm.type = 'button';
-          rm.setAttribute('aria-label', 'Elimină fișierul');
-          rm.innerHTML = '<i class="ph-bold ph-x"></i>';
-          rm.addEventListener('click', function (e) {
-            e.preventDefault();
-            input.value = '';
-            list.classList.remove('is-active');
-            list.innerHTML = '';
-          });
-          list.appendChild(rm);
-        }
-      });
-    });
-
-    /* Clear error state as user types/selects */
-    scope.querySelectorAll('.contact-input, .contact-textarea, .contact-select').forEach(function (el) {
-      var ev = el.tagName === 'SELECT' ? 'change' : 'input';
-      el.addEventListener(ev, function () {
-        var field = el.closest('.contact-field');
-        if (field) field.removeAttribute('aria-invalid');
-      });
-    });
-    scope.querySelectorAll('.contact-consent input[type="checkbox"]').forEach(function (cb) {
-      cb.addEventListener('change', function () {
-        var err = cb.closest('.contact-consent')
-          .parentNode.querySelector('.contact-consent__error');
-        if (err && cb.checked) err.classList.remove('is-active');
-      });
-    });
-
-    /* Submit */
-    scope.querySelectorAll('.contact-form').forEach(function (form) {
-      form.addEventListener('submit', function (e) {
-        e.preventDefault();
-        if (!validateForm(form)) return;
-        sendForm(form);
-      });
-    });
-  }
-
-  function sendForm(form) {
-    var panel  = form.closest('.career-form-panel');
-    var btn    = form.querySelector('button[type="submit"]');
-    var errBox = panel.querySelector('.contact-form__neterror');
-    var btnTxt = btn ? btn.textContent : '';
-
-    if (btn) { btn.disabled = true; btn.textContent = 'Se trimite...'; }
-    if (errBox) errBox.hidden = true;
-
-    /* Web3Forms (plan gratuit) nu acceptă atașamente — excludem fișierele.
-       CV-ul trimis prin formular NU ajunge prin Web3Forms gratuit. */
-    var data = new FormData(form);
-    form.querySelectorAll('input[type="file"]').forEach(function (input) {
-      if (input.name) data.delete(input.name);
-    });
-
-    fetch(form.action, {
-      method: 'POST',
-      body: data,
-      headers: { 'Accept': 'application/json' }
-    })
-      .then(function (res) { return res.json().then(function (d) { return { ok: res.ok, data: d }; }); })
-      .then(function (r) {
-        if (r.ok && r.data.success) {
-          form.reset();
-          if (btn) { btn.disabled = false; btn.textContent = btnTxt; }
-          panel.querySelectorAll('.contact-file__list.is-active').forEach(function (l) {
-            l.classList.remove('is-active');
-            l.innerHTML = '';
-          });
-          var success = form.querySelector('.contact-form__success');
-          if (success) success.hidden = false;
-        } else {
-          showNetError(panel, btn, btnTxt);
-        }
-      })
-      .catch(function () {
-        showNetError(panel, btn, btnTxt);
-      });
-  }
-
-  function showNetError(panel, btn, btnTxt) {
-    if (btn) { btn.disabled = false; btn.textContent = btnTxt; }
-    var errBox = panel.querySelector('.contact-form__neterror');
-    if (errBox) errBox.hidden = false;
-  }
-
-  function validateForm(form) {
-    var ok = true;
-    var firstInvalid = null;
-
-    /* Required text/email/tel/date inputs + textareas + selects */
-    form.querySelectorAll('input[required], textarea[required], select[required]').forEach(function (el) {
-      if (el.type === 'checkbox' || el.type === 'file') return;
-      var field = el.closest('.contact-field');
-      var valid = el.value.trim() !== '';
-      if (valid && el.type === 'email') valid = EMAIL_RE.test(el.value.trim());
-      if (!valid) {
-        ok = false;
-        if (field) field.setAttribute('aria-invalid', 'true');
-        if (!firstInvalid) firstInvalid = el;
-      } else if (field) {
-        field.removeAttribute('aria-invalid');
+  /* Punctele se pun singure: 14021999, 14/2/1999 și 14 2 1999
+     devin 14.02.1999 pe măsură ce scrii */
+  function withDots(text) {
+    var out = '', part = '', n = 0; /* n: 0 ziua, 1 luna, 2 anul */
+    function next() { out += pad(+part) + '.'; part = ''; n++; }
+    text.split('').forEach(function (c) {
+      if (!/\d/.test(c)) {
+        if (n < 2 && part) next();
+      } else if (n === 2) {
+        if (part.length < 4) part += c;
+      } else {
+        part += c;
+        /* Nicio zi nu începe cu 4 și nicio lună cu 2: e deja întreagă */
+        if (part.length === 2 || +part > (n ? 1 : 3)) next();
       }
     });
+    return out + part;
+  }
 
-    /* Optional email (no required) — validează doar dacă e completat */
-    form.querySelectorAll('input[type="email"]:not([required])').forEach(function (el) {
-      if (el.value.trim() === '') return;
-      var field = el.closest('.contact-field');
-      if (!EMAIL_RE.test(el.value.trim())) {
-        ok = false;
-        if (field) field.setAttribute('aria-invalid', 'true');
-        if (!firstInvalid) firstInvalid = el;
-      }
+  function initBirthdate(input) {
+    var field = input.closest('.contact-field');
+    var error = field.querySelector('.contact-field__error');
+    var missing = error.textContent;
+    var last = new Date(new Date().getFullYear() - YOUNGEST, 11, 31);
+
+    var cal = MesoSheet.calendar(input, {
+      label: EN ? 'Choose your date of birth' : 'Alege data nașterii',
+      years: OLDEST - YOUNGEST,
+      last: function () { return last; },
+      start: function () { return new Date(START_YEAR, 0, 1); },
+      format: function (d) { return pad(d.d) + '.' + pad(d.m + 1) + '.' + d.y; },
+      onOpen: function () { read(true); }, /* la întoarcerea pe pagină, browserul poate păstra data */
+      onReset: function () { check(true); }
     });
 
-    /* Required file inputs */
-    form.querySelectorAll('input[type="file"][data-required="true"]').forEach(function (input) {
-      var wrap = input.closest('.contact-file');
-      if (!input.files.length) {
-        ok = false;
-        if (wrap) wrap.classList.add('is-invalid');
-        if (!firstInvalid) firstInvalid = wrap;
-      }
-    });
+    /* Cu degetul și din foaia de jos se alege doar din calendar */
+    var mouse = window.matchMedia('(hover: hover) and (pointer: fine)');
+    function setReadOnly() { input.readOnly = !mouse.matches || MesoSheet.on(); }
+    setReadOnly();
+    window.addEventListener('resize', setReadOnly);
 
-    /* Required consent */
-    form.querySelectorAll('.contact-consent input[type="checkbox"][required]').forEach(function (cb) {
-      if (!cb.checked) {
-        ok = false;
-        var err = cb.closest('.contact-consent').parentNode.querySelector('.contact-consent__error');
-        if (err) err.classList.add('is-active');
-        if (!firstInvalid) firstInvalid = cb.closest('.contact-consent');
-      }
-    });
-
-    if (firstInvalid && firstInvalid.focus) {
-      var focusEl = firstInvalid.querySelector ? (firstInvalid.querySelector('input, textarea, select') || firstInvalid) : firstInvalid;
-      try { focusEl.focus(); } catch (e) {}
+    /* contact.js nu trimite formularul cât câmpul are o eroare pusă aici */
+    function check(ok) {
+      input.setCustomValidity(ok ? '' : WRONG);
+      error.textContent = ok ? missing : WRONG;
     }
-    return ok;
+
+    /* Ce scrie în câmp ajunge în calendar. La ieșirea din câmp (leaving)
+       merge și anul din două cifre: 99 e 1999, 05 e 2005. */
+    function read(leaving) {
+      var p = /^(\d{1,2})\.(\d{1,2})\.(\d{4}|\d{2})$/.exec(input.value.trim());
+      var t = null;
+      if (p && (leaving || p[3].length === 4)) {
+        var y = +p[3];
+        if (y < 100) y += y + 2000 > last.getFullYear() ? 1900 : 2000;
+        t = new Date(y, p[2] - 1, +p[1]);
+        /* 31.02 ar deveni 3 martie: nu e o dată corectă */
+        if (t.getDate() !== +p[1] || t.getMonth() !== p[2] - 1 || !cal.allowed(t)) t = null;
+      }
+      cal.mark(t);
+      check(t || !input.value);
+    }
+
+    input.addEventListener('input', function (e) {
+      if (cal.writing) { check(true); return; }
+      /* La ștergere sau la o corectură în mijloc, textul rămâne cum l-ai lăsat */
+      if (!/^delete/.test(e.inputType) && input.selectionStart === input.value.length) {
+        input.value = withDots(input.value);
+      }
+      read();
+      cal.render();
+    });
+
+    input.addEventListener('keydown', function (e) {
+      if (input.readOnly) return;
+      if (e.key === 'Enter' && (!cal.el.hidden || !input.value)) {
+        e.preventDefault();
+        if (cal.el.hidden) cal.open(); else cal.close();
+      } else if (e.key === 'Tab' && !e.shiftKey && cal.hasDay()) {
+        cal.close(); /* data e scrisă: Tab trece la câmpul următor */
+      }
+    });
+
+    /* La ieșirea din câmp, data scrisă se verifică */
+    cal.wrap.addEventListener('focusout', function (e) {
+      if (MesoSheet.on() || cal.wrap.contains(e.relatedTarget) || !input.value) return;
+      if (!cal.hasDay()) read(true);
+      if (cal.hasDay()) cal.update();
+      else field.setAttribute('aria-invalid', 'true');
+    });
   }
 
-  function escapeHtml(str) {
-    var div = document.createElement('div');
-    div.textContent = str;
-    return div.innerHTML;
-  }
+  function init() { document.querySelectorAll('input[data-birthdate]').forEach(initBirthdate); }
 
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', init);
-  } else {
-    init();
-  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+  else init();
 })();

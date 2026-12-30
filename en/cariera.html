@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en" data-root="../">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#0B0B0B">
+  <link rel="manifest" href="../manifest.webmanifest">
+  <link rel="icon" type="image/png" sizes="32x32" href="../icons/app/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="48x48" href="../icons/app/favicon-48.png">
+  <link rel="apple-touch-icon" href="../icons/app/apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Mesopotamia">
+  <meta name="description" content="Join the Meso Team: a stable job, motivating pay, training and fast promotion. Choose your city and apply now.">
+  <title>Careers | Mesopotamia®</title>
+  <link rel="alternate" hreflang="ro" href="../cariera.html">
+  <link rel="alternate" hreflang="en" href="cariera.html">
+
+
+  <link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/regular/style.css">
+  <link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/bold/style.css">
+  <link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/fill/style.css">
+  <link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/duotone/style.css">
+  <link rel="stylesheet" href="../css/fonts.css?v=2">
+  <link rel="stylesheet" href="../css/more.css?v=6">
+  <link rel="stylesheet" href="../css/layout.css?v=25">
+  <link rel="stylesheet" href="../css/acasa-theme.css?v=3">
+  <link rel="stylesheet" href="../css/contact.css?v=17">
+  <link rel="stylesheet" href="../css/cariera.css?v=7">
+  <script>(function(){if(localStorage.getItem('theme')!=='dark')document.documentElement.dataset.theme='light';})()</script>
+</head>
+<body>
+  <!-- Fâșia neagră de sub bara de stare (css/more.css) -->
+  <div class="statusbar" aria-hidden="true"></div>
+
+  <!-- HEADER -->
+  <header class="header" id="header">
+    <div class="container">
+      <nav class="nav" aria-label="Main navigation">
+        <a href="index.html" class="nav__logo" aria-label="Mesopotamia home page">
+          <img src="../icons/LogoMesopotamia_darkmode.svg" alt="Mesopotamia" class="nav__logo-img nav__logo--dark">
+          <img src="../icons/LogoMesopotamia_lightmode.svg" alt="Mesopotamia" class="nav__logo-img nav__logo--light">
+        </a>
+        <ul class="nav__links" id="navLinks" role="list">
+          <li><a href="index.html"       class="nav__link">Home</a></li>
+          <li><a href="meniu.html"       class="nav__link">Menu</a></li>
+          <li><a href="locatii.html" class="nav__link">Locations</a></li>
+          <li class="nav__item--desktop"><a href="cariera.html" class="nav__link nav__link--active">Careers</a></li>
+          <li><a href="contact.html"     class="nav__link">Contact</a></li>
+          <li class="nav__actions-mobile">
+            <a href="../cariera.html" class="nav__lang" lang="ro" hreflang="ro" aria-label="Română">
+              <i class="ph-bold ph-globe" aria-hidden="true"></i>
+              <span>RO</span>
+            </a>
+          </li>
+        </ul>
+        <div class="nav__actions">
+          <a href="../cariera.html" class="nav__lang" lang="ro" hreflang="ro" aria-label="Română">
+            <i class="ph-bold ph-globe" aria-hidden="true"></i>
+            <span>RO</span>
+          </a>
+          <button class="nav__hamburger" id="navHamburger" aria-label="Open menu" aria-expanded="false" aria-controls="navLinks">
+            <span aria-hidden="true"></span>
+            <span aria-hidden="true"></span>
+            <span aria-hidden="true"></span>
+          </button>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+
+  <main class="ct car" id="main">
+
+    <!-- ============ HERO: același card verde ca pe Acasă, pe tot ecranul ============ -->
+    <section class="car-hero" aria-labelledby="carTitle">
+      <svg class="car-hero__lines" viewBox="0 0 1440 640" preserveAspectRatio="none" aria-hidden="true" fill="none" stroke="#1A5A41" stroke-opacity=".7" stroke-width="2">
+        <path vector-effect="non-scaling-stroke" d="M-20 470 C 220 400, 380 600, 660 520 S 1040 230, 1460 330"/>
+        <path vector-effect="non-scaling-stroke" d="M560 -20 C 480 120, 800 160, 720 290 S 300 330, -20 250"/>
+        <path vector-effect="non-scaling-stroke" d="M1080 -20 C 1140 90, 1330 80, 1460 170"/>
+      </svg>
+      <div class="ct-wrap car-hero__in">
+        <div class="car-hero__text">
+          <h1 class="ct-display car-hero__title" id="carTitle">Join the<br>Meso Team</h1>
+          <p class="car-hero__lead">
+            Become part of the Mesopotamia team and grow with us. With more than <strong>80 restaurants</strong> and <strong>1000 employees</strong>, you can easily find us in the main cities of Romania.
+          </p>
+          <a class="ct-btn car-hero__btn" href="#aplica">Apply now
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a>
+        </div>
+        <img class="car-hero__team" src="../images/home/meso-team-cutout.webp" alt="Mesopotamia team member in a Meso T-shirt" width="610" height="750">
+      </div>
+    </section>
+
+
+    <!-- ============ BENEFICII ============ -->
+    <section class="car-perks" aria-labelledby="perksTitle">
+      <div class="ct-wrap">
+        <h2 class="ct-display car-h2" id="perksTitle">What we offer</h2>
+        <ul class="car-perks__grid" role="list">
+          <li class="car-perk reveal">
+            <i class="ph-fill ph-briefcase" aria-hidden="true"></i>
+            <h3 class="car-perk__title">A stable job</h3>
+            <p class="car-perk__text">Mesopotamia keeps growing and is looking for people who want to develop professionally, for the long term.</p>
+          </li>
+          <li class="car-perk reveal">
+            <i class="ph-fill ph-coins" aria-hidden="true"></i>
+            <h3 class="car-perk__title">Motivating pay and benefits</h3>
+            <p class="car-perk__text">On top of the pay agreed at the interview, you also get your second meal of the day, plus bonuses or other benefits.</p>
+          </li>
+          <li class="car-perk reveal">
+            <i class="ph-fill ph-trend-up" aria-hidden="true"></i>
+            <h3 class="car-perk__title">A chance to move up fast</h3>
+            <p class="car-perk__text">We always have new jobs for you. We offer you special training and the chance to move up within the team.</p>
+          </li>
+          <li class="car-perk reveal">
+            <i class="ph-fill ph-graduation-cap" aria-hidden="true"></i>
+            <h3 class="car-perk__title">Training for every role</h3>
+            <p class="car-perk__text">No experience? No worries. Every new team member is trained for the role they will have. We teach you everything you need to do.</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+
+    <!-- ============ ECHIPA: secțiunea roșie, cu poze din restaurante ============ -->
+    <section class="car-team" aria-labelledby="teamTitle">
+      <div class="ct-wrap">
+        <div class="car-team__head">
+          <h2 class="ct-display car-h2" id="teamTitle">A young and dynamic team</h2>
+          <p class="car-team__text">Do you like interacting with people and working in a team? Then join the Mesopotamia team. Here you will find the perfect environment to grow.</p>
+        </div>
+        <ul class="car-team__photos reveal" role="list">
+          <li><img src="../images/promo/cariera/Cariera_02.jpg" alt="Team member preparing a kebab" width="380" height="475" loading="lazy"></li>
+          <li><img src="../images/promo/cariera/Cariera_03.jpg" alt="Two team members preparing an order together" width="380" height="475" loading="lazy"></li>
+          <li><img src="../images/promo/cariera/Cariera_01.jpg" alt="Team member pouring crepe batter onto the hot plate" width="380" height="475" loading="lazy"></li>
+          <li><img src="../images/promo/cariera/Cariera_04.jpg" alt="Smiling team member with a tray of kebab, fries and a drink" width="380" height="475" loading="lazy"></li>
+        </ul>
+      </div>
+    </section>
+
+
+    <!-- ============ FORMULARUL: cardul alb de pe Contact ============ -->
+    <section class="ct-body car-apply" id="aplica" aria-labelledby="applyTitle">
+      <div class="ct-wrap">
+        <div class="ct-card">
+          <div class="ct-panel">
+            <div class="ct-panel__head">
+              <h2 class="ct-display ct-panel__title" id="applyTitle">Apply here</h2>
+              <div class="ct-panel__text">
+                <p>If you would like to work with us, need more details or have any questions, fill in the form. We will get back to you.</p>
+              </div>
+            </div>
+
+            <div class="ct-panel__main">
+              <form class="contact-form" action="https://api.web3forms.com/submit" method="POST" novalidate>
+                <input type="hidden" name="access_key" value="fd678a10-e714-48d2-a684-920d8a63ed3d">
+                <input type="hidden" name="subject" value="Aplicare carieră – Mesopotamia">
+                <input type="checkbox" name="botcheck" class="contact-honeypot" tabindex="-1" autocomplete="off" aria-hidden="true">
+
+                <div class="contact-form__row">
+                  <div class="contact-field">
+                    <label class="contact-field__label is-required" for="car-oras">Which city would you like to work in?</label>
+                    <select class="contact-select" id="car-oras" name="oras" required>
+                      <option value="" disabled selected>Choose your city</option>
+                      <option>Alba Iulia</option>
+                      <option>Arad</option>
+                      <option>Bacău</option>
+                      <option>Baia Mare</option>
+                      <option>Brașov</option>
+                      <option value="București">Bucharest</option>
+                      <option>Buzău</option>
+                      <option>Cluj-Napoca</option>
+                      <option>Constanța</option>
+                      <option>Craiova</option>
+                      <option>Deva</option>
+                      <option>Focșani</option>
+                      <option>Galați</option>
+                      <option>Iași</option>
+                      <option>Oradea</option>
+                      <option>Pitești</option>
+                      <option>Ploiești</option>
+                      <option>Râmnicu Vâlcea</option>
+                      <option>Sibiu</option>
+                      <option>Suceava</option>
+                      <option>Timișoara</option>
+                      <option>Târgu Mureș</option>
+                    </select>
+                    <span class="contact-field__error">Please choose a city.</span>
+                  </div>
+                </div>
+
+                <!-- Posturile se pot alege mai multe; ajung în e-mail pe un singur rând -->
+                <div class="contact-form__row">
+                  <div class="contact-field" role="group" aria-labelledby="car-posturi">
+                    <span class="contact-field__label" id="car-posturi">Which jobs are you interested in?</span>
+                    <div class="car-jobs">
+                      <label class="car-job"><input type="checkbox" name="posturi" value="Ospătar"><span>Waiter</span></label>
+                      <label class="car-job"><input type="checkbox" name="posturi" value="Pizzar"><span>Pizza maker</span></label>
+                      <label class="car-job"><input type="checkbox" name="posturi" value="Tăietor carne"><span>Meat carver</span></label>
+                      <label class="car-job"><input type="checkbox" name="posturi" value="Preparator"><span>Food preparer</span></label>
+                      <label class="car-job"><input type="checkbox" name="posturi" value="Barista"><span>Barista</span></label>
+                      <label class="car-job"><input type="checkbox" name="posturi" value="Casier"><span>Cashier</span></label>
+                      <label class="car-job"><input type="checkbox" name="posturi" value="Ajutor bucătărie"><span>Kitchen assistant</span></label>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="contact-form__row">
+                  <div class="contact-field">
+                    <label class="contact-field__label is-required" for="car-nume">Full name</label>
+                    <input class="contact-input" type="text" id="car-nume" name="nume" placeholder="E.g. Andrei Popescu" autocomplete="name" required>
+                    <span class="contact-field__error">This field is required.</span>
+                  </div>
+                </div>
+
+                <div class="contact-form__row contact-form__row--2">
+                  <div class="contact-field">
+                    <label class="contact-field__label is-required" for="car-telefon">Phone</label>
+                    <input class="contact-input" type="tel" id="car-telefon" name="telefon" placeholder="07 123 456 78" autocomplete="tel" required>
+                    <span class="contact-field__error">This field is required.</span>
+                  </div>
+                  <div class="contact-field">
+                    <label class="contact-field__label" for="car-email">Email</label>
+                    <input class="contact-input" type="email" id="car-email" name="email" placeholder="example@mail.com" autocomplete="email">
+                    <span class="contact-field__error">Please enter a valid email address.</span>
+                  </div>
+                </div>
+
+                <div class="contact-form__row">
+                  <div class="contact-field">
+                    <label class="contact-field__label is-required" for="car-nastere">Date of birth</label>
+                    <input class="contact-input" type="text" id="car-nastere" name="data_nasterii" placeholder="E.g. 14.02.1999" autocomplete="off" data-birthdate required>
+                    <span class="contact-field__error">Please choose your date of birth.</span>
+                  </div>
+                </div>
+
+                <div class="contact-form__row">
+                  <label class="contact-file">
+                    <span class="contact-field__label">Upload your CV</span>
+                    <input type="file" name="cv" accept=".pdf,.doc,.docx,image/*" data-maxmb="5" hidden>
+                    <span class="contact-file__zone">
+                      <i class="ph-bold ph-cloud-arrow-up" aria-hidden="true"></i>
+                      <span>Drag and drop <strong>or choose a file</strong></span>
+                      <span class="contact-file__hint">PDF, DOC or image, max. 5 MB</span>
+                    </span>
+                    <span class="contact-file__list"></span>
+                    <span class="contact-field__error contact-file__error">The file is larger than 5 MB.</span>
+                  </label>
+                </div>
+
+                <label class="contact-consent">
+                  <input type="checkbox" name="consent" value="Da" required>
+                  <span class="contact-consent__box" aria-hidden="true"></span>
+                  <span class="contact-consent__text is-required">
+                    <span class="contact-consent__title">Consent to personal data processing</span>
+                    I have read and agree to the <a href="privacy.html" target="_blank">privacy policy</a>, the <a href="termeni.html" target="_blank">terms and conditions</a> and the <a href="cookies.html" target="_blank">cookie policy</a>.
+                  </span>
+                </label>
+                <span class="contact-field__error contact-consent__error">You need to accept to continue.</span>
+
+                <p class="contact-form__neterror" hidden>
+                  <i class="ph-bold ph-warning-circle" aria-hidden="true"></i>
+                  Something went wrong while sending. Please try again.
+                </p>
+                <p class="contact-form__success" role="status" hidden>
+                  <i class="ph-bold ph-check-circle" aria-hidden="true"></i>
+                  Thank you! Your application has been sent. We will contact you as soon as possible.
+                </p>
+                <div class="contact-form__actions">
+                  <button type="submit" class="ct-btn">Send</button>
+                </div>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+
+  <!-- FOOTER -->
+  <footer class="footer" aria-label="Footer">
+    <div class="wrap footer__top">
+      <div class="footer__legal">
+        <p>© 2026 Mesopotamia.ro<br>All rights reserved.</p>
+        <p>SC SET-CORPORATION SRL<br>J33/838/2011 · RO 29084042</p>
+        <div class="anpc">
+          <a href="https://anpc.ro/ce-este-sal/" target="_blank" rel="nofollow"><img src="../icons/anpc-sal.webp" width="600" height="149" alt="Alternative Dispute Resolution"></a>
+          <a href="https://ec.europa.eu/consumers/odr" target="_blank" rel="nofollow"><img src="../icons/anpc-sol.svg" alt="Online Dispute Resolution"></a>
+        </div>
+      </div>
+      <div class="footer__groups">
+        <nav aria-label="Help">
+          <h4>Help</h4>
+          <ul>
+            <li><a href="https://www.mesopotamia.ro/wp-content/uploads/2026/12/Valori-Nutritionale-Mesopotamia-16.12.2026.pdf" target="_blank" rel="noopener">Nutritional values</a></li>
+            <li><a href="contact.html?form=sesizari">Suggestions &amp; complaints</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </nav>
+        <nav aria-label="Legal">
+          <h4>Legal</h4>
+          <ul>
+            <li><a href="privacy.html">Privacy</a></li>
+            <li><a href="cookies.html">Cookies</a></li>
+            <li><a href="termeni.html">Terms and conditions</a></li>
+          </ul>
+        </nav>
+      </div>
+      <div>
+        <h4>Follow us</h4>
+        <div class="social">
+          <a href="https://www.facebook.com/mesopotamia.ro" target="_blank" rel="noopener" aria-label="Facebook"><svg fill="currentColor" viewBox="0 0 256 256"><path d="M232,128a104.16,104.16,0,0,1-91.55,103.26,4,4,0,0,1-4.45-4V152h24a8,8,0,0,0,8-8.53,8.17,8.17,0,0,0-8.25-7.47H136V112a16,16,0,0,1,16-16h16a8,8,0,0,0,8-8.53A8.17,8.17,0,0,0,167.73,80H152a32,32,0,0,0-32,32v24H96a8,8,0,0,0-8,8.53A8.17,8.17,0,0,0,96.27,152H120v75.28a4,4,0,0,1-4.44,4A104.15,104.15,0,0,1,24.07,124.09c2-54,45.74-97.9,99.78-100A104.12,104.12,0,0,1,232,128Z"/></svg></a>
+          <a href="https://www.instagram.com/mesopotamia.ro/" target="_blank" rel="noopener" aria-label="Instagram"><svg fill="currentColor" viewBox="0 0 256 256"><path d="M176,24H80A56.06,56.06,0,0,0,24,80v96a56.06,56.06,0,0,0,56,56h96a56.06,56.06,0,0,0,56-56V80A56.06,56.06,0,0,0,176,24ZM128,176a48,48,0,1,1,48-48A48.05,48.05,0,0,1,128,176Zm60-96a12,12,0,1,1,12-12A12,12,0,0,1,188,80Zm-28,48a32,32,0,1,1-32-32A32,32,0,0,1,160,128Z"/></svg></a>
+          <a href="https://www.tiktok.com/@mesopotamia.ro" target="_blank" rel="noopener" aria-label="TikTok"><svg fill="currentColor" viewBox="0 0 256 256"><path d="M232,80v40a8,8,0,0,1-8,8,103.25,103.25,0,0,1-48-11.71V156a76,76,0,0,1-152,0c0-36.9,26.91-69.52,62.6-75.88A8,8,0,0,1,96,88v42.69a8,8,0,0,1-4.57,7.23A20,20,0,1,0,120,156V24a8,8,0,0,1,8-8h40a8,8,0,0,1,8,8,48.05,48.05,0,0,0,48,48A8,8,0,0,1,232,80Z"/></svg></a>
+          <a href="https://www.linkedin.com/company/mesopotamia-romania" target="_blank" rel="noopener" aria-label="LinkedIn"><svg fill="currentColor" viewBox="0 0 256 256"><path d="M216,24H40A16,16,0,0,0,24,40V216a16,16,0,0,0,16,16H216a16,16,0,0,0,16-16V40A16,16,0,0,0,216,24ZM96,176a8,8,0,0,1-16,0V112a8,8,0,0,1,16,0ZM88,96a12,12,0,1,1,12-12A12,12,0,0,1,88,96Zm96,80a8,8,0,0,1-16,0V140a20,20,0,0,0-40,0v36a8,8,0,0,1-16,0V112a8,8,0,0,1,15.79-1.78A36,36,0,0,1,184,140Z"/></svg></a>
+        </div>
+      </div>
+    </div>
+
+    <div class="wrap wordmark" aria-label="meso">
+      <svg viewBox="0 0 1559.1 394.8" role="img" aria-label="meso">
+        <path class="l" style="--i:0" d="M0,378.7V8.1h118.8l71.3,252.7L260.6,8.1h119v370.4h-73.8V86.8l-78.1,291.7h-76.3L73.6,86.8v291.7H0v.2Z"/>
+        <path class="l" style="--i:1" d="M649.5,284l84,13.1c-10.8,29-27.8,50.9-51.1,66-23.3,15.1-52.5,22.7-87.3,22.7-55.4,0-96.3-17-122.9-50.9-20.9-27.2-31.5-61.5-31.5-103s13.7-88.3,41.3-116.3c27.6-28,62.4-42.1,104.5-42.1s84.8,14.7,112.2,44c27.4,29.4,40.5,74.4,39.3,134.9h-211c.6,23.5,7.4,41.7,20.4,54.6,12.9,12.9,29.2,19.6,48.5,19.6s24.3-3.3,33.3-10.2c9-6.7,15.9-17.6,20.4-32.7v.2ZM654.4,204.1c-.6-22.9-6.9-40.3-18.8-52.3-11.9-11.9-26.6-17.8-43.9-17.8s-33.5,6.3-45.6,18.8c-11.9,12.5-17.8,29.6-17.6,51.1h125.9v.2Z"/>
+        <path class="l" style="--i:2" d="M775.8,293.9l84.6-12.1c3.5,15.5,11,27,21.9,35,11,8,26.4,11.9,46.2,11.9s38.2-3.7,49.1-11.2c7.4-5.3,11.2-12.3,11.2-21.1s-2-11-6.1-14.9c-4.1-3.7-13.5-7.2-28.2-10.4-67.9-14.1-111-26.8-129.2-38.6-25.3-16.1-37.8-38.6-37.8-67.1s11-47.6,32.7-65.2c21.7-17.6,55.6-26.4,101.2-26.4s76,6.7,97.1,20c21.1,13.3,35.8,33.1,43.9,59.1l-79.5,13.7c-3.3-11.6-9.8-20.6-19.4-26.8-9.6-6.3-23.1-9.2-40.5-9.2s-38,2.9-47.6,8.8c-6.5,4.1-9.6,9.4-9.6,16.1s2.7,10.4,8.4,14.3c7.6,5.3,33.9,12.7,78.7,22.1,44.8,9.4,76.2,21.3,94,35.2,17.6,14.1,26.4,33.7,26.4,58.7s-12.1,50.9-36.6,70.7c-24.5,19.8-60.5,29.6-108.3,29.6s-77.7-8.2-103-24.7c-25.3-16.4-41.9-39-49.5-67.1l-.2-.4Z"/>
+        <path class="l" style="--i:3" d="M1126,225.6c0-26.2,6.9-51.7,20.8-76.2,13.7-24.5,33.3-43.3,58.5-56.2,25.3-12.9,53.4-19.4,84.8-19.4,48.2,0,87.7,14.7,118.4,44,30.7,29.4,46.2,66.4,46.2,111.2s-15.5,82.6-46.6,112.4c-31.1,29.8-70.3,44.6-117.3,44.6s-57-6.3-83.4-18.6c-26.4-12.3-46.6-30.5-60.3-54.4-13.7-23.9-20.8-53.1-20.8-87.3l-.4-.2ZM1212.4,229.7c0,29.6,7.4,52.3,22.5,68.1,15.1,15.9,33.5,23.7,55.4,23.7s40.3-7.8,55.2-23.7c14.9-15.7,22.3-38.6,22.3-68.7s-7.4-51.7-22.3-67.5c-14.9-15.7-33.3-23.7-55.2-23.7s-40.5,7.8-55.4,23.7c-14.9,15.9-22.5,38.4-22.5,68.1Z"/>
+        <rect class="sq" style="--i:5" x="1474.9" y="310.6" width="84.2" height="84.2"/>
+      </svg>
+    </div>
+  </footer>
+
+  <script src="../js/header.js?v=1"></script>
+  <script src="../js/main.js?v=10"></script>
+  <script src="../js/contact.js?v=10"></script>
+  <script src="../js/cariera.js?v=7"></script>
+
+  <nav class="nav-bottom" id="navBottom" aria-label="Main navigation">
+    <a href="index.html"       class="nav-bottom__item"><i class="ph-bold ph-house"></i><span>Home</span></a>
+    <a href="meniu.html"       class="nav-bottom__item"><i class="ph-bold ph-fork-knife"></i><span>Menu</span></a>
+    <a href="locatii.html" class="nav-bottom__item"><i class="ph-bold ph-map-pin"></i><span>Locations</span></a>
+    <a href="contact.html"     class="nav-bottom__item"><i class="ph ph-envelope"></i><span>Contact</span></a>
+  </nav>
+
+<script src="../js/drawer.js?v=5" defer></script>
+</body>
+</html>

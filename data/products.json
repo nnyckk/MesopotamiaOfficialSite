@@ -1,13 +1,15 @@
 {
+  "labels_en": { "Curcan": "Turkey", "Pui": "Chicken", "Clasic": "Classic", "Cacao": "Cocoa", "Mică": "Small", "Medie": "Medium", "Mediu": "Medium", "Mare": "Large", "Family": "Family" },
   "categories": [
     {
       "id": "noutati",
       "title": "Noutăți",
+      "title_en": "What's New",
       "products": [
         { "cat": "crepes", "ref": "Ciocolată Albă & Fistic Cacao" },
         { "cat": "crepes", "ref": "Dulceață Cacao" },
         { "cat": "crepes", "ref": "Nutella Cacao" },
-        { "cat": "pizza", "ref": "Pepperoni", "name": "Pizza Pepperoni" },
+        { "cat": "pizza", "ref": "Pepperoni", "name": "Pizza Pepperoni", "name_en": "Pepperoni Pizza" },
         { "cat": "kebab", "ref": "Royal Cheesy" },
         { "cat": "cartofi-sosuri", "ref": "Cheesy Dip" }
       ]
@@ -18,9 +20,9 @@
       "products": [
         { "cat": "kebab", "ref": "Doner Kebab" },
         { "cat": "kebab", "ref": "Piatto Kebab" },
-        { "cat": "pizza", "ref": "Kebab", "name": "Pizza Kebab" },
-        { "cat": "pizza", "ref": "Kinder", "name": "Pizza Kinder" },
-        { "cat": "crepes", "ref": "Nutella", "name": "Crepes Nutella" },
+        { "cat": "pizza", "ref": "Kebab", "name": "Pizza Kebab", "name_en": "Kebab Pizza" },
+        { "cat": "pizza", "ref": "Kinder", "name": "Pizza Kinder", "name_en": "Kinder Pizza" },
+        { "cat": "crepes", "ref": "Nutella", "name": "Crepes Nutella", "name_en": "Nutella Crepes" },
         { "cat": "cartofi-sosuri", "ref": "Twister" }
       ]
     },
@@ -32,6 +34,7 @@
           "id": "doner-kebab",
           "name": "Doner Kebab",
           "desc": "Carne de kebab rotisată, tăiată subțire, în panini cald, cu salată verde, roșii, ceapă roșie și pătrunjel. Peste toate, sos alb și sos roz.",
+          "desc_en": "Rotisserie kebab meat, thinly sliced, in warm panini with lettuce, tomatoes, red onion and parsley. Topped with white sauce and pink sauce.",
           "img": "images/products/kebab/DonerKebab_Curcan.png",
           "meats": [
             { "label": "Curcan", "img": "images/products/kebab/DonerKebab_Curcan.png" },
@@ -47,6 +50,7 @@
           "id": "piatto-kebab",
           "name": "Piatto Kebab",
           "desc": "Kebabul pe farfurie: carne rotisată, cartofi prăjiți, salată de varză, legume proaspete și sos alb, cu panini alături. Pentru când ți-e foame serios.",
+          "desc_en": "Kebab on a plate: rotisserie meat, fries, cabbage salad, fresh vegetables and white sauce, with panini on the side. For when you're seriously hungry.",
           "img": "images/products/kebab/PiattoKebab_Curcan.png",
           "meats": [
             { "label": "Curcan", "img": "images/products/kebab/PiattoKebab_Curcan.png" },
@@ -62,6 +66,7 @@
           "id": "roll-kebab",
           "name": "Roll Kebab",
           "desc": "Carne rotisată și cartofi prăjiți, rulate strâns în lipie subțire, cu legume proaspete, sos alb și sos de usturoi. Se mănâncă ușor, chiar și din mers.",
+          "desc_en": "Rotisserie meat and fries rolled up tight in thin flatbread, with fresh vegetables, white sauce and garlic sauce. Easy to eat, even on the go.",
           "img": "images/products/kebab/RollKebab_Curcan.png",
           "meats": [
             { "label": "Curcan", "img": "images/products/kebab/RollKebab_Curcan.png" },
@@ -77,6 +82,7 @@
           "id": "royal-cheesy",
           "name": "Royal Cheesy",
           "desc": "Carne de kebab și cartofi prăjiți în panini, legate de un sos cheddar cald, cu roșii, salată și ceapă roșie. Brânză în fiecare mușcătură.",
+          "desc_en": "Kebab meat and fries in panini, held together by a warm cheddar sauce, with tomatoes, lettuce and red onion. Cheese in every bite.",
           "weight": "230 g",
           "price": "19.99 lei",
           "img": "images/products/kebab/RoyalCheesy.png",
@@ -86,6 +92,7 @@
           "id": "smart-doner",
           "name": "Smart Doner",
           "desc": "Doner într-o porție mai mică: carne rotisată, câțiva cartofi prăjiți, legume și sos alb, în panini. Cât să te sature la prânz.",
+          "desc_en": "A doner in a smaller portion: rotisserie meat, a few fries, vegetables and white sauce, in panini. Just enough to fill you up at lunch.",
           "weight": "230 g",
           "price": "19.99 lei",
           "img": "images/products/kebab/SmartDoner.png",
@@ -101,6 +108,7 @@
           "id": "pizza-family",
           "name": "Family",
           "desc": "Pizza mare, cu de toate: kebab de curcan și de pui, salam Milano, salam picant, șuncă, ciuperci, ardei, măsline și sos alb. Pentru masa cu toată gașca.",
+          "desc_en": "A large pizza with a bit of everything: turkey and chicken kebab, Milano salami, spicy salami, ham, mushrooms, peppers, olives and white sauce. For a meal with the whole gang.",
           "weight": "1000 g",
           "price": "70.99 lei",
           "img": "images/products/pizza/pizza_family.png",
@@ -110,6 +118,7 @@
           "id": "pizza-kebab",
           "name": "Kebab",
           "desc": "Sos de roșii, mozzarella și carne de kebab rotisată, terminată cu sos alb și salată verde. Doner-ul tău preferat, pe blat de pizza.",
+          "desc_en": "Tomato sauce, mozzarella and rotisserie kebab meat, finished with white sauce and lettuce. Your favourite doner, on a pizza base.",
           "img": "images/products/pizza/pizza_kebab-curcan.png",
           "meats": [
             { "label": "Curcan", "img": "images/products/pizza/pizza_kebab-curcan.png" },
@@ -126,6 +135,7 @@
           "id": "pizza-pepperoni",
           "name": "Pepperoni",
           "desc": "Mozzarella topită și felii de salam picant care se rumenesc la margini, pe sos de roșii cu oregano. Simplă și cu personalitate.",
+          "desc_en": "Melted mozzarella and slices of spicy salami that brown at the edges, on tomato sauce with oregano. Simple and full of character.",
           "img": "images/products/pizza/pizza_pepperoni.png",
           "variants": [
             { "label": "Mică", "weight": "280 g", "price": "35.99 lei" },
@@ -138,6 +148,7 @@
           "id": "pizza-kinder",
           "name": "Kinder",
           "desc": "Pizza pentru cei mici: sos de roșii, mozzarella, șuncă și porumb dulce. Gusturi blânde, pe care le recunosc din prima.",
+          "desc_en": "The pizza for little ones: tomato sauce, mozzarella, ham and sweetcorn. Mild flavours they know from the very first bite.",
           "img": "images/products/pizza/pizza_kinder.png",
           "variants": [
             { "label": "Mică", "weight": "300 g", "price": "35.99 lei" },
@@ -150,6 +161,7 @@
           "id": "pizza-margherita",
           "name": "Margherita",
           "desc": "Clasica: sos de roșii cu oregano, mozzarella și busuioc. Când vrei să simți blatul și brânza, fără nimic în plus.",
+          "desc_en": "The classic: tomato sauce with oregano, mozzarella and basil. For when you want to taste the base and the cheese, and nothing else.",
           "img": "images/products/pizza/pizza_margherita.png",
           "variants": [
             { "label": "Mică", "weight": "280 g", "price": "35.99 lei" },
@@ -162,6 +174,7 @@
           "id": "pizza-meso-capriciosa",
           "name": "Meso Capriciosa",
           "desc": "Șuncă, ciuperci, ardei și măsline, pe sos de roșii și mozzarella. Câte puțin din toate, bine echilibrat.",
+          "desc_en": "Ham, mushrooms, peppers and olives, on tomato sauce and mozzarella. A little of everything, nicely balanced.",
           "img": "images/products/pizza/pizza_mesocapriciosa.png",
           "variants": [
             { "label": "Mică", "weight": "300 g", "price": "35.99 lei" },
@@ -174,6 +187,7 @@
           "id": "pizza-mesopotamia",
           "name": "Mesopotamia",
           "desc": "Pizza casei: șuncă Praga, salam Milano și ciuperci, pe sos de roșii cu mozzarella din belșug.",
+          "desc_en": "The house pizza: Prague ham, Milano salami and mushrooms, on tomato sauce with plenty of mozzarella.",
           "img": "images/products/pizza/pizza_mesopotamia.png",
           "variants": [
             { "label": "Mică", "weight": "300 g", "price": "35.99 lei" },
@@ -186,6 +200,7 @@
           "id": "pizza-mexicana",
           "name": "Mexicana",
           "desc": "Salam picant, jalapeño și măsline, pe sos de roșii și mozzarella. Iute cât să se simtă, fără să te doboare.",
+          "desc_en": "Spicy salami, jalapeño and olives, on tomato sauce and mozzarella. Hot enough to feel it, without knocking you out.",
           "img": "images/products/pizza/pizza_mexicana.png",
           "variants": [
             { "label": "Mică", "weight": "300 g", "price": "35.99 lei" },
@@ -198,6 +213,7 @@
           "id": "pizza-quattro-formaggi",
           "name": "Quattro Formaggi",
           "desc": "Patru brânzeturi pe același blat: mozzarella, Emmentaler, Danish Blue și Grana Padano. Cremoasă, sărată și cu gust intens.",
+          "desc_en": "Four cheeses on one base: mozzarella, Emmentaler, Danish Blue and Grana Padano. Creamy, salty and full of flavour.",
           "img": "images/products/pizza/pizza_quattrofromaggi.png",
           "variants": [
             { "label": "Mică", "weight": "280 g", "price": "35.99 lei" },
@@ -209,7 +225,9 @@
         {
           "id": "pizza-sunca-si-salam",
           "name": "Șuncă și Salam",
+          "name_en": "Ham & Salami",
           "desc": "Șuncă Praga și salam Milano, pe sos de roșii cu mozzarella. Alegerea sigură, când nu stai pe gânduri.",
+          "desc_en": "Prague ham and Milano salami, on tomato sauce with mozzarella. The safe choice when you don't want to think twice.",
           "img": "images/products/pizza/pizza_sunca-si-salam.png",
           "variants": [
             { "label": "Mică", "weight": "300 g", "price": "35.99 lei" },
@@ -222,6 +240,7 @@
           "id": "pizza-tonno-e-cipolla",
           "name": "Tonno e Cipolla",
           "desc": "Ton, ceapă roșie și o felie de lămâie, pe sos de roșii cu mozzarella. Proaspătă și ușor acrișoară.",
+          "desc_en": "Tuna, red onion and a slice of lemon, on tomato sauce with mozzarella. Fresh and slightly tangy.",
           "img": "images/products/pizza/pizza_tonno-e-cipola.png",
           "variants": [
             { "label": "Mică", "weight": "300 g", "price": "35.99 lei" },
@@ -235,11 +254,14 @@
     {
       "id": "salate",
       "title": "Salate",
+      "title_en": "Salads",
       "products": [
         {
           "id": "salata-kebab",
           "name": "Salată Kebab",
+          "name_en": "Kebab Salad",
           "desc": "Salată verde, roșii, ardei gras, ceapă și măsline, cu feta și oțet balsamic, plus carne de kebab caldă și sos alb. Vine cu jumătate de panini.",
+          "desc_en": "Lettuce, tomatoes, bell pepper, onion and olives with feta and balsamic vinegar, plus warm kebab meat and white sauce. Comes with half a panini.",
           "weight": "410 g",
           "price": "28 lei",
           "img": "images/products/salate/salata_kebab-curcan.png",
@@ -252,7 +274,9 @@
         {
           "id": "salata-sunca",
           "name": "Salată Șuncă",
+          "name_en": "Ham Salad",
           "desc": "Salată verde cu roșii, ardei gras, măsline și feta, cu șuncă feliată și sos alb. Alături, jumătate de panini.",
+          "desc_en": "Lettuce with tomatoes, bell pepper, olives and feta, with sliced ham and white sauce. Half a panini on the side.",
           "weight": "410 g",
           "price": "26 lei",
           "img": "images/products/salate/salata_sunca.png",
@@ -261,7 +285,9 @@
         {
           "id": "salata-ton",
           "name": "Salată Ton",
+          "name_en": "Tuna Salad",
           "desc": "Ton, feta și măsline peste salată verde cu roșii, ardei gras și ceapă, stropite cu oțet balsamic. Vine cu jumătate de panini.",
+          "desc_en": "Tuna, feta and olives over lettuce with tomatoes, bell pepper and onion, drizzled with balsamic vinegar. Comes with half a panini.",
           "weight": "340 g",
           "price": "26 lei",
           "img": "images/products/salate/salata_ton.png",
@@ -272,11 +298,14 @@
     {
       "id": "cartofi-sosuri",
       "title": "Cartofi & Sosuri",
+      "title_en": "Fries & Sauces",
       "products": [
         {
           "id": "cartofi-prajiti",
           "name": "Cartofi Prăjiți",
+          "name_en": "French Fries",
           "desc": "Cartofi prăjiți aurii, crocanți pe dinafară și moi înăuntru, sărați cât trebuie.",
+          "desc_en": "Golden fries, crispy on the outside and soft on the inside, salted just right.",
           "weight": "130 g",
           "price": "9.99 lei",
           "img": "images/products/cartofi-sosuri/cartofi-prajiti.png",
@@ -287,6 +316,7 @@
           "id": "twister",
           "name": "Twister",
           "desc": "Cartofi în spirală, într-o crustă cu boia, piper și usturoi. Crocanți și ușor iuți.",
+          "desc_en": "Spiral fries in a coating with paprika, pepper and garlic. Crispy and slightly spicy.",
           "weight": "110 g",
           "price": "9.99 lei",
           "img": "images/products/cartofi-sosuri/cartofi-twister.png",
@@ -296,6 +326,7 @@
           "id": "cheesy-dip",
           "name": "Cheesy Dip",
           "desc": "Sos cremos de cheddar, cald și catifelat. Merge la cartofi, la twister și chiar în doner.",
+          "desc_en": "Creamy cheddar sauce, warm and velvety. Great with fries, with Twister and even in your doner.",
           "weight": "100 g",
           "price": "11.99 lei",
           "img": "images/products/cartofi-sosuri/cheesydip_600x600.png",
@@ -304,7 +335,9 @@
         {
           "id": "sos-alb",
           "name": "Sos Alb",
+          "name_en": "White Sauce",
           "desc": "Sosul nostru de bază, din iaurt, cu usturoi și mărar. Răcoros și ușor, merge cu orice.",
+          "desc_en": "Our signature sauce, made from yoghurt with garlic and dill. Cool and light, it goes with anything.",
           "weight": "70 g",
           "price": "4.99 lei",
           "img": "images/products/cartofi-sosuri/sosAlb_600x600.png",
@@ -313,7 +346,9 @@
         {
           "id": "sos-chilli-harissa",
           "name": "Sos Chilli Harissa",
+          "name_en": "Chilli Harissa Sauce",
           "desc": "Iaurt cremos cu harissa și sriracha. Iute, cu aromă de ardei copt.",
+          "desc_en": "Creamy yoghurt with harissa and sriracha. Hot, with a roasted pepper flavour.",
           "weight": "70 g",
           "price": "4.99 lei",
           "img": "images/products/cartofi-sosuri/sosChilliHarissa_600x600.png",
@@ -322,7 +357,9 @@
         {
           "id": "sos-rosu-dulce",
           "name": "Sos Roșu Dulce",
+          "name_en": "Sweet Red Sauce",
           "desc": "Sos de roșii cu oregano și busuioc, dulce și fără iuțeală.",
+          "desc_en": "Tomato sauce with oregano and basil, sweet and not hot at all.",
           "weight": "70 g",
           "price": "4.99 lei",
           "img": "images/products/cartofi-sosuri/sosRosuDulce_600x600.png",
@@ -331,7 +368,9 @@
         {
           "id": "sos-rosu-picant",
           "name": "Sos Roșu Picant",
+          "name_en": "Spicy Red Sauce",
           "desc": "Sos de roșii cu harissa, oregano și busuioc. Pentru cine vrea să simtă iuțeala.",
+          "desc_en": "Tomato sauce with harissa, oregano and basil. For those who want to feel the heat.",
           "weight": "70 g",
           "price": "4.99 lei",
           "img": "images/products/cartofi-sosuri/sosRosuPicant_600x600.png",
@@ -340,7 +379,9 @@
         {
           "id": "sos-roz",
           "name": "Sos Roz",
+          "name_en": "Pink Sauce",
           "desc": "Sos cremos de iaurt cu un strop de harissa, ușor picant. Undeva între sosul alb și cel iute.",
+          "desc_en": "Creamy yoghurt sauce with a touch of harissa, mildly spicy. Somewhere between the white sauce and the hot one.",
           "weight": "70 g",
           "price": "4.99 lei",
           "img": "images/products/cartofi-sosuri/sosRoz_600x600.png",
@@ -349,7 +390,9 @@
         {
           "id": "sos-usturoi",
           "name": "Sos Usturoi",
+          "name_en": "Garlic Sauce",
           "desc": "Iaurt și maioneză cu mult usturoi, mărar, busuioc și puțină boia. Usturoiul se simte din plin.",
+          "desc_en": "Yoghurt and mayonnaise with plenty of garlic, dill, basil and a little paprika. You can really taste the garlic.",
           "weight": "70 g",
           "price": "4.99 lei",
           "img": "images/products/cartofi-sosuri/sosUsturoi_600x600.png",
@@ -364,7 +407,9 @@
         {
           "id": "crepes-ciocolata-alba-fistic-cacao",
           "name": "Ciocolată Albă & Fistic Cacao",
+          "name_en": "Cocoa, White Chocolate & Pistachio",
           "desc": "Clătită cu cacao, umplută cu cremă de ciocolată albă și fistic. Un contrast fin între amărui și dulce.",
+          "desc_en": "Cocoa crepe filled with white chocolate and pistachio cream. A fine contrast between bittersweet and sweet.",
           "weight": "160 g",
           "price": "22 lei",
           "img": "images/products/crepes/Crepes_FisticCacao.png",
@@ -373,7 +418,9 @@
         {
           "id": "crepes-dulceata-cacao",
           "name": "Dulceață Cacao",
+          "name_en": "Cocoa & Strawberry Jam",
           "desc": "Clătită cu cacao și dulceață de căpșuni. Fructul acrișor se potrivește surprinzător de bine cu cacaoa.",
+          "desc_en": "Cocoa crepe with strawberry jam. The tangy fruit goes surprisingly well with the cocoa.",
           "weight": "160 g",
           "price": "18 lei",
           "img": "images/products/crepes/Crepes_DulceataCacao.png"
@@ -381,7 +428,9 @@
         {
           "id": "crepes-nutella-cacao",
           "name": "Nutella Cacao",
+          "name_en": "Cocoa & Nutella",
           "desc": "Clătită cu cacao, umplută generos cu Nutella. Pentru cine nu are niciodată destulă ciocolată.",
+          "desc_en": "Cocoa crepe, generously filled with Nutella. For those who can never have enough chocolate.",
           "weight": "160 g",
           "price": "20 lei",
           "img": "images/products/crepes/Crepes_NutellaCacao.png",
@@ -390,7 +439,9 @@
         {
           "id": "crepes-ciocolata-alba-fistic",
           "name": "Ciocolată Albă & Fistic",
+          "name_en": "White Chocolate & Pistachio",
           "desc": "Clătită fină, umplută cu cremă de ciocolată albă și fistic. O poți lua și cu aluat de cacao.",
+          "desc_en": "Thin crepe filled with white chocolate and pistachio cream. Also available with cocoa batter.",
           "weight": "160 g",
           "price": "22 lei",
           "img": "images/products/crepes/Crepes_Fistic.png",
@@ -403,7 +454,9 @@
         {
           "id": "crepes-dulceata",
           "name": "Dulceață",
+          "name_en": "Strawberry Jam",
           "desc": "Clătită subțire cu dulceață de căpșuni. Simplă, dulce și puțin acrișoară. O poți lua și cu aluat de cacao.",
+          "desc_en": "Thin crepe with strawberry jam. Simple, sweet and slightly tangy. Also available with cocoa batter.",
           "weight": "160 g",
           "price": "18 lei",
           "img": "images/products/crepes/Crepes_Dulceata.png",
@@ -417,6 +470,7 @@
           "id": "crepes-nutella",
           "name": "Nutella",
           "desc": "Clătită caldă, umplută cu Nutella care se topește ușor. Varianta clasică sau cu aluat de cacao.",
+          "desc_en": "Warm crepe filled with Nutella that gently melts. The classic one or with cocoa batter.",
           "weight": "160 g",
           "price": "20 lei",
           "img": "images/products/crepes/Crepes_Nutella.png",
@@ -431,11 +485,13 @@
     {
       "id": "prajituri",
       "title": "Prăjituri",
+      "title_en": "Cakes",
       "products": [
         {
           "id": "croissant",
           "name": "Croissant",
           "desc": "Foietaj cu unt, crocant la exterior și pufos înăuntru. Bun lângă o cafea.",
+          "desc_en": "Butter puff pastry, crispy on the outside and fluffy on the inside. Great with a coffee.",
           "weight": "90 g",
           "price": "14 lei",
           "img": "images/products/prajituri/coissant_600x600.png"
@@ -443,7 +499,9 @@
         {
           "id": "muffin-cirese",
           "name": "Muffin Cireșe",
+          "name_en": "Cherry Muffin",
           "desc": "Muffin pufos cu cireșe și zahăr pudră deasupra.",
+          "desc_en": "Fluffy muffin with cherries, dusted with icing sugar.",
           "weight": "120 g",
           "price": "16 lei",
           "img": "images/products/prajituri/muffinCirese_600x600.png"
@@ -451,7 +509,9 @@
         {
           "id": "tort-capsuni",
           "name": "Tort Căpșuni",
+          "name_en": "Strawberry Cake",
           "desc": "Blat pufos, cremă de vanilie și căpșuni. O felie ușoară, de după masă.",
+          "desc_en": "Fluffy sponge, vanilla cream and strawberries. A light slice for after your meal.",
           "weight": "180 g",
           "price": "26 lei",
           "img": "images/products/prajituri/tortCapsuni_600x600.png"
@@ -459,7 +519,9 @@
         {
           "id": "tort-cirese",
           "name": "Tort Cireșe",
+          "name_en": "Cherry Cake",
           "desc": "Blat de cacao cu cremă de frișcă și cireșe.",
+          "desc_en": "Cocoa sponge with whipped cream and cherries.",
           "weight": "180 g",
           "price": "26 lei",
           "img": "images/products/prajituri/tortCirese_600x600.png"
@@ -467,7 +529,9 @@
         {
           "id": "tort-mere",
           "name": "Tort Mere",
+          "name_en": "Apple Cake",
           "desc": "Blat pufos cu mere caramelizate și scorțișoară.",
+          "desc_en": "Fluffy sponge with caramelised apples and cinnamon.",
           "weight": "180 g",
           "price": "24 lei",
           "img": "images/products/prajituri/tortMere_600x600.png"
@@ -477,11 +541,13 @@
     {
       "id": "cafea",
       "title": "Cafea",
+      "title_en": "Coffee",
       "products": [
         {
           "id": "caffee-latte",
           "name": "Caffee Latte",
           "desc": "Espresso Kimbo cu mult lapte cald. Blând și cremos.",
+          "desc_en": "Kimbo espresso with plenty of warm milk. Mild and creamy.",
           "weight": "200 ml",
           "price": "16 lei",
           "img": "images/products/cafea/Caffee-Latte_Coffee_NoShadow_600px600px.png",
@@ -491,6 +557,7 @@
           "id": "cappuccino-flavour",
           "name": "Cappuccino Flavour",
           "desc": "Cappuccino cu sirop de caramel, scorțișoară sau alune, la alegere.",
+          "desc_en": "Cappuccino with caramel, cinnamon or hazelnut syrup, your choice.",
           "weight": "300 ml",
           "price": "17 lei",
           "img": "images/products/cafea/Cappuccino-Flavour_Coffee_NoShadow_600px600px.png",
@@ -500,6 +567,7 @@
           "id": "cappuccino",
           "name": "Cappuccino",
           "desc": "Espresso Kimbo, lapte aburit și spumă deasă. Echilibrul clasic.",
+          "desc_en": "Kimbo espresso, steamed milk and thick foam. The classic balance.",
           "weight": "250 ml",
           "price": "14 lei",
           "img": "images/products/cafea/Cappuccino_Coffee_NoShadow_600px600px.png",
@@ -509,6 +577,7 @@
           "id": "coffee-ice",
           "name": "Coffee Ice",
           "desc": "Cafea rece cu lapte, sos de ciocolată și gheață.",
+          "desc_en": "Iced coffee with milk, chocolate sauce and ice.",
           "weight": "200 ml",
           "price": "18 lei",
           "img": "images/products/cafea/Coffee-Ice_Coffee_NoShadow_600px600px.png",
@@ -518,6 +587,7 @@
           "id": "coffee-tonic",
           "name": "Coffee Tonic",
           "desc": "Espresso turnat peste apă tonică și gheață. Amărui, acidulat și foarte răcoritor.",
+          "desc_en": "Espresso poured over tonic water and ice. Bitter, fizzy and very refreshing.",
           "weight": "250 ml",
           "price": "19 lei",
           "img": "images/products/cafea/Coffee-Tonic_Coffee_NoShadow_600px600px.png",
@@ -527,6 +597,7 @@
           "id": "iced-latte",
           "name": "Iced Latte",
           "desc": "Espresso și lapte rece peste gheață, ușor îndulcit. Poți cere sirop de caramel, scorțișoară sau alune.",
+          "desc_en": "Espresso and cold milk over ice, lightly sweetened. You can ask for caramel, cinnamon or hazelnut syrup.",
           "weight": "250 ml",
           "price": "18 lei",
           "img": "images/products/cafea/Iced-Latte_Coffee_NoShadow_600px600px.png",
@@ -536,6 +607,7 @@
           "id": "latte-macchiato",
           "name": "Latte Macchiato",
           "desc": "Lapte cald în straturi, cu espresso turnat la final. Se bea încet.",
+          "desc_en": "Warm milk in layers, with espresso poured in at the end. One to drink slowly.",
           "weight": "285 ml",
           "price": "17 lei",
           "img": "images/products/cafea/Latte-Machiato_Coffee_NoShadow_600px600px.png",
@@ -545,6 +617,7 @@
           "id": "viennese-cappuccino",
           "name": "Viennese Cappuccino",
           "desc": "Cappuccino cu frișcă deasupra. Mai dulce și mai cremos.",
+          "desc_en": "Cappuccino topped with whipped cream. Sweeter and creamier.",
           "weight": "280 ml",
           "price": "18 lei",
           "img": "images/products/cafea/Viennese-Cappuccino_Coffee_NoShadow_600px600px.png",
@@ -555,11 +628,13 @@
     {
       "id": "limonada",
       "title": "Limonada & Fresh",
+      "title_en": "Lemonade & Juice",
       "products": [
         {
           "id": "limonada-cherry",
           "name": "Cherry",
           "desc": "Limonadă cu lămâie, mentă și piure de cireșe. Dulce și acrișoară, cu multă gheață.",
+          "desc_en": "Lemonade with lemon, mint and cherry purée. Sweet and tangy, with plenty of ice.",
           "weight": "270 ml",
           "price": "14 lei",
           "img": "images/products/limonada/Cherry_Limonade_NoShadow_600px600px.png",
@@ -569,6 +644,7 @@
           "id": "limonada-mango",
           "name": "Mango",
           "desc": "Limonadă cu lămâie, mentă și piure de mango. Răcoritoare, cu gust tropical.",
+          "desc_en": "Lemonade with lemon, mint and mango purée. Refreshing, with a tropical taste.",
           "weight": "270 ml",
           "price": "14 lei",
           "img": "images/products/limonada/Mango_Limonade_NoShadow_600px600px.png",
@@ -577,7 +653,9 @@
         {
           "id": "limonada-orange-fresh",
           "name": "Orange Fresh",
+          "name_en": "Fresh Orange Juice",
           "desc": "Portocale proaspăt stoarse, nimic altceva.",
+          "desc_en": "Freshly squeezed oranges, nothing else.",
           "weight": "300 ml",
           "price": "15 lei",
           "img": "images/products/limonada/Orange_Fresh_NoShadow_600px600px.png",
@@ -588,11 +666,14 @@
     {
       "id": "inghetata",
       "title": "Înghețată",
+      "title_en": "Ice Cream",
       "products": [
         {
           "id": "sundae-capsuni",
           "name": "Sundae Căpșuni",
+          "name_en": "Strawberry Sundae",
           "desc": "Înghețată cremoasă cu topping de căpșuni.",
+          "desc_en": "Creamy ice cream with strawberry topping.",
           "weight": "300 g",
           "price": "22 lei",
           "img": "images/products/inghetata/capsuniSundae_600x600.png"
@@ -600,7 +681,9 @@
         {
           "id": "sundae-caramel",
           "name": "Sundae Caramel",
+          "name_en": "Caramel Sundae",
           "desc": "Înghețată cremoasă cu topping de caramel.",
+          "desc_en": "Creamy ice cream with caramel topping.",
           "weight": "300 g",
           "price": "22 lei",
           "img": "images/products/inghetata/caramelSundae_600x600.png"
@@ -609,6 +692,7 @@
           "id": "kitkat-caramel",
           "name": "KitKat Caramel",
           "desc": "Înghețată cu bucăți crocante de KitKat și topping de caramel.",
+          "desc_en": "Ice cream with crunchy KitKat pieces and caramel topping.",
           "weight": "300 g",
           "price": "24 lei",
           "img": "images/products/inghetata/kitkatCaramel_600x600.png"
@@ -616,7 +700,9 @@
         {
           "id": "kitkat-ciocolata",
           "name": "KitKat Ciocolată",
+          "name_en": "KitKat Chocolate",
           "desc": "Înghețată cu bucăți crocante de KitKat și topping de ciocolată.",
+          "desc_en": "Ice cream with crunchy KitKat pieces and chocolate topping.",
           "weight": "300 g",
           "price": "24 lei",
           "img": "images/products/inghetata/kitkatCiocolata_600x600.png"
@@ -625,6 +711,7 @@
           "id": "oreo-caramel",
           "name": "Oreo Caramel",
           "desc": "Înghețată cu biscuiți Oreo sfărâmați și topping de caramel.",
+          "desc_en": "Ice cream with crushed Oreo cookies and caramel topping.",
           "weight": "300 g",
           "price": "24 lei",
           "img": "images/products/inghetata/oreoCaramel_600x600.png"
@@ -632,7 +719,9 @@
         {
           "id": "oreo-ciocolata",
           "name": "Oreo Ciocolată",
+          "name_en": "Oreo Chocolate",
           "desc": "Înghețată cu biscuiți Oreo sfărâmați și topping de ciocolată.",
+          "desc_en": "Ice cream with crushed Oreo cookies and chocolate topping.",
           "weight": "300 g",
           "price": "24 lei",
           "img": "images/products/inghetata/oreoCiocolata_600x600.png"

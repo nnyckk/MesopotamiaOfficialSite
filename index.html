@@ -11,6 +11,8 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Mesopotamia">
 <title>Mesopotamia Acasă</title>
+<link rel="alternate" hreflang="ro" href="index.html">
+<link rel="alternate" hreflang="en" href="en/index.html">
 <meta name="description" content="Mesopotamia – Gustul care nu se uită. Kebab, pizza, MesoCafe și 90 de locații în România și Ungaria.">
 <link rel="stylesheet" href="css/fonts.css?v=2">
 <link rel="stylesheet" href="css/more.css?v=6">
@@ -256,29 +258,9 @@ img { display: block; max-width: 100%; height: auto; }
 .notify button { cursor: pointer; font-family: var(--font); }
 .notify__msg { width: 100%; margin: 4px 0 0; font-size: 14px; font-weight: 600; color: var(--green); min-height: 1.4em; }
 
-/* Telefonul ținut în mână */
-.hand { position: relative; justify-self: center; width: min(100%, 420px); aspect-ratio: 420 / 520; max-width: 100%; }
-.hand__blob { position: absolute; inset: 8% 0 0 6%; background: var(--red); border-radius: 46% 54% 40% 60% / 52% 44% 56% 48%; }
-.hand__arm { position: absolute; left: 4%; bottom: -6%; width: 58%; height: 52%; background: #C98F6B; border-radius: 40% 60% 0 0 / 50% 60% 0 0; transform: rotate(-10deg); }
-.hand__thumb { position: absolute; left: 24%; top: 46%; width: 15%; height: 26%; background: #D9A07B; border-radius: 50px; transform: rotate(-38deg); z-index: 3; }
-.hand__fingers { position: absolute; right: 18%; top: 34%; width: 12%; height: 46%; z-index: 1; display: grid; gap: 4%; }
-.hand__fingers i { display: block; background: #D9A07B; border-radius: 30px; }
-.phone { position: absolute; left: 30%; top: 4%; width: 46%; aspect-ratio: 9 / 18.5; background: #111; border-radius: 28px; padding: 6px; transform: rotate(-8deg); z-index: 2; box-shadow: 0 30px 50px rgba(0,0,0,.28); transition: transform .6s cubic-bezier(.2,.8,.2,1); }
-.hand:hover .phone { transform: rotate(-4deg) translateY(-6px); }
-.phone__screen { height: 100%; border-radius: 22px; background: var(--paper); overflow: hidden; display: flex; flex-direction: column; font-size: 10px; }
-.phone__top { background: var(--red); color: var(--white); padding: 18px 12px 14px; }
-.phone__top img { height: 9px; width: auto; }
-.phone__pts { font-weight: 800; font-size: 26px; letter-spacing: -0.03em; line-height: 1; margin-top: 12px; }
-.phone__lbl { font-size: 8px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; opacity: .85; }
-.phone__bar { height: 5px; background: rgba(255,255,255,.3); border-radius: 9px; margin-top: 8px; overflow: hidden; }
-.phone__bar i { display: block; height: 100%; width: 82%; background: var(--white); border-radius: 9px; }
-.phone__body { padding: 10px; display: grid; gap: 7px; }
-.phone__item { background: var(--white); border-radius: 10px; padding: 6px; display: flex; align-items: center; gap: 7px; font-weight: 700; line-height: 1.15; }
-.phone__item img { width: 30px; height: 30px; object-fit: contain; }
-.phone__item small { display: block; font-weight: 500; color: var(--muted); font-size: 8px; }
-.phone__item b { margin-left: auto; color: var(--red); font-size: 9px; }
-.hand__icon { position: absolute; right: -2%; top: 2%; width: 26%; z-index: 4; filter: drop-shadow(0 14px 18px rgba(0,0,0,.25)); animation: bob 4s ease-in-out infinite; }
-@keyframes bob { 50% { transform: translateY(-10px) rotate(4deg); } }
+/* Iconița aplicației, plutind (umbra de sub ea e în imagine) */
+.loyal__m { justify-self: center; width: min(76%, 400px); height: auto; animation: bob 4s ease-in-out infinite; }
+@keyframes bob { 50% { transform: translateY(-10px); } }
 
 /* ---------- FOOTER ---------- */
 .footer { background: var(--ink); color: #C9C3BF; overflow: hidden; }
@@ -358,7 +340,7 @@ img { display: block; max-width: 100%; height: auto; }
       <li><a href="locatii.html">Locații</a></li>
       <li><a href="cariera.html">Carieră</a></li>
       <li><a href="contact.html">Contact</a></li>
-      <li><a href="en/index.html" class="nav__lang">EN</a></li>
+      <li><a href="en/index.html" class="nav__lang" hreflang="en">EN</a></li>
     </ul>
   </div>
 </header>
@@ -468,28 +450,7 @@ img { display: block; max-width: 100%; height: auto; }
         </form>
       </div>
 
-      <div class="hand" aria-hidden="true">
-        <div class="hand__blob"></div>
-        <div class="hand__fingers"><i></i><i></i><i></i><i></i></div>
-        <div class="phone">
-          <div class="phone__screen">
-            <div class="phone__top">
-              <img src="icons/LogoMesopotamia_darkmode.svg" alt="">
-              <div class="phone__pts">1.240</div>
-              <div class="phone__lbl">puncte Meso</div>
-              <div class="phone__bar"><i></i></div>
-            </div>
-            <div class="phone__body">
-              <div class="phone__item"><img src="images/products/kebab/DonerKebab_Curcan-480.webp" alt="">Döner gratuit<small>la 1.500 puncte</small><b>260</b></div>
-              <div class="phone__item"><img src="images/products/cafea/Cappuccino_Coffee_NoShadow_600px600px-480.webp" alt="">Cappuccino<small>ofertă de dimineață</small><b>−20%</b></div>
-              <div class="phone__item"><img src="images/products/cartofi-sosuri/cartofi-prajiti-480.webp" alt="">Cartofi<small>la orice meniu</small><b>+1</b></div>
-            </div>
-          </div>
-        </div>
-        <div class="hand__arm"></div>
-        <div class="hand__thumb"></div>
-        <img class="hand__icon" src="images/promo/meso-app/AppMockup_3D.png" alt="">
-      </div>
+      <img class="loyal__m" src="images/promo/meso-app/AppMockup_3D.png" alt="" width="1297" height="1361" loading="lazy">
     </div>
   </div>
 </section>
@@ -670,6 +631,6 @@ if ('serviceWorker' in navigator && location.protocol.indexOf('http') === 0 &&
   <a href="contact.html" class="nav-bottom__item"><i class="ph ph-envelope" aria-hidden="true"></i><span>Contact</span></a>
 </nav>
 
-<script src="js/drawer.js?v=4" defer></script>
+<script src="js/drawer.js?v=5" defer></script>
 </body>
 </html>

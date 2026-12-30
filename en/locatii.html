@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en" data-root="../">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#0B0B0B">
+  <link rel="manifest" href="../manifest.webmanifest">
+  <link rel="icon" type="image/png" sizes="32x32" href="../icons/app/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="48x48" href="../icons/app/favicon-48.png">
+  <link rel="apple-touch-icon" href="../icons/app/apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Mesopotamia">
+  <meta name="description" content="Mesopotamia: find the restaurant closest to you. More than 100 locations all over Romania.">
+  <title>Locations | Mesopotamia®</title>
+  <link rel="alternate" hreflang="ro" href="../locatii.html">
+  <link rel="alternate" hreflang="en" href="locatii.html">
+
+
+  <link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/regular/style.css">
+  <link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/bold/style.css">
+
+  <!-- Leaflet -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.css">
+  <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@5.24.2/dist/maplibre-gl.css">
+
+  <link rel="stylesheet" href="../css/fonts.css?v=2">
+  <link rel="stylesheet" href="../css/more.css?v=6">
+  <link rel="stylesheet" href="../css/layout.css?v=25">
+  <link rel="stylesheet" href="../css/acasa-theme.css?v=3">
+  <link rel="stylesheet" href="../css/locatii.css?v=17">
+  <script>(function(){if(localStorage.getItem('theme')!=='dark')document.documentElement.dataset.theme='light';})()</script>
+
+</head>
+<body class="page-locatii">
+  <!-- Fâșia neagră de sub bara de stare (css/more.css) -->
+  <div class="statusbar" aria-hidden="true"></div>
+
+  <!-- HEADER -->
+  <header class="header" id="header">
+    <div class="container">
+      <nav class="nav" aria-label="Main navigation">
+        <a href="index.html" class="nav__logo" aria-label="Mesopotamia home page">
+          <img src="../icons/LogoMesopotamia_darkmode.svg" alt="Mesopotamia" class="nav__logo-img nav__logo--dark">
+          <img src="../icons/LogoMesopotamia_lightmode.svg" alt="Mesopotamia" class="nav__logo-img nav__logo--light">
+        </a>
+        <ul class="nav__links" id="navLinks" role="list">
+          <li><a href="index.html"       class="nav__link">Home</a></li>
+          <li><a href="meniu.html"       class="nav__link">Menu</a></li>
+          <li><a href="locatii.html" class="nav__link nav__link--active">Locations</a></li>
+          <li class="nav__item--desktop"><a href="cariera.html" class="nav__link">Careers</a></li>
+          <li><a href="contact.html"     class="nav__link">Contact</a></li>
+          <li class="nav__actions-mobile">
+            <a href="../locatii.html" class="nav__lang" lang="ro" hreflang="ro" aria-label="Română">
+              <i class="ph-bold ph-globe" aria-hidden="true"></i>
+              <span>RO</span>
+            </a>
+          </li>
+
+        </ul>
+        <div class="nav__actions">
+          <a href="../locatii.html" class="nav__lang" lang="ro" hreflang="ro" aria-label="Română">
+            <i class="ph-bold ph-globe" aria-hidden="true"></i>
+            <span>RO</span>
+          </a>
+          <button class="nav__hamburger" id="navHamburger" aria-label="Open menu" aria-expanded="false" aria-controls="navLinks">
+            <span aria-hidden="true"></span>
+            <span aria-hidden="true"></span>
+            <span aria-hidden="true"></span>
+          </button>
+        </div>
+      </nav>
+    </div>
+  </header>
+  <!-- Ecranul de încărcare (js/loader.js): așteaptă harta -->
+  <script src="../js/loader.js?v=1" data-wait="locatii:ready"></script>
+
+
+  <!-- LOCAȚII: harta pe tot ecranul, iar peste ea căutarea, filtrele și
+       panoul cu restaurantele (în stânga pe calculator, foaie care se trage
+       de jos pe telefon). Lista și detaliile se construiesc în js/locatii.js. -->
+  <main class="loc" id="loc">
+    <h1 class="sr-only">Mesopotamia restaurants</h1>
+
+    <div class="loc-map" id="locMap" role="region" aria-label="Map of Mesopotamia restaurants"></div>
+
+    <!-- Sus: căutarea și filtrele -->
+    <div class="loc-top" id="locTop">
+      <!-- Caută doar la Enter (sau „Caută” pe tastatura telefonului) -->
+      <form class="loc-search" id="locSearchForm" role="search" action="#" novalidate>
+        <i class="ph-bold ph-magnifying-glass" aria-hidden="true"></i>
+        <input type="search" id="locSearch" placeholder="Search for a city or a restaurant" aria-label="Search for a restaurant" autocomplete="off" enterkeyhint="search" aria-controls="locList">
+        <button type="button" class="loc-search__clear" id="locSearchClear" aria-label="Clear search" hidden>
+          <i class="ph-bold ph-x" aria-hidden="true"></i>
+        </button>
+      </form>
+
+      <div class="loc-chips" id="locChips" role="group" aria-label="Filters">
+        <!-- Iconițe pline (Phosphor Fill), ca în bara de categorii din Meniu -->
+        <button type="button" class="loc-chip" data-filter="openNow" aria-pressed="false"><svg class="loc-ico" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24Zm56,112H128a8,8,0,0,1-8-8V72a8,8,0,0,1,16,0v48h48a8,8,0,0,1,0,16Z"/></svg>Open now</button>
+        <button type="button" class="loc-chip" data-filter="mesoCafe" aria-pressed="false"><svg class="loc-ico" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M208,80H32a8,8,0,0,0-8,8v48a96.3,96.3,0,0,0,32.54,72H32a8,8,0,0,0,0,16H208a8,8,0,0,0,0-16H183.46a96.59,96.59,0,0,0,27-40.09A40,40,0,0,0,248,128v-8A40,40,0,0,0,208,80Zm24,48a24,24,0,0,1-17.2,23,95.78,95.78,0,0,0,1.2-15V97.38A24,24,0,0,1,232,120ZM112,56V24a8,8,0,0,1,16,0V56a8,8,0,0,1-16,0Zm32,0V24a8,8,0,0,1,16,0V56a8,8,0,0,1-16,0ZM80,56V24a8,8,0,0,1,16,0V56a8,8,0,0,1-16,0Z"/></svg>Meso Cafe</button>
+        <button type="button" class="loc-chip" data-filter="mesoKids" aria-pressed="false"><svg class="loc-ico" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M134.16,24.1a4,4,0,0,0-3.56,1.81C120.3,41.48,120,55.79,120,56a8,8,0,0,0,9.68,7.79A8.24,8.24,0,0,0,136,55.68,8,8,0,0,1,144.8,48a8.14,8.14,0,0,1,7.2,8.23,24,24,0,0,1-48-.27c0-.63.09-10.78,5.44-24a4,4,0,0,0-4.59-5.39A104.16,104.16,0,0,0,24.07,131.66C26,186.72,71.23,231,126.32,231.9a104,104,0,0,0,7.84-207.8ZM80,127.91a12,12,0,1,1,12,12A12,12,0,0,1,80,127.91Zm80.27,54.77a61,61,0,0,1-64.54,0,8,8,0,0,1,8.54-13.54,45,45,0,0,0,47.46,0,8,8,0,0,1,8.54,13.54ZM164,139.91a12,12,0,1,1,12-12A12,12,0,0,1,164,139.91Z"/></svg>Meso Kids</button>
+        <button type="button" class="loc-chip" data-filter="terasa" aria-pressed="false"><svg class="loc-ico" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M240,126.63A112.21,112.21,0,0,0,128,24h0A112.21,112.21,0,0,0,16.05,126.63,16,16,0,0,0,32,144h88v56a32,32,0,0,0,64,0,8,8,0,0,0-16,0,16,16,0,0,1-32,0V144h88a16,16,0,0,0,16-17.37ZM32,128a96.15,96.15,0,0,1,76.2-85.89C96.48,58,81.85,86.11,80.17,128H32Zm143.83,0c-1.68-41.89-16.31-70-28-85.94A96.07,96.07,0,0,1,224,128Z"/></svg>Terrace</button>
+        <button type="button" class="loc-chip" data-filter="glovo" aria-pressed="false"><svg class="loc-ico" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M216,40H40A16,16,0,0,0,24,56V200a16,16,0,0,0,16,16H216a16,16,0,0,0,16-16V56A16,16,0,0,0,216,40Zm-88,96A48.05,48.05,0,0,1,80,88a8,8,0,0,1,16,0,32,32,0,0,0,64,0,8,8,0,0,1,16,0A48.05,48.05,0,0,1,128,136Z"/></svg>Glovo</button>
+        <button type="button" class="loc-chip" data-filter="wolt" aria-pressed="false"><svg class="loc-ico" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M216,40V224a8,8,0,0,1-16,0V176H152a8,8,0,0,1-8-8,268.75,268.75,0,0,1,7.22-56.88c9.78-40.49,28.32-67.63,53.63-78.47A8,8,0,0,1,216,40Zm-96.11-1.31a8,8,0,1,0-15.78,2.63L111.89,88H88V40a8,8,0,0,0-16,0V88H48.11l7.78-46.68a8,8,0,1,0-15.78-2.63l-8,48A8.17,8.17,0,0,0,32,88a48.07,48.07,0,0,0,40,47.32V224a8,8,0,0,0,16,0V135.32A48.07,48.07,0,0,0,128,88a8.17,8.17,0,0,0-.11-1.31Z"/></svg>Wolt</button>
+      </div>
+    </div>
+
+    <!-- Panoul cu restaurantele: lista sau detaliile unuia -->
+    <section class="loc-panel" id="locPanel" aria-label="Restaurants">
+      <div class="loc-panel__grab" aria-hidden="true"><span></span></div>
+
+      <div class="loc-view loc-view--list" id="locListView">
+        <div class="loc-list__head">
+          <p class="loc-list__count" id="locCount" aria-live="polite">Loading restaurants</p>
+          <p class="loc-list__sort" id="locSort" hidden>Closest first</p>
+        </div>
+        <ul class="loc-list" id="locList"></ul>
+      </div>
+
+      <div class="loc-view loc-view--detail" id="locDetail" hidden></div>
+
+      <!-- Mereu jos în panou (pagina nu are footer) -->
+      <p class="loc-legal">
+        <span>© 2026 Mesopotamia.ro</span>
+        <a href="privacy.html">Privacy</a> <a href="cookies.html">Cookies</a> <a href="termeni.html">Terms</a>
+      </p>
+    </section>
+
+    <!-- Butoanele hărții: locația mea și zoom -->
+    <div class="loc-ctrls" id="locCtrls">
+      <button type="button" class="loc-ctrl loc-ctrl--locate" id="locLocate" aria-label="Restaurants near me" aria-pressed="false">
+        <i class="ph-bold ph-crosshair" aria-hidden="true"></i>
+      </button>
+      <div class="loc-ctrl-group">
+        <button type="button" class="loc-ctrl" id="locZoomIn" aria-label="Zoom in"><i class="ph-bold ph-plus" aria-hidden="true"></i></button>
+        <button type="button" class="loc-ctrl" id="locZoomOut" aria-label="Zoom out"><i class="ph-bold ph-minus" aria-hidden="true"></i></button>
+      </div>
+    </div>
+
+    <div class="loc-toast" id="locToast" role="status" aria-live="polite"></div>
+  </main>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="https://unpkg.com/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js"></script>
+  <script src="../js/main.js?v=10"></script>
+  <!-- Harta de bază vectorială, cu numele locurilor în română -->
+  <script src="https://unpkg.com/maplibre-gl@5.24.2/dist/maplibre-gl.js"></script>
+  <script src="https://unpkg.com/@maplibre/maplibre-gl-leaflet@0.1.4/leaflet-maplibre-gl.js"></script>
+  <script src="../js/locatii.js?v=19"></script>
+
+  <nav class="nav-bottom" id="navBottom" aria-label="Main navigation">
+    <a href="index.html"      class="nav-bottom__item"><i class="ph-bold ph-house"></i><span>Home</span></a>
+    <a href="meniu.html"      class="nav-bottom__item"><i class="ph-bold ph-fork-knife"></i><span>Menu</span></a>
+    <a href="locatii.html"class="nav-bottom__item"><i class="ph-bold ph-map-pin"></i><span>Locations</span></a>
+    <a href="contact.html"    class="nav-bottom__item"><i class="ph ph-envelope"></i><span>Contact</span></a>
+  </nav>
+
+<script src="../js/drawer.js?v=5" defer></script>
+</body>
+</html>

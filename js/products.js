@@ -2,11 +2,22 @@
   const main = document.getElementById('meniuContent');
   if (!main) return;
 
+  /* Pagina în engleză (en/meniu.html): textele vin din câmpurile „_en” din
+     products.json, lângă cele românești. Ce nu are „_en” rămâne ca în română.
+     data-root („../”, pe <html>) duce din en/ în folderul site-ului. */
+  var EN = document.documentElement.lang === 'en';
+  var P = document.documentElement.dataset.root || '';
+  var T = EN ? { promo: 'OFFER', isNew: 'New' } : { promo: 'PROMOȚIE', isNew: 'Nou' };
+
   var _categories = [];
 
+  /* Curcan, Mediu etc.: în linkuri și în date rămân românești, doar se afișează tradus */
+  var _labels = {};
+  function label(text) { return _labels[text] || text; }
+
   /* Produsele din categoria Noutăți primesc eticheta NOU oriunde apar în meniu
-     (după nume), ca să nu fie marcate de două ori în products.json. */
-  var _newNames = {};
+     (după id), ca să nu fie marcate de două ori în products.json. */
+  var _newIds = {};
 
   /* Săgeata din cerc de sub poză — aceeași ca pe cardurile de pe Acasă */
   var ARROW = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
@@ -22,17 +33,15 @@
       .replace(/'/g, '&#39;');
   }
 
-  fetch('data/products.json')
+  fetch(P + 'data/products.json')
     .then(function (r) { return r.json(); })
     .then(function (data) {
       resolveRefs(data.categories);
+      if (EN) translate(data);
       _categories = data.categories;
       data.categories.forEach(function (cat) {
         if (cat.id !== 'noutati') return;
-        cat.products.forEach(function (p) {
-          _newNames[p.name] = true;
-          if (p._refName) _newNames[p._refName] = true; /* trimitere redenumită */
-        });
+        cat.products.forEach(function (p) { _newIds[p.id] = true; });
       });
       renderCategories(data.categories);
       document.dispatchEvent(new CustomEvent('products:rendered'));
@@ -64,12 +73,20 @@
         Object.keys(p).forEach(function (k) {
           if (k !== 'cat' && k !== 'ref' && k !== 'name') copy[k] = p[k];
         });
-        if (p.name) {
-          copy.name = p.name;
-          copy._refName = found.name; /* ca eticheta NOU să ajungă și la original */
-        }
+        if (p.name) copy.name = p.name;
         return copy;
       }).filter(Boolean);
+    });
+  }
+
+  function translate(data) {
+    _labels = data.labels_en || {};
+    data.categories.forEach(function (cat) {
+      cat.title = cat.title_en || cat.title;
+      cat.products.forEach(function (p) {
+        p.name = p.name_en || p.name;
+        p.desc = p.desc_en || p.desc;
+      });
     });
   }
 
@@ -98,13 +115,13 @@
      originale (mult mai mari): nume-480.webp pentru carduri pe telefon,
      nume-960.webp pentru ecrane mari și modal. Vezi images/products/. */
   function webp(src, w) {
-    return /^images\/products\/.+\.(png|jpe?g)$/i.test(src || '')
-      ? src.replace(/\.(png|jpe?g)$/i, '-' + w + '.webp') : src;
+    return P + (/^images\/products\/.+\.(png|jpe?g)$/i.test(src || '')
+      ? src.replace(/\.(png|jpe?g)$/i, '-' + w + '.webp') : src);
   }
 
   function cardImg(p, eager) {
     var s480 = webp(p.img, 480), s960 = webp(p.img, 960);
-    var set = s480 !== p.img ? ' srcset="' + esc(s480) + ' 480w, ' + esc(s960) + ' 960w" sizes="(max-width: 768px) 46vw, 400px"' : '';
+    var set = s480 !== s960 ? ' srcset="' + esc(s480) + ' 480w, ' + esc(s960) + ' 960w" sizes="(max-width: 768px) 46vw, 400px"' : '';
     return '<img src="' + esc(s480) + '"' + set + ' alt="' + esc(p.name) + '" class="product-card__img"' +
       (eager ? ' loading="eager" fetchpriority="high"' : ' loading="lazy"') + ' decoding="async"' + imgScaleAttr(p) + '>';
   }
@@ -125,8 +142,8 @@
     return '<div class="product-card reveal" data-cat="' + ci + '" data-prod="' + pi + '" role="button" tabindex="0" aria-label="' + esc(p.name) + '">' +
       '<div class="product-card__img-wrap">' +
       cardImg(p, ci === 0 && pi < 4) + /* primele carduri de pe ecran se încarcă imediat */
-      (p.promotie ? '<span class="product-card__promo-tag">PROMOȚIE</span>' : '') +
-      (_newNames[p.name] ? '<span class="product-card__new">Nou</span>' : '') +
+      (p.promotie ? '<span class="product-card__promo-tag">' + T.promo + '</span>' : '') +
+      (_newIds[p.id] ? '<span class="product-card__new">' + T.isNew + '</span>' : '') +
       '</div>' +
       '<div class="product-card__info">' +
       '<div class="product-card__row">' +
@@ -259,7 +276,7 @@
       var btn = document.createElement('button');
       btn.type = 'button';
       btn.className = 'modal-switch__btn';
-      btn.textContent = opt.label;
+      btn.textContent = label(opt.label);
       btn.addEventListener('click', function () { select(i); });
       box.appendChild(btn);
       return btn;
@@ -346,7 +363,7 @@
     var meat = 0;
     renderSwitch(M.modalMeats, p.meats, function (m) {
       var i = p.meats.indexOf(m);
-      var alt = p.name + ', ' + m.label;
+      var alt = p.name + ', ' + label(m.label);
       if (!opened) {
         M.modalImg.src = webp(m.img, 960);
         M.modalImg.alt = alt;

@@ -622,20 +622,32 @@
 }
 
 
-/* ---------- Carieră: fotografia, pe toată lățimea coloanei ---------- */
+/* ---------- Carieră: colega decupată pe verde, ca pe pagina Carieră ---------- */
 .ct-photo {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  align-items: end;
   margin: 0;
   border-radius: 16px;
   overflow: hidden;
   aspect-ratio: 4 / 3;
-  background: var(--acasa-tile);
+  background: var(--acasa-green);
 }
 
-.ct-photo img {
+.ct-photo svg {
+  position: absolute;
+  inset: 0;
   width: 100%;
   height: 100%;
-  object-fit: cover;
-  display: block;
+}
+
+/* Lipită de marginea de jos, cu puțin verde deasupra capului */
+.ct-photo img {
+  position: absolute;
+  bottom: 0;
+  width: auto;
+  height: 94%;
 }
 
 
@@ -661,6 +673,7 @@
 .ct .contact-textarea {
   font-family: var(--font-acasa);
   font-size: 16px; /* sub 16px iOS face zoom pe input */
+  text-overflow: ellipsis;
   padding: 12px 20px;
   background: var(--acasa-paper);
   border: 2px solid var(--acasa-tile);
@@ -793,6 +806,11 @@
 @media (min-width: 520px) {
   .contact-form__row--2 {
     grid-template-columns: repeat(2, 1fr);
+  }
+
+  /* Oraș și restaurant: numele restaurantului să încapă întreg */
+  .contact-form__row--place {
+    grid-template-columns: minmax(0, 1fr) minmax(min(284px, 64%), 1fr);
   }
 }
 
@@ -1051,7 +1069,167 @@
 
 
 
-/* ---------- ZIUA/ORA: calendarul mic (js/contact.js) ---------- */
+/* ---------- LISTELE DERULANTE ---------- */
+/* Câmpul: ca celelalte, cu săgeată în dreapta */
+.ct .contact-select {
+  appearance: none;
+  -webkit-appearance: none;
+  min-width: 0;
+  padding: 12px 44px 12px 20px;
+  font-family: var(--font-acasa);
+  font-size: 16px; /* sub 16px iOS face zoom pe câmp */
+  min-height: 48px; /* aceeași înălțime ca inputurile */
+  line-height: normal;
+  text-overflow: ellipsis;
+  color: var(--acasa-ink);
+  background: var(--acasa-paper) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%236B625D' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 9l7 7 7-7'/%3E%3C/svg%3E") no-repeat right 18px center;
+  border: 2px solid var(--acasa-tile);
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+.ct .contact-select:focus {
+  border-color: var(--acasa-ink);
+}
+
+/* Cât nu e nimic ales, textul e gri, ca un placeholder */
+.ct .contact-select:has(option[value=""]:checked) {
+  color: var(--color-text-dim);
+}
+
+.ct .contact-select option {
+  color: var(--acasa-ink);
+}
+
+.ct .contact-field[aria-invalid="true"] .contact-select {
+  border-color: var(--acasa-red);
+}
+
+.ct .ct-pick.is-open .contact-select {
+  border-color: var(--acasa-ink);
+}
+
+/* Lista deschisă, pe calculator: panou alb rotunjit, în stilul calendarului.
+   Sub 900px se deschide ca foaie de jos (mai jos). În browserele care nu
+   știu încă appearance: base-select rămâne lista lor. */
+@supports (appearance: base-select) {
+  @media (min-width: 900px) and (hover: hover) and (pointer: fine) {
+    .ct :is(.contact-select, .ct-cal__sel),
+    .ct :is(.contact-select, .ct-cal__sel)::picker(select) {
+      appearance: base-select;
+    }
+
+    .ct :is(.contact-select, .ct-cal__sel)::picker-icon,
+    .ct :is(.contact-select, .ct-cal__sel) option::checkmark,
+    .ct .contact-select option[value=""] {
+      display: none;
+    }
+
+    .ct :is(.contact-select, .ct-cal__sel)::picker(select) {
+      box-sizing: border-box;
+      max-height: 336px;
+      margin: 8px 0;
+      padding: 10px;
+      border: 0;
+      border-radius: 22px;
+      background: var(--color-white);
+      color: var(--acasa-ink);
+      box-shadow: 0 2px 6px rgba(11, 11, 11, .06), 0 18px 48px rgba(11, 11, 11, .16);
+      scrollbar-width: thin;
+      scrollbar-color: rgba(11, 11, 11, .22) transparent;
+      /* sub câmp; deasupra doar dacă jos nu are loc */
+      position-try-order: normal;
+      position-try-fallbacks: flip-block;
+    }
+
+    .ct .contact-select:open {
+      border-color: var(--acasa-ink);
+    }
+
+    .ct :is(.contact-select, .ct-cal__sel):open::picker(select) {
+      animation: ct-cal-in .18s cubic-bezier(.2, .8, .2, 1);
+    }
+
+    .ct :is(.contact-select, .ct-cal__sel) option {
+      display: flex;
+      align-items: center;
+      min-height: 40px;
+      padding: 0 14px;
+      border-radius: 999px;
+      font-size: 15px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background-color .15s ease, color .15s ease;
+    }
+
+    .ct :is(.contact-select, .ct-cal__sel) option:hover {
+      background: var(--acasa-paper);
+    }
+
+    .ct :is(.contact-select, .ct-cal__sel) option:checked {
+      background: var(--acasa-ink);
+      color: var(--color-white);
+    }
+
+    .ct :is(.contact-select, .ct-cal__sel) option:disabled {
+      background: none;
+      color: var(--acasa-ink);
+      opacity: .25;
+      cursor: default;
+    }
+
+    .ct :is(.contact-select, .ct-cal__sel) option:focus-visible {
+      outline: 2px solid var(--acasa-ink);
+      outline-offset: 1px;
+    }
+
+    /* Cele din calendar: textul la mijlocul butonului */
+    .ct .ct-cal__sel {
+      align-items: center;
+    }
+
+    /* Panourile lor: mai mici, ca toate lunile să încapă */
+    .ct .ct-cal__sel::picker(select) {
+      max-height: 352px;
+      margin: 6px 0;
+      padding: 6px;
+      border-radius: 14px;
+    }
+
+    .ct .ct-cal__sel option {
+      min-height: 28px;
+      padding: 0 10px;
+      border-radius: 8px;
+      font-size: 14px;
+    }
+
+    /* Ce e ales se vede la mijlocul listei. Nu și la capete, unde lista
+       n-are cum să coboare: acolo s-ar derula pagina în locul ei */
+    .ct .ct-cal__sel option:nth-child(n + 6):nth-last-child(n + 6) {
+      scroll-margin-block: 150px;
+    }
+
+    .ct .ct-cal__sel option:checked {
+      background: var(--acasa-red);
+    }
+
+    .ct .ct-cal__sel option:focus-visible {
+      outline-offset: -2px;
+    }
+  }
+}
+
+@media (hover: hover) {
+  .ct .contact-select:where(:hover) {
+    border-color: rgba(11, 11, 11, .3);
+  }
+}
+
+
+/* ---------- CALENDARUL (js/contact.js) ----------
+   Același la Ziua/Ora și la data nașterii de pe Carieră: săgeți
+   în relief, luna și anul ca două liste, o linie sub ele, zilele
+   lunilor vecine cu gri, ziua aleasă într-un pătrat rotunjit. */
 .ct-date {
   position: relative;
 }
@@ -1060,6 +1238,12 @@
   cursor: pointer;
   caret-color: transparent;
   padding-right: 52px;
+}
+
+/* Data nașterii se poate și scrie, pe calculator */
+.ct .ct-date .contact-input:read-write {
+  cursor: text;
+  caret-color: auto;
 }
 
 .ct .ct-date.is-open .contact-input {
@@ -1078,16 +1262,18 @@
 
 .ct-cal {
   position: absolute;
-  top: calc(100% + 8px);
+  top: calc(100% + 6px);
   left: 0;
   z-index: 40;
   width: min(340px, 100%);
-  padding: 14px 16px 16px;
+  padding: 16px;
   background: #FFFFFF;
-  border-radius: 22px;
+  border-radius: 18px;
   box-shadow: 0 2px 6px rgba(11, 11, 11, .06), 0 18px 48px rgba(11, 11, 11, .16);
   color: var(--acasa-ink);
+  outline: none;
   animation: ct-cal-in .18s cubic-bezier(.2, .8, .2, 1);
+  scroll-margin-bottom: 22px; /* la deschidere nu se lipește de marginea ecranului */
 }
 
 .ct-cal[hidden] {
@@ -1109,144 +1295,143 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  margin-bottom: 8px;
+  gap: 6px;
+  margin-bottom: 10px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid rgba(11, 11, 11, .14);
 }
 
-.ct-cal__month {
-  margin: 0;
-  font-size: 16px;
-  font-weight: 600;
+/* Butoanele albe, în relief: săgețile și „Acum” */
+.ct-cal__nav,
+.ct-cal__btn--ghost {
+  background: #FFFFFF;
+  color: var(--acasa-ink);
+  box-shadow: 0 1px 2px rgba(11, 11, 11, .06), 0 4px 12px rgba(11, 11, 11, .10);
 }
 
 .ct-cal__nav {
+  flex: none;
   width: 38px;
   height: 38px;
   display: grid;
   place-items: center;
   border: 0;
-  border-radius: 50%;
-  background: transparent;
-  color: var(--acasa-ink);
-  font-size: 17px;
+  border-radius: 11px;
+  font-size: 15px;
   cursor: pointer;
-  transition: background-color .15s ease, opacity .15s ease;
-}
-
-.ct-cal__nav:hover:not(:disabled) {
-  background: var(--acasa-paper);
+  transition: background-color .15s ease;
 }
 
 .ct-cal__nav:disabled {
-  opacity: .25;
+  color: rgba(11, 11, 11, .25);
   cursor: default;
 }
 
-/* La alegerea orei, săgețile lunii nu au ce căuta */
-.ct-cal.is-time .ct-cal__nav {
-  visibility: hidden;
+/* Listele: luna și anul în mijloc sus, ora și minutul jos */
+.ct-cal__pick {
+  display: flex;
+  justify-content: center;
+  gap: 6px;
+  min-width: 0;
 }
 
-.ct-cal__body {
-  display: grid;
-  align-content: center;
+.ct-cal__sel {
+  appearance: none;
+  -webkit-appearance: none;
+  height: 38px;
+  padding: 0 25px 0 12px;
+  border: 0;
+  border-radius: 11px;
+  background: var(--acasa-paper) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='11' height='11' viewBox='0 0 24 24' fill='none' stroke='%236B625D' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 9l7 7 7-7'/%3E%3C/svg%3E") no-repeat right 9px center;
+  color: var(--acasa-ink);
+  font-family: var(--font-acasa);
+  font-size: 16px; /* sub 16px iOS face zoom */
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+  transition: background-color .15s ease;
 }
+
+/* Lățime fixă: săgețile nu se mută de la „Mai” la „Septembrie” */
+.ct-cal__sel--m { width: 128px; }
+.ct-cal__sel--y { width: 78px; }
+.ct-cal__sel--h,
+.ct-cal__sel--min { width: 62px; }
 
 .ct-cal__grid {
   display: grid;
   grid-template-columns: repeat(7, 1fr);
-  gap: 2px;
-}
-
-.ct-cal__grid--hours {
-  grid-template-columns: repeat(6, 1fr);
-  gap: 6px;
-}
-
-.ct-cal__grid--minutes {
-  grid-template-columns: repeat(4, 1fr);
-  gap: 6px;
+  gap: 4px 0;
 }
 
 .ct-cal__wd {
-  padding: 4px 0 6px;
-  font-size: 12px;
-  font-weight: 600;
+  padding: 2px 0 6px;
+  font-size: 13px;
+  font-weight: 500;
   text-align: center;
-  color: var(--acasa-muted);
+  color: var(--color-text-dim);
 }
 
 .ct-cal__day,
-.ct-cal__cell {
+.ct-cal__out {
+  justify-self: center;
+  width: 100%;
+  max-width: 38px;
+  height: 38px;
   border: 0;
+  border-radius: 10px;
   background: transparent;
   color: var(--acasa-ink);
   font-family: var(--font-acasa);
-  font-size: 14px;
-  font-weight: 500;
+  font-size: 15px;
+  font-weight: 600;
   font-variant-numeric: tabular-nums;
-  cursor: pointer;
-  transition: background-color .15s ease, color .15s ease;
 }
 
 .ct-cal__day {
-  aspect-ratio: 1;
-  min-height: 36px;
-  border-radius: 50%;
-}
-
-.ct-cal__cell {
-  height: 40px;
-  border-radius: 999px;
-  background: var(--acasa-paper);
-  font-size: 15px;
-}
-
-.ct-cal__day:hover:not(:disabled),
-.ct-cal__cell:hover:not(:disabled) {
-  background: var(--acasa-tile);
+  cursor: pointer;
+  transition: background-color .15s ease, color .15s ease;
 }
 
 .ct-cal__day.is-today {
   box-shadow: inset 0 0 0 1.5px var(--acasa-red);
 }
 
-.ct-cal__day[aria-pressed="true"],
-.ct-cal__cell[aria-pressed="true"],
-.ct-cal__day[aria-pressed="true"]:hover,
-.ct-cal__cell[aria-pressed="true"]:hover {
+.ct-cal__day[aria-pressed="true"] {
   background: var(--acasa-red);
   color: #FFFFFF;
   box-shadow: none;
 }
 
-/* Zilele și orele din viitor: se văd, dar nu se pot alege */
-.ct-cal__day:disabled,
-.ct-cal__cell:disabled {
-  color: rgba(11, 11, 11, .2);
+/* Zilele lunilor vecine și cele din viitor: se văd, dar nu se pot alege */
+.ct-cal__out,
+.ct-cal__day:disabled {
+  color: rgba(11, 11, 11, .3);
+  font-weight: 500;
   cursor: default;
 }
 
-.ct-cal__cell:disabled {
-  background: transparent;
+.ct-cal__out {
+  display: grid;
+  place-items: center;
 }
 
-/* Rândul cu ora: eticheta în stânga, ora ca o singură capsulă
-   „16 : 40” în dreapta; fiecare jumătate deschide grila ei */
+/* Rândul cu ora: eticheta lângă numere, la mijloc, ca luna și anul */
 .ct-cal__time {
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  margin-top: 12px;
-  padding-top: 12px;
-  border-top: 1px solid rgba(11, 11, 11, .08);
+  justify-content: center;
+  gap: 14px;
+  margin-top: 10px;
+  padding-top: 14px;
+  border-top: 1px solid rgba(11, 11, 11, .14);
 }
 
 .ct-cal__label {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  font-size: 14px;
+  font-size: 15px;
   font-weight: 600;
 }
 
@@ -1258,62 +1443,31 @@
 .ct-cal__clock {
   display: inline-flex;
   align-items: center;
-  gap: 2px;
-  padding: 3px;
-  border-radius: 999px;
-  background: var(--acasa-paper);
-  box-shadow: inset 0 0 0 1.5px var(--acasa-tile);
-}
-
-.ct-cal__seg {
-  min-width: 52px;
-  height: 38px;
-  padding: 0 12px;
-  border: 0;
-  border-radius: 999px;
-  background: transparent;
-  color: var(--acasa-ink);
-  font-family: var(--font-acasa);
-  font-size: 17px;
-  font-weight: 600;
-  font-variant-numeric: tabular-nums;
-  cursor: pointer;
-  transition: background-color .15s ease, color .15s ease, box-shadow .15s ease;
-}
-
-.ct-cal__seg:hover {
-  background: #FFFFFF;
-  box-shadow: 0 1px 3px rgba(11, 11, 11, .08);
-}
-
-.ct-cal__seg[aria-expanded="true"],
-.ct-cal__seg[aria-expanded="true"]:hover {
-  background: var(--acasa-ink);
-  color: #FFFFFF;
-  box-shadow: none;
+  gap: 6px;
 }
 
 .ct-cal__colon {
-  padding: 0 1px;
-  font-size: 17px;
+  font-size: 16px;
   font-weight: 600;
   color: var(--acasa-muted);
 }
 
-/* Butoanele de jos: două jumătăți egale */
 .ct-cal__foot {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
+  display: flex;
+  justify-content: flex-end;
   gap: 8px;
-  margin-top: 14px;
+  margin-top: 12px;
+}
+
+.ct-cal__time + .ct-cal__foot {
+  margin-top: 16px;
 }
 
 .ct-cal__btn {
-  height: 44px;
+  height: 40px;
+  padding: 0 24px;
   border: 0;
-  border-radius: 999px;
-  background: var(--acasa-ink);
-  color: #FFFFFF;
+  border-radius: 11px;
   font-family: var(--font-acasa);
   font-size: 15px;
   font-weight: 600;
@@ -1321,22 +1475,307 @@
   transition: background-color .15s ease;
 }
 
-.ct-cal__btn:hover {
-  background: #2A2A2A;
-}
-
 .ct-cal__btn--ghost {
-  background: var(--acasa-paper);
-  color: var(--acasa-ink);
-  box-shadow: inset 0 0 0 1.5px var(--acasa-tile);
+  margin-right: auto;
 }
 
-.ct-cal__btn--ghost:hover {
+.ct-cal__btn--done {
+  background: var(--acasa-red);
+  color: #FFFFFF;
+}
+
+.ct-cal__btn--done:hover {
+  background: var(--acasa-red-deep);
+}
+
+/* Cât nu e aleasă nicio zi */
+.ct-cal__btn--done:disabled {
   background: var(--acasa-tile);
+  color: rgba(11, 11, 11, .38);
+  cursor: default;
+}
+
+@media (hover: hover) {
+  .ct-cal__nav:hover:not(:disabled),
+  .ct-cal__btn--ghost:hover,
+  .ct-cal__day:hover:not(:disabled, [aria-pressed="true"]) {
+    background: var(--acasa-paper);
+  }
+
+  .ct-cal__sel:hover {
+    background-color: var(--acasa-tile);
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .ct-cal {
+  .ct-cal,
+  .ct :is(.contact-select, .ct-cal__sel):open::picker(select) {
     animation: none;
+  }
+}
+
+
+/* ================================================
+   FOILE DE JOS (js/contact.js, MesoSheet)
+   Sub 900px, unde apare și bara de jos, calendarele și listele
+   urcă de jos ca fereastra produsului din Meniu: aceleași colțuri,
+   mâner, fundal și aceeași mișcare. Foile sunt position: fixed
+   chiar în pagină, deci părinții lor nu pot avea transform.
+   Stau peste header (1000) și sub bara de jos (1100).
+   ================================================ */
+.ct-sheet__title,
+.ct-shade,
+.ct-list {
+  display: none;
+}
+
+@media (max-width: 899px) {
+  body:has(.ct-sheet:not([hidden])) {
+    overflow: hidden;
+  }
+
+  .ct .ct-sheet {
+    --cell: clamp(32px, 4.8dvh, 42px); /* ziua: mai mică pe ecranele scunde */
+    --max: calc(100dvh - env(safe-area-inset-top, 0px) - 1rem - var(--nav-bottom-h) - var(--nav-bottom-safe));
+    display: block;
+    position: fixed;
+    inset: auto 0 calc(var(--nav-bottom-h) + var(--nav-bottom-safe));
+    z-index: 1002;
+    width: auto;
+    max-width: 480px;
+    max-height: var(--max);
+    margin-inline: auto;
+    padding: 0 16px 16px;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    touch-action: none;
+    background: #FFFFFF;
+    border-radius: 24px 24px 0 0;
+    box-shadow: none;
+    outline: none;
+    animation: none;
+    transition: transform .3s cubic-bezier(.32, .72, 0, 1), visibility 0s;
+  }
+
+  /* Închisă: coboară sub bara de jos și abia apoi dispare */
+  .ct .ct-sheet[hidden] {
+    visibility: hidden;
+    transform: translateY(100%);
+    transition: transform .3s cubic-bezier(.32, .72, 0, 1), visibility 0s .3s;
+  }
+
+  .ct-sheet__title {
+    display: block;
+    margin: 0;
+    padding-bottom: 12px;
+    font-size: 16px;
+    font-weight: 600;
+    line-height: 1.3;
+    text-align: center;
+  }
+
+  /* Mânerul */
+  .ct-sheet__title::before {
+    content: '';
+    display: block;
+    width: 40px;
+    height: 4px;
+    margin: 10px auto 12px;
+    border-radius: 999px;
+    background: #D9D9D9;
+  }
+
+  .ct-shade {
+    display: block;
+    position: fixed;
+    inset: 0;
+    z-index: 1001;
+    background: var(--color-overlay);
+    -webkit-backdrop-filter: blur(var(--overlay-blur));
+    backdrop-filter: blur(var(--overlay-blur));
+    opacity: 0;
+    visibility: hidden;
+    touch-action: none;
+    transition: opacity .3s ease, visibility 0s .3s;
+  }
+
+  .ct-sheet:not([hidden]) + .ct-shade {
+    opacity: 1;
+    visibility: visible;
+    transition: opacity .3s ease, visibility 0s;
+  }
+
+  /* ---------- Calendarul ---------- */
+  .ct .ct-sheet .ct-cal__nav {
+    width: 42px;
+    height: 42px;
+  }
+
+  .ct-cal__sel {
+    height: 42px;
+  }
+
+  .ct .ct-sheet .ct-cal__day,
+  .ct .ct-sheet .ct-cal__out {
+    max-width: none;
+    width: var(--cell);
+    height: var(--cell);
+    font-size: 16px;
+  }
+
+  /* Se poate apăsa pe toată coloana, nu doar pe pătrat */
+  .ct-sheet .ct-cal__day {
+    position: relative;
+  }
+
+  .ct-sheet .ct-cal__day::after {
+    content: '';
+    position: absolute;
+    inset: -1px -5px;
+  }
+
+  .ct .ct-sheet .ct-cal__btn {
+    flex: 1;
+    margin: 0;
+    height: 48px;
+    font-size: 16px;
+  }
+
+  /* ---------- Listele ---------- */
+  .ct-pick select {
+    pointer-events: none; /* atingerea deschide foaia, nu lista sistemului */
+  }
+
+  .ct-pick:focus {
+    outline: none;
+  }
+
+  /* Peste calendar */
+  .ct .ct-list {
+    z-index: 1003;
+  }
+
+  .ct-list + .ct-shade {
+    z-index: 1002;
+  }
+
+  .ct .ct-list,
+  .ct .ct-list[hidden] {
+    display: flex;
+    flex-direction: column;
+    max-height: calc(var(--max) - var(--nav-h)); /* sub header */
+    padding: 0;
+    overflow: hidden;
+  }
+
+  /* Listele din calendar se opresc sub titlul lui, ca să se vadă
+     că mai e ceva în spate. --behind e înălțimea calendarului, din JS */
+  .ct .ct-list--cal,
+  .ct .ct-list--cal[hidden] {
+    --peek: 52px;
+    max-height: calc(min(var(--behind), var(--max)) - var(--peek));
+    box-shadow: 0 -2px 24px rgba(11, 11, 11, .16);
+  }
+
+  .ct-list--cal + .ct-shade {
+    background: rgba(11, 11, 11, .3);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+
+  .ct-list__items {
+    position: relative;
+    min-height: 0;
+    padding: 0 12px 12px;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    touch-action: pan-y;
+  }
+
+  .ct-list__item {
+    display: block;
+    width: 100%;
+    height: 48px;
+    padding: 0 16px;
+    border: 0;
+    border-radius: 14px;
+    background: none;
+    color: var(--acasa-ink);
+    font-family: var(--font-acasa);
+    font-size: 16px;
+    font-weight: 500;
+    text-align: left;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .ct-list__item:disabled {
+    color: rgba(11, 11, 11, .25);
+    cursor: default;
+  }
+
+  .ct-list__item:active:not(:disabled) {
+    background: var(--acasa-paper);
+  }
+
+  .ct-list__item[aria-selected="true"] {
+    background: var(--acasa-ink);
+    color: #FFFFFF;
+    font-weight: 600;
+  }
+
+  .ct-list--cal .ct-list__item[aria-selected="true"] {
+    background: var(--acasa-red);
+  }
+}
+
+/* Ecran scund (telefon culcat): foaia se derulează, fără titlu */
+@media (max-width: 899px) and (max-height: 600px) {
+  .ct .ct-cal.ct-sheet {
+    touch-action: pan-y;
+  }
+
+  .ct-cal .ct-sheet__title {
+    padding: 0;
+    font-size: 0;
+  }
+
+  /* Cu rândul orei, „Gata” încape și pe un iPhone SE */
+  .ct-cal__grid:has(+ .ct-cal__time) {
+    row-gap: 0;
+  }
+
+  .ct .ct-list--cal,
+  .ct .ct-list--cal[hidden] {
+    --peek: 24px; /* din calendar se vede doar mânerul */
+  }
+}
+
+/* Calendarul: săgețile și listele încap pe un rând și la 320px */
+@media (max-width: 349px) {
+  .ct-cal__head,
+  .ct-cal__pick {
+    gap: 4px;
+  }
+
+  .ct .ct-sheet .ct-cal__nav {
+    width: 34px;
+  }
+
+  .ct-cal__pick .ct-cal__sel {
+    padding: 0 18px 0 8px;
+    background-position: right 5px center;
+  }
+
+  .ct-cal__sel--m { width: 118px; }
+  .ct-cal__sel--y { width: 74px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ct .ct-sheet,
+  .ct .ct-sheet[hidden],
+  .ct-shade,
+  .ct-sheet:not([hidden]) + .ct-shade {
+    transition: none;
   }
 }

@@ -7,14 +7,49 @@
    - Un card sau un pin deschide detaliile în același panou, iar
      harta se mută pe restaurant, în partea care nu e acoperită.
    - Calculator și tabletă (de la 768px): panou fix în stânga.
-     Telefon: foaie trasă de jos, cu trei poziții (strânsă, la
-     jumătate, tot ecranul).
+     Telefon: foaie trasă de jos, deschisă până sub poză sau
+     pe tot ecranul.
    - Butonul „lângă mine” ordonează lista după distanță.
    - Adresa paginii primește #r<id> pentru restaurantul deschis,
      ca linkul să poată fi trimis.
    ================================================ */
 (function () {
   'use strict';
+
+  /* Textele puse de script, în limba paginii. data-root („../”, pe <html>)
+     duce din en/ în folderul site-ului. */
+  var EN = document.documentElement.lang === 'en';
+  var P = document.documentElement.dataset.root || '';
+  var T = EN ? {
+    days: ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'],
+    open: 'Open', closed: 'Closed', closing: 'Closing soon', opening: 'Opening soon',
+    at: 'at ', closesAt: 'closes at ', opens: 'opens ', opensAt: 'opens at ', tomorrow: 'tomorrow', atHour: ' at ',
+    none: 'No restaurants', one: '1 restaurant', many: ' restaurants', manyOf: ' restaurants',
+    terrace: 'Terrace', romania: 'Romania',
+    empty: 'No restaurants found', emptyTry: 'Try another city or remove some filters.', emptyList: 'The list is not available right now.',
+    showAll: 'Show all restaurants', close: 'Close', all: 'All restaurants', fromYou: ' from you',
+    feats: 'Facilities and delivery', directions: 'Directions', call: 'Call', share: 'Share', hours: 'Opening hours',
+    nearOn: 'Stop sorting by distance', near: 'Restaurants near me',
+    noGeo: 'Your browser cannot find your location.', geoDenied: 'Allow location access in your browser settings.',
+    geoFail: 'We could not find your location.', copied: 'Link copied.',
+    failed: 'The restaurants could not be loaded', failedTry: 'Reload the page in a few moments.'
+  } : {
+    days: ['Duminică', 'Luni', 'Marți', 'Miercuri', 'Joi', 'Vineri', 'Sâmbătă'],
+    open: 'Deschis', closed: 'Închis', closing: 'Închide în curând', opening: 'Deschide în curând',
+    at: 'la ', closesAt: 'închide la ', opens: 'deschide ', opensAt: 'deschide la ', tomorrow: 'mâine', atHour: ' la ',
+    none: 'Niciun restaurant', one: '1 restaurant', many: ' restaurante', manyOf: ' de restaurante',
+    terrace: 'Terasă', romania: 'România',
+    empty: 'Niciun restaurant găsit', emptyTry: 'Încearcă alt oraș sau scoate câteva filtre.', emptyList: 'Lista nu e disponibilă acum.',
+    showAll: 'Arată toate restaurantele', close: 'Închide', all: 'Toate restaurantele', fromYou: ' de tine',
+    feats: 'Facilități și livrare', directions: 'Direcții', call: 'Sună', share: 'Trimite', hours: 'Program',
+    nearOn: 'Oprește ordonarea după distanță', near: 'Restaurantele de lângă mine',
+    noGeo: 'Browserul tău nu poate afla locația.', geoDenied: 'Permite accesul la locație din setările browserului.',
+    geoFail: 'Nu am putut afla locația ta.', copied: 'Linkul a fost copiat.',
+    failed: 'Restaurantele nu s-au putut încărca', failedTry: 'Reîncarcă pagina peste câteva momente.'
+  };
+
+  /* Numele care se scriu altfel în engleză. Celelalte orașe rămân ca în date. */
+  var PLACES = EN ? { 'București': 'Bucharest', 'Budapesta': 'Budapest', 'Ungaria': 'Hungary' } : {};
 
   function $(id) { return document.getElementById(id); }
 
@@ -60,7 +95,6 @@
   }
 
   var DAY_KEYS = { 'Dum': 0, 'Lun': 1, 'Mar': 2, 'Mie': 3, 'Joi': 4, 'Vin': 5, 'Sâm': 6 };
-  var DAY_NAMES = ['Duminică', 'Luni', 'Marți', 'Miercuri', 'Joi', 'Vineri', 'Sâmbătă'];
 
   /* „Lun–Vin 10:00–22:00 | Sâm–Dum 11:00–23:00” devine programul pe
      fiecare zi (0 = duminică), în minute de la miezul nopții. */
@@ -101,25 +135,26 @@
 
     function open(close) {
       return close - m <= 30
-        ? { key: 'soon', open: true, label: 'Închide în curând', note: 'la ' + hhmm(close) }
-        : { key: 'open', open: true, label: 'Deschis', note: 'închide la ' + hhmm(close) };
+        ? { key: 'soon', open: true, label: T.closing, note: T.at + hhmm(close) }
+        : { key: 'open', open: true, label: T.open, note: T.closesAt + hhmm(close) };
     }
 
     if (prev && prev.c > 1440 && m < prev.c - 1440) return open(prev.c - 1440);
     if (t && m >= t.o && m < t.c) return open(t.c);
     if (t && m < t.o) {
       return t.o - m <= 30
-        ? { key: 'soon', open: false, label: 'Deschide în curând', note: 'la ' + hhmm(t.o) }
-        : { key: 'closed', open: false, label: 'Închis', note: 'deschide la ' + hhmm(t.o) };
+        ? { key: 'soon', open: false, label: T.opening, note: T.at + hhmm(t.o) }
+        : { key: 'closed', open: false, label: T.closed, note: T.opensAt + hhmm(t.o) };
     }
     for (var k = 1; k <= 7; k++) {
       var n = w[(d + k) % 7];
       if (n) {
-        var when = k === 1 ? 'mâine' : DAY_NAMES[(d + k) % 7].toLowerCase();
-        return { key: 'closed', open: false, label: 'Închis', note: 'deschide ' + when + ' la ' + hhmm(n.o) };
+        var day = T.days[(d + k) % 7];
+        var when = k === 1 ? T.tomorrow : EN ? day : day.toLowerCase();
+        return { key: 'closed', open: false, label: T.closed, note: T.opens + when + T.atHour + hhmm(n.o) };
       }
     }
-    return { key: 'closed', open: false, label: 'Închis', note: '' };
+    return { key: 'closed', open: false, label: T.closed, note: '' };
   }
 
   function statusHTML(r) {
@@ -145,26 +180,34 @@
 
   function fmtKm(d) {
     if (d < 1) return Math.max(10, Math.round(d * 100) * 10) + ' m';
-    if (d < 100) return d.toFixed(1).replace('.', ',') + ' km';
+    if (d < 100) return (EN ? d.toFixed(1) : d.toFixed(1).replace('.', ',')) + ' km';
     return Math.round(d) + ' km';
   }
 
   /* 1 restaurant, 2–19 restaurante, 20+ de restaurante */
   function countText(n) {
-    if (n === 0) return 'Niciun restaurant';
-    if (n === 1) return '1 restaurant';
+    if (n === 0) return T.none;
+    if (n === 1) return T.one;
     var rest = n % 100;
-    return n + (rest >= 1 && rest <= 19 ? ' restaurante' : ' de restaurante');
+    return n + (rest >= 1 && rest <= 19 ? T.many : T.manyOf);
   }
+
+  /* Restaurantele (id) cu poza lor din data/restaurants.json („image”).
+     Până vin și celelalte poze, restul au un fundal gri cu un magazin. */
+  var PHOTOS = [54]; /* Oradea, Vasile Alecsandri */
 
   /* „Mesopotamia Oradea – Prima Shop” → „Prima Shop” (orașul apare separat) */
   function prepare(r) {
+    r.image = PHOTOS.indexOf(r.id) < 0 ? '' : P + r.image;
+    /* Căutarea găsește și numele românesc, și pe cel englez */
+    var names = [r.name, r.city, r.county, r.country || HOME];
+    r.city = PLACES[r.city] || r.city;
+    r.country = PLACES[r.country] || r.country || HOME;
     var parts = String(r.name).replace(/^Mesopotamia\s+/i, '').split(/\s+[–-]\s+/);
     r._title = parts.length > 1 ? parts.slice(1).join(' ') : parts[0];
     r._full = 'Mesopotamia ' + r.city + ', ' + r._title;
     r._week = parseHours(r.hours);
-    r.country = r.country || HOME;
-    r._search = norm([r.name, r.city, r.county, r.country, r.address].join(' '));
+    r._search = norm(names.concat(r.city, r.country, r.address).join(' '));
     r.features = r.features || {};
     r.delivery = r.delivery || {};
     return r;
@@ -195,7 +238,7 @@
   /* Restaurantele sunt grupate pe țări: întâi România, apoi celelalte
      (acum Ungaria), fiecare cu titlul ei în listă. Cu „lângă mine”, țara
      cu restaurantul cel mai apropiat urcă prima. */
-  var HOME = 'România';
+  var HOME = T.romania;
 
   function countryRank(list) {
     var rank = {};
@@ -227,7 +270,9 @@
   var ICON = {
     coffee: 'M208,80H32a8,8,0,0,0-8,8v48a96.3,96.3,0,0,0,32.54,72H32a8,8,0,0,0,0,16H208a8,8,0,0,0,0-16H183.46a96.59,96.59,0,0,0,27-40.09A40,40,0,0,0,248,128v-8A40,40,0,0,0,208,80Zm24,48a24,24,0,0,1-17.2,23,95.78,95.78,0,0,0,1.2-15V97.38A24,24,0,0,1,232,120ZM112,56V24a8,8,0,0,1,16,0V56a8,8,0,0,1-16,0Zm32,0V24a8,8,0,0,1,16,0V56a8,8,0,0,1-16,0ZM80,56V24a8,8,0,0,1,16,0V56a8,8,0,0,1-16,0Z',
     baby: 'M134.16,24.1a4,4,0,0,0-3.56,1.81C120.3,41.48,120,55.79,120,56a8,8,0,0,0,9.68,7.79A8.24,8.24,0,0,0,136,55.68,8,8,0,0,1,144.8,48a8.14,8.14,0,0,1,7.2,8.23,24,24,0,0,1-48-.27c0-.63.09-10.78,5.44-24a4,4,0,0,0-4.59-5.39A104.16,104.16,0,0,0,24.07,131.66C26,186.72,71.23,231,126.32,231.9a104,104,0,0,0,7.84-207.8ZM80,127.91a12,12,0,1,1,12,12A12,12,0,0,1,80,127.91Zm80.27,54.77a61,61,0,0,1-64.54,0,8,8,0,0,1,8.54-13.54,45,45,0,0,0,47.46,0,8,8,0,0,1,8.54,13.54ZM164,139.91a12,12,0,1,1,12-12A12,12,0,0,1,164,139.91Z',
-    umbrella: 'M240,126.63A112.21,112.21,0,0,0,128,24h0A112.21,112.21,0,0,0,16.05,126.63,16,16,0,0,0,32,144h88v56a32,32,0,0,0,64,0,8,8,0,0,0-16,0,16,16,0,0,1-32,0V144h88a16,16,0,0,0,16-17.37ZM32,128a96.15,96.15,0,0,1,76.2-85.89C96.48,58,81.85,86.11,80.17,128H32Zm143.83,0c-1.68-41.89-16.31-70-28-85.94A96.07,96.07,0,0,1,224,128Z'
+    umbrella: 'M240,126.63A112.21,112.21,0,0,0,128,24h0A112.21,112.21,0,0,0,16.05,126.63,16,16,0,0,0,32,144h88v56a32,32,0,0,0,64,0,8,8,0,0,0-16,0,16,16,0,0,1-32,0V144h88a16,16,0,0,0,16-17.37ZM32,128a96.15,96.15,0,0,1,76.2-85.89C96.48,58,81.85,86.11,80.17,128H32Zm143.83,0c-1.68-41.89-16.31-70-28-85.94A96.07,96.07,0,0,1,224,128Z',
+    bag: 'M216,40H40A16,16,0,0,0,24,56V200a16,16,0,0,0,16,16H216a16,16,0,0,0,16-16V56A16,16,0,0,0,216,40Zm-88,96A48.05,48.05,0,0,1,80,88a8,8,0,0,1,16,0,32,32,0,0,0,64,0,8,8,0,0,1,16,0A48.05,48.05,0,0,1,128,136Z',
+    fork: 'M216,40V224a8,8,0,0,1-16,0V176H152a8,8,0,0,1-8-8,268.75,268.75,0,0,1,7.22-56.88c9.78-40.49,28.32-67.63,53.63-78.47A8,8,0,0,1,216,40Zm-96.11-1.31a8,8,0,1,0-15.78,2.63L111.89,88H88V40a8,8,0,0,0-16,0V88H48.11l7.78-46.68a8,8,0,1,0-15.78-2.63l-8,48A8.17,8.17,0,0,0,32,88a48.07,48.07,0,0,0,40,47.32V224a8,8,0,0,0,16,0V135.32A48.07,48.07,0,0,0,128,88a8.17,8.17,0,0,0-.11-1.31Z'
   };
 
   function ico(name) {
@@ -237,12 +282,12 @@
   var FEATURES = [
     ['mesoCafe', 'coffee', 'Meso Cafe'],
     ['mesoKids', 'baby', 'Meso Kids'],
-    ['terasa', 'umbrella', 'Terasă']
+    ['terasa', 'umbrella', T.terrace]
   ];
 
   var DELIVERY = [
-    ['glovo', 'Glovo'],
-    ['wolt', 'Wolt']
+    ['glovo', 'bag', 'Glovo'],
+    ['wolt', 'fork', 'Wolt']
   ];
 
   function itemHTML(r) {
@@ -269,9 +314,9 @@
   function emptyHTML() {
     var any = query || filters.size;
     return '<li class="loc-empty"><i class="ph-bold ph-storefront" aria-hidden="true"></i>' +
-      '<b>Niciun restaurant găsit</b>' +
-      '<span>' + (any ? 'Încearcă alt oraș sau scoate câteva filtre.' : 'Lista nu e disponibilă acum.') + '</span>' +
-      (any ? '<button type="button" data-reset>Arată toate restaurantele</button>' : '') + '</li>';
+      '<b>' + T.empty + '</b>' +
+      '<span>' + (any ? T.emptyTry : T.emptyList) + '</span>' +
+      (any ? '<button type="button" data-reset>' + T.showAll + '</button>' : '') + '</li>';
   }
 
   /* Titlul unei țări în listă. România primește titlu doar când nu e
@@ -310,23 +355,15 @@
 
     var hours = [1, 2, 3, 4, 5, 6, 0].map(function (d) {
       var t = r._week[d];
-      return '<li' + (d === today ? ' class="is-today"' : '') + '><span>' + DAY_NAMES[d] +
+      return '<li' + (d === today ? ' class="is-today"' : '') + '><span>' + T.days[d] +
         (d === today ? nowPillHTML(r) : '') + '</span>' +
-        '<span>' + (t ? hhmm(t.o) + ' - ' + hhmm(t.c) : 'Închis') + '</span></li>';
+        '<span>' + (t ? hhmm(t.o) + ' - ' + hhmm(t.c) : T.closed) + '</span></li>';
     }).join('');
 
-    var feats = FEATURES.filter(function (f) { return r.features[f[0]]; }).map(function (f) {
-      return '<span class="loc-tag">' + ico(f[1]) + f[2] + '</span>';
-    }).join('');
-
-    var deliv = DELIVERY.filter(function (p) { return r.delivery[p[0]]; }).map(function (p) {
-      var v = r.delivery[p[0]];
-      var inner = '<span class="loc-dot loc-dot--' + p[0] + '" aria-hidden="true"></span>' + p[1];
-      return typeof v === 'string'
-        ? '<a class="loc-tag" href="' + esc(v) + '" target="_blank" rel="noopener">' + inner +
-          '<i class="ph-bold ph-arrow-up-right" aria-hidden="true"></i></a>'
-        : '<span class="loc-tag">' + inner + '</span>';
-    }).join('');
+    /* Facilitățile și livrarea, doar informativ */
+    var feats = FEATURES.filter(function (f) { return r.features[f[0]]; })
+      .concat(DELIVERY.filter(function (f) { return r.delivery[f[0]]; }))
+      .map(function (f) { return '<li>' + ico(f[1]) + f[2] + '</li>'; }).join('');
 
     function row(href, icon, text, ext) {
       var tag = href ? 'a' : 'div';
@@ -340,29 +377,30 @@
 
     /* Pe telefon nu e listă la care să te întorci: un X închide foaia */
     var back = isSheet()
-      ? '<button type="button" class="loc-back loc-back--close" data-back aria-label="Închide"><i class="ph-bold ph-x" aria-hidden="true"></i></button>'
-      : '<button type="button" class="loc-back" data-back><i class="ph-bold ph-arrow-left" aria-hidden="true"></i>Toate restaurantele</button>';
+      ? '<button type="button" class="loc-back loc-back--close" data-back aria-label="' + T.close + '"><i class="ph-bold ph-x" aria-hidden="true"></i></button>'
+      : '<button type="button" class="loc-back" data-back><i class="ph-bold ph-arrow-left" aria-hidden="true"></i>' + T.all + '</button>';
     return '<div class="loc-detail__bar">' + back + '</div>' +
       '<div class="loc-detail__head">' +
         '<p class="loc-detail__city">Mesopotamia · ' + esc(r.city) + '</p>' +
         '<h2 class="loc-detail__name" tabindex="-1">' + esc(r._title) + '</h2>' +
         '<p class="loc-detail__state">' + statusHTML(r) +
-          (me ? ' <span class="loc-detail__dist">· ' + fmtKm(r._dist) + ' de tine</span>' : '') + '</p>' +
+          (me ? ' <span class="loc-detail__dist">· ' + fmtKm(r._dist) + T.fromYou + '</span>' : '') + '</p>' +
+        (feats ? '<ul class="loc-detail__feats" aria-label="' + T.feats + '">' + feats + '</ul>' : '') +
       '</div>' +
       '<div class="loc-actions">' +
-        '<a class="loc-btn loc-btn--primary" href="' + dir + '" target="_blank" rel="noopener"><i class="ph-bold ph-navigation-arrow" aria-hidden="true"></i>Direcții</a>' +
-        (tel ? '<a class="loc-btn" href="tel:' + tel + '"><i class="ph-bold ph-phone" aria-hidden="true"></i>Sună</a>' : '') +
-        '<button type="button" class="loc-btn" data-share><i class="ph-bold ph-share-network" aria-hidden="true"></i>Trimite</button>' +
+        '<a class="loc-btn loc-btn--primary" href="' + dir + '" target="_blank" rel="noopener"><i class="ph-bold ph-navigation-arrow" aria-hidden="true"></i>' + T.directions + '</a>' +
+        (tel ? '<a class="loc-btn" href="tel:' + tel + '"><i class="ph-bold ph-phone" aria-hidden="true"></i>' + T.call + '</a>' : '') +
+        '<button type="button" class="loc-btn" data-share><i class="ph-bold ph-share-network" aria-hidden="true"></i>' + T.share + '</button>' +
       '</div>' +
-      (r.image ? '<div class="loc-detail__photo"><img src="' + esc(r.image) + '" alt="' + esc(r._full) + '" loading="lazy"></div>' : '') +
+      '<div class="loc-detail__photo">' + (r.image
+        ? '<img src="' + esc(r.image) + '" alt="' + esc(r._full) + '" loading="lazy">'
+        : '<i class="ph-bold ph-storefront" aria-hidden="true"></i>') + '</div>' +
       '<div class="loc-block"><ul class="loc-info">' +
         row(dir, 'ph-map-pin', r.address, true) +
         (tel ? row('tel:' + tel, 'ph-phone', r.phone) : '') +
         (r.email ? row('mailto:' + r.email, 'ph-envelope', r.email) : '') +
       '</ul></div>' +
-      '<section class="loc-block"><h3 class="loc-block__label">Program</h3><ul class="loc-hours">' + hours + '</ul></section>' +
-      (feats ? '<section class="loc-block"><h3 class="loc-block__label">Facilități</h3><div class="loc-tags">' + feats + '</div></section>' : '') +
-      (deliv ? '<section class="loc-block"><h3 class="loc-block__label">Comandă cu livrare</h3><div class="loc-tags">' + deliv + '</div></section>' : '');
+      '<section class="loc-block"><h3 class="loc-block__label">' + T.hours + '</h3><ul class="loc-hours">' + hours + '</ul></section>';
   }
 
   function openDetail(id, opts) {
@@ -531,7 +569,7 @@
   var maskDone = false;
 
   function addCountryMask() {
-    fetch('data/countries.json').then(function (res) {
+    fetch(P + 'data/countries.json').then(function (res) {
       if (!res.ok) throw new Error(res.status);
       return res.json();
     }).then(function (list) {
@@ -736,6 +774,14 @@
     updateNear();
     map.on('zoomend', updateNear);
     map.on('zoomend moveend', paintClusters);
+
+    /* Rotița, dublu click și butoanele fac zoom în jurul pinului ales */
+    var zoomAround = map.setZoomAround;
+    map.setZoomAround = function (point, zoom, opts) {
+      return zoomAround.call(map, heldPin() || point, zoom, opts);
+    };
+    map.on('dragstart', function () { held = false; });
+    map.on('zoomend', function () { setTimeout(recenter, 0, true); });
     cluster.on('animationend', paintClusters);
 
     /* Pe telefon, o atingere pe hartă închide restaurantul deschis */
@@ -772,18 +818,48 @@
   }
 
   /* Centrul hărții pentru care latlng ajunge în mijlocul zonei libere */
-  function centerFor(latlng, zoom) {
+  function centerFor(latlng, zoom, dy) {
     var size = map.getSize();
     var b = freeBox(isSheet() ? sheet.target : null);
-    var target = L.point((b.l + b.r) / 2, (b.t + b.b) / 2);
+    /* Foaia acoperă harta: locul pinului e cel de după închiderea ei */
+    if (b.b - b.t < 60) b = freeBox(0);
+    var target = L.point((b.l + b.r) / 2, (b.t + b.b) / 2 + (dy || 0));
     var shift = target.subtract(size.divideBy(2));
     return map.unproject(map.project(latlng, zoom).subtract(shift), zoom);
+  }
+
+  /* Restaurantul ales rămâne în mijloc la orice zoom, până când harta e
+     trasă cu mâna sau dusă în altă parte */
+  var held = false;
+
+  function heldPin() {
+    return held && activeId != null ? L.latLng(byId[activeId].lat, byId[activeId].lng) : null;
+  }
+
+  var PIN_DY = 22; /* pinul are 44px, deasupra punctului lui */
+
+  /* Pune la loc pinul mutat (după zoom cu degetele sau redimensionare) */
+  function recenter(animate) {
+    var pin = heldPin();
+    if (!pin) return;
+    /* Foaia trasă pe tot ecranul: pinul rămâne unde era, sub ea */
+    if (isSheet() && sheet.state === 'full' && sheetHeights().half < sheet.target) return;
+    var center = centerFor(pin, map.getZoom(), PIN_DY);
+    var d = map.latLngToContainerPoint(center).distanceTo(map.getSize().divideBy(2));
+    if (d > 3) map.setView(center, map.getZoom(), { animate: animate && !reduceMotion.matches });
+  }
+
+  /* Butoanele + și −: în jurul pinului ales, altfel în jurul centrului */
+  function zoomBy(step) {
+    var z = Math.max(map.getMinZoom(), Math.min(map.getMaxZoom(), map.getZoom() + step));
+    map.setZoomAround(map.getSize().divideBy(2), z);
   }
 
   function focusOn(r, zoom) {
     if (!map) return;
     zoom = Math.max(zoom || 15, map.getZoom());
-    var center = centerFor([r.lat, r.lng], zoom);
+    held = true;
+    var center = centerFor([r.lat, r.lng], zoom, PIN_DY);
     if (reduceMotion.matches) map.setView(center, zoom, { animate: false });
     else map.flyTo(center, zoom, { duration: 0.7 });
   }
@@ -794,6 +870,7 @@
   var CLUSTER_AIR = 1.5;
 
   function zoomCluster(c) {
+    held = false;
     var bounds = c.getBounds();
     var size = map.getSize();
     var b = freeBox(isSheet() ? sheet.target : null);
@@ -807,6 +884,7 @@
 
   function fitBounds(bounds, maxZoom, instant) {
     if (!map || !bounds.isValid()) return;
+    held = false;
     var size = map.getSize();
     var b = freeBox(isSheet() ? sheet.target : null);
     /* Margine mai mică pe zonele înguste (telefon, tabletă), ca
@@ -841,7 +919,7 @@
       if (!query && !filters.size && !me) { fitRomania(); return; }
       var list = results();
       if (list.length) fitTo(list);
-      else if (isSheet()) toast('Niciun restaurant găsit. Încearcă alt oraș sau scoate câteva filtre.');
+      else if (isSheet()) toast(T.empty + '. ' + T.emptyTry);
     }, 380);
   }
 
@@ -850,7 +928,7 @@
      6. FOAIA DE JOS (telefon)
      ================================================ */
   /* Pe telefon nu e listă: harta e liberă, iar foaia apare doar cu un
-     restaurant ales, la jumătate sau pe tot ecranul. Nu rămâne strânsă
+     restaurant ales, până sub poză sau pe tot ecranul. Nu rămâne strânsă
      doar cu titlul: trasă în jos se închide (la fel cu X sau cu o
      atingere pe hartă). */
   var sheet = { state: 'closed', visible: 0, target: 0 };
@@ -860,13 +938,12 @@
     if (root.dataset.view !== 'detail') return { closed: 0, half: 0, full: 0 };
     var H = root.clientHeight;
     var full = Math.max(160, H - sheetTop());
-    var grab = el.panel.querySelector('.loc-panel__grab').offsetHeight;
-    /* La jumătate se văd cel puțin titlul și butoanele (Direcții, Sună) */
-    var head = el.detail.querySelector('.loc-detail__head');
-    var actions = el.detail.querySelector('.loc-actions');
-    var min = grab + (head ? head.offsetHeight : 80) + (actions ? actions.offsetHeight + 24 : 60);
-    var half = Math.max(min, Math.round(H * 0.5));
-    return { closed: 0, half: Math.min(half, full), full: full };
+    /* Se deschide cât să se vadă poza întreagă și marginea cardului de sub ea */
+    var photo = el.detail.querySelector('.loc-detail__photo');
+    var half = photo.getBoundingClientRect().bottom - el.panel.getBoundingClientRect().top +
+      el.detail.scrollTop + 24;
+    /* Pe telefoanele mici nu mai rămâne loc de hartă: direct pe tot ecranul */
+    return { closed: 0, half: half > full - 48 ? full : Math.round(half), full: full };
   }
 
   function sheetTop() {
@@ -881,6 +958,8 @@
   function setSheet(state) {
     if (root.dataset.view !== 'detail') state = 'closed';
     var hs = sheetHeights();
+    if (state === 'half' && hs.half === hs.full) state = 'full'; /* ca să se deruleze */
+    if (state === 'half') el.detail.scrollTo({ top: 0, behavior: reduceMotion.matches ? 'auto' : 'smooth' });
     sheet.state = state;
     sheet.target = hs[state];
     root.dataset.sheet = state;
@@ -957,7 +1036,7 @@
     el.panel.addEventListener('touchend', end);
     el.panel.addEventListener('touchcancel', end);
 
-    /* Atingere pe mâner: la jumătate ↔ pe tot ecranul */
+    /* Atingere pe mâner: până sub poză ↔ pe tot ecranul */
     el.panel.querySelector('.loc-panel__grab').addEventListener('click', function () {
       if (!isSheet()) return;
       setSheet(sheet.state === 'full' ? 'half' : 'full');
@@ -971,7 +1050,7 @@
   function setMe(pos) {
     me = pos;
     el.locate.setAttribute('aria-pressed', me ? 'true' : 'false');
-    el.locate.setAttribute('aria-label', me ? 'Oprește ordonarea după distanță' : 'Restaurantele de lângă mine');
+    el.locate.setAttribute('aria-label', me ? T.nearOn : T.near);
     if (meMarker) { map.removeLayer(meMarker); meMarker = null; }
     all.forEach(function (r) { r._dist = me ? distanceKm(me, r) : null; });
     if (me) {
@@ -993,7 +1072,7 @@
       return;
     }
     if (!navigator.geolocation) {
-      toast('Browserul tău nu poate afla locația.');
+      toast(T.noGeo);
       return;
     }
     el.locate.classList.add('is-loading');
@@ -1012,8 +1091,8 @@
     }, function (err) {
       el.locate.classList.remove('is-loading');
       toast(err && err.code === 1
-        ? 'Permite accesul la locație din setările browserului.'
-        : 'Nu am putut afla locația ta.');
+        ? T.geoDenied
+        : T.geoFail);
     }, { enableHighAccuracy: false, timeout: 10000, maximumAge: 120000 });
   }
 
@@ -1086,6 +1165,7 @@
       var f = chip.dataset.filter;
       if (filters.has(f)) filters.delete(f); else filters.add(f);
       chip.setAttribute('aria-pressed', filters.has(f) ? 'true' : 'false');
+      showChip(chip);
       applyFilters();
     });
 
@@ -1134,8 +1214,8 @@
     });
 
     el.locate.addEventListener('click', locate);
-    el.zoomIn.addEventListener('click', function () { map.zoomIn(); });
-    el.zoomOut.addEventListener('click', function () { map.zoomOut(); });
+    el.zoomIn.addEventListener('click', function () { zoomBy(1); });
+    el.zoomOut.addEventListener('click', function () { zoomBy(-1); });
 
     /* Schimbare între telefon și calculator, rotirea ecranului */
     var resizeTimer = 0;
@@ -1181,7 +1261,7 @@
     if (navigator.share) {
       navigator.share({ title: r._full, text: r._full + ', ' + r.address, url: url }).catch(function () {});
     } else if (navigator.clipboard) {
-      navigator.clipboard.writeText(url).then(function () { toast('Linkul a fost copiat.'); }, function () { toast(url); });
+      navigator.clipboard.writeText(url).then(function () { toast(T.copied); }, function () { toast(url); });
     } else {
       toast(url);
     }
@@ -1204,16 +1284,145 @@
       root.style.removeProperty('--sheet-visible');
       sheet.visible = 0;
     }
-    if (map) map.invalidateSize();
+    if (map) {
+      map.invalidateSize();
+      recenter();
+    }
   }
 
 
   /* ================================================
-     9. PORNIRE
+     9. PASTILELE DE FILTRARE, pe telefon
+     La swipe se opresc în poziții fixe (scroll-snap), care lasă mereu la
+     margini un capăt din pastila vecină, ca să se vadă că mai sunt. Pastilele
+     au lățimi diferite, deci marginea ecranului ar putea cădea exact între
+     două; atunci li se schimbă cu câțiva pixeli spațiul și lățimea, la nevoie
+     altfel în prima jumătate a rândului decât în a doua.
+     ================================================ */
+  var PEEK = 32; /* cât să se vadă, de dorit, din pastila din stânga */
+
+  /* Pozițiile pentru pastile cu lățimile „widths” și spațiul „gap” între ele;
+     null dacă la început sau la sfârșit nu se vede bine nicio pastilă tăiată */
+  function chipStops(widths, view, pad, gap) {
+    var x = pad;
+    var chips = widths.map(function (w) {
+      var c = { x: x, end: x + w };
+      x = c.end + gap;
+      return c;
+    });
+    var max = x - gap + pad - view;
+
+    /* Cât de bine taie o margine a ecranului pastila de acolo. „side”: 1 la
+       marginea dreaptă, -1 la stânga. Infinity: se vede prea puțin din ea
+       (sub 20px) sau e aproape întreagă (textul nu mai e tăiat) */
+    function cut(at, side) {
+      var c = chips.filter(function (k) { return at < k.end + gap; })[0];
+      if (!c) return Infinity;
+      var seen = side > 0 ? at - c.x : c.end - at;
+      return seen < 20 || seen > c.end - c.x - 24 ? Infinity : Math.abs(seen - PEEK);
+    }
+
+    var cost = cut(view, 1) + cut(max, -1);
+    var stops = [0];
+    for (var i = 1; i < chips.length; i++) {
+      var best = null;
+      for (var peek = 20; peek <= 60; peek++) {
+        var s = chips[i].x - gap - peek;
+        var k = cut(s, -1) + cut(s + view, 1);
+        if (s >= 60 && s <= max - 60 && k < (best ? best.k : Infinity)) best = { s: s, k: k };
+      }
+      stops.push(best ? best.s : null);
+    }
+    return cost < Infinity ? { cost: cost, stops: stops, chips: chips, max: max } : null;
+  }
+
+  var chipRow = null; /* așezarea de acum; null când rândul se derulează liber */
+
+  /* Pastila apăsată la margine, tăiată, vine întreagă în cadru: în cea mai
+     apropiată poziție în care se vede toată */
+  function showChip(chip) {
+    var row = el.chips.getBoundingClientRect();
+    var r = chip.getBoundingClientRect();
+    if (r.left >= row.left && r.right <= row.right) return;
+    var now = el.chips.scrollLeft;
+    var left = now + (r.left + r.right - row.left - row.right) / 2; /* la mijloc */
+    if (chipRow) {
+      var c = chipRow.chips[Array.prototype.indexOf.call(el.chips.children, chip)];
+      left = chipRow.stops.concat(chipRow.max).filter(function (s) {
+        return s != null && c.x >= s && c.end <= s + el.chips.clientWidth;
+      }).sort(function (a, b) { return Math.abs(a - now) - Math.abs(b - now); })[0];
+    }
+    el.chips.scrollTo({ left: left, behavior: reduceMotion.matches ? 'auto' : 'smooth' });
+  }
+
+  function placeChips() {
+    var chips = Array.prototype.slice.call(el.chips.children);
+    el.chips.style.removeProperty('--chip-gap');
+    el.chips.style.removeProperty('--chip-grow');
+    chips.forEach(function (c) {
+      c.style.scrollSnapAlign = c.style.scrollMarginLeft = '';
+      c.style.removeProperty('--chip-grow');
+    });
+    chipRow = null;
+    if (!isSheet() || el.chips.scrollWidth <= el.chips.clientWidth) return;
+
+    var widths = chips.map(function (c) { return parseFloat(getComputedStyle(c).width); });
+    var pad = parseFloat(getComputedStyle(el.chips).paddingLeft);
+    var half = chips.length / 2;
+    var best = null;
+    /* „grow”: cu cât se lățesc pastilele, „more”: cu cât în plus cele din a
+       doua jumătate */
+    function tryGrow(grow, more) {
+      var wide = widths.map(function (w, i) { return w + grow + (i < half ? 0 : more); });
+      for (var gap = 6; gap <= 14; gap++) {
+        var p = chipStops(wide, el.chips.clientWidth, pad, gap);
+        if (!p) continue;
+        /* Întâi cât mai aproape de aspectul obișnuit */
+        p.cost = p.cost / 8 + Math.abs(grow) + Math.abs(more) + Math.abs(gap - 8);
+        p.gap = gap;
+        p.grow = grow;
+        p.more = more;
+        if (!best || p.cost < best.cost) best = p;
+      }
+    }
+    for (var more = 0; more <= 12 && !best; more++) {
+      for (var grow = -6; grow <= 8; grow++) {
+        tryGrow(grow, more);
+        if (more) tryGrow(grow, -more);
+      }
+    }
+    if (!best) return;
+    chipRow = best;
+    el.chips.style.setProperty('--chip-gap', best.gap + 'px');
+    el.chips.style.setProperty('--chip-grow', best.grow / 2 + 'px');
+    if (best.more) chips.forEach(function (c, i) {
+      if (i >= half) c.style.setProperty('--chip-grow', (best.grow + best.more) / 2 + 'px');
+    });
+    /* Prima și ultima pastilă au locul lor din CSS: capetele rândului */
+    chips.slice(1, -1).forEach(function (c, i) {
+      var s = best.stops[i + 1];
+      if (s == null) c.style.scrollSnapAlign = 'none';
+      else c.style.scrollMarginLeft = best.chips[i + 1].x - s + 'px';
+    });
+  }
+
+  var chipsW = 0;
+  function onChipsResize() { /* tastatura telefonului schimbă doar înălțimea */
+    if (el.chips.clientWidth === chipsW) return;
+    chipsW = el.chips.clientWidth;
+    placeChips();
+  }
+  onChipsResize();
+  window.addEventListener('resize', onChipsResize);
+  if (document.fonts) document.fonts.ready.then(placeChips);
+
+
+  /* ================================================
+     10. PORNIRE
      ================================================ */
   bindSheet();
 
-  fetch('data/restaurants.json')
+  fetch(P + 'data/restaurants.json')
     .then(function (res) {
       if (!res.ok) throw new Error(res.status);
       return res.json();
@@ -1248,8 +1457,8 @@
     .catch(function (err) {
       mapReady();
       console.error('Locații: nu s-au putut încărca restaurantele', err);
-      el.count.textContent = 'Restaurantele nu s-au putut încărca';
+      el.count.textContent = T.failed;
       el.list.innerHTML = '<li class="loc-empty"><i class="ph-bold ph-warning" aria-hidden="true"></i>' +
-        '<b>Restaurantele nu s-au putut încărca</b><span>Reîncarcă pagina peste câteva momente.</span></li>';
+        '<b>' + T.failed + '</b><span>' + T.failedTry + '</span></li>';
     });
 })();

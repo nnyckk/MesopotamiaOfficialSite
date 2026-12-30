@@ -23,14 +23,24 @@
 
   var mq = window.matchMedia('(max-width: 899px)');
   var EN = (document.documentElement.lang || '').indexOf('en') === 0;
-  /* Paginile din /en/ sunt cu un folder mai jos */
-  var P = /\/en\//.test(location.pathname) ? '../' : '';
+  /* Paginile engleze au aceleași nume, în folderul en/. Linkurile spre pagini
+     rămân în folderul lor; imaginile sunt cu un folder mai sus, iar data-root
+     („../”, pe <html>) duce acolo. */
+  var P = document.documentElement.dataset.root || '';
+  var PAGE = location.pathname.split('/').pop() || 'index.html';
+
+  /* Schimbarea limbii (aici și în header): aceeași pagină, cu tot cu ce era
+     deschis pe ea (?id= la produs, ?form= la contact, #r54 pe hartă) */
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest('a[hreflang]');
+    if (a) a.href = a.href.split(/[?#]/)[0] + location.search + location.hash;
+  }, true);
 
   var T = EN ? {
     open: 'Open menu', close: 'Close menu', title: 'More',
     g1: 'Mesopotamia', about: 'About us', career: 'Careers',
-    lang: 'Română', langHref: P + 'index.html', langCode: 'ro',
-    g2: 'Help', nutri: 'Nutrition facts', feedback: 'Feedback',
+    lang: 'Română', langHref: P + PAGE, langCode: 'ro',
+    g2: 'Help', nutri: 'Nutritional values', feedback: 'Feedback',
     g3: 'Legal', privacy: 'Privacy policy', cookies: 'Cookie policy', terms: 'Terms and conditions',
     g4: 'Follow us',
     sal: 'Alternative Dispute Resolution', sol: 'Online Dispute Resolution',
@@ -38,7 +48,7 @@
   } : {
     open: 'Deschide meniul', close: 'Închide meniul', title: 'Mai mult',
     g1: 'Mesopotamia', about: 'Despre noi', career: 'Carieră',
-    lang: 'English', langHref: P + 'en/index.html', langCode: 'en',
+    lang: 'English', langHref: 'en/' + PAGE, langCode: 'en',
     g2: 'Ajutor', nutri: 'Valori nutriționale', feedback: 'Sugestii și reclamații',
     g3: 'Legal', privacy: 'Politica de confidențialitate', cookies: 'Politica Cookies', terms: 'Termeni și condiții',
     g4: 'Urmărește-ne',
@@ -83,7 +93,7 @@
       '<div class="drawer__backdrop"></div>' +
       '<div class="drawer__panel" role="dialog" aria-modal="true" aria-label="' + T.title + '" tabindex="-1">' +
         '<div class="drawer__head">' +
-          '<a href="' + P + (EN ? 'en/index.html' : 'index.html') + '" class="drawer__logo">' +
+          '<a href="index.html" class="drawer__logo">' +
             '<img src="' + P + 'icons/LogoMesopotamia_lightmode.svg" alt="Mesopotamia" width="150" height="20"></a>' +
           '<button type="button" class="drawer__close" aria-label="' + T.close + '">' +
             '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>' +
@@ -91,18 +101,18 @@
         '</div>' +
         '<div class="drawer__scroll">' +
           group('drwG1', T.g1, '<div class="more__list">' +
-            row(P + (EN ? 'en/' : '') + 'index.html#despre', 'ph-info', T.about) +
-            row(P + 'cariera.html', 'ph-briefcase', T.career) +
-            row(T.langHref, 'ph-globe', T.lang, false, ' lang="' + T.langCode + '"') +
+            row('index.html#despre', 'ph-info', T.about) +
+            row('cariera.html', 'ph-briefcase', T.career) +
+            row(T.langHref, 'ph-globe', T.lang, false, ' lang="' + T.langCode + '" hreflang="' + T.langCode + '"') +
           '</div>') +
           group('drwG2', T.g2, '<div class="more__list">' +
             row(NUTRI, 'ph-file-text', T.nutri, true) +
-            row(P + 'contact.html?form=sesizari', 'ph-chat-circle-dots', T.feedback) +
+            row('contact.html?form=sesizari', 'ph-chat-circle-dots', T.feedback) +
           '</div>') +
           group('drwG3', T.g3, '<div class="more__list">' +
-            row(P + 'privacy.html', 'ph-shield-check', T.privacy) +
-            row(P + 'cookies.html', 'ph-cookie', T.cookies) +
-            row(P + 'termeni.html', 'ph-scroll', T.terms) +
+            row('privacy.html', 'ph-shield-check', T.privacy) +
+            row('cookies.html', 'ph-cookie', T.cookies) +
+            row('termeni.html', 'ph-scroll', T.terms) +
             row('https://anpc.ro/', 'ph-scales', 'ANPC', true) +
           '</div>') +
           group('drwG4', T.g4, '<div class="more__social">' + social + '</div>') +

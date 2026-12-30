@@ -8,7 +8,9 @@ if ('serviceWorker' in navigator &&
     location.hostname !== 'localhost' &&
     location.hostname !== '127.0.0.1') {
   window.addEventListener('load', function () {
-    navigator.serviceWorker.register('sw.js').catch(function () {});
+    /* data-root: „../” pe paginile din en/ */
+    var base = document.documentElement.dataset.root || '';
+    navigator.serviceWorker.register(base + 'sw.js').catch(function () {});
   });
 }
 

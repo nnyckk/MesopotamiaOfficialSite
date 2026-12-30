@@ -2,6 +2,7 @@
    MESOPOTAMIA — contact.js
    Pagina de contact: taburi pe tipul solicitării,
    upload de fișiere, validare front-end, trimitere Web3Forms.
+   Formularul de pe Carieră folosește aceleași funcții.
    ================================================ */
 
 (function () {
@@ -10,6 +11,26 @@
   var EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
   var MAX_MB_DEFAULT = 8;
 
+  /* Textele puse de script, în limba paginii */
+  var EN = document.documentElement.lang === 'en';
+  var T = EN ? {
+    months: ['January', 'February', 'March', 'April', 'May', 'June',
+      'July', 'August', 'September', 'October', 'November', 'December'],
+    weekdays: ['Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa', 'Su'],
+    choose: 'Choose the ', month: 'Month', year: 'Year', hour: 'Hour', minute: 'Minute', time: 'Time',
+    prevMonth: 'Previous month', nextMonth: 'Next month', done: 'Done', now: 'Now',
+    dateTime: 'Choose the day and time', at: ', at ',
+    allForms: 'All forms', removeFiles: 'Remove files', sending: 'Sending...'
+  } : {
+    months: ['Ianuarie', 'Februarie', 'Martie', 'Aprilie', 'Mai', 'Iunie',
+      'Iulie', 'August', 'Septembrie', 'Octombrie', 'Noiembrie', 'Decembrie'],
+    weekdays: ['L', 'Ma', 'Mi', 'J', 'V', 'S', 'D'],
+    choose: 'Alege ', month: 'Luna', year: 'Anul', hour: 'Ora', minute: 'Minutul', time: 'Ora',
+    prevMonth: 'Luna anterioară', nextMonth: 'Luna următoare', done: 'Gata', now: 'Acum',
+    dateTime: 'Alege ziua și ora', at: ', ora ',
+    allForms: 'Toate formularele', removeFiles: 'Elimină fișierele', sending: 'Se trimite...'
+  };
+
   function init() {
     var root = document.querySelector('.ct');
     if (!root) return;
@@ -17,195 +38,293 @@
     initTabs(root);
     initForms(root);
     initDateFields(root);
+    root.querySelectorAll('.contact-select').forEach(initSelect);
   }
 
 
   /* ------------------------------------------------
-     ZIUA/ORA: un calendar mic sub câmp, cu ora și
-     minutul. Zilele și orele din viitor nu se pot alege.
-     Câmpul primește textul „12.06.2026, ora 14:00”.
+     FOILE DE JOS, pe telefon și tabletă: calendarele și listele
+     urcă de jos, ca fereastra produsului din Meniu, și se închid
+     trase în jos sau cu o atingere pe fundal. Pe ecrane mari
+     stau sub câmp. Aici e doar gestul; aspectul și mișcarea sunt
+     în contact.css, la .ct-sheet (foaia închisă are hidden).
   ------------------------------------------------ */
-  var MONTHS = ['ianuarie', 'februarie', 'martie', 'aprilie', 'mai', 'iunie',
-    'iulie', 'august', 'septembrie', 'octombrie', 'noiembrie', 'decembrie'];
-  var WEEKDAYS = ['L', 'Ma', 'Mi', 'J', 'V', 'S', 'D'];
-  var MINUTE_STEP = 5;
+  var small = window.matchMedia('(max-width: 899px)');
+
+  function makeSheet(panel, title, close) {
+    var startY = 0, dy = 0, dragging = false;
+
+    panel.classList.add('ct-sheet');
+    panel.insertAdjacentHTML('afterbegin', '<p class="ct-sheet__title">' + escapeHtml(title) + '</p>');
+    panel.insertAdjacentHTML('afterend', '<div class="ct-shade"></div>');
+    panel.nextSibling.addEventListener('click', function () { close(); });
+
+    panel.addEventListener('touchstart', function (e) {
+      /* Cât lista e derulată, degetul mișcă lista, nu foaia */
+      var scroller = e.target.closest('.ct-list__items') || panel;
+      dragging = small.matches && e.touches.length === 1 && scroller.scrollTop <= 0;
+      startY = e.touches[0].clientY;
+      dy = 0;
+    }, { passive: true });
+
+    panel.addEventListener('touchmove', function (e) {
+      if (!dragging) return;
+      dy = Math.max(0, e.touches[0].clientY - startY);
+      if (dy < 8 && !panel.style.transform) return; /* încă poate fi o simplă atingere */
+      /* Altfel browserul pornește și el o derulare, iar atingerea de
+         imediat după închidere se pierde */
+      if (e.cancelable) e.preventDefault();
+      panel.style.transition = 'none';
+      panel.style.transform = 'translateY(' + dy + 'px)';
+    }, { passive: false });
+
+    ['touchend', 'touchcancel'].forEach(function (type) {
+      panel.addEventListener(type, function () {
+        if (!dragging) return;
+        dragging = false;
+        panel.style.transition = '';
+        panel.style.transform = '';
+        if (type === 'touchend' && dy > 100) close();
+      });
+    });
+  }
+
+  function showPanel(panel) {
+    panel.hidden = false;
+    panel.setAttribute('aria-modal', small.matches ? 'true' : 'false');
+    if (small.matches) panel.scrollTop = 0;
+    else panel.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+  }
+
+  /* Listele (<select>): o singură foaie, umplută cu opțiunile listei
+     apăsate. Lista adevărată rămâne în pagină: ea ține valoarea și se
+     trimite, iar pe ecrane mari se deschide ca de obicei. */
+  var list = null, listItems = null, listFor = null;
+
+  function initSelect(select) {
+    if (!list) buildList();
+    var wrap = document.createElement('div');
+    wrap.className = 'ct-pick';
+    wrap.tabIndex = -1;
+    select.parentNode.insertBefore(wrap, select);
+    wrap.appendChild(select);
+
+    function open(e) {
+      if (!small.matches) return;
+      e.preventDefault();
+      openList(select);
+    }
+    wrap.addEventListener('click', open);
+    Array.prototype.forEach.call(select.labels, function (label) { label.addEventListener('click', open); });
+  }
+
+  function buildList() {
+    list = document.createElement('div');
+    list.className = 'ct-list';
+    list.hidden = true;
+    list.tabIndex = -1;
+    list.setAttribute('role', 'dialog');
+    list.innerHTML = '<div class="ct-list__items" role="listbox"></div>';
+    document.querySelector('.ct').appendChild(list);
+    listItems = list.firstChild;
+    makeSheet(list, '', closeList);
+
+    listItems.addEventListener('click', function (e) {
+      var item = e.target.closest('.ct-list__item');
+      if (!item) return;
+      listFor.selectedIndex = +item.dataset.i;
+      ['input', 'change'].forEach(function (type) {
+        listFor.dispatchEvent(new Event(type, { bubbles: true }));
+      });
+      closeList();
+    });
+    list.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') closeList();
+    });
+  }
+
+  function openList(select) {
+    /* Titlul: „Alege orașul” (prima opțiune, fără valoare) sau „Alege luna” */
+    var first = select.options[0];
+    var title = first.value ? T.choose + select.getAttribute('aria-label').toLowerCase() : first.text;
+    listFor = select;
+    list.setAttribute('aria-label', title);
+    list.querySelector('.ct-sheet__title').textContent = title;
+    /* Luna, anul și ora se deschid peste calendar: lista rămâne mai joasă
+       decât el, ca să se vadă ce e în spate */
+    var cal = select.closest('.ct-cal');
+    list.classList.toggle('ct-list--cal', !!cal);
+    if (cal) list.style.setProperty('--behind', cal.offsetHeight + 'px');
+    listItems.innerHTML = Array.prototype.map.call(select.options, function (o, i) {
+      return !o.value ? '' : '<button type="button" class="ct-list__item" role="option" data-i="' + i + '"' +
+        ' aria-selected="' + o.selected + '"' + (o.disabled ? ' disabled' : '') + '>' + escapeHtml(o.text) + '</button>';
+    }).join('');
+    showPanel(list);
+    select.parentNode.classList.add('is-open');
+
+    /* Opțiunea aleasă apare la mijlocul listei */
+    var on = listItems.querySelector('[aria-selected="true"]');
+    listItems.scrollTop = on ? on.offsetTop - (listItems.clientHeight - on.offsetHeight) / 2 : 0;
+    list.focus({ preventScroll: true });
+  }
+
+  function closeList() {
+    if (list.hidden) return;
+    list.hidden = true;
+    listFor.parentNode.classList.remove('is-open');
+    listFor.parentNode.focus({ preventScroll: true });
+  }
+
+
+  /* ------------------------------------------------
+     CALENDARUL, același la Ziua/Ora (mai jos) și la data
+     nașterii (cariera.js). Zilele se văd mereu, iar luna și anul
+     sunt două liste deasupra lor. Luna, anul și ziua marcată sunt
+     împreună data din câmp, deci se pot alege în orice ordine.
+
+     o.label    numele pentru cititoarele de ecran
+     o.years    câți ani înapoi de la ultimul arată lista
+     o.last     ultima zi care se poate alege
+     o.start    luna afișată cât nu e aleasă nicio zi
+     o.format   data ca text pentru câmp
+     o.extra    HTML între zile și butoane
+     o.actions  HTML pentru butoanele dinaintea lui „Gata”
+     o.onOpen, o.onRender, o.onReset
+  ------------------------------------------------ */
+  var MONTHS = T.months;
 
   function pad(n) { return (n < 10 ? '0' : '') + n; }
 
-  function initDateFields(root) {
-    root.querySelectorAll('input[data-datetime]').forEach(initDateField);
-  }
-
-  function initDateField(input) {
-    var form = input.form;
-    var sel = null;            /* ziua aleasă: { y, m, d } */
-    var hour = 12, minute = 0; /* ora aleasă */
-    var view = { y: 0, m: 0 }; /* luna afișată */
-    var mode = 'days';         /* ce arată calendarul: days, hours, minutes */
+  function makeCalendar(input, o) {
+    var start = o.start();
+    var view = { y: start.getFullYear(), m: start.getMonth() }; /* luna de pe ecran */
+    var day = 0; /* ziua aleasă; 0: încă niciuna */
 
     /* ---- Elementele ---- */
     var wrap = document.createElement('div');
     wrap.className = 'ct-date';
     input.parentNode.insertBefore(wrap, input);
     wrap.appendChild(input);
-    var icon = document.createElement('i');
-    icon.className = 'ph-bold ph-calendar-blank ct-date__icon';
-    icon.setAttribute('aria-hidden', 'true');
-    wrap.appendChild(icon);
+    wrap.insertAdjacentHTML('beforeend', '<i class="ph-bold ph-calendar-blank ct-date__icon" aria-hidden="true"></i>');
 
-    var calId = input.id + '-cal';
     var cal = document.createElement('div');
     cal.className = 'ct-cal';
-    cal.id = calId;
+    cal.id = input.id + '-cal';
     cal.hidden = true;
+    cal.tabIndex = -1;
     cal.setAttribute('role', 'dialog');
-    cal.setAttribute('aria-label', 'Alege ziua și ora');
+    cal.setAttribute('aria-label', o.label);
     cal.innerHTML =
       '<div class="ct-cal__head">' +
-        '<button type="button" class="ct-cal__nav" data-step="-1" aria-label="Luna anterioară"><i class="ph-bold ph-caret-left" aria-hidden="true"></i></button>' +
-        '<p class="ct-cal__month" aria-live="polite"></p>' +
-        '<button type="button" class="ct-cal__nav" data-step="1" aria-label="Luna următoare"><i class="ph-bold ph-caret-right" aria-hidden="true"></i></button>' +
-      '</div>' +
-      '<div class="ct-cal__body"><div class="ct-cal__grid"></div></div>' +
-      '<div class="ct-cal__time">' +
-        '<span class="ct-cal__label"><i class="ph-bold ph-clock" aria-hidden="true"></i>Ora</span>' +
-        '<div class="ct-cal__clock">' +
-          '<button type="button" class="ct-cal__seg" data-mode="hours" aria-expanded="false"></button>' +
-          '<span class="ct-cal__colon" aria-hidden="true">:</span>' +
-          '<button type="button" class="ct-cal__seg" data-mode="minutes" aria-expanded="false"></button>' +
+        '<button type="button" class="ct-cal__nav" data-step="-1" aria-label="' + T.prevMonth + '"><i class="ph-bold ph-caret-left" aria-hidden="true"></i></button>' +
+        '<div class="ct-cal__pick">' +
+          '<select class="ct-cal__sel ct-cal__sel--m" aria-label="' + T.month + '">' +
+            MONTHS.map(function (name, i) { return '<option value="' + i + '">' + name + '</option>'; }).join('') +
+          '</select>' +
+          '<select class="ct-cal__sel ct-cal__sel--y" aria-label="' + T.year + '"></select>' +
         '</div>' +
+        '<button type="button" class="ct-cal__nav" data-step="1" aria-label="' + T.nextMonth + '"><i class="ph-bold ph-caret-right" aria-hidden="true"></i></button>' +
       '</div>' +
-      '<div class="ct-cal__foot">' +
-        '<button type="button" class="ct-cal__btn ct-cal__btn--ghost" data-act="now">Acum</button>' +
-        '<button type="button" class="ct-cal__btn" data-act="done">Gata</button>' +
+      '<div class="ct-cal__grid"></div>' +
+      (o.extra || '') +
+      '<div class="ct-cal__foot">' + (o.actions || '') +
+        '<button type="button" class="ct-cal__btn ct-cal__btn--done">' + T.done + '</button>' +
       '</div>';
     wrap.appendChild(cal);
+    makeSheet(cal, input.labels[0].textContent, close);
 
-    var monthEl = cal.querySelector('.ct-cal__month');
-    var body = cal.querySelector('.ct-cal__body');
     var grid = cal.querySelector('.ct-cal__grid');
-    var navPrev = cal.querySelector('[data-step="-1"]');
-    var navNext = cal.querySelector('[data-step="1"]');
-    var segH = cal.querySelector('[data-mode="hours"]');
-    var segM = cal.querySelector('[data-mode="minutes"]');
+    var prev = cal.querySelector('[data-step="-1"]');
+    var next = cal.querySelector('[data-step="1"]');
+    var selM = cal.querySelector('.ct-cal__sel--m');
+    var selY = cal.querySelector('.ct-cal__sel--y');
+    var done = cal.querySelector('.ct-cal__btn--done');
+    cal.querySelectorAll('select').forEach(initSelect);
+    fillYears();
 
     input.readOnly = true;
     input.setAttribute('autocomplete', 'off');
     input.setAttribute('aria-haspopup', 'dialog');
-    input.setAttribute('aria-controls', calId);
+    input.setAttribute('aria-controls', cal.id);
     input.setAttribute('aria-expanded', 'false');
 
-    /* ---- Ce înseamnă „acum” ---- */
-    function now() {
-      var n = new Date();
-      return { y: n.getFullYear(), m: n.getMonth(), d: n.getDate(), h: n.getHours(), min: n.getMinutes() };
-    }
-    function cmpDay(a, b) {
-      return (a.y - b.y) || (a.m - b.m) || (a.d - b.d);
-    }
-    function isToday(day) { return !!day && cmpDay(day, now()) === 0; }
-    function floorStep(min) { return Math.floor(min / MINUTE_STEP) * MINUTE_STEP; }
+    /* ---- Limitele ---- */
+    function firstYear() { return o.last().getFullYear() - o.years; }
 
-    /* Ora nu poate trece de ora de acum, dacă ziua e azi */
-    function clampTime() {
-      if (!isToday(sel)) return;
-      var n = now();
-      if (hour > n.h || (hour === n.h && minute > floorStep(n.min))) {
-        hour = n.h;
-        minute = floorStep(n.min);
-      }
-    }
-
-    /* ---- Desenarea ---- */
-    function cell(cls, attrs, label, text, pressed, off) {
-      return '<button type="button" class="' + cls + '" ' + attrs + ' aria-label="' + label + '"' +
-        ' aria-pressed="' + (pressed ? 'true' : 'false') + '"' + (off ? ' disabled' : '') +
-        ' tabindex="-1">' + text + '</button>';
-    }
-
-    function render() {
-      var n = now();
-      /* Fără zi aleasă, ora se va pune pe azi: orele de după acum nu se pot alege */
-      var today = sel ? isToday(sel) : true;
+    function fillYears() {
       var html = '';
-      grid.className = 'ct-cal__grid ct-cal__grid--' + mode;
-      cal.classList.toggle('is-time', mode !== 'days');
-
-      if (mode === 'days') {
-        monthEl.textContent = MONTHS[view.m].charAt(0).toUpperCase() + MONTHS[view.m].slice(1) + ' ' + view.y;
-        navNext.disabled = view.y > n.y || (view.y === n.y && view.m >= n.m);
-        html = WEEKDAYS.map(function (w) { return '<span class="ct-cal__wd" aria-hidden="true">' + w + '</span>'; }).join('');
-        var lead = (new Date(view.y, view.m, 1).getDay() + 6) % 7;
-        for (var i = 0; i < lead; i++) html += '<span></span>';
-        var days = new Date(view.y, view.m + 1, 0).getDate();
-        for (var d = 1; d <= days; d++) {
-          var day = { y: view.y, m: view.m, d: d };
-          html += cell('ct-cal__day' + (cmpDay(day, n) === 0 ? ' is-today' : ''), 'data-v="' + d + '"',
-            d + ' ' + MONTHS[view.m] + ' ' + view.y, d, sel && cmpDay(day, sel) === 0, cmpDay(day, n) > 0);
-        }
-      } else if (mode === 'hours') {
-        monthEl.textContent = 'Alege ora';
-        for (var h = 0; h < 24; h++) {
-          html += cell('ct-cal__cell', 'data-v="' + h + '"', 'Ora ' + pad(h), pad(h), h === hour, today && h > n.h);
-        }
-      } else {
-        monthEl.textContent = 'Alege minutul';
-        for (var m = 0; m < 60; m += MINUTE_STEP) {
-          html += cell('ct-cal__cell', 'data-v="' + m + '"', pad(hour) + ':' + pad(m), ':' + pad(m), m === minute,
-            today && hour === n.h && m > n.min);
-        }
-      }
-      grid.innerHTML = html;
-      var first = grid.querySelector('[aria-pressed="true"]:not([disabled])') || grid.querySelector('.is-today') ||
-        grid.querySelector('button:not([disabled])');
-      if (first) first.tabIndex = 0;
-
-      segH.textContent = pad(hour);
-      segM.textContent = pad(minute);
-      segH.setAttribute('aria-label', 'Ora: ' + pad(hour) + '. Schimbă ora');
-      segM.setAttribute('aria-label', 'Minutul: ' + pad(minute) + '. Schimbă minutul');
-      segH.setAttribute('aria-expanded', mode === 'hours' ? 'true' : 'false');
-      segM.setAttribute('aria-expanded', mode === 'minutes' ? 'true' : 'false');
+      for (var y = o.last().getFullYear(); y >= firstYear(); y--) html += '<option>' + y + '</option>';
+      selY.innerHTML = html;
     }
 
-    /* Între zile și ore calendarul își păstrează înălțimea */
-    function setMode(next) {
-      if (next !== 'days' && mode === 'days') body.style.minHeight = body.offsetHeight + 'px';
-      if (next === 'days') body.style.minHeight = '';
-      mode = next;
-      render();
+    function allowed(t) { return t.getFullYear() >= firstYear() && t <= o.last(); }
+
+    /* ---- Data ---- */
+    /* Ziua marcată: 31 ianuarie devine 28 februarie, apoi iar 31 martie.
+       În luna curentă nu trece de ultima zi permisă. */
+    function marked() {
+      var last = o.last();
+      var inLast = view.y === last.getFullYear() && view.m === last.getMonth();
+      return Math.min(day, inLast ? last.getDate() : new Date(view.y, view.m + 1, 0).getDate());
     }
 
     function write() {
-      if (!sel) return;
-      input.value = pad(sel.d) + '.' + pad(sel.m + 1) + '.' + sel.y + ', ora ' + pad(hour) + ':' + pad(minute);
+      input.value = o.format({ y: view.y, m: view.m, d: marked() });
+      api.writing = true;
       input.dispatchEvent(new Event('input', { bubbles: true }));
+      api.writing = false;
     }
 
-    function ensureDay() {
-      if (sel) return;
-      var n = now();
-      sel = { y: n.y, m: n.m, d: n.d };
+    /* Altă lună sau alt an: ziua aleasă rămâne, deci se schimbă și data */
+    function go(y, m) {
+      var t = new Date(y, m, 1), last = o.last();
+      if (t > last) t = last;
+      if (t.getFullYear() < firstYear()) return;
+      view = { y: t.getFullYear(), m: t.getMonth() };
+      if (day) write();
+      render();
     }
+
+    /* ---- Desenarea ---- */
+    function render() {
+      var last = o.last();
+      var today = new Date().toDateString();
+      var lead = (new Date(view.y, view.m, 1).getDay() + 6) % 7;
+      var on = marked();
+      var html = T.weekdays.map(function (w) { return '<span class="ct-cal__wd" aria-hidden="true">' + w + '</span>'; }).join('');
+      /* Mereu 6 rânduri, ca „Gata” să nu se mute de la o lună la alta;
+         zilele lunilor vecine sunt gri */
+      for (var i = 0; i < 42; i++) {
+        var t = new Date(view.y, view.m, i - lead + 1), d = t.getDate();
+        html += t.getMonth() !== view.m
+          ? '<span class="ct-cal__out" aria-hidden="true">' + d + '</span>'
+          : '<button type="button" class="ct-cal__day' + (t.toDateString() === today ? ' is-today' : '') + '" data-d="' + d + '"' +
+            ' aria-pressed="' + (d === on) + '" aria-label="' + d + ' ' + (EN ? MONTHS[view.m] : MONTHS[view.m].toLowerCase()) + ' ' + view.y + '"' +
+            (t > last ? ' disabled' : '') + ' tabindex="-1">' + d + '</button>';
+      }
+      grid.innerHTML = html;
+      (grid.querySelector('[aria-pressed="true"]') || grid.querySelector('.is-today') || grid.querySelector('button')).tabIndex = 0;
+
+      Array.prototype.forEach.call(selM.options, function (opt, m) { opt.disabled = new Date(view.y, m, 1) > last; });
+      selM.value = view.m;
+      selY.value = view.y;
+      prev.disabled = view.y === firstYear() && view.m === 0;
+      next.disabled = new Date(view.y, view.m + 1, 1) > last;
+      done.disabled = !day; /* fără zi, data nu e întreagă */
+      if (o.onRender) o.onRender();
+    }
+
+    function focusDay() { grid.querySelector('[tabindex="0"]').focus(); }
 
     /* ---- Deschis / închis ---- */
     function open() {
       if (!cal.hidden) return;
-      var n = now();
-      if (!sel) {
-        hour = n.h;
-        minute = floorStep(n.min);
-      }
-      var base = sel || n;
-      view = { y: base.y, m: base.m };
-      clampTime();
-      body.style.minHeight = '';
-      mode = 'days';
+      fillYears();
+      if (o.onOpen) o.onOpen();
       render();
-      cal.hidden = false;
+      showPanel(cal);
       wrap.classList.add('is-open');
       input.setAttribute('aria-expanded', 'true');
-      if (cal.scrollIntoView) cal.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
     }
 
     function close(refocus) {
@@ -216,125 +335,199 @@
       if (refocus) input.focus();
     }
 
-    function focusGrid() {
-      var b = grid.querySelector('button[tabindex="0"]');
-      if (b) b.focus();
-    }
-
-    /* ---- Evenimente ---- */
+    /* ---- Câmpul ---- */
     input.addEventListener('click', function () {
-      if (cal.hidden) open(); else close();
+      if (cal.hidden) open();
+      else if (input.readOnly) close();
     });
+
     input.addEventListener('keydown', function (e) {
-      if (e.key === 'Enter' || e.key === ' ' || e.key === 'ArrowDown') {
+      if (e.key === 'ArrowDown' || (input.readOnly && (e.key === 'Enter' || e.key === ' '))) {
         e.preventDefault();
         open();
-        focusGrid();
+        focusDay();
       } else if (e.key === 'Escape') {
         close();
       }
     });
 
+    /* ---- Calendarul ---- */
     cal.addEventListener('click', function (e) {
-      var navBtn = e.target.closest('.ct-cal__nav');
-      if (navBtn && !navBtn.disabled) {
-        view.m += +navBtn.dataset.step;
-        if (view.m < 0) { view.m = 11; view.y--; }
-        if (view.m > 11) { view.m = 0; view.y++; }
+      var btn = e.target.closest('button');
+      if (!btn) return;
+      if (btn === done) close(true);
+      else if (btn.dataset.step) go(view.y, view.m + +btn.dataset.step);
+      else if (btn.dataset.d) {
+        day = +btn.dataset.d;
+        write();
         render();
-        return;
+        focusDay();
       }
-      var seg = e.target.closest('.ct-cal__seg');
-      if (seg) {
-        setMode(mode === seg.dataset.mode ? 'days' : seg.dataset.mode);
-        if (mode !== 'days') focusGrid();
-        return;
-      }
-      var btn = e.target.closest('.ct-cal__grid button');
-      if (btn && !btn.disabled) {
-        var v = +btn.dataset.v;
-        if (mode === 'days') {
-          sel = { y: view.y, m: view.m, d: v };
-          clampTime();
-          render();
-        } else if (mode === 'hours') {
-          ensureDay();
-          hour = v;
-          clampTime();
-          setMode('minutes'); /* după oră, direct minutul */
-        } else {
-          ensureDay();
-          minute = v;
-          clampTime();
-          setMode('days');
-        }
-        write();
-        focusGrid();
-        return;
-      }
-      var act = e.target.closest('[data-act]');
-      if (!act) return;
-      if (act.dataset.act === 'now') {
-        var n = now();
-        sel = { y: n.y, m: n.m, d: n.d };
-        hour = n.h;
-        minute = floorStep(n.min);
-        view = { y: n.y, m: n.m };
-        write();
-      }
+    });
+
+    selM.addEventListener('change', function () { go(view.y, +selM.value); });
+    selY.addEventListener('change', function () { go(+selY.value, view.m); });
+
+    /* Săgețile mută ziua aleasă, PageUp și PageDown schimbă luna */
+    grid.addEventListener('keydown', function (e) {
+      var step = { ArrowLeft: -1, ArrowRight: 1, ArrowUp: -7, ArrowDown: 7 }[e.key];
+      if (step) {
+        var t = new Date(view.y, view.m, +e.target.dataset.d + step);
+        if (allowed(t)) api.set(t);
+      } else if (e.key === 'PageUp' || e.key === 'PageDown') {
+        go(view.y, view.m + (e.key === 'PageUp' ? -1 : 1));
+      } else return;
+      e.preventDefault();
+      focusDay();
+    });
+
+    /* Browserele care nu știu :open au lista lor, care oprește singură Escape */
+    function listOpen(select) {
+      try { return !!select && select.matches(':open'); } catch (err) { return false; }
+    }
+
+    cal.addEventListener('keydown', function (e) {
+      /* Cu o listă deschisă, Escape închide doar lista */
+      if (e.key !== 'Escape' || listOpen(e.target.closest('select'))) return;
+      e.preventDefault();
       close(true);
     });
 
-    /* Săgețile mută selecția prin grilă; în zile, PageUp/PageDown schimbă luna */
-    grid.addEventListener('keydown', function (e) {
-      var btn = e.target.closest('button');
-      if (!btn) return;
-      if (mode === 'days') {
-        var moves = { ArrowLeft: -1, ArrowRight: 1, ArrowUp: -7, ArrowDown: 7 };
-        var d = +btn.dataset.v;
-        var target;
-        if (moves[e.key]) target = new Date(view.y, view.m, d + moves[e.key]);
-        else if (e.key === 'PageUp') target = new Date(view.y, view.m - 1, Math.min(d, 28));
-        else if (e.key === 'PageDown') target = new Date(view.y, view.m + 1, Math.min(d, 28));
-        else return;
-        e.preventDefault();
-        var t = { y: target.getFullYear(), m: target.getMonth(), d: target.getDate() };
-        if (cmpDay(t, now()) > 0) return;
-        view = { y: t.y, m: t.m };
-        render();
-        grid.querySelectorAll('button').forEach(function (b) { b.tabIndex = +b.dataset.v === t.d ? 0 : -1; });
-      } else {
-        var cols = mode === 'hours' ? 6 : 4;
-        var step = { ArrowLeft: -1, ArrowRight: 1, ArrowUp: -cols, ArrowDown: cols }[e.key];
-        if (!step) return;
-        e.preventDefault();
-        var all = Array.prototype.slice.call(grid.querySelectorAll('button'));
-        var next = all[all.indexOf(btn) + step];
-        if (!next || next.disabled) return;
-        all.forEach(function (b) { b.tabIndex = b === next ? 0 : -1; });
-      }
-      focusGrid();
-    });
-
-    cal.addEventListener('keydown', function (e) {
-      if (e.key !== 'Escape') return;
-      e.preventDefault();
-      if (mode !== 'days') { setMode('days'); focusGrid(); }
-      else close(true);
-    });
-
-    /* Click sau focus în afara câmpului îl închide */
+    /* Click sau focus în afara câmpului îl închide; foaia de jos are
+       fundalul ei (makeSheet) */
     document.addEventListener('pointerdown', function (e) {
-      if (!cal.hidden && !wrap.contains(e.target)) close();
+      if (!small.matches && !wrap.contains(e.target)) close();
     });
     wrap.addEventListener('focusout', function (e) {
-      if (e.relatedTarget && !wrap.contains(e.relatedTarget)) close();
+      if (!small.matches && e.relatedTarget && !wrap.contains(e.relatedTarget)) close();
     });
 
     /* După trimitere formularul se golește: și calendarul */
-    if (form) form.addEventListener('reset', function () {
-      sel = null;
+    input.form.addEventListener('reset', function () {
+      var t = o.start();
+      view = { y: t.getFullYear(), m: t.getMonth() };
+      day = 0;
       close();
+      if (o.onReset) o.onReset();
+    });
+
+    var api = {
+      el: cal,
+      wrap: wrap,
+      writing: false, /* true cât câmpul e completat din calendar */
+      open: open,
+      close: close,
+      render: render,
+      allowed: allowed,
+      hasDay: function () { return !!day; },
+      date: function () { return { y: view.y, m: view.m, d: marked() }; },
+      /* Marchează data și o scrie în câmp */
+      set: function (t) { api.mark(t); write(); render(); },
+      /* Doar o marchează; fără dată, nicio zi nu mai e aleasă */
+      mark: function (t) {
+        day = t ? t.getDate() : 0;
+        if (t) view = { y: t.getFullYear(), m: t.getMonth() };
+      },
+      /* Scrie din nou data în câmp, de exemplu cu altă oră */
+      update: function () { if (day) write(); render(); }
+    };
+    return api;
+  }
+
+  /* Pentru data nașterii, în cariera.js */
+  window.MesoSheet = {
+    on: function () { return small.matches; },
+    calendar: makeCalendar
+  };
+
+
+  /* ------------------------------------------------
+     ZIUA/ORA: calendarul, plus un rând cu ora și minutul.
+     Zilele și orele din viitor nu se pot alege.
+     Câmpul primește textul „12.06.2026, ora 14:00”.
+  ------------------------------------------------ */
+  var MINUTE_STEP = 5;
+  var VISIT_YEARS = 2; /* anul curent și încă doi înapoi */
+
+  function initDateFields(root) {
+    root.querySelectorAll('input[data-datetime]').forEach(initDateField);
+  }
+
+  function initDateField(input) {
+    var hour = 0, minute = 0;
+
+    function options(count, step) {
+      var html = '';
+      for (var i = 0; i < count; i += step) html += '<option>' + pad(i) + '</option>';
+      return html;
+    }
+
+    function setNow() {
+      var n = new Date();
+      hour = n.getHours();
+      minute = Math.floor(n.getMinutes() / MINUTE_STEP) * MINUTE_STEP;
+    }
+
+    function isToday(d) {
+      return new Date(d.y, d.m, d.d).toDateString() === new Date().toDateString();
+    }
+
+    /* Suntem în luna curentă, fără zi aleasă: ora se va pune pe azi */
+    function willBeToday() {
+      var n = new Date(), d = cal.date();
+      return !cal.hasDay() && d.y === n.getFullYear() && d.m === n.getMonth();
+    }
+
+    var cal = makeCalendar(input, {
+      label: T.dateTime,
+      years: VISIT_YEARS,
+      last: function () { return new Date(); },
+      start: function () { return new Date(); },
+      format: function (d) {
+        var n = new Date();
+        /* Azi, ora nu poate trece de ora de acum */
+        if (isToday(d) && hour * 60 + minute > n.getHours() * 60 + n.getMinutes()) setNow();
+        return pad(d.d) + '.' + pad(d.m + 1) + '.' + d.y + T.at + pad(hour) + ':' + pad(minute);
+      },
+      extra:
+        '<div class="ct-cal__time">' +
+          '<span class="ct-cal__label"><i class="ph-bold ph-clock" aria-hidden="true"></i>' + T.time + '</span>' +
+          '<div class="ct-cal__clock">' +
+            '<select class="ct-cal__sel ct-cal__sel--h" aria-label="' + T.hour + '">' + options(24, 1) + '</select>' +
+            '<span class="ct-cal__colon" aria-hidden="true">:</span>' +
+            '<select class="ct-cal__sel ct-cal__sel--min" aria-label="' + T.minute + '">' + options(60, MINUTE_STEP) + '</select>' +
+          '</div>' +
+        '</div>',
+      actions: '<button type="button" class="ct-cal__btn ct-cal__btn--ghost">' + T.now + '</button>',
+      onOpen: function () { if (!cal.hasDay()) setNow(); },
+      onRender: function () {
+        var n = new Date();
+        var today = cal.hasDay() ? isToday(cal.date()) : willBeToday();
+        Array.prototype.forEach.call(selH.options, function (o) { o.disabled = today && +o.value > n.getHours(); });
+        Array.prototype.forEach.call(selMin.options, function (o) {
+          o.disabled = today && hour === n.getHours() && +o.value > n.getMinutes();
+        });
+        selH.value = pad(hour);
+        selMin.value = pad(minute);
+      }
+    });
+
+    var selH = cal.el.querySelector('.ct-cal__sel--h');
+    var selMin = cal.el.querySelector('.ct-cal__sel--min');
+
+    function setTime() {
+      hour = +selH.value;
+      minute = +selMin.value;
+      if (willBeToday()) cal.set(new Date());
+      else cal.update();
+    }
+    selH.addEventListener('change', setTime);
+    selMin.addEventListener('change', setTime);
+
+    cal.el.querySelector('.ct-cal__btn--ghost').addEventListener('click', function () {
+      setNow();
+      cal.set(new Date());
+      cal.close(true);
     });
   }
 
@@ -386,7 +579,7 @@
     var back = document.createElement('button');
     back.type = 'button';
     back.className = 'ct-back';
-    back.innerHTML = '<i class="ph-bold ph-caret-left" aria-hidden="true"></i>Toate formularele';
+    back.innerHTML = '<i class="ph-bold ph-caret-left" aria-hidden="true"></i>' + T.allForms;
     if (card) card.insertBefore(back, tabs[0].parentNode.nextSibling);
 
     function tabFor(key) {
@@ -513,7 +706,7 @@
     });
 
     /* ---- Eroarea dispare când utilizatorul corectează ---- */
-    root.querySelectorAll('.contact-input, .contact-textarea').forEach(function (el) {
+    root.querySelectorAll('.contact-input, .contact-textarea, .contact-select').forEach(function (el) {
       el.addEventListener('input', function () {
         var field = el.closest('.contact-field');
         if (field) field.removeAttribute('aria-invalid');
@@ -549,7 +742,7 @@
     var rm = document.createElement('button');
     rm.type = 'button';
     rm.className = 'contact-file__clear';
-    rm.setAttribute('aria-label', 'Elimină fișierele');
+    rm.setAttribute('aria-label', T.removeFiles);
     rm.innerHTML = '<i class="ph-bold ph-x" aria-hidden="true"></i>';
     rm.addEventListener('click', function (e) {
       e.preventDefault();
@@ -575,13 +768,19 @@
     var errBox = form.querySelector('.contact-form__neterror');
     var btnTxt = btn ? btn.textContent : '';
 
-    if (btn) { btn.disabled = true; btn.textContent = 'Se trimite...'; }
+    if (btn) { btn.disabled = true; btn.textContent = T.sending; }
     if (errBox) errBox.hidden = true;
 
     /* Web3Forms (plan gratuit) nu acceptă atașamente — excludem fișierele */
     var data = new FormData(form);
     form.querySelectorAll('input[type="file"]').forEach(function (input) {
       if (input.name) data.delete(input.name);
+    });
+
+    /* Mai multe bife cu același nume (posturile de pe Carieră): un singur rând în e-mail */
+    Array.from(new Set(data.keys())).forEach(function (key) {
+      var values = data.getAll(key);
+      if (values.length > 1) data.set(key, values.join(', '));
     });
 
     fetch(form.action, {
@@ -611,18 +810,23 @@
     var ok = true;
     var firstInvalid = null;
 
-    /* Câmpuri text/email/tel + textarea obligatorii */
-    form.querySelectorAll('input[required], textarea[required]').forEach(function (el) {
+    form.querySelectorAll('.contact-field[aria-invalid]').forEach(function (field) {
+      field.removeAttribute('aria-invalid');
+    });
+
+    /* Câmpuri text/email/tel, textarea și liste obligatorii; e-mailul
+       opțional se verifică doar dacă e completat. customError: data
+       nașterii scrisă greșit (js/cariera.js) */
+    form.querySelectorAll('input[required], input[type="email"], textarea[required], select[required]').forEach(function (el) {
       if (el.type === 'checkbox' || el.type === 'file') return;
       var field = el.closest('.contact-field');
-      var valid = el.value.trim() !== '';
-      if (valid && el.type === 'email') valid = EMAIL_RE.test(el.value.trim());
+      var value = el.value.trim();
+      var valid = value === '' ? !el.required :
+        !el.validity.customError && (el.type !== 'email' || EMAIL_RE.test(value));
       if (!valid) {
         ok = false;
         if (field) field.setAttribute('aria-invalid', 'true');
         if (!firstInvalid) firstInvalid = el;
-      } else if (field) {
-        field.removeAttribute('aria-invalid');
       }
     });
 
@@ -648,7 +852,9 @@
 
     if (firstInvalid) {
       firstInvalid.scrollIntoView({ block: 'center', behavior: 'smooth' });
-      var focusEl = firstInvalid.matches('input, textarea') ? firstInvalid : firstInvalid.querySelector('input:not([hidden]), textarea');
+      var focusEl = firstInvalid.matches('input, textarea, select') ? firstInvalid : firstInvalid.querySelector('input:not([hidden]), textarea');
+      /* Pe telefon, focusul pe o listă ar deschide lista sistemului */
+      if (small.matches && focusEl && focusEl.matches('select')) focusEl = focusEl.parentNode;
       if (focusEl) { try { focusEl.focus({ preventScroll: true }); } catch (e) {} }
     }
     return ok;

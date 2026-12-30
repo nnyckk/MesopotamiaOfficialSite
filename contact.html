@@ -12,6 +12,8 @@
   <meta name="apple-mobile-web-app-title" content="Mesopotamia">
   <meta name="description" content="Contact Mesopotamia – trimite o sesizare, o reclamație, solicită o factură sau scrie-ne un mesaj.">
   <title>Contact – Mesopotamia®</title>
+  <link rel="alternate" hreflang="ro" href="contact.html">
+  <link rel="alternate" hreflang="en" href="en/contact.html">
 
 
   <link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/regular/style.css">
@@ -22,7 +24,7 @@
   <link rel="stylesheet" href="css/more.css?v=6">
   <link rel="stylesheet" href="css/layout.css?v=25">
   <link rel="stylesheet" href="css/acasa-theme.css?v=3">
-  <link rel="stylesheet" href="css/contact.css?v=16">
+  <link rel="stylesheet" href="css/contact.css?v=17">
   <script>(function(){if(localStorage.getItem('theme')!=='dark')document.documentElement.dataset.theme='light';})()</script>
 </head>
 <body>
@@ -44,14 +46,14 @@
           <li class="nav__item--desktop"><a href="cariera.html" class="nav__link">Carieră</a></li>
           <li><a href="contact.html"     class="nav__link nav__link--active">Contact</a></li>
           <li class="nav__actions-mobile">
-            <a href="contact-en.html" class="nav__lang" aria-label="Switch to English">
+            <a href="en/contact.html" class="nav__lang" hreflang="en" aria-label="Switch to English">
               <i class="ph-bold ph-globe" aria-hidden="true"></i>
               <span>EN</span>
             </a>
           </li>
         </ul>
         <div class="nav__actions">
-          <a href="contact-en.html" class="nav__lang" aria-label="Switch to English">
+          <a href="en/contact.html" class="nav__lang" hreflang="en" aria-label="Switch to English">
             <i class="ph-bold ph-globe" aria-hidden="true"></i>
             <span>EN</span>
           </a>
@@ -119,31 +121,31 @@
               <div class="contact-form__row">
                 <div class="contact-field">
                   <label class="contact-field__label is-required" for="ses-nume">Nume</label>
-                  <input class="contact-input" type="text" id="ses-nume" name="nume" autocomplete="name" required>
+                  <input class="contact-input" type="text" id="ses-nume" name="nume" placeholder="Ex. Andrei Popescu" autocomplete="name" required>
                   <span class="contact-field__error">Acest câmp este obligatoriu.</span>
                 </div>
               </div>
               <div class="contact-form__row contact-form__row--2">
                 <div class="contact-field">
                   <label class="contact-field__label is-required" for="ses-email">E-mail</label>
-                  <input class="contact-input" type="email" id="ses-email" name="email" autocomplete="email" required>
+                  <input class="contact-input" type="email" id="ses-email" name="email" placeholder="exemplu@mail.com" autocomplete="email" required>
                   <span class="contact-field__error">Introdu o adresă de e-mail validă.</span>
                 </div>
                 <div class="contact-field">
                   <label class="contact-field__label is-required" for="ses-telefon">Telefon</label>
-                  <input class="contact-input" type="tel" id="ses-telefon" name="telefon" autocomplete="tel" required>
+                  <input class="contact-input" type="tel" id="ses-telefon" name="telefon" placeholder="07 123 456 78" autocomplete="tel" required>
                   <span class="contact-field__error">Acest câmp este obligatoriu.</span>
                 </div>
               </div>
-              <div class="contact-form__row contact-form__row--2">
+              <div class="contact-form__row contact-form__row--2 contact-form__row--place">
                 <div class="contact-field">
                   <label class="contact-field__label is-required" for="ses-oras">Oraș</label>
-                  <input class="contact-input" type="text" id="ses-oras" name="oras" required>
+                  <input class="contact-input" type="text" id="ses-oras" name="oras" placeholder="Ex. Oradea" required>
                   <span class="contact-field__error">Acest câmp este obligatoriu.</span>
                 </div>
                 <div class="contact-field">
                   <label class="contact-field__label is-required" for="ses-locatie">Locația restaurantului</label>
-                  <input class="contact-input" type="text" id="ses-locatie" name="locatie" required>
+                  <input class="contact-input" type="text" id="ses-locatie" name="locatie" placeholder="Mesopotamia Vasile Alecsandri" required>
                   <span class="contact-field__error">Acest câmp este obligatoriu.</span>
                 </div>
               </div>
@@ -156,7 +158,7 @@
               <div class="contact-form__row">
                 <div class="contact-field">
                   <label class="contact-field__label" for="ses-mesaj">Descrie situația sau problema apărută</label>
-                  <textarea class="contact-textarea" id="ses-mesaj" name="mesaj" rows="5"></textarea>
+                  <textarea class="contact-textarea" id="ses-mesaj" name="mesaj" placeholder="Spune-ne ce s-a întâmplat" rows="5"></textarea>
                 </div>
               </div>
               <div class="contact-form__row">
@@ -221,31 +223,31 @@
               <div class="contact-form__row">
                 <div class="contact-field">
                   <label class="contact-field__label is-required" for="con-nume">Nume</label>
-                  <input class="contact-input" type="text" id="con-nume" name="nume" autocomplete="name" required>
+                  <input class="contact-input" type="text" id="con-nume" name="nume" placeholder="Ex. Andrei Popescu" autocomplete="name" required>
                   <span class="contact-field__error">Acest câmp este obligatoriu.</span>
                 </div>
               </div>
               <div class="contact-form__row contact-form__row--2">
                 <div class="contact-field">
                   <label class="contact-field__label is-required" for="con-email">E-mail</label>
-                  <input class="contact-input" type="email" id="con-email" name="email" autocomplete="email" required>
+                  <input class="contact-input" type="email" id="con-email" name="email" placeholder="exemplu@mail.com" autocomplete="email" required>
                   <span class="contact-field__error">Introdu o adresă de e-mail validă.</span>
                 </div>
                 <div class="contact-field">
                   <label class="contact-field__label" for="con-telefon">Telefon</label>
-                  <input class="contact-input" type="tel" id="con-telefon" name="telefon" autocomplete="tel">
+                  <input class="contact-input" type="tel" id="con-telefon" name="telefon" placeholder="07 123 456 78" autocomplete="tel">
                 </div>
               </div>
               <div class="contact-form__row">
                 <div class="contact-field">
                   <label class="contact-field__label" for="con-subiect">Subiect</label>
-                  <input class="contact-input" type="text" id="con-subiect" name="subiect">
+                  <input class="contact-input" type="text" id="con-subiect" name="subiect" placeholder="Despre ce este vorba?">
                 </div>
               </div>
               <div class="contact-form__row">
                 <div class="contact-field">
                   <label class="contact-field__label" for="con-mesaj">Mesaj</label>
-                  <textarea class="contact-textarea" id="con-mesaj" name="mesaj" rows="6"></textarea>
+                  <textarea class="contact-textarea" id="con-mesaj" name="mesaj" placeholder="Scrie mesajul tău aici" rows="6"></textarea>
                 </div>
               </div>
 
@@ -292,31 +294,31 @@
               <div class="contact-form__row">
                 <div class="contact-field">
                   <label class="contact-field__label is-required" for="fac-nume">Nume</label>
-                  <input class="contact-input" type="text" id="fac-nume" name="nume" autocomplete="name" required>
+                  <input class="contact-input" type="text" id="fac-nume" name="nume" placeholder="Ex. Andrei Popescu" autocomplete="name" required>
                   <span class="contact-field__error">Acest câmp este obligatoriu.</span>
                 </div>
               </div>
               <div class="contact-form__row contact-form__row--2">
                 <div class="contact-field">
                   <label class="contact-field__label is-required" for="fac-email">E-mail</label>
-                  <input class="contact-input" type="email" id="fac-email" name="email" autocomplete="email" required>
+                  <input class="contact-input" type="email" id="fac-email" name="email" placeholder="exemplu@mail.com" autocomplete="email" required>
                   <span class="contact-field__error">Introdu o adresă de e-mail validă.</span>
                 </div>
                 <div class="contact-field">
                   <label class="contact-field__label is-required" for="fac-telefon">Telefon</label>
-                  <input class="contact-input" type="tel" id="fac-telefon" name="telefon" autocomplete="tel" required>
+                  <input class="contact-input" type="tel" id="fac-telefon" name="telefon" placeholder="07 123 456 78" autocomplete="tel" required>
                   <span class="contact-field__error">Acest câmp este obligatoriu.</span>
                 </div>
               </div>
-              <div class="contact-form__row contact-form__row--2">
+              <div class="contact-form__row contact-form__row--2 contact-form__row--place">
                 <div class="contact-field">
                   <label class="contact-field__label is-required" for="fac-oras">Oraș</label>
-                  <input class="contact-input" type="text" id="fac-oras" name="oras" required>
+                  <input class="contact-input" type="text" id="fac-oras" name="oras" placeholder="Ex. Oradea" required>
                   <span class="contact-field__error">Acest câmp este obligatoriu.</span>
                 </div>
                 <div class="contact-field">
                   <label class="contact-field__label is-required" for="fac-locatie">Locația restaurantului</label>
-                  <input class="contact-input" type="text" id="fac-locatie" name="locatie" required>
+                  <input class="contact-input" type="text" id="fac-locatie" name="locatie" placeholder="Mesopotamia Vasile Alecsandri" required>
                   <span class="contact-field__error">Acest câmp este obligatoriu.</span>
                 </div>
               </div>
@@ -329,19 +331,19 @@
               <div class="contact-form__row contact-form__row--2">
                 <div class="contact-field">
                   <label class="contact-field__label is-required" for="fac-cif">CIF firmă</label>
-                  <input class="contact-input" type="text" id="fac-cif" name="cif" required>
+                  <input class="contact-input" type="text" id="fac-cif" name="cif" placeholder="Ex. RO12345678" required>
                   <span class="contact-field__error">Acest câmp este obligatoriu.</span>
                 </div>
                 <div class="contact-field">
                   <label class="contact-field__label is-required" for="fac-adresa">Adresă firmă</label>
-                  <input class="contact-input" type="text" id="fac-adresa" name="adresa_firma" required>
+                  <input class="contact-input" type="text" id="fac-adresa" name="adresa_firma" placeholder="Strada și numărul" required>
                   <span class="contact-field__error">Acest câmp este obligatoriu.</span>
                 </div>
               </div>
               <div class="contact-form__row">
                 <div class="contact-field">
                   <label class="contact-field__label" for="fac-mesaj">Descrie situația</label>
-                  <textarea class="contact-textarea" id="fac-mesaj" name="mesaj" rows="4"></textarea>
+                  <textarea class="contact-textarea" id="fac-mesaj" name="mesaj" placeholder="Alte detalii utile pentru factură" rows="4"></textarea>
                 </div>
               </div>
               <div class="contact-form__row">
@@ -434,7 +436,12 @@
 
           <div class="ct-panel__main">
             <figure class="ct-photo">
-              <img src="images/promo/cariera/Cariera_01.jpg" alt="Echipa Mesopotamia" loading="lazy">
+              <svg viewBox="0 0 640 480" preserveAspectRatio="none" aria-hidden="true" fill="none" stroke="#1A5A41" stroke-opacity=".7" stroke-width="2">
+                <path vector-effect="non-scaling-stroke" d="M-10 350 C 100 300, 170 450, 295 390 S 460 170, 650 250"/>
+                <path vector-effect="non-scaling-stroke" d="M250 -10 C 215 90, 355 120, 320 215 S 135 250, -10 185"/>
+                <path vector-effect="non-scaling-stroke" d="M480 -10 C 505 70, 590 60, 650 130"/>
+              </svg>
+              <img src="images/home/meso-team-cutout.webp" alt="Colegă Mesopotamia în tricou Meso" width="610" height="750" loading="lazy">
             </figure>
           </div>
         </div>
@@ -497,8 +504,8 @@
   </footer>
 
   <script src="js/header.js?v=1"></script>
-  <script src="js/main.js?v=9"></script>
-  <script src="js/contact.js?v=9"></script>
+  <script src="js/main.js?v=10"></script>
+  <script src="js/contact.js?v=10"></script>
 
   <nav class="nav-bottom" id="navBottom" aria-label="Navigare principală">
     <a href="index.html"       class="nav-bottom__item"><i class="ph-bold ph-house"></i><span>Acasă</span></a>
@@ -507,6 +514,6 @@
     <a href="contact.html"     class="nav-bottom__item"><i class="ph ph-envelope"></i><span>Contact</span></a>
   </nav>
 
-<script src="js/drawer.js?v=4" defer></script>
+<script src="js/drawer.js?v=5" defer></script>
 </body>
 </html>

@@ -1,7 +1,7 @@
 /* Mesopotamia — service worker.
    Bump CACHE when shipping changes, or clients keep serving the old files. */
 
-var CACHE = 'meso-v16';
+var CACHE = 'meso-v17';
 
 /* Only the shell: pages and the assets every page needs. Product images are
    left out on purpose — they are many and heavy, and the runtime cache below
@@ -16,6 +16,12 @@ var SHELL = [
   'more.html',
   'produs.html',
   'en/index.html',
+  'en/meniu.html',
+  'en/locatii.html',
+  'en/contact.html',
+  'en/cariera.html',
+  'en/more.html',
+  'en/produs.html',
   'css/layout.css',
   'css/index.css',
   'js/main.js',
@@ -86,7 +92,7 @@ self.addEventListener('fetch', function (e) {
         return res;
       }).catch(function () {
         return caches.match(req).then(function (hit) {
-          return hit || caches.match('index.html');
+          return hit || caches.match(/\/en\/[^/]*$/.test(url.pathname) ? 'en/index.html' : 'index.html');
         });
       })
     );
